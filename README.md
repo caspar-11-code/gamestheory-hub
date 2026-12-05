@@ -8,7 +8,8 @@ Current tiles:
 
 - **Two Buttons Dilemma** → https://twobuttons.gamestheory.org
 - **CANDLE** → https://candles.gamestheory.org
-- "Something's brewing" placeholder for the next game
+- **Wind Tunnel** → https://tunnel.gamestheory.org
+- **Morse Trainer** → https://morse.gamestheory.org (repo: caspar-11-code/morse-trainer, Android APK in its releases)
 
 ## Adding a new game tile
 

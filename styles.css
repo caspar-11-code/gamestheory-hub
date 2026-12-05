@@ -125,7 +125,7 @@ body::before {
 /* ---------- Cards ---------- */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(264px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
   gap: 18px;
 }
 
@@ -246,3 +246,18 @@ dialog.modal::backdrop { background: rgba(3, 7, 14, 0.66); }
   *, *::before, *::after { transition-duration: 0.001ms !important; }
 }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+
+/* Morse Trainer tile */
+.m-band { fill: none; stroke: var(--amber); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; opacity: 0.35; }
+.m-e1 { stroke: var(--text); stroke-width: 2; opacity: 0.45; }
+.m-e2 { stroke: var(--red); stroke-width: 2; opacity: 0.75; }
+.m-ant { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; }
+.m-ant-dot { fill: var(--text); }
+.m-dot { fill: var(--panel); stroke: var(--text); stroke-width: 2.4; }
+.m-dash { fill: rgba(234, 57, 67, 0.16); stroke: var(--red); stroke-width: 2.4; }
+.m-cur { fill: var(--amber); stroke: var(--text); stroke-width: 2.4; }
+.m-lbl { fill: var(--text); font: 700 11px Georgia, "Times New Roman", serif; text-anchor: middle; }
+.m-lbl--ink { fill: #1b1405; }
+
+.about { margin: 34px auto 0; max-width: 760px; text-align: center; }
+.about p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; margin: 0; }
