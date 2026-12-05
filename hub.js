@@ -12,6 +12,10 @@
         "A daily market-reading puzzle. Call the next candle, read real indicators, keep your streak.",
       wt_desc:
         "Draw a 2D shape and watch real airflow bend around it — streamlines, wake and vortices. Fluid dynamics you can doodle.",
+      morse_desc:
+        "Learn Morse code with one button. Tap or hold Space, watch your code light up the tree, short lessons and ear training — or get the Android app.",
+      about:
+        "Games Theory is a small collection of free web games and interactive experiments: a live game-theory poll, a daily chart-reading puzzle, a real fluid-dynamics wind tunnel and a one-button Morse code trainer. Everything runs in your browser — on a phone or a computer — with no sign-up, no ads and no tracking.",
       play: "Play",
       aria_games: "Games",
       aria_lang: "Language",
@@ -35,6 +39,10 @@
         "Codzienna łamigłówka czytania wykresów. Wytypuj następną świecę, czytaj prawdziwe wskaźniki, buduj serię.",
       wt_desc:
         "Narysuj kształt 2D i patrz, jak realne powietrze zakrzywia się wokół niego — strugi, ślad i wiry. Dynamika płynów, którą można bazgrać.",
+      morse_desc:
+        "Naucz się alfabetu Morse'a jednym przyciskiem. Stukaj albo trzymaj Spację, patrz, jak kod świeci na drzewku, krótkie lekcje i trening słuchu — albo pobierz aplikację na Androida.",
+      about:
+        "Games Theory to mały zbiór darmowych gier i interaktywnych eksperymentów w przeglądarce: ankieta z teorii gier na żywo, codzienna łamigłówka z wykresami, prawdziwy tunel aerodynamiczny i trener alfabetu Morse'a jednym przyciskiem. Wszystko działa w przeglądarce — na telefonie i komputerze — bez rejestracji, reklam i śledzenia.",
       play: "Graj",
       aria_games: "Gry",
       aria_lang: "Język",
