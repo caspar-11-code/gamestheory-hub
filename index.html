@@ -10,12 +10,12 @@
         content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
 
-  <title>Games Theory — free browser games &amp; experiments</title>
+  <title>Games Theory — free browser games, experiments &amp; apps</title>
   <link rel="canonical" href="https://gamestheory.org/" />
-  <meta name="description" content="Free browser games and experiments: Two Buttons Dilemma, CANDLE chart puzzle, Wind Tunnel physics and Morse Trainer. No accounts, no ads, no tracking — just play." />
+  <meta name="description" content="Free browser games and experiments — Two Buttons Dilemma, CANDLE chart puzzle, Wind Tunnel physics, Morse Trainer — and our apps: SHAFFÈ smart wardrobe and the Męczydupek team bot. No accounts, no ads, no tracking." />
 
-  <meta property="og:title" content="Games Theory — tiny games about big decisions" />
-  <meta property="og:description" content="Free browser games and experiments: Two Buttons Dilemma, CANDLE, Wind Tunnel and Morse Trainer. No accounts, no ads, no tracking — just play." />
+  <meta property="og:title" content="Games Theory — tiny games, big decisions, useful apps" />
+  <meta property="og:description" content="Free browser games and experiments, plus our apps: SHAFFÈ smart wardrobe and the Męczydupek team bot. No accounts, no ads, no tracking." />
   <meta property="og:site_name" content="Games Theory" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="pl_PL" />
@@ -39,7 +39,7 @@
         "@type": "WebSite",
         "name": "Games Theory",
         "url": "https://gamestheory.org/",
-        "description": "Free browser games and social experiments about choices, crowds and markets. No accounts, no tracking.",
+        "description": "Free browser games and social experiments about choices, crowds and markets, plus apps we build. No accounts, no tracking.",
         "inLanguage": ["en", "pl"]
       },
       {
@@ -51,16 +51,24 @@
           { "@type": "ListItem", "position": 3, "item": { "@type": "WebApplication", "name": "Wind Tunnel", "url": "https://tunnel.gamestheory.org/", "applicationCategory": "EducationalApplication", "description": "Draw a 2D shape and watch real airflow (Lattice-Boltzmann) bend around it." } },
           { "@type": "ListItem", "position": 4, "item": { "@type": "WebApplication", "name": "Morse Trainer", "url": "https://morse.gamestheory.org/", "applicationCategory": "EducationalApplication", "description": "Learn Morse code with one button: a visual code tree, short lessons, ear training and an Android app." } }
         ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Apps",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareApplication", "name": "SHAFFÈ", "url": "https://gamestheory.org/shaffe/en/", "operatingSystem": "Android", "applicationCategory": "LifestyleApplication", "description": "A smart capsule wardrobe for Android: outfits from the clothes you own, for the occasion, the weather and your colouring. Works on the phone, no account, no cloud." } },
+          { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareApplication", "name": "Męczydupek (AssPainer)", "url": "https://github.com/caspar-11-code/meczydupek", "operatingSystem": "Linux (Docker)", "applicationCategory": "BusinessApplication", "description": "A Discord bot that keeps a small team on schedule with Jira Cloud: reminders, weekly briefs, summaries and answers from a local AI model." } }
+        ]
       }
     ]
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=8" />
-  <script src="hub.js?v=7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script src="hub.js?v=8" defer></script>
 </head>
 <body>
-  <header class="top">
+  <header class="top-bar"><div class="top">
     <div class="brand">
       <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
         <circle cx="10" cy="10" r="5" class="m-red" />
@@ -70,15 +78,28 @@
       </svg>
       <span class="brand__name">GAMES<em>THEORY</em></span>
     </div>
+    <nav class="nav" aria-label="Sections" data-i18n-aria="aria_nav">
+      <a href="#games" data-i18n="nav_games">Games</a>
+      <a href="#apps" data-i18n="nav_apps">Apps</a>
+    </nav>
     <button id="btn-lang" class="lang-btn" type="button" aria-label="Language" data-i18n-aria="aria_lang">EN</button>
-  </header>
+  </div></header>
 
   <main class="wrap">
     <section class="hero">
       <h1 data-i18n="tagline">Tiny games. Big decisions.</h1>
-      <p data-i18n="sub">Free browser experiments about choices, crowds and markets. No accounts, no ads, no tracking — just play.</p>
+      <p data-i18n="sub">Free browser games and experiments about choices, crowds and markets — plus the apps we build. No accounts, no ads, no tracking.</p>
+      <ul class="chips" role="list">
+        <li><a href="#games"><b>4</b> <span data-i18n="chip_games">browser games</span></a></li>
+        <li><a href="#apps"><b>2</b> <span data-i18n="chip_apps">apps</span></a></li>
+        <li><b>0</b> <span data-i18n="chip_track">trackers</span></li>
+      </ul>
     </section>
 
+    <div class="section-head" id="games">
+      <h2 data-i18n="games_h">Games</h2>
+      <p data-i18n="games_p">Play right away in your browser — on a phone or a computer.</p>
+    </div>
     <section class="grid" aria-label="Games" data-i18n-aria="aria_games">
       <a class="card" href="https://twobuttons.gamestheory.org/">
         <div class="card__art" aria-hidden="true">
@@ -89,6 +110,7 @@
             <circle cx="144" cy="55" r="9" class="a-blue-glow" />
           </svg>
         </div>
+        <span class="tags"><span class="tag" data-i18n="tag_live">Live poll</span></span>
         <h2>Two Buttons Dilemma</h2>
         <p data-i18n="tb_desc">One choice, two buttons, live results from the whole planet. A social experiment straight out of game theory.</p>
         <span class="card__cta"><span data-i18n="play">Play</span> →</span>
@@ -105,6 +127,7 @@
             <rect x="141" y="48" width="18" height="38" rx="3" class="a-green" />
           </svg>
         </div>
+        <span class="tags"><span class="tag" data-i18n="tag_daily">Daily puzzle</span></span>
         <h2>CANDLE</h2>
         <p data-i18n="candle_desc">A daily market-reading puzzle. Call the next candle, read real indicators, keep your streak.</p>
         <span class="card__cta"><span data-i18n="play">Play</span> →</span>
@@ -148,6 +171,7 @@
             </g>
           </svg>
         </div>
+        <span class="tags"><span class="tag" data-i18n="tag_physics">Physics sandbox</span></span>
         <h2>Wind Tunnel</h2>
         <p data-i18n="wt_desc">Draw a 2D shape and watch real airflow bend around it — streamlines, wake and vortices. Fluid dynamics you can doodle.</p>
         <span class="card__cta"><span data-i18n="play">Play</span> →</span>
@@ -174,14 +198,70 @@
             <circle class="m-dot" cx="70" cy="72" r="10" /><text class="m-lbl" x="70" y="76">N</text>
           </svg>
         </div>
+        <span class="tags"><span class="tag" data-i18n="tag_learn">Learning</span><span class="tag tag--android">Android</span></span>
         <h2>Morse Trainer</h2>
         <p data-i18n="morse_desc">Learn Morse code with one button. Tap or hold Space, watch your code light up the tree, short lessons and ear training — or get the Android app.</p>
         <span class="card__cta"><span data-i18n="play">Play</span> →</span>
       </a>
     </section>
 
+    <div class="section-head" id="apps">
+      <h2 data-i18n="apps_h">Apps</h2>
+      <p data-i18n="apps_p">Our products: a wardrobe app for your phone and a deadline bot for teams. More on the way.</p>
+    </div>
+    <section class="products" aria-label="Apps" data-i18n-aria="aria_apps">
+      <a class="card product product--shaffe" href="/shaffe/en/" data-href-en="/shaffe/en/" data-href-pl="/shaffe/">
+        <div class="product__art" aria-hidden="true">
+          <!-- a phone with a picked outfit, a hanger and a cup of coffee -->
+          <svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <rect class="sh-bg" width="240" height="150" />
+            <path class="sh-line" d="M200 47v-5a6 6 0 1 0-6-6" />
+            <path class="sh-line" d="M200 47 172 68h56z" />
+            <rect class="sh-phone" x="86" y="14" width="68" height="122" rx="12" />
+            <rect class="sh-s1" x="96" y="30" width="22" height="22" rx="6" />
+            <rect class="sh-s2" x="122" y="30" width="22" height="22" rx="6" />
+            <rect class="sh-s3" x="96" y="57" width="22" height="31" rx="6" />
+            <rect class="sh-s4" x="122" y="57" width="22" height="31" rx="6" />
+            <rect class="sh-pill" x="96" y="96" width="48" height="11" rx="5.5" />
+            <rect class="sh-txt" x="96" y="114" width="36" height="5" rx="2.5" />
+            <path class="sh-cup" d="M30 94h38v15a14 14 0 0 1-14 14H44a14 14 0 0 1-14-14z" />
+            <path class="sh-line" d="M68 99h4a6 6 0 0 1 0 12h-4" />
+            <path class="sh-steam" d="M41 86q-4-6 0-11t0-11M55 86q-4-6 0-11t0-11" />
+          </svg>
+        </div>
+        <div class="product__body">
+          <span class="tags"><span class="tag tag--android">Android</span><span class="tag tag--soon" data-i18n="soon">Coming soon</span></span>
+          <h2>SHAFFÈ</h2>
+          <p data-i18n="shaffe_desc">A smart capsule wardrobe for Android. It builds outfits from the clothes you actually own — for the occasion, the weather and your colouring — and tells you why they work. Everything stays on your phone.</p>
+          <span class="card__cta"><span data-i18n="shaffe_cta">See SHAFFÈ</span> →</span>
+        </div>
+      </a>
+
+      <a class="card product product--mdk" href="https://github.com/caspar-11-code/meczydupek" target="_blank" rel="noopener noreferrer">
+        <div class="product__art" aria-hidden="true">
+          <!-- a chat message, a clock and a notification dot -->
+          <svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <rect class="mz-bg" width="240" height="150" />
+            <path class="mz-bubble" d="M38 28h112a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12H72l-18 16V96H38a12 12 0 0 1-12-12V40a12 12 0 0 1 12-12z" />
+            <rect class="mz-l1" x="40" y="42" width="66" height="8" rx="4" />
+            <rect class="mz-l2" x="40" y="57" width="100" height="7" rx="3.5" />
+            <rect class="mz-l2" x="40" y="71" width="62" height="7" rx="3.5" />
+            <circle class="mz-clock" cx="184" cy="96" r="27" />
+            <path class="mz-hand" d="M184 81v15l10 7" />
+            <circle class="mz-dot" cx="205" cy="73" r="7" />
+          </svg>
+        </div>
+        <div class="product__body">
+          <span class="tags"><span class="tag">Discord</span><span class="tag">Jira</span><span class="tag" data-i18n="tag_oss">Open source</span></span>
+          <h2>Męczydupek</h2>
+          <p data-i18n="mdk_desc">A Discord bot that keeps a small team on schedule with Jira: deadline reminders, a brief before the weekly meeting, a Friday summary — and answers about the project from a local AI model.</p>
+          <span class="card__cta"><span data-i18n="mdk_cta">Code on GitHub</span> ↗</span>
+        </div>
+      </a>
+    </section>
+
     <section class="about">
-      <p data-i18n="about">Games Theory is a small collection of free web games and interactive experiments: a live game-theory poll, a daily chart-reading puzzle, a real fluid-dynamics wind tunnel and a one-button Morse code trainer. Everything runs in your browser — on a phone or a computer — with no sign-up, no ads and no tracking.</p>
+      <p data-i18n="about">Games Theory is a small collection of free web games, interactive experiments and useful apps: a live game-theory poll, a daily chart-reading puzzle, a real fluid-dynamics wind tunnel, a one-button Morse code trainer, the SHAFFÈ wardrobe app and the Męczydupek team bot. The games run in your browser — on a phone or a computer — with no sign-up, no ads and no tracking.</p>
     </section>
   </main>
 
