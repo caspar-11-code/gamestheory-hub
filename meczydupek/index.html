@@ -360,15 +360,17 @@
             <div class="msg"><div class="av" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#1b1f3b"/><path d="M15 13h25a6 6 0 0 1 6 6v11a6 6 0 0 1-6 6H25l-8 7v-7h-2a6 6 0 0 1-6-6V19a6 6 0 0 1 6-6z" fill="none" stroke="#8b7dff" stroke-width="4" stroke-linejoin="round"/><circle cx="45" cy="44" r="11" fill="#111827" stroke="#f0a843" stroke-width="4"/><path d="M45 38v6l4 3" fill="none" stroke="#f0a843" stroke-width="3.4" stroke-linecap="round"/></svg></div><div><div class="who"><b>Męczydupek</b><span class="tag-bot">BOT</span><time>Dzisiaj o 16:00</time></div><div class="txt"><strong>Dziś o 17:00 spotkanie zespołu – krótki brief (15/12/2026):</strong>
 – Do końca etapu E1 (31/01/2027): 47 dni.
 – Teraz: w toku 6, zrobione od ostatniego spotkania 4, po terminie 1, zablokowane 1.
-– Terminy do następnego spotkania: <span class="k">R2-03</span> „Potok danych” (Tomek, 18/12), <span class="k">ORG-02</span> „Instrukcja dla zespołu” (Bartek, 22/12).
+– Terminy do 22/12/2026: <span class="k">R2-03</span> (Tomek), <span class="k">ORG-02</span> (Bartek)
 <strong>Do przegadania:</strong>
-– Decyzje z terminem do 29/12/2026: <span class="k">U9</span> „Wybór serwera testowego” (termin 18/12/2026).
-– Nowe zadanie do akceptacji: <span class="k">PROJ-171</span> „Instalator na Linuksa” – <span class="cmd">/akceptuj</span>
-– Najbliższy kamień milowy: 01/2027 – Pierwszy prototyp.</div></div></div>
+– Decyzje z terminem do 29/12/2026: <span class="k">U9</span> „Wybór serwera testowego” (termin 18/12/2026)
+– Zadania po terminie i zablokowane: co przeszkadza, czy potrzebna pomoc albo nowy termin (<span class="cmd">/przesun</span>).
+– Nowe zadania do akceptacji: <span class="k">PROJ-171</span>
+– Najbliższy kamień milowy: 01/2027 – Pierwszy prototyp
+Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</span> · <span class="cmd">/podsumowanie</span></div></div></div>
           </div>
           <div class="dc-input" id="dc-input" aria-hidden="true">Napisz: #terminy</div>
         </div>
-        <p class="mock-note"><span>Przykładowe dane: fikcyjny zespół i plan. Tak piszą bot i komendy.</span></p>
+        <p class="mock-note"><span id="mock-lang-note">Przykładowe dane: fikcyjny zespół i plan. Bot mówi po polsku albo po angielsku.</span> <button class="linkbtn" id="mock-lang" type="button" aria-pressed="false">Zobacz po angielsku</button></p>
       </div>
     </div>
   </section>
@@ -579,11 +581,13 @@
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Zasady przypomnień:</b> dni przed startem i terminem, progi eskalacji, przypomnienia o decyzjach.</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Synchronizacja z Jirą:</b> domyślnie odczyt co 10 minut, a zmiany z komend bot widzi od razu.</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>AI:</b> włączona albo nie, model, jak długo zostaje w pamięci i dzienny limit.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Język:</b> polski albo angielski – nazwy komend, wiadomości i odpowiedzi AI.</span></li>
         </ul>
       </div>
       <div class="reveal">
         <p class="code-cap"><span>config/config.yaml</span><span>fragment</span></p>
-<pre class="code"><code><span class="c-k">schedule</span>:
+<pre class="code"><code><span class="c-k">language</span>: <span class="c-s">pl</span>                      <span class="c-c"># albo en</span>
+<span class="c-k">schedule</span>:
   <span class="c-k">working_hours</span>: <span class="c-s">"08:00-18:00"</span>
   <span class="c-k">team_meeting</span>: <span class="c-s">"TUE 17:00"</span>       <span class="c-c"># brief przed spotkaniem</span>
   <span class="c-k">meeting_brief_before</span>: <span class="c-n">60</span>         <span class="c-c"># minut</span>
@@ -677,7 +681,7 @@
           <tr><th scope="row">AI (opcjonalnie)</th><td>Ollama z wybranym modelem (domyślnie Bielik 11B, embeddingi <code>bge-m3</code>); na karcie graficznej albo wolniej na CPU</td></tr>
           <tr><th scope="row">Sieć</th><td>Tylko połączenia wychodzące do Jiry i Discorda; bez portów przychodzących i webhooków</td></tr>
           <tr><th scope="row">Bezpieczeństwo</th><td>Kontener bez roota, tylko do odczytu, bez dodatkowych uprawnień jądra (capabilities); sekrety tylko w <code>.env</code>; codzienne kopie</td></tr>
-          <tr><th scope="row">Język</th><td>Bot mówi po polsku; dokumentacja po polsku i angielsku</td></tr>
+          <tr><th scope="row">Język</th><td>Polski albo angielski, jeden na instalację (<code>language</code> w <code>config.yaml</code>); dokumentacja w obu językach</td></tr>
           <tr><th scope="row">Licencja</th><td>MIT</td></tr>
         </table>
         <div class="reveal">
@@ -708,7 +712,7 @@ docker compose --profile ai up -d --build</code></pre>
       <div class="road">
         <article class="card reveal"><span class="badge b-now">Dostępne</span><h3>Bot, komendy, baza wiedzy</h3><p>Przypomnienia, briefy, podsumowania, komendy do Jiry, lokalny RAG, synchronizacja planu – w codziennym użyciu.</p></article>
         <article class="card reveal"><span class="badge b-plan">W planach</span><h3>Panel administratora w przeglądarce</h3><p>Harmonogram, zasady przypomnień, osoby, tryb i baza wiedzy – zmieniane w przeglądarce, bez YAML-a i komend na Discordzie. Tylko na Twoim serwerze, za logowaniem i z dziennikiem zmian. Jeszcze niedostępny.</p></article>
-        <article class="card reveal"><span class="badge b-plan">Na życzenie</span><h3>Twoje dostosowania</h3><p>Wiadomości po angielsku, inny kalendarz świąt, Twój workflow w Jirze – powiedz, czego potrzebuje zespół.</p></article>
+        <article class="card reveal"><span class="badge b-plan">Na życzenie</span><h3>Twoje dostosowania</h3><p>Twój workflow w Jirze, dodatkowe raporty, kolejny język – powiedz, czego potrzebuje zespół.</p></article>
       </div>
     </div>
   </section>
@@ -724,7 +728,7 @@ docker compose --profile ai up -d --build</code></pre>
         <details><summary>Czy nasze dane trafiają do OpenAI albo innej usługi AI?</summary><p>Nie. Model działa w Ollamie na Twoim serwerze. Jedyne zewnętrzne usługi to Jira i Discord, z których i tak korzystasz.</p></details>
         <details><summary>Czy potrzebna jest karta graficzna?</summary><p>Tylko do części AI, która jest opcjonalna. Przypomnienia, briefy, podsumowania i komendy działają bez żadnego modelu. Z włączoną AI karta pracuje tylko, gdy ktoś pyta, i zwalnia się po 20 minutach ciszy. Ollama może też działać na CPU – odpowiedzi są wtedy wolniejsze.</p></details>
         <details><summary>Czy nie zaspamuje zespołu?</summary><p>Tylko jeśli tak go ustawisz. U nas sam pisze na kanale dwa razy w tygodniu – brief przed spotkaniem i piątkowe podsumowanie – a prywatnie tylko wtedy, gdy coś Cię dotyczy. Codzienne zestawienia są opcjonalne.</p></details>
-        <details><summary>W jakim języku mówi bot?</summary><p>Po polsku: wiadomości, nazwy komend i odpowiedzi. Teksty są w kilku wyraźnie wydzielonych miejscach w kodzie, więc wersja angielska to zamknięta praca, którą możemy zrobić przy wdrożeniu. Dokumentacja jest po polsku i angielsku.</p></details>
+        <details><summary>W jakim języku mówi bot?</summary><p>Po polsku albo po angielsku – jeden język na instalację: <code>language: pl</code> albo <code>language: en</code> w <code>config.yaml</code>. Po angielsku są wtedy też nazwy komend, np. <code>/my-tasks</code>, <code>/done</code> i <code>/ask</code>, odpowiedzi, przypomnienia, briefy i odpowiedzi AI. Dokumentacja jest po polsku i angielsku.</p></details>
         <details><summary>Slack albo Microsoft Teams zamiast Discorda?</summary><p>Na razie nie. Logika komend nie zależy od Discorda, więc inny komunikator jest możliwy, ale jeszcze go nie ma. Nie ma też obsługi Jira Server i Data Center – bot korzysta z API Jira Cloud.</p></details>
         <details><summary>Czy bot może coś usunąć w Jirze albo sam przesunąć termin?</summary><p>Nie. Na prośbę zmienia statusy, dodaje komentarze i pomysły oraz zakłada nowe zadania z podanym terminem. Prośbę o nowy termin zapisuje jako komentarz i etykietę, a przesunięcie istniejącego terminu zostaje w rękach ludzi. Niczego nie usuwa, a AI nie ma żadnych narzędzi.</p></details>
         <details><summary>Czy liczy godziny albo budżet?</summary><p>Nie, celowo. Zajmuje się tylko zadaniami i terminami. Na takie pytania odpowiada neutralną odmową i odfiltrowuje takie treści z wiadomości i odpowiedzi AI.</p></details>
@@ -742,7 +746,7 @@ docker compose --profile ai up -d --build</code></pre>
         <ul class="checks">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Wdrożenie na Twoim serwerze, z Twoją Jirą i Discordem</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Import planu i dostrojenie przypomnień</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Dostosowania, np. wiadomości po angielsku</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Dostosowania do sposobu pracy zespołu</span></li>
         </ul>
         <p class="form-note" style="margin-top:22px">Wolisz GitHuba? <a href="https://github.com/caspar-11-code/meczydupek/issues" rel="noopener">Załóż zgłoszenie (issue)</a>.</p>
       </div>
@@ -765,7 +769,7 @@ docker compose --profile ai up -d --build</code></pre>
             <select name="topic">
               <option>Pomoc przy wdrożeniu</option>
               <option>Krótka rozmowa / pokaz</option>
-              <option>Dostosowania (np. wiadomości po angielsku)</option>
+              <option>Dostosowania do naszego sposobu pracy</option>
               <option>Coś innego</option>
             </select>
           </label>
@@ -815,33 +819,33 @@ docker compose --profile ai up -d --build</code></pre>
     en: {
       today: 'Today at', only: 'Only you can see this', used: 'used',
       where: { brief: '#deadlines', remind: '@AssPainer · direct message', ask: '#deadlines', update: '#deadlines' },
-      brief: [{ bot: 1, t: '16:00', h: '<strong>Team meeting today at 17:00 – a short brief (15/12/2026):</strong>\n– Days to the end of stage E1 (31/01/2027): 47.\n– Now: in progress 6, done since the last meeting 4, overdue 1, blocked 1.\n– Due before the next meeting: ' + k('R2-03') + ' “Data pipeline” (Tomek, 18/12), ' + k('ORG-02') + ' “Team guide” (Bartek, 22/12).\n<strong>To discuss:</strong>\n– Decisions due by 29/12/2026: ' + k('U9') + ' “Test server choice” (due 18/12/2026).\n– New task waiting for acceptance: ' + k('PROJ-171') + ' “Linux installer” – ' + c('/akceptuj') + '\n– Next milestone: 01/2027 – First prototype.' }],
+      brief: [{ bot: 1, t: '16:00', h: '<strong>Team meeting today at 17:00 – a short brief (15/12/2026):</strong>\n– Days to the end of stage E1 (31/01/2027): 47.\n– Now: in progress 6, done since the last meeting 4, overdue 1, blocked 1.\n– Due by 22/12/2026: ' + k('R2-03') + ' (Tomek), ' + k('ORG-02') + ' (Bartek)\n<strong>To discuss:</strong>\n– Decisions due by 29/12/2026: ' + k('U9') + ' “Test server choice” (due 18/12/2026)\n– Overdue and blocked tasks: what\'s in the way, is help or a new deadline needed (' + c('/reschedule') + ').\n– New tasks waiting for acceptance: ' + k('PROJ-171') + '\n– Next milestone: 01/2027 – First prototype\nDetails: ' + c('/my-tasks') + ' · ' + c('/decisions') + ' · ' + c('/summary') }],
       remind: [
-        { bot: 1, t: '09:00', h: 'Hi Bartek! A nudge from AssPainer:\n• ' + k('ORG-01') + ' “Module prototype” – due 31/12/2026\n• ' + k('U17') + ' “Release numbering” – due 22/12/2026\nDone? ' + c('/zrobione ORG-01') + ' · Something blocking? ' + c('/blokada ORG-01 &lt;description&gt;') },
-        { bot: 1, t: '09:00', h: 'AssPainer won’t let go 🙂 ' + k('R1-01') + ' “Requirements specification” was due 10/12/2026 – that’s 3 working days now. Let us know: ' + c('/zrobione') + ', ' + c('/blokada') + ' or ' + c('/przesun') + '.' }
+        { bot: 1, day: 'Yesterday at', t: '09:00', h: 'Hi Bartek! A nudge from AssPainer for 14/12/2026:\n<strong>Deadlines:</strong>\n• ' + k('ORG-01') + ' “Module prototype” – due 21/12/2026 (in 7 days)\n<strong>Decisions:</strong>\n• ' + k('U17') + ' “Release numbering” – due 21/12/2026\nDone? ' + c('/done ORG-01') + ' · Something blocking? ' + c('/blocked ORG-01 &lt;description&gt;') + '\nType commands in the bot\'s channel – only you see the replies.' },
+        { bot: 1, t: '09:00', h: 'AssPainer won\'t let go 🙂 Bartek, status as of 15/12/2026:\n<strong>Overdue:</strong>\n• ' + k('R1-01') + ' “Requirements specification” – due 10/12/2026, that\'s 3 working days overdue\nDone? ' + c('/done R1-01') + ' · Something blocking? ' + c('/blocked R1-01 &lt;description&gt;') + '\nNeed a different deadline? ' + c('/reschedule R1-01 &lt;MM/YYYY&gt; &lt;reason&gt;') + '\nType commands in the bot\'s channel – only you see the replies.' }
       ],
       ask: [
-        { user: 'Michał', t: '11:42', h: c('/zapytaj') + ' what did we agree about the Linux installer?' },
-        { bot: 1, t: '11:42', eph: 1, load: '⏳ The AI model is starting – it is loading into GPU memory now, so the first answer takes a little longer. After 20 minutes without questions it frees the GPU memory again.', stream: 'Linux goes into the same installer as Windows – one repository and one build process (Z12). Tests on the test server are planned for 01/2027 in task R1-04 (Franek responsible, Tomek supporting).', tail: '<span class="src">Sources: ' + k('Z12') + ' · ' + k('R1-04') + ' · meeting_notes_08-12.docx</span>\n(AI answer – check the source)' }
+        { user: 'Michał', t: '11:42', h: c('/ask') + ' what did we agree about the Linux installer?' },
+        { bot: 1, t: '11:42', eph: 1, load: '⏳ The AI model is starting – it\'s loading into the graphics card\'s memory now, so the first answer will take longer. Thanks for your patience. After 20 minutes without questions the model frees the card\'s memory so it doesn\'t hold it all the time, and loads again with the next question.', stream: 'Linux goes into the same installer as Windows – one repository and one build process (Z12). Tests on the test server are planned for 01/2027 in task R1-04 (Franek responsible, Tomek supporting).', tail: '<span class="src">Sources: ' + k('Z12') + ' · ' + k('R1-04') + ' · meeting_notes_08-12.docx</span>\n(AI answer – check the source)' }
       ],
       update: [
-        { user: 'Bartek', t: '14:05', h: c('/zrobione') + ' id: R1-01 comment: spec reviewed with the team' },
+        { user: 'Bartek', t: '14:05', h: c('/done') + ' id: R1-01 comment: spec reviewed with the team' },
         { bot: 1, t: '14:05', eph: 1, h: 'Well done – ' + k('R1-01') + ' “Requirements specification” is Done.' },
-        { user: 'Bartek', t: '14:07', h: c('/dodaj') + ' title: Linux installer epic: ORG due: 31/01/2027' },
-        { bot: 1, t: '14:07', eph: 1, h: 'Added: ' + k('PROJ-171') + ' “Linux installer”, due 31/01/2027 – waiting for acceptance: ' + c('/akceptuj PROJ-171 &lt;person&gt;') + ' (anyone in the team can do it).' }
+        { user: 'Bartek', t: '14:07', h: c('/add') + ' title: Linux installer epic: ORG deadline: 31/01/2027' },
+        { bot: 1, t: '14:07', eph: 1, h: 'Added: ' + k('PROJ-171') + ' “Linux installer”, due 31/01/2027 – waiting for acceptance: ' + c('/accept PROJ-171 &lt;person&gt;') + ' (anyone on the team).' }
       ]
     },
     pl: {
       today: 'Dzisiaj o', only: 'Tylko Ty to widzisz', used: 'użył(a)',
       where: { brief: '#terminy', remind: '@Męczydupek · wiadomość prywatna', ask: '#terminy', update: '#terminy' },
-      brief: [{ bot: 1, t: '16:00', h: '<strong>Dziś o 17:00 spotkanie zespołu – krótki brief (15/12/2026):</strong>\n– Do końca etapu E1 (31/01/2027): 47 dni.\n– Teraz: w toku 6, zrobione od ostatniego spotkania 4, po terminie 1, zablokowane 1.\n– Terminy do następnego spotkania: ' + k('R2-03') + ' „Potok danych” (Tomek, 18/12), ' + k('ORG-02') + ' „Instrukcja dla zespołu” (Bartek, 22/12).\n<strong>Do przegadania:</strong>\n– Decyzje z terminem do 29/12/2026: ' + k('U9') + ' „Wybór serwera testowego” (termin 18/12/2026).\n– Nowe zadanie do akceptacji: ' + k('PROJ-171') + ' „Instalator na Linuksa” – ' + c('/akceptuj') + '\n– Najbliższy kamień milowy: 01/2027 – Pierwszy prototyp.' }],
+      brief: [{ bot: 1, t: '16:00', h: '<strong>Dziś o 17:00 spotkanie zespołu – krótki brief (15/12/2026):</strong>\n– Do końca etapu E1 (31/01/2027): 47 dni.\n– Teraz: w toku 6, zrobione od ostatniego spotkania 4, po terminie 1, zablokowane 1.\n– Terminy do 22/12/2026: ' + k('R2-03') + ' (Tomek), ' + k('ORG-02') + ' (Bartek)\n<strong>Do przegadania:</strong>\n– Decyzje z terminem do 29/12/2026: ' + k('U9') + ' „Wybór serwera testowego” (termin 18/12/2026)\n– Zadania po terminie i zablokowane: co przeszkadza, czy potrzebna pomoc albo nowy termin (' + c('/przesun') + ').\n– Nowe zadania do akceptacji: ' + k('PROJ-171') + '\n– Najbliższy kamień milowy: 01/2027 – Pierwszy prototyp\nSzczegóły: ' + c('/moje') + ' · ' + c('/ustalenia') + ' · ' + c('/podsumowanie') }],
       remind: [
-        { bot: 1, t: '09:00', h: 'Cześć Bartek! Przypominajka od Męczydupka:\n• ' + k('ORG-01') + ' „Prototyp modułu” – termin 31/12/2026\n• ' + k('U17') + ' „Numeracja wersji” – termin 22/12/2026\nGotowe? ' + c('/zrobione ORG-01') + ' · Coś blokuje? ' + c('/blokada ORG-01 &lt;opis&gt;') },
-        { bot: 1, t: '09:00', h: 'Męczydupek nie odpuszcza 🙂 ' + k('R1-01') + ' „Specyfikacja wymagań” miało termin 10/12/2026 – to już 3 dni robocze. Daj znać: ' + c('/zrobione') + ', ' + c('/blokada') + ' albo ' + c('/przesun') + '.' }
+        { bot: 1, day: 'Wczoraj o', t: '09:00', h: 'Cześć Bartek! Przypominajka od Męczydupka na 14/12/2026:\n<strong>Terminy:</strong>\n• ' + k('ORG-01') + ' „Prototyp modułu” – termin 21/12/2026 (za 7 dni)\n<strong>Decyzje:</strong>\n• ' + k('U17') + ' „Numeracja wersji” – termin 21/12/2026\nGotowe? ' + c('/zrobione ORG-01') + ' · Coś blokuje? ' + c('/blokada ORG-01 &lt;opis&gt;') + '\nKomendy wpisuj na kanale bota – odpowiedzi widzisz tylko Ty.' },
+        { bot: 1, t: '09:00', h: 'Męczydupek nie odpuszcza 🙂 Bartek, stan na 15/12/2026:\n<strong>Po terminie:</strong>\n• ' + k('R1-01') + ' „Specyfikacja wymagań” – termin 10/12/2026, to już 3 dni robocze po terminie\nGotowe? ' + c('/zrobione R1-01') + ' · Coś blokuje? ' + c('/blokada R1-01 &lt;opis&gt;') + '\nInny termin? ' + c('/przesun R1-01 &lt;MM/RRRR&gt; &lt;powód&gt;') + '\nKomendy wpisuj na kanale bota – odpowiedzi widzisz tylko Ty.' }
       ],
       ask: [
         { user: 'Michał', t: '11:42', h: c('/zapytaj') + ' co ustaliliśmy o instalatorze na Linuksa?' },
-        { bot: 1, t: '11:42', eph: 1, load: '⏳ Model AI uruchamia się – wczytuje się teraz do pamięci karty graficznej, więc pierwsza odpowiedź potrwa dłużej. Po 20 minutach bez pytań model zwalnia pamięć karty.', stream: 'Linux ma być w tym samym instalatorze co Windows – jedno repozytorium i jeden proces budowania (Z12). Testy na serwerze testowym zaplanowano na 01/2027 w zadaniu R1-04 (odpowiada Franek, wspiera Tomek).', tail: '<span class="src">Źródła: ' + k('Z12') + ' · ' + k('R1-04') + ' · notatki_spotkanie_08-12.docx</span>\n(odpowiedź AI – sprawdź w źródle)' }
+        { bot: 1, t: '11:42', eph: 1, load: '⏳ Model AI uruchamia się – wczytuje się teraz do pamięci karty graficznej, więc pierwsza odpowiedź potrwa dłużej. Prosimy o chwilę cierpliwości. Po 20 minutach bez pytań model zwalnia pamięć karty, żeby nie zajmować jej na stałe, i przy następnym pytaniu wczytuje się od nowa.', stream: 'Linux ma być w tym samym instalatorze co Windows – jedno repozytorium i jeden proces budowania (Z12). Testy na serwerze testowym zaplanowano na 01/2027 w zadaniu R1-04 (odpowiada Franek, wspiera Tomek).', tail: '<span class="src">Źródła: ' + k('Z12') + ' · ' + k('R1-04') + ' · notatki_spotkanie_08-12.docx</span>\n(odpowiedź AI – sprawdź w źródle)' }
       ],
       update: [
         { user: 'Bartek', t: '14:05', h: c('/zrobione') + ' id: R1-01 komentarz: specyfikacja po przeglądzie z zespołem' },
@@ -872,7 +876,7 @@ docker compose --profile ai up -d --build</code></pre>
     }
     const name = lang === 'pl' ? 'Męczydupek' : 'AssPainer';
     return '<div class="msg anim"><div class="av" aria-hidden="true">' + BOT_AV + '</div><div><div class="who"><b>' + name + '</b><span class="tag-bot">BOT</span>' +
-      '<time>' + d.today + ' ' + m.t + '</time></div><div class="txt">' + (m.h || '') + '</div></div></div>';
+      '<time>' + (m.day || d.today) + ' ' + m.t + '</time></div><div class="txt">' + (m.h || '') + '</div></div></div>';
   }
 
   function render(key) {
@@ -921,15 +925,22 @@ docker compose --profile ai up -d --build</code></pre>
     next.focus(); next.click();
   });
 
+  // Mockup language: the bot speaks one language per installation (language: en | pl in config.yaml).
+  const MOCK_UI = {
+    en: { en: ['Sample data: a fictional team and plan. The bot speaks English or Polish.', 'See it in Polish'],
+          pl: ['The same messages with language: pl in config.yaml.', 'Back to English'] },
+    pl: { pl: ['Przykładowe dane: fikcyjny zespół i plan. Bot mówi po polsku albo po angielsku.', 'Zobacz po angielsku'],
+          en: ['Te same wiadomości przy language: en w config.yaml.', 'Wróć do polskiego'] }
+  };
   const langBtn = document.getElementById('mock-lang');
   if (langBtn) {
     const note = document.getElementById('mock-lang-note');
     langBtn.addEventListener('click', () => {
       lang = lang === 'en' ? 'pl' : 'en';
-      const original = lang === 'pl';
-      langBtn.setAttribute('aria-pressed', String(original));
-      langBtn.textContent = original ? 'Back to English' : 'Show the original Polish';
-      note.textContent = original ? 'Sample data, as the bot writes it – in Polish.' : 'Sample data. Shown in English – the bot itself writes in Polish.';
+      const ui = MOCK_UI[PAGE_LANG][lang];
+      langBtn.setAttribute('aria-pressed', String(lang !== PAGE_LANG));
+      note.textContent = ui[0];
+      langBtn.textContent = ui[1];
       render(current);
     });
   }
