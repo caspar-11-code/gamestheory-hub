@@ -62,6 +62,19 @@
   const KEY = "gt.hub.lang";
 
   function getLang() {
+    // Language handed back by a game (?lang=pl|en): use it, remember it, drop it from the address bar.
+    try {
+      const u = new URL(location.href);
+      if (u.searchParams.has("lang")) {
+        const l = u.searchParams.get("lang");
+        u.searchParams.delete("lang");
+        history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+        if (l === "pl" || l === "en") {
+          try { localStorage.setItem(KEY, l); } catch { /* ignore */ }
+          return l;
+        }
+      }
+    } catch { /* ignore */ }
     try {
       const saved = localStorage.getItem(KEY);
       if (saved === "pl" || saved === "en") return saved;
@@ -85,6 +98,15 @@
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
       const s = STR[lang][el.dataset.i18nAria];
       if (s != null) el.setAttribute("aria-label", s);
+    });
+    // Game tiles open the game in the language chosen here.
+    document.querySelectorAll("a.card[href]").forEach((a) => {
+      try {
+        const u = new URL(a.href);
+        if (!u.hostname.endsWith(".gamestheory.org")) return;
+        u.searchParams.set("lang", lang);
+        a.href = u.toString();
+      } catch { /* ignore */ }
     });
   }
 
