@@ -365,3 +365,5 @@ a.product--mdk:hover, a.product--mdk:focus-visible { border-color: #8b7dff; box-
 
 /* v2 hero: two-line slogan, a slightly wider subtitle */
 .hero p { max-width: 660px; }
+/* product without a page yet: no hover lift, muted status line instead of a link */
+.product .card__cta--soon { color: var(--text-faint); font-weight: 700; }

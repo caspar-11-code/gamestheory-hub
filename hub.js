@@ -38,9 +38,9 @@
       shaffe_cta: "See SHAFFÈ",
       mdk_name: "AssPainer",
       mdk_desc: "A Discord bot that keeps a small team on schedule with Jira: deadline reminders, a brief before the weekly meeting, a Friday summary — and answers about the project from a local AI model.",
-      mdk_cta: "Code on GitHub",
+      mdk_soon: "Product page on the way",
       aria_games: "Games",
-      aria_lang: "Language",
+      aria_lang: "Polski",
       footer_gh: "Open source on GitHub",
       aria_privacy: "Privacy notice",
       privacy_link: "Privacy",
@@ -87,9 +87,9 @@
       shaffe_cta: "Poznaj SHAFFÈ",
       mdk_name: "Męczydupek",
       mdk_desc: "Bot na Discordzie, który pilnuje terminów małego zespołu w Jirze: przypomnienia, brief przed cotygodniowym spotkaniem, piątkowe podsumowanie — i odpowiedzi o projekcie z lokalnego modelu AI.",
-      mdk_cta: "Kod na GitHubie",
+      mdk_soon: "Strona produktu w przygotowaniu",
       aria_games: "Gry",
-      aria_lang: "Język",
+      aria_lang: "English",
       footer_gh: "Kod źródłowy na GitHubie",
       aria_privacy: "Informacja o prywatności",
       privacy_link: "Prywatność",
@@ -133,7 +133,8 @@
   function apply() {
     document.documentElement.lang = lang;
     const btn = document.getElementById("btn-lang");
-    if (btn) btn.textContent = lang.toUpperCase();
+    // The button shows the language you can switch TO (EN page → "PL", PL page → "EN").
+    if (btn) { btn.textContent = lang === "pl" ? "EN" : "PL"; btn.title = STR[lang].aria_lang; }
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const s = STR[lang][el.dataset.i18n];
       if (s == null) return;
