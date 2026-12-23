@@ -5,7 +5,7 @@
   const STR = {
     en: {
       tagline: "From game theory<br>to everyday decisions.",
-      sub: "Free browser games about choices, crowds and markets — and apps that take the small stuff off your mind: what to wear today, what your team has to finish this week. No accounts, no ads, no tracking.",
+      sub: "Games that show how choices work, and apps that help you make them. No accounts, no ads, no tracking.",
       tb_desc:
         "One choice, two buttons, live results from the whole planet. A social experiment straight out of game theory.",
       candle_desc:
@@ -21,8 +21,8 @@
       nav_apps: "Apps",
       aria_nav: "Sections",
       aria_apps: "Apps",
-      chip_games: "browser games",
-      chip_apps: "apps",
+      chip_games: ["browser game", "browser games"],  // plural forms: one, other
+      chip_apps: ["app", "apps"],
       chip_track: "trackers",
       games_h: "Games",
       games_p: "Play right away in your browser — on a phone or a computer.",
@@ -54,7 +54,7 @@
     },
     pl: {
       tagline: "Od teorii gier<br>do codziennych decyzji.",
-      sub: "Darmowe gry w przeglądarce o wyborach, tłumie i rynkach — i aplikacje, które zdejmują z głowy drobne sprawy: w co się dziś ubrać, co zespół musi skończyć w tym tygodniu. Bez kont, reklam i śledzenia.",
+      sub: "Gry, które pokazują, jak działają wybory, i aplikacje, które pomagają ich dokonywać. Bez kont, reklam i śledzenia.",
       tb_desc:
         "Jeden wybór, dwa przyciski i wyniki na żywo z całej planety. Eksperyment społeczny rodem z teorii gier.",
       candle_desc:
@@ -70,8 +70,8 @@
       nav_apps: "Aplikacje",
       aria_nav: "Sekcje",
       aria_apps: "Aplikacje",
-      chip_games: "gry w przeglądarce",
-      chip_apps: "aplikacje",
+      chip_games: ["gra w przeglądarce", "gry w przeglądarce", "gier w przeglądarce"],  // 1 / 2-4 / 5+
+      chip_apps: ["aplikacja", "aplikacje", "aplikacji"],
       chip_track: "śledzenia",
       games_h: "Gry",
       games_p: "Grasz od razu w przeglądarce — na telefonie i komputerze.",
@@ -130,6 +130,13 @@
 
   let lang = getLang();
 
+  // EN: one / other. PL: one / few (2-4, not 12-14) / many.
+  function plural(forms, n) {
+    if (forms.length === 2) return n === 1 ? forms[0] : forms[1];
+    const t = n % 10, h = n % 100;
+    return n === 1 ? forms[0] : (t >= 2 && t <= 4 && (h < 12 || h > 14)) ? forms[1] : forms[2];
+  }
+
   function apply() {
     document.documentElement.lang = lang;
     const btn = document.getElementById("btn-lang");
@@ -139,6 +146,17 @@
       const s = STR[lang][el.dataset.i18n];
       if (s == null) return;
       if (s.indexOf("<") >= 0) el.innerHTML = s; else el.textContent = s;  // notice text carries markup
+    });
+    // Hero counters: count the cards on the page, so a new game or app card updates them by itself.
+    const counts = {
+      games: document.querySelectorAll(".grid > .card").length,
+      apps: document.querySelectorAll(".products > .product").length,
+    };
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      const n = counts[el.dataset.count];
+      const num = el.querySelector("b"), label = el.querySelector("[data-plural]");
+      if (num) num.textContent = String(n);
+      if (label) label.textContent = plural(STR[lang][label.dataset.plural], n);
     });
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
       const s = STR[lang][el.dataset.i18nAria];
