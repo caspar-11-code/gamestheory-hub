@@ -15,7 +15,7 @@
       morse_desc:
         "Learn Morse code with one button. Tap or hold Space, watch your code light up the tree, short lessons and ear training — or get the Android app.",
       about:
-        "Games Theory is a small collection of free web games, interactive experiments and useful apps: a live game-theory poll, a daily chart-reading puzzle, a real fluid-dynamics wind tunnel, a one-button Morse code trainer, the SHAFFÈ wardrobe app and the AssPainer team bot. The games run in your browser — on a phone or a computer — with no sign-up, no ads and no tracking.",
+        "Games Theory is a small collection of free web games, interactive experiments and useful apps: a live game-theory poll, a daily chart-reading puzzle, a real fluid-dynamics wind tunnel, a one-button Morse code trainer, the SHAFFÈ wardrobe app, the AssPainer team bot and much more. The games run in your browser — on a phone or a computer — with no sign-up, no ads and no tracking.",
       play: "Play",
       nav_games: "Games",
       nav_apps: "Apps",
@@ -64,7 +64,7 @@
       morse_desc:
         "Naucz się alfabetu Morse'a jednym przyciskiem. Stukaj albo trzymaj Spację, patrz, jak kod świeci na drzewku, krótkie lekcje i trening słuchu — albo pobierz aplikację na Androida.",
       about:
-        "Games Theory to mały zbiór darmowych gier, interaktywnych eksperymentów i przydatnych aplikacji: ankieta z teorii gier na żywo, codzienna łamigłówka z wykresami, prawdziwy tunel aerodynamiczny, trener alfabetu Morse\'a na jeden przycisk, szafa SHAFFÈ i bot zespołowy Męczydupek. Gry działają w przeglądarce — na telefonie i komputerze — bez rejestracji, reklam i śledzenia.",
+        "Games Theory to mały zbiór darmowych gier, interaktywnych eksperymentów i przydatnych aplikacji: ankieta z teorii gier na żywo, codzienna łamigłówka z wykresami, prawdziwy tunel aerodynamiczny, trener alfabetu Morse\'a na jeden przycisk, szafa SHAFFÈ, bot zespołowy Męczydupek i wiele więcej. Gry działają w przeglądarce — na telefonie i komputerze — bez rejestracji, reklam i śledzenia.",
       play: "Graj",
       nav_games: "Gry",
       nav_apps: "Aplikacje",
