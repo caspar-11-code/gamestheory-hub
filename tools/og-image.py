@@ -24,7 +24,7 @@ x = 456
 d.text((x, 158), 'GAMES THEORY', font=bold(82), fill=(230, 237, 243))
 d.text((x, 268), 'From game theory', font=bold(44), fill=(166, 180, 199))
 d.text((x, 322), 'to everyday decisions.', font=bold(44), fill=(79, 140, 255))
-d.text((x, 400), '4 browser games  ·  2 apps  ·  no tracking', font=reg(27), fill=(154, 167, 184))
+d.text((x, 400), 'Games  ·  Apps  ·  No tracking', font=reg(27), fill=(154, 167, 184))
 d.text((x, 452), 'gamestheory.org', font=mono, fill=(107, 119, 137))
 img.save(out, 'JPEG', quality=88, optimize=True, progressive=True)
 print('saved', out)
