@@ -4,8 +4,8 @@
 (function () {
   const STR = {
     en: {
-      tagline: "Tiny games. Big decisions.",
-      sub: "Free browser games and experiments about choices, crowds and markets — plus the apps we build. No accounts, no ads, no tracking.",
+      tagline: "Tiny games. Smart apps.<br>Better decisions.",
+      sub: "Free browser games about choices, crowds and markets — and apps that take everyday decisions off your hands: what to wear today, what your team has to finish this week. No accounts, no ads, no tracking.",
       tb_desc:
         "One choice, two buttons, live results from the whole planet. A social experiment straight out of game theory.",
       candle_desc:
@@ -52,8 +52,8 @@
       privacy_body: "<p><strong>Games Theory is a free, non-commercial collection of browser games and app pages.</strong> No accounts, no forms, no sign-in, no payments.</p><ul><li><strong>No personal data.</strong> The site does not collect, store or share any personal data. No advertising, no analytics (e.g. Google Analytics), no tracking cookies, no third parties.</li><li><strong>Local storage.</strong> This page stores only your chosen language in your browser. It stays on your device and is never sent anywhere. Each game likewise keeps only its own settings and progress locally. You can remove it anytime with the button below.</li><li><strong>Hosting.</strong> The site runs on Cloudflare Pages. Like any web host, Cloudflare processes technical connection data (e.g. your IP address) to deliver the page and protect against attacks — see the <a href='https://www.cloudflare.com/privacypolicy/' target='_blank' rel='noopener noreferrer'>Cloudflare privacy policy</a>.</li><li><strong>Your rights (GDPR / RODO).</strong> Because this site collects no personal data, there is nothing on our side to access, correct or delete. You keep your rights under the GDPR and may lodge a complaint with the Polish Data Protection Authority (<a href='https://uodo.gov.pl/' target='_blank' rel='noopener noreferrer'>PUODO</a>).</li><li><strong>Why there is no consent prompt.</strong> The local storage above is strictly necessary to provide the feature you asked for, so under the ePrivacy rules it needs no consent — this notice is for your information.</li></ul>",
     },
     pl: {
-      tagline: "Małe gry. Wielkie decyzje.",
-      sub: "Darmowe gry i eksperymenty w przeglądarce o wyborach, tłumie i rynkach — oraz aplikacje, które tworzymy. Bez kont, reklam i śledzenia.",
+      tagline: "Małe gry. Sprytne aplikacje.<br>Lepsze decyzje.",
+      sub: "Darmowe gry w przeglądarce o wyborach, tłumie i rynkach — i aplikacje, które biorą na siebie codzienne decyzje: w co się dziś ubrać, co zespół musi skończyć w tym tygodniu. Bez kont, reklam i śledzenia.",
       tb_desc:
         "Jeden wybór, dwa przyciski i wyniki na żywo z całej planety. Eksperyment społeczny rodem z teorii gier.",
       candle_desc:
