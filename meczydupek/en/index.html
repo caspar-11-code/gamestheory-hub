@@ -360,15 +360,17 @@
             <div class="msg"><div class="av" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#1b1f3b"/><path d="M15 13h25a6 6 0 0 1 6 6v11a6 6 0 0 1-6 6H25l-8 7v-7h-2a6 6 0 0 1-6-6V19a6 6 0 0 1 6-6z" fill="none" stroke="#8b7dff" stroke-width="4" stroke-linejoin="round"/><circle cx="45" cy="44" r="11" fill="#111827" stroke="#f0a843" stroke-width="4"/><path d="M45 38v6l4 3" fill="none" stroke="#f0a843" stroke-width="3.4" stroke-linecap="round"/></svg></div><div><div class="who"><b>AssPainer</b><span class="tag-bot">BOT</span><time>Today at 16:00</time></div><div class="txt"><strong>Team meeting today at 17:00 – a short brief (15/12/2026):</strong>
 – Days to the end of stage E1 (31/01/2027): 47.
 – Now: in progress 6, done since the last meeting 4, overdue 1, blocked 1.
-– Due before the next meeting: <span class="k">R2-03</span> “Data pipeline” (Tomek, 18/12), <span class="k">ORG-02</span> “Team guide” (Bartek, 22/12).
+– Due by 22/12/2026: <span class="k">R2-03</span> (Tomek), <span class="k">ORG-02</span> (Bartek)
 <strong>To discuss:</strong>
-– Decisions due by 29/12/2026: <span class="k">U9</span> “Test server choice” (due 18/12/2026).
-– New task waiting for acceptance: <span class="k">PROJ-171</span> “Linux installer” – <span class="cmd">/akceptuj</span>
-– Next milestone: 01/2027 – First prototype.</div></div></div>
+– Decisions due by 29/12/2026: <span class="k">U9</span> “Test server choice” (due 18/12/2026)
+– Overdue and blocked tasks: what's in the way, is help or a new deadline needed (<span class="cmd">/reschedule</span>).
+– New tasks waiting for acceptance: <span class="k">PROJ-171</span>
+– Next milestone: 01/2027 – First prototype
+Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</span> · <span class="cmd">/summary</span></div></div></div>
           </div>
           <div class="dc-input" id="dc-input" aria-hidden="true">Message #deadlines</div>
         </div>
-        <p class="mock-note"><span id="mock-lang-note">Sample data. Shown in English – the bot itself writes in Polish.</span> <button class="linkbtn" id="mock-lang" type="button" aria-pressed="false">Show the original Polish</button></p>
+        <p class="mock-note"><span id="mock-lang-note">Sample data: a fictional team and plan. The bot speaks English or Polish.</span> <button class="linkbtn" id="mock-lang" type="button" aria-pressed="false">See it in Polish</button></p>
       </div>
     </div>
   </section>
@@ -392,7 +394,7 @@
       <div class="pains">
         <div class="pain reveal"><p class="q">“I didn't know it was due this week.”</p><p><b>AssPainer:</b> reminders before the start and before the due date, counted in working days, in the chat your team already reads. Overdue work goes to the area lead.</p></div>
         <div class="pain reveal"><p class="q">“Let's spend 20 minutes on status.”</p><p><b>AssPainer:</b> before each meeting a brief lands on the channel – what is in progress, done, overdue, blocked and waiting for a decision. The meeting starts with the decisions.</p></div>
-        <div class="pain reveal"><p class="q">“What did we agree about that?”</p><p><b>AssPainer:</b> <code>/zapytaj</code> searches Jira decisions and your documents and answers with sources. If nothing is there, it says so – it doesn't make things up.</p></div>
+        <div class="pain reveal"><p class="q">“What did we agree about that?”</p><p><b>AssPainer:</b> <code>/ask</code> searches Jira decisions and your documents and answers with sources. If nothing is there, it says so – it doesn't make things up.</p></div>
       </div>
     </div>
   </section>
@@ -409,7 +411,7 @@
           <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
           <h3>Reminders you can tune</h3>
           <p>Before the start, a week before the due date, two working days before, on the day. Every interval is yours to set.</p>
-          <ul><li>Working days and public holidays respected</li><li>Messages only within working hours</li><li>Escalation to the area lead after N days</li><li><code>/urlop</code> pauses reminders during leave</li></ul>
+          <ul><li>Working days and public holidays respected</li><li>Messages only within working hours</li><li>Escalation to the area lead after N days</li><li><code>/away</code> pauses reminders during time off</li></ul>
         </article>
         <article class="card reveal">
           <div class="ic a" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15h4"/></svg></div>
@@ -421,13 +423,13 @@
           <div class="ic g" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6M12 19h8"/></svg></div>
           <h3>Commands that update Jira</h3>
           <p>Mark work in progress, done or blocked, ask for a new date, add an idea or a new task, all without opening Jira. Every change is signed with the name of whoever asked.</p>
-          <ul><li><code>/moje</code> – my tasks this week or month</li><li><code>/zrobione</code>, <code>/blokada</code>, <code>/przesun</code></li><li><code>/dodaj</code> → <code>/akceptuj</code> for new work</li></ul>
+          <ul><li><code>/my-tasks</code> – my tasks this week or month</li><li><code>/done</code>, <code>/blocked</code>, <code>/reschedule</code></li><li><code>/add</code> → <code>/accept</code> for new work</li></ul>
         </article>
         <article class="card reveal">
           <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h7M9 11h5"/></svg></div>
           <h3>Project knowledge base</h3>
           <p>Local RAG over Jira and your documents. Answers come with sources, and an admin approves new files before they are indexed.</p>
-          <ul><li><code>.md</code> <code>.txt</code> <code>.docx</code> <code>.xlsx</code> <code>.pdf</code></li><li>Jira reindexed every night</li><li><code>/podpowiedz</code> suggests next steps</li></ul>
+          <ul><li><code>.md</code> <code>.txt</code> <code>.docx</code> <code>.xlsx</code> <code>.pdf</code></li><li>Jira reindexed every night</li><li><code>/suggest</code> proposes next steps</li></ul>
         </article>
         <article class="card reveal">
           <div class="ic a" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
@@ -530,7 +532,7 @@
       <div class="steps">
         <div class="step reveal"><h3>Connect</h3><p>Create a Jira service account (it takes no user seat) and a Discord bot, fill in <code>config.yaml</code>, put the two tokens in <code>.env</code>, and run <code>docker compose up -d</code>.</p></div>
         <div class="step reveal"><h3>Tune</h3><p>Set the meeting day, the summary time, how early to remind people and when to escalate. Map plan areas to their leads. Switch the AI on if you have a GPU.</p></div>
-        <div class="step reveal"><h3>Go live safely</h3><p>It starts in <b>shadow mode</b>, where every message goes only to the coordinator. Preview the next days with <code>/mdk-podglad</code>, then switch with <code>/mdk-tryb live</code>.</p></div>
+        <div class="step reveal"><h3>Go live safely</h3><p>It starts in <b>shadow mode</b>, where every message goes only to the coordinator. Preview the next days with <code>/admin-preview</code>, then switch with <code>/admin-mode live</code>.</p></div>
       </div>
     </div>
   </section>
@@ -579,16 +581,18 @@
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Reminder rules:</b> days before the start and due date, escalation thresholds, decision reminders.</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Jira sync:</b> read every 10 minutes by default, and changes made by commands are seen at once.</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>AI:</b> on or off, the model, how long it stays loaded, and a daily limit.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Language:</b> English or Polish – command names, messages and AI answers.</span></li>
         </ul>
       </div>
       <div class="reveal">
         <p class="code-cap"><span>config/config.yaml</span><span>excerpt</span></p>
-<pre class="code"><code><span class="c-k">schedule</span>:
+<pre class="code"><code><span class="c-k">language</span>: <span class="c-s">en</span>                      <span class="c-c"># or pl</span>
+<span class="c-k">schedule</span>:
   <span class="c-k">working_hours</span>: <span class="c-s">"08:00-18:00"</span>
   <span class="c-k">team_meeting</span>: <span class="c-s">"TUE 17:00"</span>       <span class="c-c"># brief before it</span>
   <span class="c-k">meeting_brief_before</span>: <span class="c-n">60</span>         <span class="c-c"># minutes</span>
   <span class="c-k">weekly_summary</span>: <span class="c-s">"FRI 14:00"</span>
-  <span class="c-k">daily_digest</span>: <span class="c-s">""</span>                <span class="c-c"># off – people use /moje</span>
+  <span class="c-k">daily_digest</span>: <span class="c-s">""</span>                <span class="c-c"># off – people use /my-tasks</span>
 <span class="c-k">reminders</span>:
   <span class="c-k">task_before_due_days</span>: [<span class="c-n">7</span>]
   <span class="c-k">task_before_due_workdays</span>: [<span class="c-n">2</span>, <span class="c-n">0</span>]
@@ -615,7 +619,7 @@
         </div>
         <div class="dog-list">
           <div class="dog-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Runs 24/7 on our server</b><span>It restarts itself, backs up every night and reminds us when the Jira token is about to expire.</span></div></div>
-          <div class="dog-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><div><b>The team adds work from Discord</b><span>New tasks come in through <code>/dodaj</code> and anyone can accept them, ideas through <code>/pomysl</code>.</span></div></div>
+          <div class="dog-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><div><b>The team adds work from Discord</b><span>New tasks come in through <code>/add</code> and anyone can accept them, ideas through <code>/idea</code>.</span></div></div>
           <div class="dog-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><b>Meetings start with decisions</b><span>The brief is on the channel an hour before, so the team comes in knowing what needs to be agreed.</span></div></div>
           <div class="dog-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg><div><b>We ask it about our own project</b><span>We ask about decisions from weeks ago and what a spec requires, and every answer comes with sources.</span></div></div>
         </div>
@@ -677,7 +681,7 @@
           <tr><th scope="row">AI (optional)</th><td>Ollama with a model of your choice (default Bielik 11B, <code>bge-m3</code> embeddings); runs on a GPU, or on CPU more slowly</td></tr>
           <tr><th scope="row">Network</th><td>Outgoing connections to Jira and Discord only; no inbound ports, no webhooks</td></tr>
           <tr><th scope="row">Security</th><td>Non-root, read-only container, all capabilities dropped; secrets only in <code>.env</code>; daily backups</td></tr>
-          <tr><th scope="row">Language</th><td>The bot speaks Polish today; documentation in English and Polish</td></tr>
+          <tr><th scope="row">Language</th><td>English or Polish, one per installation (<code>language</code> in <code>config.yaml</code>); documentation in both</td></tr>
           <tr><th scope="row">License</th><td>MIT</td></tr>
         </table>
         <div class="reveal">
@@ -708,7 +712,7 @@ docker compose --profile ai up -d --build</code></pre>
       <div class="road">
         <article class="card reveal"><span class="badge b-now">Available</span><h3>Bot, commands, knowledge base</h3><p>Reminders, briefs, summaries, Jira commands, local RAG, plan sync – in daily use.</p></article>
         <article class="card reveal"><span class="badge b-plan">Planned</span><h3>Web admin panel</h3><p>Change schedules, reminder rules, people, the mode and the knowledge base from the browser, with no YAML and no Discord commands. It will run on your server only, behind a login and with an audit log. Not available yet.</p></article>
-        <article class="card reveal"><span class="badge b-plan">On request</span><h3>Your adjustments</h3><p>English messages, another holiday calendar, your Jira workflow – tell us what your team needs.</p></article>
+        <article class="card reveal"><span class="badge b-plan">On request</span><h3>Your adjustments</h3><p>Your Jira workflow, extra reports, another language – tell us what your team needs.</p></article>
       </div>
     </div>
   </section>
@@ -724,7 +728,7 @@ docker compose --profile ai up -d --build</code></pre>
         <details><summary>Does any of our data go to OpenAI or another AI service?</summary><p>No. The model runs in Ollama on your own server. The only outside services involved are Jira and Discord, which you already use.</p></details>
         <details><summary>Do we need a GPU?</summary><p>Only for the AI part, and it's optional. Reminders, briefs, summaries and commands work without any model. With the AI on, the GPU is used only while people ask questions and is released after 20 minutes of quiet. Ollama can also run on a CPU, with slower answers.</p></details>
         <details><summary>Will it spam the team?</summary><p>Only if you configure it to. In our team it posts on its own twice a week, the brief before the meeting and the Friday summary, and writes privately only when something concerns you. Daily digests are optional.</p></details>
-        <details><summary>Is the bot in English?</summary><p>Today the bot speaks Polish: messages, command names and replies. The texts live in a few clearly marked places in the code, so an English version is a contained job, and we can do it as part of a setup. The documentation is in English and Polish.</p></details>
+        <details><summary>Is the bot in English?</summary><p>Yes. Set <code>language: en</code> in <code>config.yaml</code> and the whole bot is English: command names such as <code>/my-tasks</code>, <code>/done</code> and <code>/ask</code>, replies, reminders, briefs and AI answers. With <code>language: pl</code> it speaks Polish. The documentation is in English and Polish.</p></details>
         <details><summary>Slack or Microsoft Teams instead of Discord?</summary><p>Not today. The command logic is independent of Discord, so another chat front-end is possible, but it doesn't exist yet. Jira Server and Data Center aren't supported either; the bot uses the Jira Cloud API.</p></details>
         <details><summary>Can it delete things in Jira or move deadlines on its own?</summary><p>No. On request it changes statuses, adds comments and ideas, and creates new tasks with the date you give. A request for a new date is recorded as a comment and a label, and moving an existing deadline stays with people. It never deletes anything, and the AI has no tools at all.</p></details>
         <details><summary>Does it track hours or budgets?</summary><p>No, by design. It handles tasks and deadlines only. It answers such questions with a neutral refusal and filters such content out of messages and AI answers.</p></details>
@@ -742,7 +746,7 @@ docker compose --profile ai up -d --build</code></pre>
         <ul class="checks">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Setup on your server, with your Jira and Discord</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Plan import and reminder tuning</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Adjustments such as English messages</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Adjustments to how your team works</span></li>
         </ul>
         <p class="form-note" style="margin-top:22px">Prefer GitHub? <a href="https://github.com/caspar-11-code/meczydupek/issues" rel="noopener">Open an issue</a>.</p>
       </div>
@@ -765,7 +769,7 @@ docker compose --profile ai up -d --build</code></pre>
             <select name="topic">
               <option>Help with the setup</option>
               <option>A short call / demo</option>
-              <option>Adjustments (e.g. English messages)</option>
+              <option>Adjustments to our workflow</option>
               <option>Something else</option>
             </select>
           </label>
@@ -815,33 +819,33 @@ docker compose --profile ai up -d --build</code></pre>
     en: {
       today: 'Today at', only: 'Only you can see this', used: 'used',
       where: { brief: '#deadlines', remind: '@AssPainer · direct message', ask: '#deadlines', update: '#deadlines' },
-      brief: [{ bot: 1, t: '16:00', h: '<strong>Team meeting today at 17:00 – a short brief (15/12/2026):</strong>\n– Days to the end of stage E1 (31/01/2027): 47.\n– Now: in progress 6, done since the last meeting 4, overdue 1, blocked 1.\n– Due before the next meeting: ' + k('R2-03') + ' “Data pipeline” (Tomek, 18/12), ' + k('ORG-02') + ' “Team guide” (Bartek, 22/12).\n<strong>To discuss:</strong>\n– Decisions due by 29/12/2026: ' + k('U9') + ' “Test server choice” (due 18/12/2026).\n– New task waiting for acceptance: ' + k('PROJ-171') + ' “Linux installer” – ' + c('/akceptuj') + '\n– Next milestone: 01/2027 – First prototype.' }],
+      brief: [{ bot: 1, t: '16:00', h: '<strong>Team meeting today at 17:00 – a short brief (15/12/2026):</strong>\n– Days to the end of stage E1 (31/01/2027): 47.\n– Now: in progress 6, done since the last meeting 4, overdue 1, blocked 1.\n– Due by 22/12/2026: ' + k('R2-03') + ' (Tomek), ' + k('ORG-02') + ' (Bartek)\n<strong>To discuss:</strong>\n– Decisions due by 29/12/2026: ' + k('U9') + ' “Test server choice” (due 18/12/2026)\n– Overdue and blocked tasks: what\'s in the way, is help or a new deadline needed (' + c('/reschedule') + ').\n– New tasks waiting for acceptance: ' + k('PROJ-171') + '\n– Next milestone: 01/2027 – First prototype\nDetails: ' + c('/my-tasks') + ' · ' + c('/decisions') + ' · ' + c('/summary') }],
       remind: [
-        { bot: 1, t: '09:00', h: 'Hi Bartek! A nudge from AssPainer:\n• ' + k('ORG-01') + ' “Module prototype” – due 31/12/2026\n• ' + k('U17') + ' “Release numbering” – due 22/12/2026\nDone? ' + c('/zrobione ORG-01') + ' · Something blocking? ' + c('/blokada ORG-01 &lt;description&gt;') },
-        { bot: 1, t: '09:00', h: 'AssPainer won’t let go 🙂 ' + k('R1-01') + ' “Requirements specification” was due 10/12/2026 – that’s 3 working days now. Let us know: ' + c('/zrobione') + ', ' + c('/blokada') + ' or ' + c('/przesun') + '.' }
+        { bot: 1, day: 'Yesterday at', t: '09:00', h: 'Hi Bartek! A nudge from AssPainer for 14/12/2026:\n<strong>Deadlines:</strong>\n• ' + k('ORG-01') + ' “Module prototype” – due 21/12/2026 (in 7 days)\n<strong>Decisions:</strong>\n• ' + k('U17') + ' “Release numbering” – due 21/12/2026\nDone? ' + c('/done ORG-01') + ' · Something blocking? ' + c('/blocked ORG-01 &lt;description&gt;') + '\nType commands in the bot\'s channel – only you see the replies.' },
+        { bot: 1, t: '09:00', h: 'AssPainer won\'t let go 🙂 Bartek, status as of 15/12/2026:\n<strong>Overdue:</strong>\n• ' + k('R1-01') + ' “Requirements specification” – due 10/12/2026, that\'s 3 working days overdue\nDone? ' + c('/done R1-01') + ' · Something blocking? ' + c('/blocked R1-01 &lt;description&gt;') + '\nNeed a different deadline? ' + c('/reschedule R1-01 &lt;MM/YYYY&gt; &lt;reason&gt;') + '\nType commands in the bot\'s channel – only you see the replies.' }
       ],
       ask: [
-        { user: 'Michał', t: '11:42', h: c('/zapytaj') + ' what did we agree about the Linux installer?' },
-        { bot: 1, t: '11:42', eph: 1, load: '⏳ The AI model is starting – it is loading into GPU memory now, so the first answer takes a little longer. After 20 minutes without questions it frees the GPU memory again.', stream: 'Linux goes into the same installer as Windows – one repository and one build process (Z12). Tests on the test server are planned for 01/2027 in task R1-04 (Franek responsible, Tomek supporting).', tail: '<span class="src">Sources: ' + k('Z12') + ' · ' + k('R1-04') + ' · meeting_notes_08-12.docx</span>\n(AI answer – check the source)' }
+        { user: 'Michał', t: '11:42', h: c('/ask') + ' what did we agree about the Linux installer?' },
+        { bot: 1, t: '11:42', eph: 1, load: '⏳ The AI model is starting – it\'s loading into the graphics card\'s memory now, so the first answer will take longer. Thanks for your patience. After 20 minutes without questions the model frees the card\'s memory so it doesn\'t hold it all the time, and loads again with the next question.', stream: 'Linux goes into the same installer as Windows – one repository and one build process (Z12). Tests on the test server are planned for 01/2027 in task R1-04 (Franek responsible, Tomek supporting).', tail: '<span class="src">Sources: ' + k('Z12') + ' · ' + k('R1-04') + ' · meeting_notes_08-12.docx</span>\n(AI answer – check the source)' }
       ],
       update: [
-        { user: 'Bartek', t: '14:05', h: c('/zrobione') + ' id: R1-01 comment: spec reviewed with the team' },
+        { user: 'Bartek', t: '14:05', h: c('/done') + ' id: R1-01 comment: spec reviewed with the team' },
         { bot: 1, t: '14:05', eph: 1, h: 'Well done – ' + k('R1-01') + ' “Requirements specification” is Done.' },
-        { user: 'Bartek', t: '14:07', h: c('/dodaj') + ' title: Linux installer epic: ORG due: 31/01/2027' },
-        { bot: 1, t: '14:07', eph: 1, h: 'Added: ' + k('PROJ-171') + ' “Linux installer”, due 31/01/2027 – waiting for acceptance: ' + c('/akceptuj PROJ-171 &lt;person&gt;') + ' (anyone in the team can do it).' }
+        { user: 'Bartek', t: '14:07', h: c('/add') + ' title: Linux installer epic: ORG deadline: 31/01/2027' },
+        { bot: 1, t: '14:07', eph: 1, h: 'Added: ' + k('PROJ-171') + ' “Linux installer”, due 31/01/2027 – waiting for acceptance: ' + c('/accept PROJ-171 &lt;person&gt;') + ' (anyone on the team).' }
       ]
     },
     pl: {
       today: 'Dzisiaj o', only: 'Tylko Ty to widzisz', used: 'użył(a)',
       where: { brief: '#terminy', remind: '@Męczydupek · wiadomość prywatna', ask: '#terminy', update: '#terminy' },
-      brief: [{ bot: 1, t: '16:00', h: '<strong>Dziś o 17:00 spotkanie zespołu – krótki brief (15/12/2026):</strong>\n– Do końca etapu E1 (31/01/2027): 47 dni.\n– Teraz: w toku 6, zrobione od ostatniego spotkania 4, po terminie 1, zablokowane 1.\n– Terminy do następnego spotkania: ' + k('R2-03') + ' „Potok danych” (Tomek, 18/12), ' + k('ORG-02') + ' „Instrukcja dla zespołu” (Bartek, 22/12).\n<strong>Do przegadania:</strong>\n– Decyzje z terminem do 29/12/2026: ' + k('U9') + ' „Wybór serwera testowego” (termin 18/12/2026).\n– Nowe zadanie do akceptacji: ' + k('PROJ-171') + ' „Instalator na Linuksa” – ' + c('/akceptuj') + '\n– Najbliższy kamień milowy: 01/2027 – Pierwszy prototyp.' }],
+      brief: [{ bot: 1, t: '16:00', h: '<strong>Dziś o 17:00 spotkanie zespołu – krótki brief (15/12/2026):</strong>\n– Do końca etapu E1 (31/01/2027): 47 dni.\n– Teraz: w toku 6, zrobione od ostatniego spotkania 4, po terminie 1, zablokowane 1.\n– Terminy do 22/12/2026: ' + k('R2-03') + ' (Tomek), ' + k('ORG-02') + ' (Bartek)\n<strong>Do przegadania:</strong>\n– Decyzje z terminem do 29/12/2026: ' + k('U9') + ' „Wybór serwera testowego” (termin 18/12/2026)\n– Zadania po terminie i zablokowane: co przeszkadza, czy potrzebna pomoc albo nowy termin (' + c('/przesun') + ').\n– Nowe zadania do akceptacji: ' + k('PROJ-171') + '\n– Najbliższy kamień milowy: 01/2027 – Pierwszy prototyp\nSzczegóły: ' + c('/moje') + ' · ' + c('/ustalenia') + ' · ' + c('/podsumowanie') }],
       remind: [
-        { bot: 1, t: '09:00', h: 'Cześć Bartek! Przypominajka od Męczydupka:\n• ' + k('ORG-01') + ' „Prototyp modułu” – termin 31/12/2026\n• ' + k('U17') + ' „Numeracja wersji” – termin 22/12/2026\nGotowe? ' + c('/zrobione ORG-01') + ' · Coś blokuje? ' + c('/blokada ORG-01 &lt;opis&gt;') },
-        { bot: 1, t: '09:00', h: 'Męczydupek nie odpuszcza 🙂 ' + k('R1-01') + ' „Specyfikacja wymagań” miało termin 10/12/2026 – to już 3 dni robocze. Daj znać: ' + c('/zrobione') + ', ' + c('/blokada') + ' albo ' + c('/przesun') + '.' }
+        { bot: 1, day: 'Wczoraj o', t: '09:00', h: 'Cześć Bartek! Przypominajka od Męczydupka na 14/12/2026:\n<strong>Terminy:</strong>\n• ' + k('ORG-01') + ' „Prototyp modułu” – termin 21/12/2026 (za 7 dni)\n<strong>Decyzje:</strong>\n• ' + k('U17') + ' „Numeracja wersji” – termin 21/12/2026\nGotowe? ' + c('/zrobione ORG-01') + ' · Coś blokuje? ' + c('/blokada ORG-01 &lt;opis&gt;') + '\nKomendy wpisuj na kanale bota – odpowiedzi widzisz tylko Ty.' },
+        { bot: 1, t: '09:00', h: 'Męczydupek nie odpuszcza 🙂 Bartek, stan na 15/12/2026:\n<strong>Po terminie:</strong>\n• ' + k('R1-01') + ' „Specyfikacja wymagań” – termin 10/12/2026, to już 3 dni robocze po terminie\nGotowe? ' + c('/zrobione R1-01') + ' · Coś blokuje? ' + c('/blokada R1-01 &lt;opis&gt;') + '\nInny termin? ' + c('/przesun R1-01 &lt;MM/RRRR&gt; &lt;powód&gt;') + '\nKomendy wpisuj na kanale bota – odpowiedzi widzisz tylko Ty.' }
       ],
       ask: [
         { user: 'Michał', t: '11:42', h: c('/zapytaj') + ' co ustaliliśmy o instalatorze na Linuksa?' },
-        { bot: 1, t: '11:42', eph: 1, load: '⏳ Model AI uruchamia się – wczytuje się teraz do pamięci karty graficznej, więc pierwsza odpowiedź potrwa dłużej. Po 20 minutach bez pytań model zwalnia pamięć karty.', stream: 'Linux ma być w tym samym instalatorze co Windows – jedno repozytorium i jeden proces budowania (Z12). Testy na serwerze testowym zaplanowano na 01/2027 w zadaniu R1-04 (odpowiada Franek, wspiera Tomek).', tail: '<span class="src">Źródła: ' + k('Z12') + ' · ' + k('R1-04') + ' · notatki_spotkanie_08-12.docx</span>\n(odpowiedź AI – sprawdź w źródle)' }
+        { bot: 1, t: '11:42', eph: 1, load: '⏳ Model AI uruchamia się – wczytuje się teraz do pamięci karty graficznej, więc pierwsza odpowiedź potrwa dłużej. Prosimy o chwilę cierpliwości. Po 20 minutach bez pytań model zwalnia pamięć karty, żeby nie zajmować jej na stałe, i przy następnym pytaniu wczytuje się od nowa.', stream: 'Linux ma być w tym samym instalatorze co Windows – jedno repozytorium i jeden proces budowania (Z12). Testy na serwerze testowym zaplanowano na 01/2027 w zadaniu R1-04 (odpowiada Franek, wspiera Tomek).', tail: '<span class="src">Źródła: ' + k('Z12') + ' · ' + k('R1-04') + ' · notatki_spotkanie_08-12.docx</span>\n(odpowiedź AI – sprawdź w źródle)' }
       ],
       update: [
         { user: 'Bartek', t: '14:05', h: c('/zrobione') + ' id: R1-01 komentarz: specyfikacja po przeglądzie z zespołem' },
@@ -872,7 +876,7 @@ docker compose --profile ai up -d --build</code></pre>
     }
     const name = lang === 'pl' ? 'Męczydupek' : 'AssPainer';
     return '<div class="msg anim"><div class="av" aria-hidden="true">' + BOT_AV + '</div><div><div class="who"><b>' + name + '</b><span class="tag-bot">BOT</span>' +
-      '<time>' + d.today + ' ' + m.t + '</time></div><div class="txt">' + (m.h || '') + '</div></div></div>';
+      '<time>' + (m.day || d.today) + ' ' + m.t + '</time></div><div class="txt">' + (m.h || '') + '</div></div></div>';
   }
 
   function render(key) {
@@ -921,15 +925,22 @@ docker compose --profile ai up -d --build</code></pre>
     next.focus(); next.click();
   });
 
+  // Mockup language: the bot speaks one language per installation (language: en | pl in config.yaml).
+  const MOCK_UI = {
+    en: { en: ['Sample data: a fictional team and plan. The bot speaks English or Polish.', 'See it in Polish'],
+          pl: ['The same messages with language: pl in config.yaml.', 'Back to English'] },
+    pl: { pl: ['Przykładowe dane: fikcyjny zespół i plan. Bot mówi po polsku albo po angielsku.', 'Zobacz po angielsku'],
+          en: ['Te same wiadomości przy language: en w config.yaml.', 'Wróć do polskiego'] }
+  };
   const langBtn = document.getElementById('mock-lang');
   if (langBtn) {
     const note = document.getElementById('mock-lang-note');
     langBtn.addEventListener('click', () => {
       lang = lang === 'en' ? 'pl' : 'en';
-      const original = lang === 'pl';
-      langBtn.setAttribute('aria-pressed', String(original));
-      langBtn.textContent = original ? 'Back to English' : 'Show the original Polish';
-      note.textContent = original ? 'Sample data, as the bot writes it – in Polish.' : 'Sample data. Shown in English – the bot itself writes in Polish.';
+      const ui = MOCK_UI[PAGE_LANG][lang];
+      langBtn.setAttribute('aria-pressed', String(lang !== PAGE_LANG));
+      note.textContent = ui[0];
+      langBtn.textContent = ui[1];
       render(current);
     });
   }
