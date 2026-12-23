@@ -15,7 +15,7 @@
       morse_desc:
         "Learn Morse code with one button. Tap or hold Space, watch your code light up the tree, short lessons and ear training — or get the Android app.",
       about:
-        "Games Theory is a small collection of free web games, interactive experiments and useful apps: a live game-theory poll, a daily chart-reading puzzle, a real fluid-dynamics wind tunnel, a one-button Morse code trainer, the SHAFFÈ wardrobe app and the Męczydupek team bot. The games run in your browser — on a phone or a computer — with no sign-up, no ads and no tracking.",
+        "Games Theory is a small collection of free web games, interactive experiments and useful apps: a live game-theory poll, a daily chart-reading puzzle, a real fluid-dynamics wind tunnel, a one-button Morse code trainer, the SHAFFÈ wardrobe app and the AssPainer team bot. The games run in your browser — on a phone or a computer — with no sign-up, no ads and no tracking.",
       play: "Play",
       nav_games: "Games",
       nav_apps: "Apps",
@@ -36,6 +36,7 @@
       soon: "Coming soon",
       shaffe_desc: "A smart capsule wardrobe for Android. It builds outfits from the clothes you actually own — for the occasion, the weather and your colouring — and tells you why they work. Everything stays on your phone.",
       shaffe_cta: "See SHAFFÈ",
+      mdk_name: "AssPainer",
       mdk_desc: "A Discord bot that keeps a small team on schedule with Jira: deadline reminders, a brief before the weekly meeting, a Friday summary — and answers about the project from a local AI model.",
       mdk_cta: "Code on GitHub",
       aria_games: "Games",
@@ -84,6 +85,7 @@
       soon: "Wkrótce",
       shaffe_desc: "Inteligentna szafa kapsułowa na Androida. Układa stroje z tego, co naprawdę masz — do okazji, pogody i Twojego typu urody — i mówi, dlaczego pasują. Wszystko zostaje na telefonie.",
       shaffe_cta: "Poznaj SHAFFÈ",
+      mdk_name: "Męczydupek",
       mdk_desc: "Bot na Discordzie, który pilnuje terminów małego zespołu w Jirze: przypomnienia, brief przed cotygodniowym spotkaniem, piątkowe podsumowanie — i odpowiedzi o projekcie z lokalnego modelu AI.",
       mdk_cta: "Kod na GitHubie",
       aria_games: "Gry",
