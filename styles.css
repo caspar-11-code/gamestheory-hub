@@ -169,19 +169,29 @@ a.card:hover, a.card:focus-visible {
 }
 a.card:hover .card__cta { text-decoration: underline; text-underline-offset: 3px; }
 
-/* card art colours */
-.a-red { fill: var(--rose); }
-.a-blue { fill: var(--blue); }
-.a-red-glow { fill: #fff; opacity: 0.25; }
-.a-blue-glow { fill: #fff; opacity: 0.25; }
-.a-green { fill: var(--green); }
-.a-rose { fill: var(--red); }
-.w-green { stroke: var(--green); stroke-width: 4; stroke-linecap: round; }
-.w-red { stroke: var(--red); stroke-width: 4; stroke-linecap: round; }
-.w-flow { fill: none; stroke: #35d0e0; stroke-width: 2.4; stroke-linecap: round; opacity: 0.85; }
-.a-cow { fill: var(--blue); }
-.a-cow .cow-dark { fill: var(--bg); }
-.a-cow .cow-tail { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; }
+/* card art – Two Buttons: the red button presses on hover, the LIVE dot pulses */
+.tb-cap { transition: transform .16s ease; }
+a.card:hover .tb-press, a.card:focus-visible .tb-press { transform: translateY(3px); }
+.tb-pct { font: 800 9.5px var(--ff); }
+.tb-pct--r { fill: #ff9a92; }
+.tb-pct--b { fill: #a4c4ff; }
+.tb-live { fill: var(--green); animation: tb-live 1.8s ease-in-out infinite; }
+.tb-live-t { font: 700 7px var(--ff); letter-spacing: .12em; fill: var(--text-faint); }
+@keyframes tb-live { 50% { opacity: .3; } }
+/* card art – CANDLE: the next candle is revealed on hover */
+.cd-q-t { font: 800 12px var(--ff); fill: var(--amber); }
+.cd-q { transition: opacity .2s ease; }
+.cd-next { opacity: 0; transform: translateY(4px); transition: opacity .25s ease, transform .25s ease; }
+a.card:hover .cd-q, a.card:focus-visible .cd-q { opacity: 0; }
+a.card:hover .cd-next, a.card:focus-visible .cd-next { opacity: 1; transform: none; }
+/* card art – Wind Tunnel: the air flows and the tail flaps on hover */
+.wt-p { stroke-dasharray: 2 10; animation: wt-flow 1s linear infinite paused; }
+a.card:hover .wt-p, a.card:focus-visible .wt-p { animation-play-state: running; }
+@keyframes wt-flow { to { stroke-dashoffset: -24; } }
+.wt-tail { transform-box: fill-box; transform-origin: 0% 50%; }
+a.card:hover .wt-tail, a.card:focus-visible .wt-tail { animation: wt-tail .45s ease-in-out infinite alternate; }
+@keyframes wt-tail { from { transform: rotate(-7deg); } to { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .card__art * { animation: none !important; } }
 
 /* ---------- Footer ---------- */
 .foot {
