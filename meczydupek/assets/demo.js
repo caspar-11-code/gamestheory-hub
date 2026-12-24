@@ -65,13 +65,14 @@
     else { (document.getElementById("main") || document.body).prepend(box); }
     box.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
   }
-  function showRequest(text, then) {
+  function showRequest(kind, text, then) {
     var id = String(nextId);
     nextId += 1;
-    var running = fromTemplate("demo-request-running", { "@@ID@@": id });
+    var name = esc((data.kinds || {})[kind] || kind);
+    var running = fromTemplate("demo-request-running", { "@@KIND@@": name, "@@ID@@": id });
     if (running) { placeBox(running); }
     window.setTimeout(function () {
-      var done = fromTemplate("demo-request-done", { "@@ID@@": id, "@@TEXT@@": esc(text) });
+      var done = fromTemplate("demo-request-done", { "@@KIND@@": name, "@@ID@@": id, "@@TEXT@@": esc(text) });
       if (done) {
         if (running && running.parentNode) { running.parentNode.replaceChild(done, running); } else { placeBox(done); }
       }
@@ -121,7 +122,7 @@
     } else {
       text = fill(reply, { item: item.label, ref: item.ref });
     }
-    showRequest(text, function () {
+    showRequest("task", text, function () {
       form.querySelectorAll("textarea, input[type=text]").forEach(function (el) { el.value = ""; });
       if (action === "accept") {
         var article = form.closest(".accept-item");
@@ -174,6 +175,29 @@
     }
   }
 
+  // --- wygląd: wybrana ikona zostaje w tej przeglądarce i jest na wszystkich stronach demo ---------------
+  // (na początku każdej strony ustawia ją demo-head.js; podgląd po kliknięciu robi zwykły panel.js)
+  var look = document.querySelector("form[data-look]");
+  if (look) {
+    var current = look.querySelector("input[name=icon][value='" + document.documentElement.getAttribute("data-icon") + "']");
+    var file = look.querySelector("[data-look-file]");
+    var asked = /[?&]icon=([a-z]+)/.exec(window.location.search); // link ze strony produktu: ta ikona już zaznaczona
+    var wanted = asked && look.querySelector("input[name=icon][value='" + asked[1] + "']");
+    if (current && !current.checked) {
+      current.checked = true; // bez zdarzenia „change” – to nie jest niezapisana zmiana
+      if (file) { file.href = file.href.replace(/awatar-[a-z]+\.png/, "awatar-" + current.value + ".png"); }
+    }
+    if (wanted && !wanted.checked) { wanted.click(); }
+  }
+  function saveLook(form) {
+    var chosen = form.querySelector("input[name=icon]:checked");
+    try { window.localStorage.setItem("mdk-demo-icon", chosen.value); } catch (e) { /* tylko na tej stronie */ }
+    var onDiscord = form.querySelector("input[name=discord]");
+    if (onDiscord && onDiscord.checked) {
+      showRequest("avatar", data.avatar, function () { onDiscord.checked = false; });
+    }
+  }
+
   // --- przechwycenie formularzy ---------------------------------------------------------------------
   function handle(form) {
     var action = form.getAttribute("data-demo-action") || "";
@@ -190,6 +214,7 @@
     }
     if (action === "/zadania/akcja") { taskAction(form); return; }
     if ((data.saves || []).indexOf(action) >= 0) {
+      if (action === "/wyglad") { saveLook(form); }
       saved(action);
       var note = form.querySelector(".dirty-note");
       if (note) { note.hidden = true; }
