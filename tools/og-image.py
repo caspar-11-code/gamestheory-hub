@@ -1,30 +1,38 @@
-# Regenerates og-image.jpg (1200x630). Usage: python tools/og-image.py og-image.jpg  (needs Pillow + Windows Segoe UI / Consolas fonts)
-import sys
-from PIL import Image, ImageDraw, ImageFont
-out = sys.argv[1]
+# Regenerates og-image.jpg (1200x630) from the real card artwork in index.html and the colours in styles.css.
+# Usage: python tools/og-image.py   (needs Pillow and Microsoft Edge or Chrome)
+import re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
 W, H = 1200, 630
-img = Image.new('RGB', (W, H))
-px = img.load()
-c0, c1 = (17, 27, 48), (8, 11, 18)          # top-left -> bottom-right, like the old card
-for y in range(H):
-    for x in range(W):
-        t = min(1.0, (x / W) * 0.45 + (y / H) * 0.75)
-        px[x, y] = tuple(int(c0[i] + (c1[i] - c0[i]) * t) for i in range(3))
-d = ImageDraw.Draw(img)
-F = 'C:/Windows/Fonts/'
-bold = lambda s: ImageFont.truetype(F + 'segoeuib.ttf', s)
-reg = lambda s: ImageFont.truetype(F + 'segoeui.ttf', s)
-mono = ImageFont.truetype(F + 'consolab.ttf', 24)
-# logo: two circles, two rounded squares (hub palette)
-d.ellipse((176, 222, 264, 310), fill=(239, 83, 80))
-d.ellipse((276, 222, 364, 310), fill=(79, 140, 255))
-d.rounded_rectangle((181, 335, 259, 413), 14, fill=(22, 199, 132))
-d.rounded_rectangle((281, 335, 359, 413), 14, fill=(240, 168, 67))
-x = 456
-d.text((x, 158), 'GAMES THEORY', font=bold(82), fill=(230, 237, 243))
-d.text((x, 268), 'From game theory', font=bold(44), fill=(166, 180, 199))
-d.text((x, 322), 'to everyday decisions.', font=bold(44), fill=(79, 140, 255))
-d.text((x, 400), 'Games  ·  Apps  ·  No tracking', font=reg(27), fill=(154, 167, 184))
-d.text((x, 452), 'gamestheory.org', font=mono, fill=(107, 119, 137))
-img.save(out, 'JPEG', quality=88, optimize=True, progressive=True)
-print('saved', out)
+browser = next((p for p in (shutil.which("msedge"), shutil.which("chrome"),
+                            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+                            r"C:\Program Files\Google\Chrome\Application\chrome.exe") if p and Path(p).exists()), None)
+if not browser:
+    sys.exit("Edge or Chrome not found")
+
+page = (ROOT / "index.html").read_text(encoding="utf-8")
+art = re.findall(r'<div class="(?:card__art|product__art)"[^>]*>.*?(<svg .*?</svg>)\s*</div>', page, re.S)
+mark = re.search(r'<svg class="brand__mark".*?</svg>', page, re.S).group(0)
+assert len(art) == 6, f"expected 6 pieces of artwork, found {len(art)}"
+tiles = "".join(f'<div class="t">{svg.replace("<svg ", "<svg preserveAspectRatio=" + chr(34) + "xMidYMid slice" + chr(34) + " ", 1)}</div>' for svg in art)
+html = f"""<!DOCTYPE html><html lang="en"><meta charset="utf-8"><link rel="stylesheet" href="{(ROOT / 'styles.css').as_uri()}"><style>
+*{{animation:none!important}}
+body{{display:block;width:{W}px;height:{H}px;min-height:0;overflow:hidden;padding:0;background:radial-gradient(1100px 620px at 50% -120px,#2a3b63,transparent 78%) no-repeat var(--bg)}}
+.b{{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:62px}} .b .brand__mark{{width:46px;height:46px}} .b .brand__name{{font-size:27px}}
+h1{{margin:40px 0 0;text-align:center;font:800 78px/1.1 var(--ff-display);letter-spacing:-.032em;padding-bottom:.1em;background:linear-gradient(112deg,var(--h-1) 22%,var(--h-2) 68%,var(--h-3) 100%);-webkit-background-clip:text;color:transparent}}
+p{{margin:16px 0 0;text-align:center;font-size:26px;color:var(--dim)}}
+.s{{position:absolute;left:36px;right:36px;bottom:52px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}}
+.t{{height:98px;border-radius:15px;overflow:hidden;border:1px solid var(--line-2);background:var(--art);box-shadow:0 18px 34px -14px rgba(3,6,16,.8)}} .t svg{{display:block;width:100%;height:100%}}
+</style><body><div class="b">{mark}<span class="brand__name">GAMES<em>THEORY</em></span></div><h1>From game theory<br>to everyday decisions.</h1><p>Free browser games and useful apps. No tracking.</p><div class="s">{tiles}</div></body></html>"""
+
+with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+    src, png = Path(tmp) / "og.html", Path(tmp) / "og.png"
+    src.write_text(html, encoding="utf-8")
+    subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
+                    f"--user-data-dir={Path(tmp) / 'p'}", f"--window-size={W},{H}", "--virtual-time-budget=3000",
+                    f"--screenshot={png}", src.as_uri()], check=True, capture_output=True, timeout=90)
+    out = ROOT / "og-image.jpg"
+    Image.open(png).convert("RGB").crop((0, 0, W, H)).save(out, "JPEG", quality=88, optimize=True, progressive=True)
+print("saved", out.name, out.stat().st_size // 1024, "KB")
