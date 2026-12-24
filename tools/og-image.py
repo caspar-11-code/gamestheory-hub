@@ -13,10 +13,12 @@ if not browser:
     sys.exit("Edge or Chrome not found")
 
 page = (ROOT / "index.html").read_text(encoding="utf-8")
-art = re.findall(r'<div class="(?:card__art|product__art)"[^>]*>.*?(<svg .*?</svg>)\s*</div>', page, re.S)
+art = re.findall(r'<div class="(card|poster)__art"[^>]*>.*?(<svg .*?</svg>)\s*</div>', page, re.S)
+stage = iter(re.findall(r'<article class="(poster poster--\w+)">', page))  # apps bring their own colours
 mark = re.search(r'<svg class="brand__mark".*?</svg>', page, re.S).group(0)
 assert len(art) == 6, f"expected 6 pieces of artwork, found {len(art)}"
-tiles = "".join(f'<div class="t">{svg.replace("<svg ", "<svg preserveAspectRatio=" + chr(34) + "xMidYMid slice" + chr(34) + " ", 1)}</div>' for svg in art)
+tiles = "".join(f'<div class="t {next(stage) if kind == "poster" else ""}">'
+                f'{svg.replace("<svg ", "<svg preserveAspectRatio=" + chr(34) + "xMidYMid slice" + chr(34) + " ", 1)}</div>' for kind, svg in art)
 html = f"""<!DOCTYPE html><html lang="en"><meta charset="utf-8"><link rel="stylesheet" href="{(ROOT / 'styles.css').as_uri()}"><style>
 *{{animation:none!important}}
 body{{display:block;width:{W}px;height:{H}px;min-height:0;overflow:hidden;padding:0;background:radial-gradient(1100px 620px at 50% -120px,#2a3b63,transparent 78%) no-repeat var(--bg)}}
@@ -24,7 +26,8 @@ body{{display:block;width:{W}px;height:{H}px;min-height:0;overflow:hidden;paddin
 h1{{margin:40px 0 0;text-align:center;font:800 78px/1.1 var(--ff-display);letter-spacing:-.032em;padding-bottom:.1em;background:linear-gradient(112deg,var(--h-1) 22%,var(--h-2) 68%,var(--h-3) 100%);-webkit-background-clip:text;color:transparent}}
 p{{margin:16px 0 0;text-align:center;font-size:26px;color:var(--dim)}}
 .s{{position:absolute;left:36px;right:36px;bottom:52px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}}
-.t{{height:98px;border-radius:15px;overflow:hidden;border:1px solid var(--line-2);background:var(--art);box-shadow:0 18px 34px -14px rgba(3,6,16,.8)}} .t svg{{display:block;width:100%;height:100%}}
+.t{{height:98px;min-height:0;border-radius:15px;overflow:hidden;border:1px solid var(--line-2);background:var(--art);box-shadow:0 18px 34px -14px rgba(3,6,16,.8)}} .t svg{{display:block;width:100%;height:100%}}
+.t.poster{{background:linear-gradient(168deg,var(--p1),var(--p2));border-color:transparent}}
 </style><body><div class="b">{mark}<span class="brand__name">GAMES<em>THEORY</em></span></div><h1>From game theory<br>to everyday decisions.</h1><p>Free browser games and useful apps. No tracking.</p><div class="s">{tiles}</div></body></html>"""
 
 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
