@@ -231,6 +231,21 @@
     });
   });
 
+  // --- wygląd: wybraną ikonę widać od razu w całym panelu, zapisuje ją dopiero „Zapisz” -------------
+  var look = document.querySelector("form[data-look]");
+  function showIcon(name) {
+    root.setAttribute("data-icon", name);
+    var fav = document.querySelector("link[rel=icon]");
+    if (fav) { fav.href = fav.href.replace(/ikona-[a-z]+\.svg/, "ikona-" + name + ".svg"); }
+    var file = document.querySelector("[data-look-file]");
+    if (file) { file.href = file.href.replace(/awatar-[a-z]+\.png/, "awatar-" + name + ".png"); }
+  }
+  if (look) {
+    look.addEventListener("change", function (e) { if (e.target.name === "icon") { showIcon(e.target.value); } });
+    var kept = look.querySelector("input[name=icon]:checked"); // przeglądarka pamięta wybór po odświeżeniu
+    if (kept && !kept.defaultChecked) { showIcon(kept.value); }
+  }
+
   // --- przełącznik „włączone” chowa pola, których nie używa ----------------------------------------
   document.querySelectorAll("[data-toggle]").forEach(function (box) {
     var target = document.getElementById(box.getAttribute("data-toggle"));

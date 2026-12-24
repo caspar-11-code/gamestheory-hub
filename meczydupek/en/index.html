@@ -438,6 +438,10 @@
   .pp:nth-child(2) { border-color: var(--amber); } .pp:nth-child(3) { border-color: var(--green); } .pp:nth-child(4) { border-color: var(--violet-2); }
   .pp h3 { margin: 0 0 6px; font-size: 1.05rem; }
   .pp p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .pp-icons { display: flex; gap: 10px; margin-top: 14px; }
+  .pp-icons a { display: block; border-radius: 11px; transition: transform .18s ease-out; }
+  .pp-icons a:hover, .pp-icons a:focus-visible { transform: translateY(-3px); }
+  .pp-icons img { display: block; width: 40px; height: 40px; }
   .panel-cta { justify-content: center; margin-top: 48px; }
   .panel-cta .hint { flex-basis: 100%; text-align: center; color: var(--dim); font-size: .88rem; margin-top: 4px; }
   .lightbox { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1640px); max-height: 94vh; overflow: visible; }
@@ -644,7 +648,7 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
         <div class="pp reveal"><h3>Everything at a glance</h3><p>Bot status, the last Jira read, token expiry, the AI and the next messages on one screen.</p></div>
         <div class="pp reveal"><h3>Tasks and approvals</h3><p>Filter by status, person or area, approve new tasks and mark work done, in progress or blocked.</p></div>
         <div class="pp reveal"><h3>Safe by default</h3><p>Local address only, personal accounts with a lockout, and every settings change validated, logged and reversible.</p></div>
-        <div class="pp reveal"><h3>Light or dark, English or Polish</h3><p>Two themes and two languages, and it works on a phone.</p></div>
+        <div class="pp reveal"><h3>Make it yours</h3><p>Light or dark, English or Polish, and four bot icons to choose from:</p><div class="pp-icons"><a href="demo/appearance.html?icon=clock" aria-label="Clock: try this icon in the demo"><img src="../assets/ikona-clock.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a><a href="demo/appearance.html?icon=bell" aria-label="Bell: try this icon in the demo"><img src="../assets/ikona-bell.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a><a href="demo/appearance.html?icon=calendar" aria-label="Calendar: try this icon in the demo"><img src="../assets/ikona-calendar.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a><a href="demo/appearance.html?icon=woodpecker" aria-label="Woodpecker: try this icon in the demo"><img src="../assets/ikona-woodpecker.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a></div></div>
       </div>
       <div class="cta-row panel-cta reveal">
         <a class="btn btn-primary" href="demo/"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Open the live demo</a>

@@ -86,7 +86,17 @@ pre.diff .add { color: var(--ok); } pre.diff .del { color: var(--err); }
 .top a { color: var(--top-text); }
 .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 800; font-size: 1.08rem; letter-spacing: .01em; color: inherit; }
 .brand small { font-weight: 600; color: var(--top-dim); font-size: .78rem; letter-spacing: 0; }
-.logo-mark { display: block; flex: none; border-radius: 8px; }
+/* ikona bota: wybrany wariant podaje data-icon na <html> (config.yaml → icon), data-mark – konkretny wariant (ekran Wygląd) */
+.logo-mark { display: block; flex: none; width: 30px; height: 30px; background: center / contain no-repeat; }
+.logo-18 { width: 18px; height: 18px; } .logo-36 { width: 36px; height: 36px; } .logo-44 { width: 44px; height: 44px; }
+[data-icon="clock"] .logo-mark { background-image: url("ikona-clock.svg"); }
+[data-icon="bell"] .logo-mark { background-image: url("ikona-bell.svg"); }
+[data-icon="calendar"] .logo-mark { background-image: url("ikona-calendar.svg"); }
+[data-icon="woodpecker"] .logo-mark { background-image: url("ikona-woodpecker.svg"); }
+.logo-mark[data-mark="clock"] { background-image: url("ikona-clock.svg"); }
+.logo-mark[data-mark="bell"] { background-image: url("ikona-bell.svg"); }
+.logo-mark[data-mark="calendar"] { background-image: url("ikona-calendar.svg"); }
+.logo-mark[data-mark="woodpecker"] { background-image: url("ikona-woodpecker.svg"); }
 .badge { display: inline-flex; align-items: center; padding: .12rem .6rem; border-radius: 99px; font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; line-height: 1.5; }
 .mode-live { background: #4ade80; color: #062b14; } .mode-shadow { background: var(--amber); color: var(--on-amber); }
 .badge.demo { background: #e8eaf6; color: #141833; }
@@ -309,6 +319,35 @@ dl.facts dd { margin: 0; overflow-wrap: anywhere; }
 .empty { text-align: center; padding: 2rem 1rem; color: var(--muted); }
 .empty .ic { color: var(--dim); }
 
+/* --- wygląd: ikona bota --------------------------------------------------------------------- */
+.picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1rem; padding: 0; border: 0; min-width: 0; }
+.pick { position: relative; display: block; }
+.pick input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick-box { position: relative; display: flex; flex-direction: column; align-items: center; gap: .3rem; height: 100%; padding: 1.5rem 1rem 1.25rem; text-align: center;
+  background: var(--surface); border: 1px solid var(--field-line); border-radius: var(--radius); box-shadow: var(--shadow); transition: border-color .15s, box-shadow .15s; }
+.pick .logo-mark { width: 96px; height: 96px; margin-bottom: .6rem; filter: drop-shadow(0 10px 14px rgba(58, 38, 160, .3)); transition: transform .2s ease-out; }
+.pick-name { font-size: 1.05rem; font-weight: 750; }
+.pick-text { color: var(--muted); font-size: .88rem; line-height: 1.45; text-wrap: balance; }
+.pick-tick { position: absolute; top: .7rem; right: .7rem; display: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); place-items: center; }
+.pick-tick .ic { stroke-width: 3; }
+.pick:hover .pick-box { border-color: var(--accent); }
+.pick:hover .logo-mark { transform: translateY(-3px); }
+.pick input:checked + .pick-box { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), var(--shadow); background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface); }
+.pick input:checked + .pick-box .pick-tick { display: grid; }
+.pick input:focus-visible + .pick-box { outline: 2px solid var(--accent); outline-offset: 4px; }
+.look-views { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
+.look-views .card { margin: 0; }
+.look-views h2 { margin-top: 0; }
+/* wiadomość jak na Discordzie (awatar przycięty do koła) i karta przeglądarki */
+.look-dc { display: flex; align-items: center; gap: .9rem; padding: .85rem 1rem; border-radius: var(--radius-sm); background: #313338; color: #dbdee1; }
+.look-dc p { margin: 0; }
+.look-dc .logo-mark { border-radius: 50%; }
+.look-who strong { color: #fff; }
+.look-app { margin-left: .45rem; padding: .08rem .35rem; border-radius: 4px; background: #5865f2; color: #fff; font-size: .68rem; font-weight: 700; vertical-align: 1px; }
+.look-tab { display: flex; align-items: center; gap: .55rem; width: fit-content; max-width: 100%; margin: .9rem 0 .7rem; padding: .5rem 1.1rem .5rem .8rem; border-radius: 10px 10px 0 0;
+  background: var(--surface-2); border: 1px solid var(--line-strong); border-bottom-width: 3px; font-size: .88rem; font-weight: 600; }
+.look-file { display: inline-flex; align-items: center; gap: .4rem; font-weight: 650; }
+
 /* --- okno potwierdzenia ------------------------------------------------------------------- */
 dialog.confirm { border: 1px solid var(--line); border-radius: var(--radius); padding: 0; width: min(460px, calc(100vw - 2rem)); background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); }
 dialog.confirm::backdrop { background: rgba(8, 10, 22, .55); }
@@ -364,6 +403,7 @@ main.narrow { max-width: 480px; margin: 10vh auto; padding: 1rem; }
   .js body.nav-open::after { content: ""; position: fixed; inset: var(--top-h) 0 0; background: rgba(8, 10, 22, .45); z-index: 35; }
   html:not(.js) .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
   main { padding: 1.3rem 1.1rem 3rem; }
+  .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
   .who { display: none; }
 }
 @media (max-width: 760px) {
@@ -375,7 +415,7 @@ main.narrow { max-width: 480px; margin: 10vh auto; padding: 1rem; }
   form .row .help, form .row .next, .field-error { grid-column: 1; }
   .top { gap: .35rem; padding: 0 .5rem; }
   .top .pulse-text, .top-link span, .brand small, .sr-md { display: none; }
-  .top .brand > span, .top .who { display: none; }
+  .top .brand > span:not(.logo-mark), .top .who { display: none; }
   .top .badge { font-size: .62rem; padding: .12rem .4rem; letter-spacing: .04em; }
   .top .icon-btn, .top .top-link { min-width: 36px; padding-left: .45rem; padding-right: .45rem; }
   .top .pulse { padding: 0 .3rem; }
@@ -384,12 +424,19 @@ main.narrow { max-width: 480px; margin: 10vh auto; padding: 1rem; }
   .timeline li { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: 1.4rem; }
   .formbar input[type=password] { width: 100%; }
+  .pick-box { padding: 1.1rem .7rem .95rem; }
+  .pick .logo-mark { width: 72px; height: 72px; margin-bottom: .35rem; }
+  .pick-text { font-size: .84rem; }
+  .pick-tick { top: .5rem; right: .5rem; }
   table.list.stack thead { display: none; }
   table.list.stack, table.list.stack tbody, table.list.stack tr, table.list.stack td { display: block; width: 100%; }
   table.list.stack tr { border-bottom: 1px solid var(--line); padding: .5rem 0; }
   table.list.stack td { border: 0; padding: .15rem .2rem; }
   table.list.stack td[data-label]::before { content: attr(data-label) ": "; color: var(--dim); font-size: .8rem; font-weight: 700; }
   .toast { left: 1rem; right: 1rem; top: calc(var(--top-h) + .75rem); max-width: none; }
+}
+@media (max-width: 350px) { /* najwęższe telefony: pasek górny mieści się bez przewijania w bok */
+  .top .icon-btn, .top .top-link { min-width: 32px; padding-left: .3rem; padding-right: .3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
