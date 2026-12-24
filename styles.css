@@ -346,27 +346,27 @@ a.product--shaffe:hover, a.product--shaffe:focus-visible { border-color: #9cc29a
 a.product--mdk:hover, a.product--mdk:focus-visible { border-color: #8b7dff; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px #8b7dff; }
 .product--mdk .card__cta { color: #b3a9ff; }
 
-/* SHAFFÈ art — the app's own palette (sage, brown, cream) */
-.sh-bg { fill: #f3ede1; }
-.sh-line { fill: none; stroke: #7b5835; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.sh-phone { fill: #faf7f0; stroke: #3f5b42; stroke-width: 3; }
-.sh-s1 { fill: #3f5b42; }
-.sh-s2 { fill: #f2dec8; }
-.sh-s3 { fill: #3b2716; }
-.sh-s4 { fill: #d5e3cc; }
-.sh-pill { fill: #3f5b42; }
-.sh-txt { fill: #4c463c; opacity: 0.35; }
-.sh-cup { fill: #7b5835; }
-.sh-steam { fill: none; stroke: #3f5b42; stroke-width: 2.4; stroke-linecap: round; opacity: 0.7; }
-
-/* Męczydupek art */
-.mz-bg { fill: #0d1020; }
-.mz-bubble { fill: #1b1f3b; stroke: #8b7dff; stroke-width: 2.5; }
-.mz-l1 { fill: #8b7dff; }
-.mz-l2 { fill: #3a3f6b; }
-.mz-clock { fill: #111827; stroke: var(--amber); stroke-width: 3; }
-.mz-hand { fill: none; stroke: var(--amber); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-.mz-dot { fill: var(--red); }
+/* app art – SHAFFÈ (sage, brown, cream): the clothes swing, the badge pops, the coffee steams on hover */
+.sh-g { transform-box: view-box; }
+.sh-g1 { transform-origin: 28px 30px; }
+.sh-g2 { transform-origin: 50px 30px; }
+.sh-g3 { transform-origin: 73px 30px; }
+a.card:hover .sh-g, a.card:focus-visible .sh-g { animation: sh-swing 1.1s ease-in-out infinite alternate; }
+a.card:hover .sh-g2, a.card:focus-visible .sh-g2 { animation-delay: -.35s; }
+a.card:hover .sh-g3, a.card:focus-visible .sh-g3 { animation-delay: -.7s; }
+@keyframes sh-swing { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.sh-badge { transform-box: fill-box; transform-origin: center; transition: transform .25s ease; }
+a.card:hover .sh-badge, a.card:focus-visible .sh-badge { transform: scale(1.18); }
+a.card:hover .sh-steam, a.card:focus-visible .sh-steam { animation: sh-steam 1.6s ease-in-out infinite; }
+@keyframes sh-steam { 0% { transform: translateY(2px); opacity: .2; } 50% { opacity: .65; } 100% { transform: translateY(-4px); opacity: 0; } }
+/* app art – Męczydupek: the minute hand turns and the notification pops on hover */
+.mz-min { transform-box: view-box; transform-origin: 190px 100px; }
+a.card:hover .mz-min, a.card:focus-visible .mz-min { animation: mz-turn 1.6s linear infinite; }
+@keyframes mz-turn { to { transform: rotate(360deg); } }
+.mz-badge { transform-box: fill-box; transform-origin: center; }
+a.card:hover .mz-badge, a.card:focus-visible .mz-badge { animation: mz-pop .8s ease-in-out infinite alternate; }
+@keyframes mz-pop { to { transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .product__art * { animation: none !important; } }
 
 /* 4 games: 4 across on wide screens, 2×2 on tablets / small laptops, 1 column on phones */
 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
