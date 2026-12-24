@@ -19,13 +19,8 @@
       play: "Play",
       nav_games: "Games",
       nav_apps: "Apps",
-      cta_play: "Play now",
-      cta_apps: "See the apps",
       aria_nav: "Sections",
       aria_apps: "Apps",
-      chip_games: ["browser game", "browser games"],  // plural forms: one, other
-      chip_apps: ["app", "apps"],
-      chip_track: "trackers",
       games_h: "Games",
       games_p: "Play right away in your browser, on a phone or a computer.",
       apps_h: "Apps",
@@ -34,16 +29,16 @@
       tag_daily: "Daily puzzle",
       tag_physics: "Physics sandbox",
       tag_learn: "Learning",
-      tag_oss: "Open source",
+      tag_selfhost: "Self-hosted",
       soon: "Coming soon",
       shaffe_desc: "A smart capsule wardrobe for Android. It builds outfits from the clothes you actually own, for the occasion, the weather and your colouring, and tells you why they work. Everything stays on your phone.",
       shaffe_cta: "See SHAFFÈ",
       mdk_name: "AssPainer",
-      mdk_desc: "An open-source Discord bot that keeps your team on schedule with Jira: deadline reminders, a brief before the weekly meeting, a Friday summary and answers about the project from a local AI model.",
+      mdk_desc: "A self-hosted Discord bot that keeps your team on schedule with Jira: deadline reminders, a brief before the weekly meeting, a Friday summary and answers about the project from a local AI model.",
       mdk_cta: "Meet AssPainer",
       aria_games: "Games",
       aria_lang: "Polski",
-      footer_gh: "Open source on GitHub",
+      footer_gh: "Source code on GitHub",
       aria_privacy: "Privacy notice",
       privacy_link: "Privacy",
       privacy_title: "Privacy & legal",
@@ -52,7 +47,7 @@
       pb_text: "This site collects no personal data and uses no tracking. Local storage only remembers your chosen language, on your device.",
       pb_more: "Details",
       pb_ok: "Got it",
-      privacy_body: "<p><strong>Games Theory is a free, non-commercial collection of browser games and app pages.</strong> No accounts, no sign-in, no payments.</p><ul><li><strong>No personal data.</strong> The site does not collect, store or share any personal data. No advertising, no analytics (e.g. Google Analytics), no tracking cookies, no third parties.</li><li><strong>Contact form.</strong> The contact form on the AssPainer product page only prepares an e-mail in your own e-mail app. The page itself stores and sends nothing. If you choose to send that e-mail, it reaches us like any other e-mail and we use it only to reply to you.</li><li><strong>Local storage.</strong> This page stores only your chosen language in your browser. It stays on your device and is never sent anywhere. Each game likewise keeps only its own settings and progress locally. You can remove it anytime with the button below.</li><li><strong>Hosting.</strong> The site runs on Cloudflare Pages. Like any web host, Cloudflare processes technical connection data (e.g. your IP address) to deliver the page and protect against attacks. See the <a href='https://www.cloudflare.com/privacypolicy/' target='_blank' rel='noopener noreferrer'>Cloudflare privacy policy</a>.</li><li><strong>Your rights (GDPR / RODO).</strong> Because this site collects no personal data, there is nothing on our side to access, correct or delete. You keep your rights under the GDPR and may lodge a complaint with the Polish Data Protection Authority (<a href='https://uodo.gov.pl/' target='_blank' rel='noopener noreferrer'>PUODO</a>).</li><li><strong>Why there is no consent prompt.</strong> The local storage above is strictly necessary to provide the feature you asked for, so under the ePrivacy rules it needs no consent. This notice is for your information.</li></ul>",
+      privacy_body: "<p><strong>Games Theory is a free collection of browser games and app pages.</strong> No accounts, no sign-in, no payments.</p><ul><li><strong>No personal data.</strong> The site does not collect, store or share any personal data. No advertising, no analytics (e.g. Google Analytics), no tracking cookies, no third parties.</li><li><strong>Contact forms.</strong> The contact forms on the SHAFFÈ and AssPainer product pages only prepare an e-mail in your own e-mail app. The pages themselves store and send nothing. If you choose to send that e-mail, it reaches us like any other e-mail and we use it only to reply to you.</li><li><strong>Local storage.</strong> This page stores only your chosen language in your browser. It stays on your device and is never sent anywhere. Each game likewise keeps only its own settings and progress locally. You can remove it anytime with the button below.</li><li><strong>Hosting.</strong> The site runs on Cloudflare Pages. Like any web host, Cloudflare processes technical connection data (e.g. your IP address) to deliver the page and protect against attacks. See the <a href='https://www.cloudflare.com/privacypolicy/' target='_blank' rel='noopener noreferrer'>Cloudflare privacy policy</a>.</li><li><strong>Your rights (GDPR / RODO).</strong> Because this site collects no personal data, there is nothing on our side to access, correct or delete. You keep your rights under the GDPR and may lodge a complaint with the Polish Data Protection Authority (<a href='https://uodo.gov.pl/' target='_blank' rel='noopener noreferrer'>PUODO</a>).</li><li><strong>Why there is no consent prompt.</strong> The local storage above is strictly necessary to provide the feature you asked for, so under the ePrivacy rules it needs no consent. This notice is for your information.</li></ul>",
     },
     pl: {
       tagline: "Od teorii gier<br>do codziennych decyzji.",
@@ -70,13 +65,8 @@
       play: "Graj",
       nav_games: "Gry",
       nav_apps: "Aplikacje",
-      cta_play: "Zagraj teraz",
-      cta_apps: "Zobacz aplikacje",
       aria_nav: "Sekcje",
       aria_apps: "Aplikacje",
-      chip_games: ["gra w przeglądarce", "gry w przeglądarce", "gier w przeglądarce"],  // 1 / 2-4 / 5+
-      chip_apps: ["aplikacja", "aplikacje", "aplikacji"],
-      chip_track: "śledzenia",
       games_h: "Gry",
       games_p: "Grasz od razu w przeglądarce, na telefonie i komputerze.",
       apps_h: "Aplikacje",
@@ -85,12 +75,12 @@
       tag_daily: "Codzienna łamigłówka",
       tag_physics: "Fizyka",
       tag_learn: "Nauka",
-      tag_oss: "Open source",
+      tag_selfhost: "Własny serwer",
       soon: "Wkrótce",
       shaffe_desc: "Inteligentna szafa kapsułowa na Androida. Układa stroje z tego, co naprawdę masz: do okazji, pogody i Twojego typu urody. I mówi, dlaczego pasują. Wszystko zostaje na telefonie.",
       shaffe_cta: "Poznaj SHAFFÈ",
       mdk_name: "Męczydupek",
-      mdk_desc: "Otwarty bot na Discordzie, który pilnuje terminów zespołu w Jirze: przypomnienia, brief przed cotygodniowym spotkaniem, piątkowe podsumowanie i odpowiedzi o projekcie z lokalnego modelu AI.",
+      mdk_desc: "Bot na Discordzie, który pilnuje terminów zespołu w Jirze: przypomnienia, brief przed cotygodniowym spotkaniem, piątkowe podsumowanie i odpowiedzi o projekcie z lokalnego modelu AI.",
       mdk_cta: "Poznaj Męczydupka",
       aria_games: "Gry",
       aria_lang: "English",
@@ -103,7 +93,7 @@
       pb_text: "Ten serwis nie zbiera danych osobowych i nie używa śledzenia. Pamięć lokalna zapamiętuje tylko wybrany język, na Twoim urządzeniu.",
       pb_more: "Szczegóły",
       pb_ok: "Rozumiem",
-      privacy_body: "<p><strong>Games Theory to darmowy, niekomercyjny zbiór gier przeglądarkowych i stron aplikacji.</strong> Bez kont, logowania i płatności.</p><ul><li><strong>Brak danych osobowych.</strong> Serwis nie zbiera, nie przechowuje ani nie udostępnia żadnych danych osobowych. Bez reklam, bez analityki (np. Google Analytics), bez śledzących plików cookie, bez podmiotów trzecich.</li><li><strong>Formularz kontaktowy.</strong> Formularz na stronie produktu Męczydupek tylko przygotowuje e-mail w Twoim programie pocztowym. Sama strona niczego nie zapisuje ani nie wysyła. Jeśli zdecydujesz się wysłać tę wiadomość, trafi do nas jak każdy inny e-mail i użyjemy jej wyłącznie do odpowiedzi.</li><li><strong>Pamięć lokalna.</strong> Ta strona zapisuje w przeglądarce jedynie wybrany język. Zostaje on na Twoim urządzeniu i nie jest nigdzie wysyłany. Każda gra również trzyma tylko własne ustawienia i postęp lokalnie. Możesz je usunąć przyciskiem poniżej.</li><li><strong>Hosting.</strong> Serwis działa na Cloudflare Pages. Jak każdy host, Cloudflare przetwarza techniczne dane połączenia (np. adres IP) w celu dostarczenia strony i ochrony przed atakami. Zob. <a href='https://www.cloudflare.com/privacypolicy/' target='_blank' rel='noopener noreferrer'>politykę prywatności Cloudflare</a>.</li><li><strong>Twoje prawa (RODO).</strong> Ponieważ serwis nie zbiera danych osobowych, po naszej stronie nie ma czego udostępniać, poprawiać ani usuwać. Zachowujesz prawa wynikające z RODO i możesz wnieść skargę do <a href='https://uodo.gov.pl/' target='_blank' rel='noopener noreferrer'>PUODO</a>.</li><li><strong>Dlaczego nie ma pytania o zgodę.</strong> Powyższa pamięć lokalna jest niezbędna do świadczenia funkcji, o którą prosisz, więc zgodnie z przepisami ePrivacy nie wymaga zgody. Ta informacja ma charakter informacyjny.</li></ul>",
+      privacy_body: "<p><strong>Games Theory to darmowy zbiór gier przeglądarkowych i stron aplikacji.</strong> Bez kont, logowania i płatności.</p><ul><li><strong>Brak danych osobowych.</strong> Serwis nie zbiera, nie przechowuje ani nie udostępnia żadnych danych osobowych. Bez reklam, bez analityki (np. Google Analytics), bez śledzących plików cookie, bez podmiotów trzecich.</li><li><strong>Formularze kontaktowe.</strong> Formularze na stronach produktów SHAFFÈ i Męczydupek tylko przygotowują e-mail w Twoim programie pocztowym. Same strony niczego nie zapisują ani nie wysyłają. Jeśli zdecydujesz się wysłać tę wiadomość, trafi do nas jak każdy inny e-mail i użyjemy jej wyłącznie do odpowiedzi.</li><li><strong>Pamięć lokalna.</strong> Ta strona zapisuje w przeglądarce jedynie wybrany język. Zostaje on na Twoim urządzeniu i nie jest nigdzie wysyłany. Każda gra również trzyma tylko własne ustawienia i postęp lokalnie. Możesz je usunąć przyciskiem poniżej.</li><li><strong>Hosting.</strong> Serwis działa na Cloudflare Pages. Jak każdy host, Cloudflare przetwarza techniczne dane połączenia (np. adres IP) w celu dostarczenia strony i ochrony przed atakami. Zob. <a href='https://www.cloudflare.com/privacypolicy/' target='_blank' rel='noopener noreferrer'>politykę prywatności Cloudflare</a>.</li><li><strong>Twoje prawa (RODO).</strong> Ponieważ serwis nie zbiera danych osobowych, po naszej stronie nie ma czego udostępniać, poprawiać ani usuwać. Zachowujesz prawa wynikające z RODO i możesz wnieść skargę do <a href='https://uodo.gov.pl/' target='_blank' rel='noopener noreferrer'>PUODO</a>.</li><li><strong>Dlaczego nie ma pytania o zgodę.</strong> Powyższa pamięć lokalna jest niezbędna do świadczenia funkcji, o którą prosisz, więc zgodnie z przepisami ePrivacy nie wymaga zgody. Ta informacja ma charakter informacyjny.</li></ul>",
     },
   };
 
@@ -134,13 +124,6 @@
 
   let lang = getLang();
 
-  // EN: one / other. PL: one / few (2-4, not 12-14) / many.
-  function plural(forms, n) {
-    if (forms.length === 2) return n === 1 ? forms[0] : forms[1];
-    const t = n % 10, h = n % 100;
-    return n === 1 ? forms[0] : (t >= 2 && t <= 4 && (h < 12 || h > 14)) ? forms[1] : forms[2];
-  }
-
   function apply() {
     document.documentElement.lang = lang;
     const btn = document.getElementById("btn-lang");
@@ -151,17 +134,6 @@
       if (s == null) return;
       if (s.indexOf("<") >= 0) el.innerHTML = s; else el.textContent = s;  // notice text carries markup
     });
-    // Hero counters: count the cards on the page, so a new game or app card updates them by itself.
-    const counts = {
-      games: document.querySelectorAll(".grid > .card").length,
-      apps: document.querySelectorAll(".products > .product").length,
-    };
-    document.querySelectorAll("[data-count]").forEach((el) => {
-      const n = counts[el.dataset.count];
-      const num = el.querySelector("b"), label = el.querySelector("[data-plural]");
-      if (num) num.textContent = String(n);
-      if (label) label.textContent = plural(STR[lang][label.dataset.plural], n);
-    });
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
       const s = STR[lang][el.dataset.i18nAria];
       if (s != null) el.setAttribute("aria-label", s);
@@ -171,7 +143,7 @@
       a.setAttribute("href", a.getAttribute("data-href-" + lang));
     });
     // Game tiles open the game in the language chosen here.
-    document.querySelectorAll("a.card[href], a.leaf[href]").forEach((a) => {
+    document.querySelectorAll("a.card[href]").forEach((a) => {
       try {
         const u = new URL(a.getAttribute("href"), location.href);
         if (!u.hostname.endsWith(".gamestheory.org")) return;

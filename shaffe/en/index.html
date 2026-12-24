@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHAFFÈ: outfits from the clothes you already own</title>
-<meta name="description" content="SHAFFÈ is a smart wardrobe for Android. It builds complete outfits from the clothes you own: for the occasion, the weather and your colouring. No account, photos stay on your phone. Try it on the page.">
+<meta name="description" content="Describe the occasion in one sentence and SHAFFÈ builds an outfit from clothes you already own: weather, dress code, your colouring. For Android, no account, photos stay on your phone.">
 <!-- Plik budowany: landing/zrodlo/szablon.html + ubrania.py przez tools/zbuduj_landing.py (opis: landing/WWW.md). Nie edytować ręcznie. -->
 <link rel="canonical" href="https://gamestheory.org/shaffe/en/">
 <link rel="alternate" hreflang="pl" href="https://gamestheory.org/shaffe/">
 <link rel="alternate" hreflang="en" href="https://gamestheory.org/shaffe/en/">
 <link rel="alternate" hreflang="x-default" href="https://gamestheory.org/shaffe/en/">
 <meta property="og:title" content="You do have something to wear.">
-<meta property="og:description" content="SHAFFÈ builds outfits from the clothes you already own. For the occasion, the weather and you. Privately, on your phone.">
+<meta property="og:description" content="Describe the occasion in one sentence and SHAFFÈ builds an outfit from the clothes you already own. Privately, on your phone.">
 <meta property="og:url" content="https://gamestheory.org/shaffe/en/">
 <meta property="og:site_name" content="Games Theory">
 <meta property="og:locale" content="en_GB">
@@ -158,14 +158,38 @@ section{position:relative}
 .head p{margin-top:18px;font-size:1.13rem;color:var(--taupe);text-wrap:pretty}
 .head.c p{max-width:38em;margin-inline:auto}
 
+/* opisz okazję własnymi słowami */
+.tell{grid-column:1/-1;padding:30px 32px 26px;border-bottom:1px solid var(--line);background:linear-gradient(115deg,#EEF3E6,#FBF6EA 72%)}
+.tell .lbl{margin-bottom:10px}
+.tell-in{display:flex;align-items:center;gap:14px;min-height:68px;padding:0 10px 0 20px;background:#fff;border:1.5px solid #CFC4B1;border-radius:20px;box-shadow:var(--sh-s);transition:border-color .2s,box-shadow .2s}
+.tell-in:hover{border-color:var(--brown)}
+.tell-in:focus-within{border-color:var(--sage);box-shadow:0 0 0 4px rgba(63,91,66,.2)}
+.tell-in>svg{flex:none;width:24px;height:24px;color:var(--sage)}
+.tell-in textarea{flex:1;min-width:0;height:62px;border:0;outline:0;resize:none;overflow:hidden;background:none;padding:16px 0;color:var(--ink);font:500 clamp(1.1rem,1.9vw,1.42rem)/1.3 var(--serif)}
+.tell-in textarea::placeholder{color:#7C7263;opacity:1;font-style:italic}
+.tell-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--taupe);cursor:pointer}
+.tell-x:hover{background:var(--cream2);color:var(--ink)}
+.tell-x svg{width:18px;height:18px}
+.tell-x[hidden]{display:none}
+.tell-out{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:40px;margin-top:16px;font-size:.95rem;color:var(--taupe)}
+.tell-out b{color:var(--sage-d);margin-right:4px}
+.tell-out span{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 15px 0 11px;border-radius:999px;background:var(--sage);color:#fff;font-weight:600}
+.tell-out span svg{width:16px;height:16px;opacity:.85}
+.tell-note{margin-top:10px;font-size:.92rem;line-height:1.5;color:var(--taupe);min-height:1.5em}
+.tell-ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tell-ex button{min-height:42px;padding:7px 16px;border:1px solid #CDBFA9;border-radius:999px;background:rgba(255,255,255,.72);font-size:.93rem;line-height:1.3;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.tell-ex button:hover{background:#fff;border-color:var(--sage)}
+@media (prefers-reduced-motion:no-preference){.tell-out span{animation:chip .34s cubic-bezier(.2,1.5,.4,1) backwards}}
+@keyframes chip{from{opacity:0;transform:scale(.7)}}
+
 /* wypróbuj */
 .try{background:linear-gradient(180deg,var(--cream),#F6F0E4)}
 .play{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:34px;box-shadow:var(--sh);overflow:hidden}
 .ctrl{padding:34px 32px;display:flex;flex-direction:column;gap:28px;border-right:1px solid var(--line)}
 .lbl{display:flex;justify-content:space-between;align-items:baseline;font-weight:650;font-size:.97rem;margin-bottom:12px}
 .lbl output{font:500 1.42rem/1 var(--serif);color:var(--sage)}
-.occ{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.occ button{display:flex;align-items:center;gap:11px;min-height:56px;padding:0 15px;border:1px solid var(--line);border-radius:16px;background:var(--cream);font-weight:600;cursor:pointer;text-align:left;transition:background .2s,border-color .2s,transform .2s}
+.occ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.occ button{display:grid;justify-items:center;align-content:center;gap:7px;min-height:78px;padding:6px 4px;border:1px solid var(--line);border-radius:16px;background:var(--cream);font-weight:600;font-size:.95rem;cursor:pointer;text-align:center;transition:background .2s,border-color .2s,transform .2s}
 .occ button svg{width:22px;height:22px;color:var(--brown);flex:none}
 .occ button:hover{border-color:var(--sage)}
 .occ button[aria-pressed=true]{background:var(--mint);border-color:var(--sage)}
@@ -238,6 +262,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .cols span{cursor:default}
 .cols i{width:1.1em;height:1.1em;border-radius:50%;background:var(--c);box-shadow:0 0 0 .08em rgba(0,0,0,.35)}
 .cols .on{background:var(--olive);border-color:transparent}
+.fld{position:relative;border:.12em solid var(--sage);border-radius:.8em;padding:1em 3.2em .8em 1em;font-size:1.12em;line-height:1.4}
+.fld small{position:absolute;left:.75em;top:-.75em;padding:0 .35em;background:var(--cream);color:var(--sage);font-size:.84em;font-weight:600}
+.fld svg{position:absolute;right:.85em;top:50%;width:1.6em;height:1.6em;margin-top:-.8em;color:var(--taupe)}
+.rec{color:#7B5835;font-size:1em;line-height:1.45}
+.rec b{color:#5C3F24}
 .big{display:grid;place-items:center;height:3.3em;border-radius:9em;background:var(--sage);color:#fff;font-weight:650;font-size:1.1em;margin:.2em 1.4em 1.5em;flex:none}
 .lst{border:.1em solid #D9CFBE;border-radius:1.6em;background:#F5F1E8;overflow:hidden}
 .lst div{display:flex;align-items:center;gap:.9em;padding:.74em 1.1em;border-top:.1em solid #E3DACA;font-size:1.05em}
@@ -335,13 +364,37 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 
 /* zakończenie */
 .end{padding:0 0 clamp(60px,8vw,100px)}
-.endbox{position:relative;overflow:hidden;border-radius:38px;background:linear-gradient(150deg,#4C6B4F,#2F4632 70%);color:#EAF1E4;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:20px;padding:clamp(34px,6vw,76px)}
+.endbox{position:relative;overflow:hidden;border-radius:38px;background:linear-gradient(150deg,#4C6B4F,#2F4632 70%);color:#EAF1E4;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(28px,4.6vw,66px);padding:clamp(30px,4.8vw,62px)}
 .endbox h2{color:#fff}
-.endbox p{margin-top:18px;font-size:1.13rem;color:#D3E0CB;max-width:31em}
-.endbox .btn-p{background:#fff;color:var(--sage-d);box-shadow:none}
-.endbox .btn-g{background:none;border-color:rgba(255,255,255,.45);color:#fff}
-.endbox .btn-g:hover{border-color:#fff}
-.mark{width:min(100%,330px);margin:auto}
+.endbox .say p{margin-top:16px;font-size:1.13rem;color:#D3E0CB;max-width:29em}
+.endbox .checks{margin-top:24px;gap:13px}
+.endbox .checks li{color:#EAF1E4;align-items:center}
+.endbox .checks svg{background:rgba(255,255,255,.16);color:#fff}
+.endbox .say .btn-g{background:none;border-color:rgba(255,255,255,.45);color:#fff}
+.endbox .say .btn-g:hover{border-color:#fff}
+.mark{width:132px;margin:0 0 20px -8px}
+
+/* formularz: przygotowuje e-mail w programie pocztowym odwiedzającego, strona niczego nie wysyła */
+.cf{background:var(--cream);color:var(--ink);border-radius:26px;padding:clamp(20px,2.6vw,32px);display:grid;gap:17px;box-shadow:0 40px 70px -34px rgba(0,0,0,.55)}
+.cf .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px 15px;align-items:start}
+.cf label{display:block;font-size:.93rem;font-weight:650;line-height:1.35}
+.cf label>span{font-weight:400;color:var(--taupe)}
+.cf input,.cf select,.cf textarea{display:block;width:100%;min-height:50px;margin-top:7px;padding:11px 14px;font:inherit;font-weight:400;font-size:1rem;color:var(--ink);background-color:#fff;border:1.5px solid #CFC4B1;border-radius:14px;transition:border-color .2s,box-shadow .2s}
+.cf select{appearance:none;-webkit-appearance:none;padding-right:40px;text-overflow:ellipsis;cursor:pointer;background-repeat:no-repeat;background-position:right 14px center;background-size:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%233F5B42' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.cf textarea{min-height:112px;resize:vertical;line-height:1.5}
+.cf ::placeholder{color:#7C7263;opacity:1}
+.cf :is(input,select,textarea):hover{border-color:var(--brown)}
+.cf :is(input,select,textarea):focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 4px rgba(63,91,66,.2)}
+.cf .bad{border-color:var(--bad)}
+.cf .err{display:none;margin-top:6px;font-size:.89rem;font-weight:600;color:var(--bad)}
+.cf .bad~.err{display:block}
+.cf .btn{width:100%}
+.cf .fine{font-size:.88rem;line-height:1.5;color:var(--taupe)}
+.cf .sent{background:#EEF3E8;border:1px solid #B9CBB0;border-radius:16px;padding:14px 16px;font-size:.95rem;line-height:1.5}
+.cf .sent[hidden]{display:none}
+.cf .sent>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.cf .sent b{font-size:1.02rem;overflow-wrap:anywhere}
+.cf .sent .btn{width:auto;min-height:40px;padding:0 16px;font-size:.92rem;background:#fff}
 @media (prefers-reduced-motion:no-preference){.steam path{animation:steam 3.4s ease-in-out infinite}.steam path:nth-child(2){animation-delay:-1.1s}.steam path:nth-child(3){animation-delay:-2.2s}}
 @keyframes steam{0%{opacity:0;transform:translateY(7px)}45%{opacity:.85}100%{opacity:0;transform:translateY(-9px)}}
 footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:var(--taupe)}
@@ -365,26 +418,28 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   .hero .wrap{grid-template-columns:1fr}
   .hero .txt{text-align:center}.lead{margin-inline:auto}.cta,.facts{justify-content:center}
   .scene{width:min(100%,540px);margin:18px auto 0}
-  .play{grid-template-columns:1fr}.ctrl{border-right:0;border-bottom:1px solid var(--line)}
+  .play{grid-template-columns:minmax(0,1fr)}.ctrl{border-right:0;border-bottom:1px solid var(--line)}
   .story{grid-template-columns:1fr}.step{min-height:0;padding:0 0 64px}.dock{display:none}
-  .step{align-items:center;text-align:center}.step ul{text-align:left}
+  .step{align-items:center;text-align:center}.step ul,.step .shot{text-align:left}
   .pair,.priv .wrap,.endbox{grid-template-columns:1fr}
   .expl{grid-template-columns:1fr;gap:20px}
   .nums .wrap{grid-template-columns:1fr 1fr}.nums div div{padding:22px 16px}.nums div div:nth-child(odd){border-left:0;padding-left:0}.nums div div:nth-child(n+3){border-top:1px solid var(--line)}
-  .endbox{text-align:center}.endbox p{margin-inline:auto}.mark{max-width:210px;order:-1}
+  .endbox .say{text-align:center}.endbox .say p{margin-inline:auto}.endbox .checks{width:fit-content;max-width:100%;margin-inline:auto;text-align:left}.mark{margin-inline:auto}
 }
 @media (max-width:680px){
   .b,.b5,.b7{grid-column:1/-1}
-  .right .btn{display:none}
+  .right .btn{min-height:40px;padding:0 14px;font-size:.88rem;white-space:nowrap}
   .trio{padding:14px 12px 0;gap:8px}.trio figcaption{font-size:.76rem}
 }
 @media (max-width:460px){
   .wrap{width:calc(100% - 32px)}
+  .endbox{margin-inline:-8px;border-radius:30px;padding:30px 14px 14px}.cf{border-radius:22px;padding:20px 16px}.cf .two{grid-template-columns:minmax(0,1fr)}
+  .logo{font-size:1.32rem;gap:8px}.logo svg{width:32px;height:32px}.nav{gap:10px}.right{gap:7px}.lang{width:40px}.right .btn{padding:0 12px;font-size:.84rem}
   .cta .btn{width:100%}.hero .btn-g{display:none}.hero{padding-top:18px}.eyebrow{margin-bottom:16px}.lead{margin-top:16px}.cta{margin-top:24px}.facts{margin-top:20px;gap:6px 16px;font-size:.88rem}
   .scene{--pw:262px;height:600px}.hang{width:128px}.h1{left:-9%}.h2{left:3%;width:120px}.h3{right:3%;width:122px}.h4{right:-9%;width:126px}
   .f1{width:104px;left:-3%}.f2{width:92px;right:-3%}
   .rule{right:4px;bottom:-38px;max-width:210px;padding:9px 13px 9px 9px}
-  .ctrl{padding:24px 18px}.tabs button{font-size:.83rem;padding:14px 5px}.cap{font-size:0}.cap b{font-size:.7rem}.ghost{font-size:.74rem;padding:14px 6px}
+  .tell{padding:22px 16px 20px}.tell-in{min-height:78px;padding:0 6px 0 15px;gap:10px;border-radius:17px}.tell-in textarea{padding:12px 0}.tell-ex button{font-size:.9rem;padding:7px 13px}.ctrl{padding:24px 18px}.tabs button{font-size:.83rem;padding:14px 5px}.cap{font-size:0}.cap b{font-size:.7rem}.ghost{font-size:.74rem;padding:14px 6px}
   .side header{padding:14px 16px}.mk{width:27px;height:27px;font-size:.85rem}
   .hist{padding:0 14px}.bento .b7:first-child .art{height:196px}
 }
@@ -406,6 +461,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
 <symbol id="i-wed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.6" cy="14.6" r="5.6"/><circle cx="15.4" cy="14.6" r="5.6"/><path d="M13.4 5.6 15.4 3.4 17.4 5.6 15.4 8.4Z"/></g></symbol>
 <symbol id="i-gym" viewBox="0 0 24 24"><path d="M3 9.5V14.5M6.4 6.5V17.5M17.6 6.5V17.5M21 9.5V14.5M6.4 12H17.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 11A8 8 0 0 1 18.4 6.8L20.5 9M20.5 4V9H15.5M20 13A8 8 0 0 1 5.6 17.2L3.5 15M3.5 20V15H8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 12.2c2.6 0 5.2 3 5.2 5.3 0 1.8-1.4 2.7-2.8 2.5-1-.1-1.6-.4-2.4-.4s-1.4.3-2.4.4c-1.4.2-2.8-.7-2.8-2.5 0-2.3 2.6-5.3 5.2-5.3Z"/><ellipse cx="8.7" cy="6.2" rx="1.7" ry="2.4"/><ellipse cx="15.3" cy="6.2" rx="1.7" ry="2.4"/><ellipse cx="4.4" cy="11" rx="1.5" ry="2.1"/><ellipse cx="19.6" cy="11" rx="1.5" ry="2.1"/></g></symbol>
+<symbol id="i-xmas" viewBox="0 0 24 24"><path d="M12 2.8 7.6 8.6H9.8L5.6 14.2H8.4L4.2 19.6H19.8L15.6 14.2H18.4L14.2 8.6H16.4ZM12 19.6V22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20 5.2 15.2 16 4.4A2 2 0 0 1 18.8 4.4L19.6 5.2A2 2 0 0 1 19.6 8L8.8 18.8ZM14 6.4 17.6 10M12.5 20H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5A6.5 6.5 0 0 0 18.5 11.5M12 18V21M9 21H15"/></g></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6A4 4 0 0 1 16 7.6V10.5"/></g></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.4H13"/></g></symbol>
 <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 4 20 20M8.6 13.4A5.4 5.4 0 0 1 11 12M5 9.6A11 11 0 0 1 8 7.8M12.6 7A11 11 0 0 1 19 9.6M15.4 13.4A5.4 5.4 0 0 0 14 12.4M12 17.4H12.1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
@@ -425,7 +484,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     </nav>
     <div class="right">
       <a class="lang" href="../index.html" hreflang="pl" lang="pl" aria-label="Wersja polska">PL</a>
-      <a class="btn btn-g btn-s" href="#wkrotce">Coming to Android</a>
+      <a class="btn btn-g btn-s" href="#kontakt">Early access</a>
     </div>
   </div>
 </header>
@@ -436,13 +495,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     <div class="txt">
       <span class="eyebrow"><i aria-hidden="true"></i>A wardrobe brewed like good coffee</span>
       <h1 id="hero-title">You <em>do</em> have something to wear.</h1>
-      <p class="lead">SHAFFÈ builds complete outfits from the clothes already hanging in your wardrobe. For the occasion, the weather and your colouring. And it tells you why each one works.</p>
+      <p class="lead">Describe the occasion in one sentence and SHAFFÈ builds an outfit from clothes you already own. For the weather, the dress code and your colouring. And it tells you why it works.</p>
       <div class="cta">
         <a class="btn btn-p" href="#wyprobuj">Try it now <svg width="19" height="19" aria-hidden="true"><use href="#i-back" transform="rotate(270 9.5 9.5)"/></svg></a>
         <a class="btn btn-g" href="#jak">See the app</a>
       </div>
       <ul class="facts">
-        <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Android 8.0 and later</li>
+        <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Coming to Android (8.0+)</li>
         <li><svg aria-hidden="true"><use href="#i-off"/></svg>Works offline</li>
         <li><svg aria-hidden="true"><use href="#i-lock"/></svg>No account, no ads</li>
       </ul>
@@ -474,25 +533,40 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
 <section class="nums" aria-label="SHAFFÈ in numbers"><div class="wrap">
   <div><b>3</b><span>different outfits for every occasion, from safe to bolder</span></div>
   <div><b>40+</b><span>style rules: colours, patterns, formality, weather</span></div>
-  <div><b>20</b><span>categories, from shirts to watches and fragrances</span></div>
+  <div><b>17</b><span>kinds of occasions recognised from one sentence</span></div>
   <div><b>0</b><span>photos in the cloud. Everything stays on your phone.</span></div>
 </div></section>
 
 <section class="sec try" id="wyprobuj" aria-labelledby="t-try"><div class="wrap">
-  <div class="head c rv"><h2 id="t-try">Pick the occasion. SHAFFÈ does the rest.</h2>
-    <p>Change the weather, switch the suggestion, tap anything you don’t like. The rest of the outfit follows.</p></div>
+  <div class="head c rv"><h2 id="t-try">Say where you’re going. SHAFFÈ does the rest.</h2>
+    <p>Describe the occasion in a plain sentence. The app works out what it is, the dress code, the day and the time, then builds three outfits. Don’t like one item? Tap it and the rest will follow.</p></div>
   <div class="play rv">
+    <div class="tell" id="tell">
+      <label class="lbl" for="tell-in">Describe the occasion</label>
+      <div class="tell-in"><svg aria-hidden="true"><use href="#i-pen"/></svg><textarea id="tell-in" rows="1" maxlength="140" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="tell-note" placeholder="e.g. outdoor wedding tomorrow at 4 pm"></textarea><button class="tell-x" type="button" id="tell-x" aria-label="Clear the description" hidden><svg aria-hidden="true"><use href="#i-no"/></svg></button></div>
+      <div class="tell-out" id="tell-out"></div>
+      <p class="tell-note" id="tell-note"></p>
+      <div class="tell-ex" role="group" aria-label="Sample descriptions">
+        <button type="button" data-t="18">Saturday at 4 pm, outdoor wedding, black tie</button>
+        <button type="button" data-t="4">Client meeting in Krakow tomorrow morning</button>
+        <button type="button" data-t="11">Dinner on Friday at 7 in the evening</button>
+        <button type="button" data-t="9">Gym after work</button>
+      </div>
+    </div>
     <div class="ctrl">
-      <div><div class="lbl" id="l-occ">Where are you going?</div>
+      <div><div class="lbl" id="l-occ">Or pick an occasion</div>
         <div class="occ" role="group" aria-labelledby="l-occ">
           <button type="button" data-occ="work" aria-pressed="true"><svg aria-hidden="true"><use href="#i-work"/></svg>Work</button>
           <button type="button" data-occ="dine" aria-pressed="false"><svg aria-hidden="true"><use href="#i-dine"/></svg>Dinner</button>
           <button type="button" data-occ="wed" aria-pressed="false"><svg aria-hidden="true"><use href="#i-wed"/></svg>Wedding</button>
           <button type="button" data-occ="gym" aria-pressed="false"><svg aria-hidden="true"><use href="#i-gym"/></svg>Gym</button>
+          <button type="button" data-occ="walk" aria-pressed="false"><svg aria-hidden="true"><use href="#i-walk"/></svg>Walk</button>
+          <button type="button" data-occ="xmas" aria-pressed="false"><svg aria-hidden="true"><use href="#i-xmas"/></svg>Holidays</button>
         </div></div>
       <div><label class="lbl" for="temp">Feels like <output id="t-out" for="temp"></output></label>
         <input type="range" id="temp" min="-10" max="28" value="4" step="1">
-        <label class="rain"><input type="checkbox" id="rain"> Rain is forecast</label></div>
+        <label class="rain"><input type="checkbox" id="rain"> Rain is forecast</label>
+        <label class="rain" style="margin-top:0"><input type="checkbox" id="out"> Long time outdoors</label></div>
       <div class="whybox" aria-live="polite"><h3>Why this one?</h3><ul id="p-why"></ul></div>
     </div>
     <div class="stagebox">
@@ -505,7 +579,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
       <div class="tip" id="tip" role="status"></div>
     </div>
   </div>
-  <p class="fine">A simplified trial with drawn clothes. The app works with your own wardrobe and the full set of rules.</p>
+  <p class="fine">A simplified trial with drawn clothes. The app works with your own wardrobe and the full set of rules, and its test version reads descriptions in Polish.</p>
 </div></section>
 
 <section class="sec" id="jak" aria-labelledby="t-how"><div class="wrap">
@@ -540,18 +614,19 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
           <div class="pal"><span class="no" style="--c:#C9CC7A"><i></i>Lime</span><span class="no" style="--c:#B9B6B0"><i></i>Ash grey</span><span class="no" style="--c:#E6B7C4"><i></i>Powder pink</span><span class="no" style="--c:#D9D3C2"><i></i>Ecru</span></div></div>
         <div style="height:1.4em"></div></div></div></div>
     </article>
-    <article class="step"><h3>Choose the occasion and time.</h3>
-      <p>Work, a wedding, walking the dog or the gym. The forecast loads by itself for your area or any city you choose.</p>
-      <ul><li><svg aria-hidden="true"><use href="#i-ck"/></svg>“Long time outdoors” adds warmer layers.</li>
-        <li><svg aria-hidden="true"><use href="#i-ck"/></svg>You can require a specific item or rule it out.</li></ul>
+    <article class="step"><h3>Describe the occasion in one sentence.</h3>
+      <p>Type or dictate “outdoor wedding tomorrow at 4 pm”. The app picks the kind of occasion, the dress code, the day and the time, and the forecast loads for your area or any city you choose.</p>
+      <ul><li><svg aria-hidden="true"><use href="#i-ck"/></svg>Understands “black tie”, “casual”, “7 in the evening” and “with the dog”.</li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg>Your phone analyses the text by itself. You can correct any field by hand.</li></ul>
       <div class="shot"><div class="phone"><div class="scr"><div class="sb"><i></i><u></u></div>
         <div class="bar"><svg><use href="#i-back"/></svg>Dress for the occasion</div>
-        <div class="pad even" style="margin-top:.4em"><div class="sect">Work and meetings</div><div class="cols"><span class="on">Work</span><span>Meeting</span><span>Conference</span></div>
-          <div class="sect">Every day</div><div class="cols"><span>Out in town</span><span>Dog walk</span></div>
-          <div class="sect">Evenings and celebrations</div><div class="cols"><span>Dinner</span><span>Party</span><span>Ceremony</span></div>
-          <div class="sect">When and for how long</div><div class="cols"><span class="on">Today 8:00</span><span>All day</span><span>Other…</span></div>
+        <div class="pad even" style="margin-top:1em"><div class="fld"><small>Describe the occasion</small>Saturday at 4 pm, outdoor wedding, black tie<svg><use href="#i-mic"/></svg></div>
+          <div class="rec"><b>Recognised:</b> kind: ceremony, formality: Formal / evening, long time outdoors, date: Saturday, time: 16:00</div>
+          <div class="sect">Work and meetings</div><div class="cols"><span>Work</span><span>Meeting</span><span>Conference</span></div>
+          <div class="sect">Evenings and celebrations</div><div class="cols"><span>Dinner</span><span>Party</span><span class="on">Ceremony</span></div>
+          <div class="sect">When and for how long</div><div class="cols"><span class="on">Saturday 16:00</span><span>All day</span><span>Other…</span></div>
           <div class="sect">Weather</div>
-          <div class="lst"><div><svg style="width:2.4em;height:2.4em;color:#7B5835"><use href="#i-cloud"/></svg><span><b>Feels like −2 °C, wind 24 km/h</b><small>Forecast for your place</small></span></div><div><span><b>Long time outdoors</b><small>Warmer layers</small></span><span style="margin-left:auto;width:3.4em;height:1.9em;border-radius:9em;background:#3F5B42;position:relative"><i style="position:absolute;right:.25em;top:.25em;width:1.4em;height:1.4em;--c:#fff"></i></span></div></div></div>
+          <div class="lst"><div><svg style="width:2.4em;height:2.4em;color:#7B5835"><use href="#i-cloud"/></svg><span><b>Feels like 18 °C, 13 °C in the evening</b><small>Forecast for your place</small></span></div><div><span><b>Long time outdoors</b><small>Warmer layers</small></span><span style="margin-left:auto;width:3.4em;height:1.9em;border-radius:9em;background:#3F5B42;position:relative"><i style="position:absolute;right:.25em;top:.25em;width:1.4em;height:1.4em;--c:#fff"></i></span></div></div></div>
         <div style="height:1em"></div><div class="big">Show suggestions</div></div></div></div>
     </article>
     <article class="step"><h3>Take the whole outfit or swap one piece.</h3>
@@ -634,15 +709,34 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     <details><summary>Does it work offline?</summary><p>Yes. The internet is only used to fetch the forecast. Without it you type in the temperature and everything else works the same.</p></details>
     <details><summary>What if I don’t like a suggestion?</summary><p>Swap a single item, lock the ones you want to keep, or switch to a more daring mode. Every suggestion comes with a reason, so you know where it came from.</p></details>
     <details><summary>Who is SHAFFÈ for?</summary><p>Menswear first, because the engine knows the rules of classic menswear: from a tie that suits the collar to a belt that matches the shoes.</p></details>
-    <details><summary>When can I download it?</summary><p>It is being tested on a real wardrobe right now. The first public Android version will appear on this page. The test version speaks Polish; the screens shown here are translated for you.</p></details>
+    <details><summary>When can I download it?</summary><p>It is being tested on a real wardrobe right now. The first public Android version will appear on this page. The test version speaks Polish; the screens shown here are translated for you. Want to try it sooner? <a href="#kontakt">Write to us</a>.</p></details>
   </div>
 </div></section>
 
-<section class="end" id="wkrotce" aria-labelledby="t-end"><div class="wrap"><div class="endbox rv">
-  <div><h2 id="t-end">SHAFFÈ is brewing.</h2>
-    <p>The first Android version will land right here. Know someone who says “I have nothing to wear” every morning?</p>
-    <div class="cta"><button class="btn btn-p" type="button" id="share">Send it to a friend</button><a class="btn btn-g" href="#wyprobuj">Try it again</a></div></div>
-  <svg class="mark" viewBox="0 0 220 210" aria-hidden="true"><g class="steam" fill="none" stroke="#D5E3CC" stroke-width="4" stroke-linecap="round" opacity=".75"><path d="M54 74Q46 62 54 50T54 26"/><path d="M168 74Q160 62 168 50T168 26"/><path d="M190 88Q184 78 190 68T190 50"/></g><g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M106 84V74C106 65 121 62 121 49A14.6 14.6 0 0 0 92 49M106 84 163 118H49Z" stroke="#FAF7F0"/><path d="M49 118V125A41 41 0 0 0 90 166H122A41 41 0 0 0 163 125V118M163 129H168A15 15 0 0 1 168 159H157" stroke="#F2DEC8"/><path d="M46 190H166" stroke="#F2DEC8" opacity=".7"/></g></svg>
+<section class="end" id="kontakt" aria-labelledby="t-end"><div class="wrap"><div class="endbox rv">
+  <div class="say"><svg class="mark" viewBox="0 0 220 210" aria-hidden="true"><g class="steam" fill="none" stroke="#D5E3CC" stroke-width="4" stroke-linecap="round" opacity=".75"><path d="M54 74Q46 62 54 50T54 26"/><path d="M168 74Q160 62 168 50T168 26"/><path d="M190 88Q184 78 190 68T190 50"/></g><g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M106 84V74C106 65 121 62 121 49A14.6 14.6 0 0 0 92 49M106 84 163 118H49Z" stroke="#FAF7F0"/><path d="M49 118V125A41 41 0 0 0 90 166H122A41 41 0 0 0 163 125V118M163 129H168A15 15 0 0 1 168 159H157" stroke="#F2DEC8"/><path d="M46 190H166" stroke="#F2DEC8" opacity=".7"/></g></svg>
+    <h2 id="t-end">SHAFFÈ is brewing.</h2>
+    <p>Want a taste before launch? Write to us and we’ll get back to you when the app is ready for its first users.</p>
+    <ul class="checks">
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span>SHAFFÈ on your phone before launch</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span>Your feedback goes straight to the maker</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span>We only write back about this, no newsletter</span></li>
+    </ul>
+    <div class="cta"><button class="btn btn-g" type="button" id="share">Send it to a friend</button></div></div>
+  <form class="cf" id="cf" novalidate aria-label="Contact form">
+    <div class="two">
+      <label>Your name<input name="name" autocomplete="name" required maxlength="80" aria-describedby="cf-err"><span class="err" id="cf-err">Add your name so we know who to reply to.</span></label>
+      <label>Phone <span>(optional)</span><input name="phone" autocomplete="off" maxlength="60" placeholder="e.g. Samsung Galaxy S24"></label>
+      <label>Whose wardrobe?<select name="who"><option value="">Choose…</option><option>Menswear</option><option>Womenswear</option><option>Both</option></select></label>
+      <label>You’re interested in<select name="topic"><option>Early access</option><option>News about the launch</option><option>Working together</option><option>Something else</option></select></label>
+    </div>
+    <label>Message <span>(optional)</span><textarea name="message" maxlength="600" aria-describedby="cf-long" placeholder="What’s the hardest part of getting dressed in the morning?"></textarea><span class="err" id="cf-long">Please shorten the message a little. E-mail apps can’t open one this long.</span></label>
+    <button class="btn btn-p" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.5 13.5M21.5 2.5 14.6 21.5 10.5 13.5 2.5 9.4Z"/></svg>Write the e-mail</button>
+    <p class="fine">This page doesn’t store or send anything. The button opens your own e-mail app with the message ready, and you decide whether to send it.</p>
+    <div role="status"><div class="sent" id="cf-sent" hidden>Your e-mail app should open now with the message ready (<a id="cf-open" href="#kontakt">open it again</a>). If nothing happens, write to us directly:
+      <div><b data-mail>k.holda [at] silsense.pl</b><button class="btn btn-g" type="button" id="cf-copy">Copy address</button></div></div></div>
+    <noscript><p class="fine">Without JavaScript, write to: k.holda [at] silsense.pl</p></noscript>
+  </form>
 </div></div></section>
 </main>
 
@@ -695,7 +789,16 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     gym: { f: '', gym: 1, sets: [
       { top: 'teGreen teGrey', bottom: 'soBlack soNavy', shoes: 'ruGreen ruRed', socks: 'skWhite', cold: 'puOlive puNavy', warm: 'hoGrey hoNavy', c: 'one colour, the rest neutral.' },
       { top: 'teBurg teGreen', bottom: 'soNavy soBlack', shoes: 'ruRed ruGreen', socks: 'skWhite', cold: 'puNavy puOlive', warm: 'hoNavy hoGrey', c: 'the burgundy top repeats on the shoes.' },
-      { top: 'teOch teBurg', bottom: 'soGrey soNavy', shoes: 'ruNavy ruGreen', socks: 'skWhite', cold: 'puNavy puOlive', warm: 'hoGrey hoNavy', c: 'the honey accent returns on the shoes.' } ] }
+      { top: 'teOch teBurg', bottom: 'soGrey soNavy', shoes: 'ruNavy ruGreen', socks: 'skWhite', cold: 'puNavy puOlive', warm: 'hoGrey hoNavy', c: 'the honey accent returns on the shoes.' } ] },
+    // hot = góra na ciepły dzień (powyżej 18 °C)
+    walk: { f: 'Casual', sets: [
+      { top: 'hoNavy hoGrey', hot: 'teGrey teGreen', bottom: 'trBeige trChar', shoes: 'ruGreen chBrown', socks: 'skWhite skNavy', cold: 'puOlive puNavy', warm: 'coTr2 coTrench', c: 'a plain top and beige trousers always get along.' },
+      { top: 'tuGreen tuBurg', hot: 'teOch teBurg', bottom: 'trNavy trChar', shoes: 'chBrown ruNavy', socks: 'skBurg skNavy', cold: 'coCamel puNavy', warm: 'coTrench coTr2', c: 'one strong colour on top, navy calms it down.' },
+      { top: 'hoGrey hoNavy', hot: 'teBurg teOch', bottom: 'trCream trGreen', shoes: 'ruNavy ruRed', socks: 'skWhite skBurg', cold: 'puNavy puOlive', warm: 'coTr2 coTrench', c: 'cream trousers brighten the whole outfit.' } ] },
+    xmas: { f: 'Smart casual', sets: [
+      { mid: 'bzNavy bzGreen', top: 'tuBurg tuCream', bottom: 'trGrey trChar', shoes: 'deBrown chBrown', socks: 'skBurg skNavy', cold: 'coCamel coNavy', warm: 'coTrench coTr2', c: 'a burgundy turtleneck is festive, no reindeer needed.' },
+      { mid: 'bzGreen bzBrown', top: 'shWhite shBlue', neck: 'tiBurg tiNavy', bottom: 'trGrey trBeige', shoes: 'chBrown deBrown', socks: 'skBurg skNavy', extra: 'sqCream sqBurg', cold: 'coNavy coCamel', warm: 'coTr2 coTrench', c: 'green and burgundy: festive, within reason.' },
+      { mid: 'bzBurg bzGreen', top: 'tuCream tuBlack', bottom: 'trChar trBlack', shoes: 'chBlack deBlack', socks: 'skBurg skBlack', extra: 'sqCream sqBurg', cold: 'coChar coNavy', warm: 'coTrench coTr2', c: 'once a year velvet goes first.' } ] }
   };
 
   // „Golf” + „Golf kremowy” → „Kremowy”; „Bow tie” + „Navy bow tie” → „Navy”
@@ -706,30 +809,33 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   function art(id, sym) { var g = G[id]; return '<svg viewBox="0 0 100 100" style="--c:' + g[1] + (g[2].charAt(0) === '#' ? ';--d:' + g[2] : '') + '" aria-hidden="true" focusable="false"><use href="#u-' + (sym || g[0]) + '"/></svg>'; }
 
   /* ---- próba na stronie ---- */
-  var S = { occ: 'work', p: 0, t: 4, rain: false, alt: {} }, stage = $('#stage'), tip = $('#tip'), last = {};
+  var S = { occ: 'work', p: 0, t: 4, rain: false, out: false, f: '', alt: {} }, stage = $('#stage'), tip = $('#tip'), last = {};
   // miejsce na planszy: lewo, góra, szerokość (%), podpis pod rzeczą (x, y)
   var POS = { outer: [0, 7, 34, 17, 42], scarf: [2, 48, 17, 10.5, 65.6], hat: [18, 50, 14, 25, 64], top: [29.5, 5, 41], neck: [40.4, 9.6, 19.2], bow: [44, 7.4, 12], mid: [27.5, 3, 45], bottom: [32, 39.5, 36], shoes: [38, 73.4, 24, 50, 95.6],
     watch: [74, 4, 18, 83, 22.6], belt: [74, 28.6, 18.4, 83, 47.6], extra: [75.6, 53, 14.6, 83, 68.4], socks: [74, 74.4, 16, 83, 90.4], umb: [1, 71.4, 18, 10.5, 90.4], glo: [18.6, 74.4, 14, 25.6, 90.4], gtop: [28, 6, 44], gbot: [31, 41, 38] };
 
+  // „Długo na zewnątrz” obniża temperaturę doboru o 5 °C, tak samo jak w aplikacji.
   function pick() {
-    var o = O[S.occ], set = o.sets[S.p], r = {}, first = function (slot, list) { var a = list.split(' '); r[slot] = { id: a[(S.alt[slot] || 0) % a.length], n: a.length }; };
-    ['mid', 'top', 'neck', 'bottom', 'shoes', 'socks', 'extra'].forEach(function (s) { if (set[s]) first(s, set[s]); });
-    var cold = o.gym ? S.t <= 6 : S.t <= 8, warm = o.gym ? S.t <= 16 : S.t <= 15;
+    var o = O[S.occ], set = o.sets[S.p], t = S.t - (S.out ? 5 : 0), r = {}, first = function (slot, list) { var a = list.split(' '); r[slot] = { id: a[(S.alt[slot] || 0) % a.length], n: a.length }; };
+    ['mid', 'top', 'neck', 'bottom', 'shoes', 'socks', 'extra'].forEach(function (s) { var list = s === 'top' && t > 18 && set.hot || set[s]; if (list) first(s, list); });
+    var cold = o.gym ? t <= 6 : t <= 8, warm = o.gym ? t <= 16 : t <= 15;
     if (cold) first('outer', set.cold); else if (warm) first('outer', set.warm);
-    if (!o.gym && S.t <= 5) first('scarf', S.p === 1 ? 'scGrey scBurg' : 'scBurg scGrey');
-    if (!o.gym && S.t <= 3) first('hat', 'haGrey haBurg');
-    var leather = o.gym ? '' : G[r.shoes.id][2];
+    if (!o.gym && t <= 5) first('scarf', S.p === 1 ? 'scGrey scBurg' : 'scBurg scGrey');
+    if (!o.gym && t <= 3) first('hat', 'haGrey haBurg');
+    var leather = G[r.shoes.id][2]; if (leather.charAt(0) === '#') leather = '';
     if (leather) { if (S.occ !== 'wed') r.belt = { id: 'be_' + leather, n: 0 }; r.watch = { id: 'wa_' + leather, n: 0 }; }
-    if (S.t <= 2) r.glo = { id: leather === 'black' || o.gym ? 'glBlack' : 'glBrown', n: 0 };
+    if (t <= 2) r.glo = { id: leather === 'black' || o.gym ? 'glBlack' : 'glBrown', n: 0 };
     if (S.rain) r.umb = { id: 'umGreen', n: 0 };
     return r;
   }
 
+  function deg(t) { return (t < 0 ? '\u2212' : '') + Math.abs(t) + '\u00a0°C'; }
+
   function why(r) {
-    var o = O[S.occ], t = S.t, w, li = [];
-    li.push('<b>Formality:</b> ' + (o.gym ? 'training kit, no shirt or chinos.' : 'right for the occasion (' + o.f + ').'));
+    var o = O[S.occ], t = S.t - (S.out ? 5 : 0), w, li = [];
+    li.push('<b>Formality:</b> ' + (o.gym ? 'training kit, no shirt or chinos.' : 'right for the occasion (' + (S.f || o.f) + ').'));
     var swapped = Object.keys(S.alt).length;
-    li.push('<b>Colours:</b> ' + (!swapped ? o.sets[S.p].c : 'work well together.' + (o.gym ? '' : S.occ === 'wed' ? ' The watch strap follows the shoes.' : ' Belt and watch follow the shoes.')));
+    li.push('<b>Colours:</b> ' + (!swapped ? o.sets[S.p].c : 'work well together.' + (!r.watch ? '' : S.occ === 'wed' ? ' The watch strap follows the shoes.' : ' Belt and watch follow the shoes.')));
     if (o.gym) w = r.outer ? (t <= 6 ? 'the jacket is only for the way there.' : 'a hoodie for the way there.') : 'warm enough to skip the extra layer.';
     else if (t <= 0) w = 'freezing. Coat, scarf and beanie for the way, gloves in your pocket.';
     else if (t <= 3) w = 'cold. A coat, scarf and beanie for the way.';
@@ -738,6 +844,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     else if (t <= 15) w = 'a light trench instead of a coat.';
     else w = 'no outerwear needed.';
     if (S.rain) w += ' Take an umbrella.';
+    if (S.out) w += ' Long time outdoors, so we dress for ' + deg(t) + '.';
     li.push('<b>Weather:</b> ' + w);
     return li;
   }
@@ -748,7 +855,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     if (o.gym && slot === 'top') key = 'gtop';
     if (o.gym && slot === 'bottom') key = 'gbot';
     if (slot === 'mid') sym = 'blazero';
-    var p = POS[key], b = document.createElement('button'), kind = slot === 'top' && G[x.id][0] === 'turtle' ? 'Turtleneck' : slot === 'neck' && key === 'bow' ? 'Bow tie' : slot === 'extra' && G[x.id][0] === 'links' ? 'Accessories' : o.gym && slot === 'top' ? 'T-shirt' : o.gym && slot === 'bottom' ? 'Shorts' : K[slot];
+    var p = POS[key], b = document.createElement('button'), kind = slot === 'top' && G[x.id][0] === 'turtle' ? 'Turtleneck' : slot === 'top' && G[x.id][0] === 'hoodie' ? 'Hoodie' : slot === 'top' && G[x.id][0] === 'tee' ? 'T-shirt' : slot === 'neck' && key === 'bow' ? 'Bow tie' : slot === 'extra' && G[x.id][0] === 'links' ? 'Accessories' : o.gym && slot === 'bottom' ? 'Shorts' : K[slot];
     b.type = 'button'; b.className = 'it' + (last[slot] !== x.id && !calm ? ' in' : ''); b.dataset.slot = slot;
     b.style.cssText = 'left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%';
     b.setAttribute('aria-label', kind + ': ' + lab(kind, G[x.id][3]) + '. Swap');
@@ -764,7 +871,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     ['bottom', 'top', 'neck', 'mid', 'shoes', 'outer', 'scarf', 'hat', 'watch', 'belt', 'extra', 'socks', 'umb', 'glo'].forEach(function (s) { if (r[s]) item(s, r[s], r); });
     last = {}; Object.keys(r).forEach(function (s) { last[s] = r[s].id; });
     $('#p-why').innerHTML = why(r).map(function (x) { return '<li>' + x + '</li>'; }).join('');
-    $('#t-out').textContent = (S.t < 0 ? '\u2212' : '') + Math.abs(S.t) + '\u00a0°C';
+    $('#t-out').textContent = deg(S.t);
     tip.className = 'tip' + (msg ? ' hot' : '');
     tip.innerHTML = '<svg aria-hidden="true"><use href="#' + (msg ? 'i-ck' : 'i-swap') + '"/></svg><span>' + (msg || 'Tap an item to swap it. Start with the shoes.') + '</span>';
     if (focus) { var f = $('[data-slot="' + focus + '"]', stage); if (f) f.focus({ preventScroll: true }); }
@@ -777,19 +884,126 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
       S.alt[slot] = (S.alt[slot] || 0) + 1;
       var after = pick(), name = G[after[slot].id][3];
       msg = 'Swapped: ' + name + '.';
-      if (slot === 'shoes' && G[before.shoes.id][2] !== G[after.shoes.id][2] && !O[S.occ].gym) msg = 'New shoes, so the belt and watch changed too.';
+      if (slot === 'shoes' && after.watch && (!before.watch || before.watch.id !== after.watch.id)) msg = 'New shoes, so the belt and watch changed too.';
     } else if (slot === 'belt' || slot === 'watch') msg = 'This one follows the shoes. Change them and it changes too.';
     else if (slot === 'umb' || slot === 'glo') msg = 'That is a weather tip, not part of the outfit.';
     else msg = 'This one has to stay: it holds the formality or the suit together.';
     draw(msg, kb);
   });
-  $$('.occ button').forEach(function (b) { b.addEventListener('click', function () { S.occ = b.dataset.occ; S.alt = {}; $$('.occ button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); }); });
+  function occ(k) { S.occ = k; S.alt = {}; $$('.occ button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.occ === k)); }); }
+  $$('.occ button').forEach(function (b) { b.addEventListener('click', function () { hush(); forget(); S.f = ''; occ(b.dataset.occ); draw(); }); });
   var tabs = $$('.tabs button');
   function tab(b) { S.p = +b.dataset.p; S.alt = {}; tabs.forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); x.tabIndex = x === b ? 0 : -1; }); draw(); }
-  tabs.forEach(function (b, i) { b.tabIndex = i ? -1 : 0; b.addEventListener('click', function () { tab(b); }); b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 2 : 0; if (d) { var n = tabs[(i + d) % 3]; tab(n); n.focus(); } }); });
-  $('#temp').addEventListener('input', function () { S.t = +this.value; draw(); });
-  $('#rain').addEventListener('change', function () { S.rain = this.checked; draw(); });
-  draw();
+  tabs.forEach(function (b, i) { b.tabIndex = i ? -1 : 0; b.addEventListener('click', function () { hush(); tab(b); }); b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 2 : 0; if (d) { var n = tabs[(i + d) % 3]; tab(n); n.focus(); } }); });
+  $('#temp').addEventListener('input', function () { hush(); S.t = +this.value; draw(); });
+  $('#rain').addEventListener('change', function () { hush(); S.rain = this.checked; draw(); });
+  $('#out').addEventListener('change', function () { hush(); S.out = this.checked; draw(); });
+
+  /* ---- „Opisz okazję”: skrócony odpowiednik rozpoznawania z aplikacji (OccasionParser), kolejność reguł ta sama ---- */
+  var F = { C: 'Casual', SC: 'Smart casual', BC: 'Business casual', BF: 'Business formal', FE: 'Formal / evening' };
+  // nazwa, formalność domyślna, zawsze długo na zewnątrz, strój w próbie (~ = tylko najbliższy), słowa
+  var R = [
+    ['Ceremony', 'BF', 0, '~work', /\bfuneral/],
+    ['Ceremony', 'BF', 0, 'wed', /\b(?:wedding|christening|baptism|communion|ceremon|anniversar|jubilee)/],
+    ['Dinner / evening', 'FE', 0, 'wed', /\b(?:gala|opera|philharmon)|\b(?:ball|black tie)\b/],
+    ['Audit / business trip', 'BC', 0, 'work', /\b(?:audit|pentest|business trip)/],
+    ['Conference', 'BC', 0, 'work', /\b(?:conference|trade fair|lecture|workshop|meetup)/],
+    ['Meeting', 'BF', 0, 'work', /\b(?:job interview|interview)\b/],
+    ['Meeting', 'BC', 0, 'work', /\b(?:meeting|client|negotiat|presentation|board meeting)/],
+    ['Track day / driving', 'C', 1, '~walk', /\b(?:race track|racetrack|track|trackday|track day)\b|\b(?:karting|go kart)/],
+    ['Gym', 'C', 0, 'gym', /\b(?:gym\b|workout|training\b|crossfit|fitness)/],
+    ['Running', 'C', 0, 'gym', /\b(?:running|marathon|jogging|parkrun)|\b(?:run)\b/],
+    ['Trail', 'C', 1, '~walk', /\b(?:trail|hike|hiking|mountain|trek)|\b(?:hills)\b/],
+    ['Dog walk', 'C', 0, 'walk', /\b(?:dog|dogs)\b/],
+    ['Doctor / waiting room', 'SC', 0, '~dine', /\b(?:doctor|dentist|hospital|clinic|waiting room|appointment)/],
+    ['Travel', 'SC', 0, '~dine', /\b(?:travel|airport|journey)|\b(?:flight|train|trip)\b/],
+    ['Holiday season', 'BC', 0, 'xmas', /\b(?:christmas eve)/],
+    ['Holiday season', 'SC', 0, 'xmas', /\b(?:christmas|new year|easter)/],
+    ['Dinner / evening', 'SC', 0, 'dine', /\b(?:dinner|restaurant|theatre|theater|date\b)/],
+    ['Party / club', 'SC', 0, 'dine', /\b(?:party|birthday|housewarming|club)/],
+    ['Beach / holiday', 'C', 0, '~walk', /\b(?:beach|pool\b|holiday|vacation)/],
+    ['Work', 'BC', 0, 'work', /\b(?:office|work\b)/],
+    ['Out in town', 'SC', 0, 'dine', /\b(?:city|town|shopping|walk\b)|\b(?:coffee)\b/]
+  ];
+  var D = [
+    ['BC', /\bsemi formal/],
+    ['FE', /\b(?:black tie|white tie|tuxedo|evening dress)/],
+    ['BF', /\b(?:business formal|cocktail|suit\b|elegant|formal)/],
+    ['BC', /\b(?:business casual|businesslike)/],
+    ['SC', /\b(?:smart casual|informal|neat)/],
+    ['C', /\b(?:casual|relaxed|comfortabl|laid back)/]
+  ];
+  var DAYS = [ ['in two days', /\b(?:day after tomorrow|in two days)\b/], ['today', /\b(?:today|tonight)\b/], ['tomorrow', /\b(?:tomorrow)\b/],
+    ['Monday', /\bmondays?\b/], ['Tuesday', /\btuesdays?\b/], ['Wednesday', /\bwednesdays?\b/], ['Thursday', /\bthursdays?\b/],
+    ['Friday', /\bfridays?\b/], ['Saturday', /\bsaturdays?\b/], ['Sunday', /\bsundays?\b/] ];
+  var TOWNS = [ ['Krakow', /\b(?:krakow|cracow)/], ['Warsaw', /\b(?:warszaw|warsaw)/], ['Gdansk', /\bgdansk/], ['Wroclaw', /\bwroclaw/], ['Poznan', /\bpoznan(?:iu|ia|iem)?\b/],
+    ['Katowice', /\bkatowic/], ['Gliwice', /\bgliwic/], ['Zakopane', /\bzakopan/], ['London', /\blondon/], ['Berlin', /\bberlin/], ['Prague', /\bprague/], ['Sopot', /\bsopo[tc]/] ];
+  var EVE = /\b(?:evening|tonight)\b/, NIGHT = /\b(?:night)\b/, PM = /\b(?:afternoon|pm)\b/;
+
+  function plain(s) {
+    return s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]+/g, '').replace(/[^a-z0-9:.]+/g, ' ').replace(/(^|[^0-9])[.:]+|[.:]+(?![0-9])/g, '$1 ').replace(/ +/g, ' ').trim();
+  }
+  function hour(n) {
+    var m = /\b(\d{1,2}):(\d{2})\b/.exec(n) || /\bat (\d{1,2})(?:[:.](\d{2}))?\b/.exec(n) || /\b(\d{1,2})(?:[:.](\d{2}))? ?[ap]m\b/.exec(n), h, q;
+    if (m && +m[1] < 24 && +(m[2] || 0) < 60) {
+      h = +m[1]; q = m[2] || '00';
+      if (h === 12 && (NIGHT.test(n) || /\bam\b|\d ?am\b/.test(n))) h = 0;
+      else if (h > 0 && h < 12 && (EVE.test(n) || PM.test(n) || /\d ?pm\b/.test(n) || (NIGHT.test(n) && h >= 9))) h += 12;
+      return h + ':' + q;
+    }
+    return /\b(?:morning)\b/.test(n) ? '8:00' : /\bbefore noon\b/.test(n) ? '10:00' : PM.test(n) ? '15:00' : /\b(?:noon|midday)\b/.test(n) ? '12:00' : EVE.test(n) ? '18:00' : NIGHT.test(n) ? '21:00' : '';
+  }
+  function read(text) {
+    var n = plain(text), hit = function (list, i) { return list.filter(function (x) { return x[i].test(n); })[0]; }, rule = hit(R, 4), dress = hit(D, 1), day = hit(DAYS, 1), town = hit(TOWNS, 1), f = dress ? dress[0] : rule ? rule[1] : '';
+    var home = rule ? rule[3].replace('~', '') : '', keep = { C: 'walk', SC: 'dine xmas', BC: 'work xmas', BF: 'work wed', FE: 'wed' }[f] || '';
+    // Strój okazji zostaje, jeśli zgadza się z formalnością z opisu („wesele na luzie” to już nie mucha).
+    var fit = !rule ? '' : home === 'gym' || keep.indexOf(home) >= 0 ? home : f === 'BF' ? 'wed' : keep.split(' ')[0];
+    return { name: rule ? rule[0] : '', f: f, fit: fit, near: !!rule && fit !== rule[3], out: !!(rule && rule[2]) || /\b(?:outdoor|outside|open air|garden|bonfire|barbecue|bbq|picnic)/.test(n), day: day ? day[0] : '', time: hour(n), town: town ? town[0] : '', any: n.length > 0 };
+  }
+
+  var box = $('#tell-in'), chips = $('#tell-out'), note = $('#tell-note'), was = '', timer = 0, played = false;
+  var HINT = 'Write what’s coming up. Whatever we recognise will appear here.';
+  // pole rośnie razem z opisem; na telefonie zdanie zajmuje dwa wiersze
+  function grow() { box.style.height = 'auto'; box.style.height = box.scrollHeight + 'px'; }
+  function forget() { box.value = ''; grow(); was = ''; chips.textContent = HINT; note.textContent = ''; $('#tell-x').hidden = true; }
+  function hush() { played = true; if (timer) { clearTimeout(timer); timer = 0; } chips.setAttribute('aria-live', 'polite'); }
+  function tell(sample) {
+    var r = read(box.value), list = [r.name, r.f && F[r.f], r.day, r.time, r.town, r.out && 'long time outdoors'].filter(Boolean), key = JSON.stringify(r) + (sample || '');
+    $('#tell-x').hidden = !box.value; grow();
+    if (key === was) return;
+    var old = was ? $$('span', chips).map(function (x) { return x.textContent; }) : [];
+    was = key;
+    if (!r.any) { forget(); return; }
+    chips.innerHTML = list.length ? '<b>Recognised:</b>' + list.map(function (x) { return '<span' + (old.indexOf(x) < 0 ? '' : ' style="animation:none"') + '><svg aria-hidden="true"><use href="#i-ck"/></svg>' + x + '</span>'; }).join('') : HINT;
+    var when = [r.day, r.time].filter(Boolean).join(', ');
+    note.innerHTML = r.near ? 'This page has six sample occasions, so you see an outfit from the closest one. The app knows 17.'
+      : !r.name && list.length ? 'Now add what it is, for example “dinner”, “meeting” or “gym”.'
+      : sample && when ? 'Sample forecast (' + when + '): ' + deg(S.t) + '. The app loads the real one by itself.'
+      : r.name ? 'In the app the day, time and your saved places set the forecast too.' : '';
+    if (r.fit) { if (S.occ !== r.fit) occ(r.fit); S.f = r.f ? F[r.f] : ''; }
+    S.out = r.out; $('#out').checked = r.out;
+    draw();
+  }
+  function warm(t) { if (t) { S.t = +t; $('#temp').value = t; } }
+  box.addEventListener('input', function () { hush(); tell(); });
+  box.addEventListener('focus', hush);
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); box.blur(); } });
+  addEventListener('resize', grow);
+  $('#tell-x').addEventListener('click', function () { hush(); forget(); S.f = ''; S.out = false; $('#out').checked = false; draw(); box.focus(); });
+  $$('.tell-ex button').forEach(function (b) { b.addEventListener('click', function () { hush(); box.value = b.textContent; warm(b.dataset.t); was = ''; tell('1'); }); });
+  stage.addEventListener('click', hush, true);
+  forget(); draw();
+  // Pierwszy przykład pisze się sam, gdy pole wejdzie na ekran. Każde dotknięcie próby go zatrzymuje.
+  if (!calm && 'IntersectionObserver' in window) new IntersectionObserver(function (es, io) {
+    if (!es.some(function (e) { return e.isIntersecting; })) return;
+    io.disconnect(); if (played) return;
+    var ex = $('.tell-ex button'), full = ex.textContent, i = 0;
+    timer = setTimeout(function step() {
+      box.value = full.slice(0, ++i); tell();
+      if (i < full.length) { timer = setTimeout(step, 46 + (full.charAt(i) === ' ' ? 40 : 0)); return; }
+      timer = 0; played = true; warm(ex.dataset.t); tell('1');
+    }, 700);
+  }, { threshold: .9 }).observe($('.tell-in'));
 
   /* ---- telefon w hero: trzy okazje na zmianę ---- */
   var H = [
@@ -840,6 +1054,35 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     if (navigator.share) navigator.share({ title: 'SHAFFÈ', text: 'You do have something to wear. Have a look at SHAFFÈ:', url: url }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { done('Link copied'); }, function () { done(url); });
     else done(url);
+  });
+
+  /* ---- formularz: tylko przygotowuje e-mail w programie pocztowym odwiedzającego ---- */
+  var addr = ['k.holda', 'silsense.pl'].join('@'), cf = $('#cf'), nl = '\r\n';
+  $('[data-mail]').textContent = addr;
+  var mark = function (el, bad) { el.classList.toggle('bad', bad); if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); };
+  [cf.elements.name, cf.elements.message].forEach(function (el) { el.addEventListener('input', function () { mark(el, false); }); });
+  cf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (n) { return cf.elements[n].value.trim().replace(/\r?\n/g, nl); };
+    var name = cf.elements.name, msg = cf.elements.message, topic = v('topic');
+    mark(name, !v('name')); mark(msg, false);
+    $('#cf-sent').hidden = true;
+    if (!v('name')) { name.focus(); return; }
+    var body = ['Hello,', ''].concat(v('message') ? [v('message'), ''] : [], 'Name: ' + v('name'));
+    if (v('phone')) body.push('Phone: ' + v('phone'));
+    if (v('who')) body.push('Wardrobe: ' + v('who').toLowerCase());
+    body.push('Interested in: ' + topic.toLowerCase(), '', '(written on gamestheory.org/shaffe)');
+    var url = 'mailto:' + addr + '?subject=' + encodeURIComponent('SHAFFÈ: ' + topic.toLowerCase()) + '&body=' + encodeURIComponent(body.join(nl));
+    // Część przeglądarek w Windows po cichu nie otwiera linków dłuższych niż 2048 znaków.
+    if (url.length > 2000) { mark(msg, true); msg.focus(); return; }
+    $('#cf-open').href = url;
+    $('#cf-sent').hidden = false;
+    if (!cf.hasAttribute('data-preview')) location.href = url;  // data-preview: sprawdzanie strony bez otwierania poczty
+  });
+  $('#cf-copy').addEventListener('click', function () {
+    var b = this, say = function (s) { b.textContent = s; setTimeout(function () { b.textContent = 'Copy address'; }, 2500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(addr).then(function () { say('Copied'); }, function () { getSelection().selectAllChildren($('[data-mail]')); });
+    else getSelection().selectAllChildren($('[data-mail]'));
   });
 })();
 </script>
