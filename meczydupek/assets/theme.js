@@ -5,7 +5,7 @@
   var root = document.documentElement;
   root.classList.add("js");
   try {
-    var saved = window.localStorage.getItem("mdk-theme");
+    var saved = window.localStorage.getItem("gt-theme");
     if (saved === "light" || saved === "dark") { root.setAttribute("data-theme", saved); }
   } catch (e) { /* bez localStorage – motyw systemu */ }
 })();

@@ -22,28 +22,28 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0b0e1a; --surface: #141933; --surface-2: #1a2041; --line: #262d52; --line-strong: #3b4374; --field-line: #6a72a6;
-  --text: #e8eaf6; --muted: #b6bbd8; --dim: #9aa1c4;
-  --accent: #8b7dff; --accent-hover: #a094ff; --accent-text: #b0a6ff; --accent-soft: rgba(139, 125, 255, .16); --on-accent: #0b0e1a;
+  --bg: #141931; --surface: #20274a; --surface-2: #2a325d; --line: #343d6c; --line-strong: #4a5490; --field-line: #7f88bd;
+  --text: #e9ebf7; --muted: #bcc1dd; --dim: #a6adcf;
+  --accent: #8b7dff; --accent-hover: #a094ff; --accent-text: #bab1ff; --accent-soft: rgba(139, 125, 255, .18); --on-accent: #0f1226;
   --ok: #4ade80; --ok-soft: rgba(74, 222, 128, .12); --ok-line: rgba(74, 222, 128, .35);
   --warn: #f0a843; --warn-soft: rgba(240, 168, 67, .13); --warn-line: rgba(240, 168, 67, .38);
-  --err: #f87171; --err-soft: rgba(248, 113, 113, .13); --err-line: rgba(248, 113, 113, .38);
+  --err: #ff9090; --err-soft: rgba(248, 113, 113, .13); --err-line: rgba(248, 113, 113, .38);
   --info: #85b8ff; --info-soft: rgba(133, 184, 255, .12); --info-line: rgba(133, 184, 255, .35);
-  --top-bg: #0b0e1a; --top-line: #262d52;
+  --top-bg: #10142a; --top-line: #343d6c;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 26px -14px rgba(0, 0, 0, .6);
   --shadow-lg: 0 30px 70px -30px rgba(0, 0, 0, .75);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0b0e1a; --surface: #141933; --surface-2: #1a2041; --line: #262d52; --line-strong: #3b4374; --field-line: #6a72a6;
-    --text: #e8eaf6; --muted: #b6bbd8; --dim: #9aa1c4;
-    --accent: #8b7dff; --accent-hover: #a094ff; --accent-text: #b0a6ff; --accent-soft: rgba(139, 125, 255, .16); --on-accent: #0b0e1a;
+    --bg: #141931; --surface: #20274a; --surface-2: #2a325d; --line: #343d6c; --line-strong: #4a5490; --field-line: #7f88bd;
+    --text: #e9ebf7; --muted: #bcc1dd; --dim: #a6adcf;
+    --accent: #8b7dff; --accent-hover: #a094ff; --accent-text: #bab1ff; --accent-soft: rgba(139, 125, 255, .18); --on-accent: #0f1226;
     --ok: #4ade80; --ok-soft: rgba(74, 222, 128, .12); --ok-line: rgba(74, 222, 128, .35);
     --warn: #f0a843; --warn-soft: rgba(240, 168, 67, .13); --warn-line: rgba(240, 168, 67, .38);
-    --err: #f87171; --err-soft: rgba(248, 113, 113, .13); --err-line: rgba(248, 113, 113, .38);
+    --err: #ff9090; --err-soft: rgba(248, 113, 113, .13); --err-line: rgba(248, 113, 113, .38);
     --info: #85b8ff; --info-soft: rgba(133, 184, 255, .12); --info-line: rgba(133, 184, 255, .35);
-    --top-bg: #0b0e1a; --top-line: #262d52;
+    --top-bg: #10142a; --top-line: #343d6c;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 26px -14px rgba(0, 0, 0, .6);
     --shadow-lg: 0 30px 70px -30px rgba(0, 0, 0, .75);
   }
@@ -321,7 +321,7 @@ dialog.confirm .buttons { display: flex; justify-content: flex-end; gap: .6rem; 
 body.public { background: var(--bg); }
 .auth { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 100vh; }
 .auth-brand { position: relative; display: flex; align-items: center; padding: 3rem clamp(2rem, 5vw, 5rem); color: #e8eaf6; overflow: hidden;
-  background: radial-gradient(900px 520px at 15% 10%, rgba(139, 125, 255, .28), transparent 60%), radial-gradient(700px 500px at 90% 90%, rgba(240, 168, 67, .16), transparent 60%), #0b0e1a; }
+  background: radial-gradient(900px 520px at 15% 10%, rgba(139, 125, 255, .28), transparent 60%), radial-gradient(700px 500px at 90% 90%, rgba(240, 168, 67, .16), transparent 60%), #141931; }
 .auth-brand-inner { max-width: 470px; position: relative; }
 .auth-brand .brand { font-size: 1.35rem; }
 .auth-brand .brand small { color: #b9bedb; }

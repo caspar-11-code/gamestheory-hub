@@ -1,9 +1,11 @@
 // Demo panelu na landingu – przed pierwszym malowaniem strony (plik ładowany synchronicznie w <head>, po theme.js):
-// motyw z adresu (?theme=light|dark – do zrzutów ekranu, bez zapisu wyboru) i tryb zrzutu (?shot=… – bez paska demo).
+// motyw jak na stronie produktu (wybór z „gt-theme”, bez wyboru ciemny), motyw z adresu (?theme=light|dark – do zrzutów
+// ekranu, bez zapisu wyboru) i tryb zrzutu (?shot=… – bez paska demo).
 (function () {
   "use strict";
   var root = document.documentElement;
   root.classList.add("demo");
+  if (!root.getAttribute("data-theme")) { root.setAttribute("data-theme", "dark"); }
   try {
     var params = new URLSearchParams(window.location.search);
     var theme = params.get("theme");
