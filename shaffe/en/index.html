@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHAFFÈ: outfits from the clothes you already own</title>
-<meta name="description" content="Describe the occasion in one sentence and SHAFFÈ builds an outfit from clothes you already own: weather, dress code, your colouring. For Android, no account, photos stay on your phone.">
+<title>SHAFFÈ: a capsule wardrobe from the clothes you already own</title>
+<meta name="description" content="A capsule wardrobe from the clothes you already own. Describe the occasion and SHAFFÈ picks an outfit for the weather, the dress code and your colouring. For Android, no account, photos stay on your phone.">
 <!-- Plik budowany: landing/zrodlo/szablon.html + ubrania.py przez tools/zbuduj_landing.py (opis: landing/WWW.md). Nie edytować ręcznie. -->
 <link rel="canonical" href="https://gamestheory.org/shaffe/en/">
 <link rel="alternate" hreflang="pl" href="https://gamestheory.org/shaffe/">
 <link rel="alternate" hreflang="en" href="https://gamestheory.org/shaffe/en/">
 <link rel="alternate" hreflang="x-default" href="https://gamestheory.org/shaffe/en/">
-<meta property="og:title" content="You do have something to wear.">
-<meta property="og:description" content="Describe the occasion in one sentence and SHAFFÈ builds an outfit from the clothes you already own. Privately, on your phone.">
+<meta property="og:title" content="Outfit ready before your coffee gets cold.">
+<meta property="og:description" content="A capsule wardrobe from the clothes you already own. Describe the occasion and SHAFFÈ picks the outfit. Privately, on your phone.">
 <meta property="og:url" content="https://gamestheory.org/shaffe/en/">
 <meta property="og:site_name" content="Games Theory">
 <meta property="og:locale" content="en_GB">
@@ -36,7 +36,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--esp2);margin:0;letter-spacing:-.012em;text-wrap:balance}
-h1{font-size:clamp(2.7rem,6.3vw,5rem);line-height:1.02}
+h1{font-size:clamp(2.2rem,5.4vw,4.4rem);line-height:1.04;text-wrap:wrap}
 h2{font-size:clamp(2.05rem,4.3vw,3.35rem);line-height:1.08}
 h3{font-size:1.36rem;line-height:1.24}
 p{margin:0}
@@ -493,9 +493,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="txt">
-      <span class="eyebrow"><i aria-hidden="true"></i>A wardrobe brewed like good coffee</span>
-      <h1 id="hero-title">You <em>do</em> have something to wear.</h1>
-      <p class="lead">Describe the occasion in one sentence and SHAFFÈ builds an outfit from clothes you already own. For the weather, the dress code and your colouring. And it tells you why it works.</p>
+      <span class="eyebrow"><i aria-hidden="true"></i>Fewer clothes, more outfits</span>
+      <h1 id="hero-title">Outfit ready<br>before your <em>coffee</em> gets&nbsp;cold.</h1>
+      <p class="lead">You don’t need a fuller wardrobe, just a capsule one. SHAFFÈ builds it from what you already own: describe the occasion and it picks an outfit for the weather, the dress code and your colouring.</p>
       <div class="cta">
         <a class="btn btn-p" href="#wyprobuj">Try it now <svg width="19" height="19" aria-hidden="true"><use href="#i-back" transform="rotate(270 9.5 9.5)"/></svg></a>
         <a class="btn btn-g" href="#jak">See the app</a>
@@ -1051,7 +1051,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   var top = $('.top'); addEventListener('scroll', function () { top.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
   $('#share').addEventListener('click', function () {
     var b = this, url = 'https://gamestheory.org/shaffe/en/', done = function (t) { var o = b.textContent; b.textContent = t; setTimeout(function () { b.textContent = o; }, 2600); };
-    if (navigator.share) navigator.share({ title: 'SHAFFÈ', text: 'You do have something to wear. Have a look at SHAFFÈ:', url: url }).catch(function () {});
+    if (navigator.share) navigator.share({ title: 'SHAFFÈ', text: 'Outfit ready before your coffee gets cold. Have a look at SHAFFÈ:', url: url }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { done('Link copied'); }, function () { done(url); });
     else done(url);
   });
