@@ -717,7 +717,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     var cold = o.gym ? S.t <= 6 : S.t <= 8, warm = o.gym ? S.t <= 16 : S.t <= 15;
     if (cold) first('outer', set.cold); else if (warm) first('outer', set.warm);
     if (!o.gym && S.t <= 5) first('scarf', S.p === 1 ? 'scGrey scBurg' : 'scBurg scGrey');
-    if (S.t <= 0) { if (!o.gym) first('hat', 'haGrey haBurg'); }
+    if (!o.gym && S.t <= 3) first('hat', 'haGrey haBurg');
     var leather = o.gym ? '' : G[r.shoes.id][2];
     if (leather) { if (S.occ !== 'wed') r.belt = { id: 'be_' + leather, n: 0 }; r.watch = { id: 'wa_' + leather, n: 0 }; }
     if (S.t <= 2) r.glo = { id: leather === 'black' || o.gym ? 'glBlack' : 'glBrown', n: 0 };
@@ -732,7 +732,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     li.push('<b>Colours:</b> ' + (!swapped ? o.sets[S.p].c : 'work well together.' + (o.gym ? '' : S.occ === 'wed' ? ' The watch strap follows the shoes.' : ' Belt and watch follow the shoes.')));
     if (o.gym) w = r.outer ? (t <= 6 ? 'the jacket is only for the way there.' : 'a hoodie for the way there.') : 'warm enough to skip the extra layer.';
     else if (t <= 0) w = 'freezing. Coat, scarf and beanie for the way, gloves in your pocket.';
-    else if (t <= 5) w = 'cold. A coat and scarf for the way.';
+    else if (t <= 3) w = 'cold. A coat, scarf and beanie for the way.';
+    else if (t <= 5) w = 'chilly. A coat and scarf for the way.';
     else if (t <= 8) w = 'a coat is enough, the scarf stays home.';
     else if (t <= 15) w = 'a light trench instead of a coat.';
     else w = 'no outerwear needed.';
