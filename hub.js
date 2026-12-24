@@ -4,38 +4,35 @@
 (function () {
   const STR = {
     en: {
-      tagline: "From game theory<br>to everyday decisions.",
+      tagline: "From game theory <br>to everyday decisions.",
       sub: "Games that show how choices work, and apps that help you make them. No accounts, no ads, no tracking.",
-      tb_desc:
-        "One choice, two buttons, live results from the whole planet. A social experiment straight out of game theory.",
-      candle_desc:
-        "A daily market-reading puzzle. Call the next candle, read real indicators, keep your streak.",
-      wt_desc:
-        "Draw a 2D shape and watch real airflow bend around it: streamlines, wake and vortices. Fluid dynamics you can doodle.",
-      morse_desc:
-        "Learn Morse code with one button: a code tree that lights up as you tap, short lessons and ear training. Also as an Android app.",
+      games_h: "Play right now",
+      games_p: "Right in your browser, nothing to install.",
+      tb_desc: "One choice, live results",
+      candle_desc: "Call the next candle",
+      wt_desc: "Draw a shape, add wind",
+      morse_desc: "Morse code, one button",
       about:
         "Games Theory is a small collection of free web games, interactive experiments and useful apps: a live game-theory poll, a daily chart-reading puzzle, a real fluid-dynamics wind tunnel, a one-button Morse code trainer, the SHAFFÈ wardrobe app, the AssPainer team bot and much more. The games run in your browser, on a phone or a computer, with no sign-up, no ads and no tracking.",
-      play: "Play",
       nav_games: "Games",
       nav_apps: "Apps",
       aria_nav: "Sections",
       aria_apps: "Apps",
-      games_h: "Games",
-      games_p: "Play right away in your browser, on a phone or a computer.",
-      apps_h: "Apps",
-      apps_p: "Our products: a wardrobe app for your phone and a deadline bot for teams. More on the way.",
-      tag_live: "Live poll",
-      tag_daily: "Daily puzzle",
-      tag_physics: "Physics sandbox",
-      tag_learn: "Learning",
       tag_selfhost: "Self-hosted",
       soon: "Coming soon",
-      shaffe_desc: "A smart capsule wardrobe for Android. It builds outfits from the clothes you actually own, for the occasion, the weather and your colouring, and tells you why they work. Everything stays on your phone.",
+      shaffe_lead: "Outfit ready before your coffee gets cold.",
+      shaffe_1: "Outfits from the clothes you already own",
+      shaffe_2: "For the occasion, the weather and your colouring",
+      shaffe_3: "Your photos stay on your phone",
       shaffe_cta: "See SHAFFÈ",
+      shaffe_try: "Try it now",
       mdk_name: "AssPainer",
-      mdk_desc: "A self-hosted Discord bot that keeps your team on schedule with Jira: deadline reminders, a brief before the weekly meeting, a Friday summary and answers about the project from a local AI model.",
+      mdk_lead: "Keeps your team on schedule and knows your project.",
+      mdk_1: "Reminds people on Discord about their Jira deadlines",
+      mdk_2: "A brief before the meeting, a summary on Friday",
+      mdk_3: "Answers about the project from AI on your own server",
       mdk_cta: "Meet AssPainer",
+      mdk_demo: "Live demo",
       aria_games: "Games",
       aria_lang: "Polski",
       aria_theme: "Light theme",
@@ -56,38 +53,35 @@
       privacy_body: "<p><strong>Games Theory is a free collection of browser games and app pages.</strong> No accounts, no sign-in, no payments.</p><ul><li><strong>No personal data.</strong> The site does not collect, store or share any personal data. No advertising, no analytics (e.g. Google Analytics), no tracking cookies, no third parties.</li><li><strong>Contact forms.</strong> The contact forms on the SHAFFÈ and AssPainer product pages only prepare an e-mail in your own e-mail app. The forms themselves store and send nothing. If you choose to send that e-mail, it reaches us like any other e-mail and we use it only to reply to you.</li><li><strong>Local storage.</strong> This page stores only your chosen language and theme (light or dark) in your browser, and the fact that you closed this notice. It stays on your device and is never sent anywhere. The product pages use the same theme setting. Each game likewise keeps only its own settings and progress locally. You can remove it anytime with the button below.</li><li><strong>Hosting.</strong> The site runs on Cloudflare Pages. Like any web host, Cloudflare processes technical connection data (e.g. your IP address) to deliver the page and protect against attacks. See the <a href='https://www.cloudflare.com/privacypolicy/' target='_blank' rel='noopener noreferrer'>Cloudflare privacy policy</a>.</li><li><strong>Your rights (GDPR / RODO).</strong> Because this site collects no personal data, there is nothing on our side to access, correct or delete. You keep your rights under the GDPR and may lodge a complaint with the Polish Data Protection Authority (<a href='https://uodo.gov.pl/' target='_blank' rel='noopener noreferrer'>PUODO</a>).</li><li><strong>Why there is no consent prompt.</strong> The local storage above is strictly necessary to provide the feature you asked for, so under the ePrivacy rules it needs no consent. This notice is for your information.</li></ul>",
     },
     pl: {
-      tagline: "Od teorii gier<br>do codziennych decyzji.",
+      tagline: "Od teorii gier <br>do codziennych decyzji.",
       sub: "Gry, które pokazują, jak działają wybory, i aplikacje, które pomagają ich dokonywać. Bez kont, reklam i śledzenia.",
-      tb_desc:
-        "Jeden wybór, dwa przyciski i wyniki na żywo z całej planety. Eksperyment społeczny rodem z teorii gier.",
-      candle_desc:
-        "Codzienna łamigłówka czytania wykresów. Wytypuj następną świecę, czytaj prawdziwe wskaźniki, buduj serię.",
-      wt_desc:
-        "Narysuj kształt 2D i patrz, jak realne powietrze zakrzywia się wokół niego: strugi, ślad i wiry. Dynamika płynów, którą można bazgrać.",
-      morse_desc:
-        "Naucz się alfabetu Morse'a jednym przyciskiem: drzewko kodu świeci, gdy stukasz, do tego krótkie lekcje i trening słuchu. Także na Androida.",
+      games_h: "Zagraj teraz",
+      games_p: "Od razu w przeglądarce, bez instalacji.",
+      tb_desc: "Jeden wybór, wyniki na żywo",
+      candle_desc: "Wytypuj następną świecę",
+      wt_desc: "Narysuj kształt, puść wiatr",
+      morse_desc: "Morse jednym przyciskiem",
       about:
         "Games Theory to mały zbiór darmowych gier, interaktywnych eksperymentów i przydatnych aplikacji: ankieta z teorii gier na żywo, codzienna łamigłówka z wykresami, prawdziwy tunel aerodynamiczny, trener alfabetu Morse\'a na jeden przycisk, szafa SHAFFÈ, bot zespołowy Męczydupek i wiele więcej. Gry działają w przeglądarce, na telefonie i komputerze, bez rejestracji, reklam i śledzenia.",
-      play: "Graj",
       nav_games: "Gry",
       nav_apps: "Aplikacje",
       aria_nav: "Sekcje",
       aria_apps: "Aplikacje",
-      games_h: "Gry",
-      games_p: "Grasz od razu w przeglądarce, na telefonie i komputerze.",
-      apps_h: "Aplikacje",
-      apps_p: "Nasze produkty: szafa w telefonie i bot pilnujący terminów zespołu. Kolejne w drodze.",
-      tag_live: "Ankieta na żywo",
-      tag_daily: "Codzienna łamigłówka",
-      tag_physics: "Fizyka",
-      tag_learn: "Nauka",
       tag_selfhost: "Własny serwer",
       soon: "Wkrótce",
-      shaffe_desc: "Inteligentna szafa kapsułowa na Androida. Układa stroje z tego, co naprawdę masz: do okazji, pogody i Twojego typu urody. I mówi, dlaczego pasują. Wszystko zostaje na telefonie.",
+      shaffe_lead: "Komplet gotowy, zanim wystygnie kawa.",
+      shaffe_1: "Stroje z ubrań, które już masz",
+      shaffe_2: "Do okazji, pogody i Twojego typu urody",
+      shaffe_3: "Zdjęcia zostają na telefonie",
       shaffe_cta: "Poznaj SHAFFÈ",
+      shaffe_try: "Wypróbuj teraz",
       mdk_name: "Męczydupek",
-      mdk_desc: "Bot na Discordzie, który pilnuje terminów zespołu w Jirze: przypomnienia, brief przed cotygodniowym spotkaniem, piątkowe podsumowanie i odpowiedzi o projekcie z lokalnego modelu AI.",
+      mdk_lead: "Pilnuje terminów zespołu i zna Twój projekt.",
+      mdk_1: "Przypomina na Discordzie o terminach z Jiry",
+      mdk_2: "Brief przed spotkaniem, podsumowanie w piątek",
+      mdk_3: "Odpowiada na pytania o projekt, AI na własnym serwerze",
       mdk_cta: "Poznaj Męczydupka",
+      mdk_demo: "Demo na żywo",
       aria_games: "Gry",
       aria_lang: "English",
       aria_theme: "Jasny motyw",
@@ -215,6 +209,14 @@
         }
         apply();
       });
+
+    // Phones have no hover, so the picture in the middle of the screen plays its little scene instead.
+    if (window.matchMedia && window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((seen) => seen.forEach((e) => {
+        e.target.parentElement.classList.toggle("live", e.isIntersecting);
+      }), { rootMargin: "-42% 0px -42% 0px" });
+      document.querySelectorAll(".card__art, .poster__art").forEach((el) => io.observe(el));
+    }
 
     // privacy & legal notice (informational: functional storage needs no consent)
     const pm = document.getElementById("modal-privacy");

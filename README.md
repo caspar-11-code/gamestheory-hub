@@ -1,18 +1,28 @@
 # gamestheory.org: hub
 
-Landing page for **gamestheory.org**: a tile per game, bilingual (EN/PL,
-auto-detected, switchable), pure static HTML/CSS/JS with no dependencies,
+Landing page for **gamestheory.org**: the apps first, each on its own wide stage, then a tile per game.
+Bilingual (EN/PL, auto-detected, switchable), pure static HTML/CSS/JS with no dependencies,
 no tracking and a strict Content-Security-Policy.
 
-Current tiles:
+Games (tiles):
 
 - **Two Buttons Dilemma** → https://twobuttons.gamestheory.org
 - **CANDLE** → https://candles.gamestheory.org
 - **Wind Tunnel** → https://tunnel.gamestheory.org
 - **Morse Trainer** → https://morse.gamestheory.org (repo: caspar-11-code/morse-trainer, Android APK in its releases)
 
-Apps: **SHAFFÈ** (`/shaffe/`) and **Męczydupek / AssPainer** (`/meczydupek/`), self-contained
+Apps (stages): **SHAFFÈ** (`/shaffe/`) and **Męczydupek / AssPainer** (`/meczydupek/`), self-contained
 product pages copied here from their own projects.
+
+## Stages, tiles and their little scenes
+
+A stage is an `<article class="poster poster--name">`: artwork, tags, name, one sentence, three points, one button and
+one link. Its colours (`--p1`, `--p2`, `--pt`, `--pd`, `--pb` …) belong to the product and do not change with the theme.
+Stages stand side by side with their artwork from 640 px up; below that the artwork is on top. The first button covers
+the whole stage, the second link stays clickable above it.
+
+Every artwork plays a short scene on hover and on keyboard focus. A touch screen has no hover, so there `hub.js` adds
+`.live` to the stage or tile whose artwork is in the middle of the screen. Nothing moves with reduced motion.
 
 ## Themes
 
