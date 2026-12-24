@@ -24,7 +24,7 @@
     btn.addEventListener("click", function () {
       var next = effectiveTheme() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      try { window.localStorage.setItem("mdk-theme", next); } catch (e) { /* tylko na tę stronę */ }
+      try { window.localStorage.setItem("gt-theme", next); } catch (e) { /* tylko na tę stronę */ }
       syncThemeButtons();
     });
   });
