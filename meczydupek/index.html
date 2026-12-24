@@ -96,6 +96,22 @@
   .btn-ghost { border-color: var(--line-2); color: var(--text); background: rgba(255, 255, 255, .02); }
   .btn-ghost:hover { border-color: var(--violet); color: #fff; }
   .btn-sm { padding: 8px 14px; font-size: .9rem; border-radius: 10px; }
+  /* hero: two buttons in a row, the setup call below them, centred across both */
+  .cta-row.cta-hero { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; align-items: stretch; }
+  .cta-hero .btn { justify-content: center; }
+  .cta-hero .btn-setup { grid-column: 1 / -1; }
+  @media (max-width: 520px) { .cta-row.cta-hero { grid-template-columns: 1fr; } }
+  .btn-setup { color: #fff; border: 1.5px solid transparent;
+    background: linear-gradient(100deg, rgba(139, 125, 255, .18), rgba(240, 168, 67, .13)) padding-box, linear-gradient(#11152b, #11152b) padding-box,
+      linear-gradient(100deg, var(--violet-2), var(--violet) 45%, var(--amber)) border-box;
+    animation: setup-glow 3.2s ease-in-out infinite; }
+  .btn-setup:hover { color: #fff; animation-play-state: paused; box-shadow: 0 0 28px 2px rgba(240, 168, 67, .32); }
+  .btn-setup .arr { transition: transform .2s; }
+  .btn-setup:hover .arr { transform: translateX(4px); }
+  @keyframes setup-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(139, 125, 255, 0), 0 0 0 0 rgba(240, 168, 67, 0); }
+    50% { box-shadow: 0 0 26px 0 rgba(139, 125, 255, .38), 0 0 0 5px rgba(240, 168, 67, .12); }
+  }
   .btn svg { flex: none; }
 
   /* Hero */
@@ -146,6 +162,16 @@
   .txt .eph { display: block; margin-top: 6px; font-size: .74em; color: var(--dim); }
   .caret { display: inline-block; width: 8px; height: 1em; background: var(--violet-2); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
+  .dc-typing { height: 20px; margin: 2px 16px 0; display: flex; align-items: center; gap: 6px; font-size: .76rem; color: var(--muted); opacity: 0; transition: opacity .2s; }
+  .dc-typing.on { opacity: 1; }
+  .dc-typing b { color: #fff; }
+  .dc-typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); animation: dot 1.2s infinite ease-in-out; }
+  .dc-typing i:nth-child(2) { animation-delay: .15s; }
+  .dc-typing i:nth-child(3) { animation-delay: .3s; margin-right: 3px; }
+  @keyframes dot { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+  .txt .ln { animation: ln .38s ease both; }
+  @keyframes ln { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
+  .js .dc-body.pending > * { opacity: 0; }
   .dc-input { margin: 8px 14px 14px; padding: 10px 14px; border-radius: 10px; background: #2a2c44; color: var(--dim); font-size: .86rem; }
   .mock-note { margin: 12px 4px 0; font-size: .84rem; color: var(--dim); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
   .linkbtn { background: none; border: 0; padding: 0; color: var(--violet-2); font: inherit; text-decoration: underline; cursor: pointer; }
@@ -279,9 +305,10 @@
   @media (max-width: 940px) { .contact { grid-template-columns: 1fr; gap: 28px; } }
   .contact-intro p { color: var(--muted); }
   form.cf { background: var(--surface); border: 1px solid var(--line-2); border-radius: 24px; padding: 28px; display: grid; gap: 16px; box-shadow: var(--shadow); }
-  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; }
   @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
-  label { display: grid; gap: 6px; font-size: .88rem; font-weight: 700; color: var(--text); }
+  label { display: block; font-size: .88rem; font-weight: 700; color: var(--text); }
+  label > input, label > select, label > textarea { display: block; margin-top: 6px; }
   label span { font-weight: 500; color: var(--dim); }
   input, select, textarea { width: 100%; font: inherit; font-size: .95rem; color: var(--text); background: var(--bg-2); border: 1.5px solid var(--line-2); border-radius: 12px; padding: 11px 13px; }
   textarea { min-height: 130px; resize: vertical; }
@@ -393,10 +420,10 @@
         <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Open source · własny serwer · w codziennym użyciu</span>
         <h1 id="hero-title">Bot, który pilnuje terminów zespołu <span class="grad">— i zna Twój projekt.</span></h1>
         <p class="lead">Męczydupek czyta Twoją Jira Cloud i przypomina ludziom na Discordzie, zanim coś się obsunie. Przed każdym spotkaniem zespołu daje krótki brief, a Jirę można zmienić jedną komendą. Zapytany o projekt odpowiada z Jiry i Twoich dokumentów – lokalnym modelem AI na Twoim serwerze. Nic nie trafia do zewnętrznych usług AI.</p>
-        <div class="cta-row">
+        <div class="cta-row cta-hero">
           <a class="btn btn-primary" href="https://github.com/caspar-11-code/meczydupek" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Pobierz z GitHuba</a>
           <a class="btn btn-ghost" href="demo/"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Wypróbuj demo</a>
-          <a class="btn btn-ghost" href="#contact">Porozmawiajmy o wdrożeniu</a>
+          <a class="btn btn-setup" href="#contact"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></svg>Porozmawiajmy o wdrożeniu<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <div class="note">
           <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Działa z darmową Jira Cloud</span>
@@ -414,7 +441,7 @@
             <button class="dc-tab" role="tab" aria-selected="false" aria-controls="dc-body" data-k="ask">Zapytaj o projekt</button>
             <button class="dc-tab" role="tab" aria-selected="false" aria-controls="dc-body" data-k="update">Zmiana w Jirze</button>
           </div>
-          <div class="dc-body" id="dc-body" role="tabpanel" aria-live="polite">
+          <div class="dc-body pending" id="dc-body" role="tabpanel" aria-live="polite">
             <div class="msg"><div class="av" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#1b1f3b"/><path d="M15 13h25a6 6 0 0 1 6 6v11a6 6 0 0 1-6 6H25l-8 7v-7h-2a6 6 0 0 1-6-6V19a6 6 0 0 1 6-6z" fill="none" stroke="#8b7dff" stroke-width="4" stroke-linejoin="round"/><circle cx="45" cy="44" r="11" fill="#111827" stroke="#f0a843" stroke-width="4"/><path d="M45 38v6l4 3" fill="none" stroke="#f0a843" stroke-width="3.4" stroke-linecap="round"/></svg></div><div><div class="who"><b>Męczydupek</b><span class="tag-bot">BOT</span><time>Dzisiaj o 16:00</time></div><div class="txt"><strong>Dziś o 17:00 spotkanie zespołu – krótki brief (15/12/2026):</strong>
 – Do końca etapu E1 (31/01/2027): 47 dni.
 – Teraz: w toku 6, zrobione od ostatniego spotkania 4, po terminie 1, zablokowane 1.
@@ -426,6 +453,7 @@
 – Najbliższy kamień milowy: 01/2027 – Pierwszy prototyp
 Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</span> · <span class="cmd">/podsumowanie</span></div></div></div>
           </div>
+          <div class="dc-typing" id="dc-typing" aria-hidden="true"></div>
           <div class="dc-input" id="dc-input" aria-hidden="true">Napisz: #terminy</div>
         </div>
         <p class="mock-note"><span id="mock-lang-note">Przykładowe dane: fikcyjny zespół i plan. Bot mówi po polsku albo po angielsku.</span> <button class="linkbtn" id="mock-lang" type="button" aria-pressed="false">Zobacz po angielsku</button></p>
@@ -993,6 +1021,21 @@ docker compose --profile panel up -d panel</code></pre>
       '<time>' + (m.day || d.today) + ' ' + m.t + '</time></div><div class="txt">' + (m.h || '') + '</div></div></div>';
   }
 
+  // Bot messages arrive line by line after a short "is typing…", like a reply being posted.
+  const typing = document.getElementById('dc-typing');
+  const FIRST = 750, LINE = 150, GAP = 480;
+  function setTyping(on) {
+    if (!typing) return;
+    if (on) typing.innerHTML = '<i></i><i></i><i></i><b>' + (lang === 'pl' ? 'Męczydupek' : 'AssPainer') + '</b>&nbsp;' + (lang === 'pl' ? 'pisze…' : 'is typing…');
+    typing.classList.toggle('on', on);
+  }
+  function lines(h) {
+    // Split only where no tag crosses a line break; otherwise show the message whole.
+    const parts = h.split('\n');
+    const ok = parts.every(p => (p.match(/<[a-z]/gi) || []).length === (p.match(/<\//g) || []).length);
+    return ok ? parts : [h];
+  }
+
   function render(key) {
     clearTimers();
     current = key;
@@ -1000,9 +1043,31 @@ docker compose --profile panel up -d panel</code></pre>
     where.innerHTML = '<b>' + (d.where[key].startsWith('#') ? '#' : '') + '</b>' + d.where[key].replace(/^#/, '');
     input.textContent = (lang === 'pl' ? 'Napisz: ' : 'Message ') + d.where[key].split(' ')[0];
     body.innerHTML = '';
+    body.classList.remove('pending');
+    body.setAttribute('aria-busy', 'true');
     const list = d[key];
+    let t = 0;
     list.forEach((m, i) => {
-      after(reduce ? 0 : i * 450, () => {
+      if (m.bot && !m.stream && !reduce) {
+        const parts = lines(m.h || '');
+        const eph = m.eph ? '<span class="eph">' + d.only + '</span>' : '';
+        after(t, () => setTyping(true));
+        t += i === 0 ? FIRST : GAP;
+        after(t, () => {
+          setTyping(false);
+          body.insertAdjacentHTML('beforeend', msgHtml(Object.assign({}, m, { h: '' }), d));
+          const txt = body.lastElementChild.querySelector('.txt');
+          parts.forEach((p, j) => after(j * LINE, () => {
+            txt.insertAdjacentHTML('beforeend', (j ? '\n' : '') + '<span class="ln">' + p + '</span>' + (j === parts.length - 1 ? eph : ''));
+          }));
+        });
+        t += parts.length * LINE;
+        return;
+      }
+      if (!reduce) t += i === 0 ? 0 : GAP;
+      const at = t;
+      if (m.stream && !reduce) t += 2600 + Math.ceil(m.stream.length / 3) * 22 + 200;
+      after(at, () => {
         body.insertAdjacentHTML('beforeend', msgHtml(m, d));
         const txt = body.lastElementChild.querySelector('.txt');
         const eph = m.eph ? '<span class="eph">' + d.only + '</span>' : '';
@@ -1024,6 +1089,18 @@ docker compose --profile panel up -d panel</code></pre>
         }
       });
     });
+    after(t + 50, () => body.setAttribute('aria-busy', 'false'));
+  }
+
+  // The first example plays when the mockup comes into view (at once on a wide screen, after scrolling on a phone).
+  const mock = body.closest('.dc') || body;
+  if (reduce || !('IntersectionObserver' in window)) {
+    render(current);
+  } else {
+    const seen = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { seen.disconnect(); render(current); }
+    }, { threshold: 0.35 });
+    seen.observe(mock);
   }
 
   tabs.forEach(t => t.addEventListener('click', () => {
