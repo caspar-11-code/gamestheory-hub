@@ -129,6 +129,8 @@
         var left = document.querySelectorAll(".accept-item:not([hidden])").length;
         var chip = document.querySelector("#h-accept .chip");
         if (chip) { chip.textContent = String(left); }
+        var pill = document.querySelector("a[href='tasks-flag-accept.html'] .n"); // szybki filtr „Do akceptacji”
+        if (pill) { pill.textContent = String(left); }
         var section = article && article.closest("section");
         if (section && !left) { section.hidden = true; }
       } else {
