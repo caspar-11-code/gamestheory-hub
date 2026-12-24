@@ -1,0 +1,38 @@
+/* Demo panelu na landingu: stały pasek u góry („demo na żywo · dane fikcyjne · nic nie jest zapisywane”),
+   panel przesunięty o jego wysokość. Plik ładowany po panel.css. */
+:root { --demo-h: 36px; }
+html.demo-shot { --demo-h: 0px; }
+.demo-shot .demo-bar { display: none; }
+/* zrzut Podglądu: od razu wiadomości (bez formularza „Dni” i numeru prośby) */
+.demo-shot-preview main > form.card, .demo-shot-preview main > form.card + p.muted { display: none; }
+
+.demo-bar { position: sticky; top: 0; z-index: 70; display: flex; align-items: center; gap: .55rem; height: var(--demo-h);
+  padding: 0 1rem 0 1.1rem; background: #5b4fd6; color: #ffffff; font-size: .86rem; line-height: 1.2; white-space: nowrap;
+  overflow: hidden; }
+.demo-bar strong { font-weight: 750; letter-spacing: .01em; }
+.demo-bar-dot { width: .5rem; height: .5rem; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .28); flex: none; }
+.demo-bar-sep { opacity: .75; }
+.demo-bar-space { flex: 1; }
+.demo-bar a.demo-back { color: #ffffff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.demo-bar a.demo-back:hover { text-decoration-thickness: 2px; }
+.demo-bar a:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; border-radius: 3px; }
+.demo-narrow { display: none; }
+
+.top { top: var(--demo-h); }
+.layout { min-height: calc(100vh - var(--top-h) - var(--demo-h)); }
+.side { top: calc(var(--top-h) + var(--demo-h)); height: calc(100vh - var(--top-h) - var(--demo-h)); }
+.toast { top: calc(var(--top-h) + var(--demo-h) + 1rem); }
+.auth { min-height: calc(100vh - var(--demo-h)); }
+body.public .toast { top: calc(var(--demo-h) + 1rem); }
+.demo-hint p { margin: .4rem 0 0; }
+
+@media (max-width: 960px) {
+  .js .side { top: calc(var(--top-h) + var(--demo-h)); }
+  .js body.nav-open::after { inset: calc(var(--top-h) + var(--demo-h)) 0 0; }
+}
+@media (max-width: 760px) {
+  .demo-bar { gap: .4rem; padding: 0 .8rem; font-size: .8rem; }
+  .demo-wide { display: none; }
+  .demo-narrow { display: inline; }
+  .toast { top: calc(var(--top-h) + var(--demo-h) + .75rem); }
+}
