@@ -1,4 +1,4 @@
-# gamestheory.org — hub
+# gamestheory.org: hub
 
 Landing page for **gamestheory.org**: a tile per game, bilingual (EN/PL,
 auto-detected, switchable), pure static HTML/CSS/JS with no dependencies,
@@ -17,8 +17,8 @@ Current tiles:
    it at the new subdomain.
 2. Add the description strings (EN + PL) to the `STR` dictionary in `hub.js`
    and reference them via `data-i18n`.
-3. Commit + push — Cloudflare Pages deploys automatically.
+3. Commit + push. Cloudflare Pages deploys automatically.
 
 ## License
 
-[PolyForm Noncommercial License 1.0.0](LICENSE) — Copyright Kacper (2026).
+[PolyForm Noncommercial License 1.0.0](LICENSE). Copyright Kacper (2026).
