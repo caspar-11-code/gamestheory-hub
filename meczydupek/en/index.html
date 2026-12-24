@@ -131,13 +131,14 @@
   .note svg { flex: none; color: var(--green); }
 
   /* Discord mock */
-  .dc { background: #1e1f2e; border: 1px solid var(--line-2); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .dc { background: #1e1f2e; border: 1px solid var(--line-2); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; container: mock / inline-size; }
   .dc-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #17182a; border-bottom: 1px solid #2a2c44; font-size: .85rem; color: var(--muted); }
   .dc-bar i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: #3a3d5c; }
   .dc-bar .ch { margin-left: 8px; font-weight: 700; color: var(--text); }
   .dc-bar .ch b { color: var(--dim); font-weight: 700; margin-right: 2px; }
-  .dc-tabs { display: flex; gap: 6px; padding: 10px 12px 0; flex-wrap: wrap; }
-  .dc-tab { font-family: var(--sans); font-size: .8rem; font-weight: 700; color: var(--muted); background: transparent; border: 1px solid #34375a; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .dc-tabs { display: flex; gap: 6px; padding: 10px 12px 0; flex-wrap: nowrap; }
+  .dc-tab { font-family: var(--sans); font-size: .8rem; font-weight: 700; color: var(--muted); background: transparent; border: 1px solid #34375a; border-radius: 999px; padding: 6px 12px; cursor: pointer; white-space: nowrap; flex: 0 1 auto; }
+  @container mock (max-width: 505px) { .dc-tabs { display: grid; grid-template-columns: 1fr 1fr; } .dc-tab { padding: 7px 8px; } }
   .dc-tab:hover { color: #fff; border-color: var(--violet); }
   .dc-tab[aria-selected="true"] { background: var(--violet); border-color: var(--violet); color: #0b0e1a; }
   .dc-body { padding: 14px 16px 6px; min-height: 360px; display: flex; flex-direction: column; gap: 14px; font-size: .9rem; }
@@ -173,7 +174,9 @@
   @keyframes ln { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
   .js .dc-body.pending > * { opacity: 0; }
   .dc-input { margin: 8px 14px 14px; padding: 10px 14px; border-radius: 10px; background: #2a2c44; color: var(--dim); font-size: .86rem; }
-  .mock-note { margin: 12px 4px 0; font-size: .84rem; color: var(--dim); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .mock-note { margin: 12px 4px 0; font-size: .84rem; color: var(--dim); display: flex; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+  .mock-note > span { flex: 1 1 auto; min-width: 0; }
+  .mock-note > .linkbtn { flex: none; white-space: nowrap; }
   .linkbtn { background: none; border: 0; padding: 0; color: var(--violet-2); font: inherit; text-decoration: underline; cursor: pointer; }
   .linkbtn:hover { color: #fff; }
 
@@ -236,8 +239,9 @@
   .gpu { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
   .gpu h3 { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .gpu h3 span { font-size: .82rem; font-weight: 600; color: var(--dim); }
-  .lane { display: grid; grid-template-columns: 22% 14% 40% 24%; height: 46px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); margin: 14px 0 8px; font-size: .74rem; font-weight: 700; }
-  .lane div { display: grid; place-items: center; text-align: center; padding: 0 4px; line-height: 1.15; }
+  .lane { display: grid; grid-template-columns: minmax(min-content, 22fr) minmax(min-content, 14fr) minmax(min-content, 40fr) minmax(min-content, 24fr); height: 46px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); margin: 14px 0 8px; font-size: .74rem; font-weight: 700; }
+  .lane div { display: grid; place-items: center; text-align: center; padding: 0 9px; line-height: 1.15; }
+  @media (max-width: 520px) { .lane { font-size: .66rem; } .lane div { padding: 0 4px; } }
   .l-free { background: #121a2e; color: var(--green); }
   .l-load { background: rgba(240, 168, 67, .25); color: var(--amber-2); }
   .l-on { background: rgba(139, 125, 255, .3); color: #fff; }
@@ -249,7 +253,8 @@
   .src-box b { display: block; color: var(--text); margin-bottom: 2px; }
 
   /* Config */
-  pre.code { margin: 0; background: #0a0d18; border: 1px solid var(--line-2); border-radius: var(--radius); padding: 20px 22px; overflow-x: auto; font-size: .86rem; line-height: 1.65; color: #cfd3ee; box-shadow: var(--shadow); }
+  pre.code { margin: 0; background: #0a0d18; border: 1px solid var(--line-2); border-radius: var(--radius); padding: 20px 18px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .84rem; line-height: 1.65; color: #cfd3ee; box-shadow: var(--shadow); }
+  pre.code code { background: none; border: 0; border-radius: 0; padding: 0; }
   .c-k { color: var(--violet-2); } .c-s { color: var(--amber-2); } .c-c { color: #6b7299; font-style: italic; } .c-n { color: #7dd3fc; }
   .code-cap { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--dim); margin: 0 0 8px; font-family: var(--mono); }
 
@@ -474,7 +479,7 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
     <div class="wrap">
       <div class="section-head reveal">
         <span class="kicker">The problem</span>
-        <h2 id="pain-title">Jira knows every deadline. Nobody reads Jira e-mails.</h2>
+        <h2 id="pain-title">Jira knows every deadline.<br>Nobody reads Jira e-mails.</h2>
         <p>Plans don't fail on the big decisions. They fail when small dates slip quietly, when a meeting starts with “so, where are we?” and when a decision made a month ago lives only in someone's head.</p>
       </div>
       <div class="pains">
@@ -489,7 +494,7 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
     <div class="wrap">
       <div class="section-head reveal">
         <span class="kicker">Features</span>
-        <h2 id="features-title">Everything a project team needs to stay on schedule. Nothing it doesn't.</h2>
+        <h2 id="features-title">Everything a project team needs to stay on schedule.<br>Nothing it doesn't.</h2>
         <p>It handles task management only: what has to be done, who is responsible, who supports, by when, and what is decided. No time tracking, no story points.</p>
       </div>
       <div class="grid">
@@ -675,7 +680,7 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
     <div class="wrap split">
       <div class="reveal">
         <span class="kicker">Knowledge base</span>
-        <h2 id="kb-title">Not just a nag. A colleague who remembers every decision.</h2>
+        <h2 id="kb-title">Not just a nag.<br>A colleague who remembers every decision.</h2>
         <p style="color:var(--muted)">AssPainer keeps a local index of your project: every task, decision and idea in Jira, plus the documents you choose – specs, meeting notes, requirements. Ask a question on Discord and the model answers from what it finds, citing the Jira key or the file.</p>
         <ul class="checks">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Answers with sources, or honestly says “not found”.</b> The model answers only from retrieved fragments.</span></li>
