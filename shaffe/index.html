@@ -3,546 +3,844 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHAFFÈ — Twoja szafa, dobrana jak dobra kawa</title>
-<meta name="description" content="SHAFFÈ to inteligentna szafa kapsułowa na Androida. Dobiera stroje do okazji, pogody i Twojego typu urody. Działa w całości na telefonie, a Twoje zdjęcia nie trafiają do chmury.">
-<meta property="og:title" content="SHAFFÈ — Twoja szafa, dobrana jak dobra kawa">
-<!-- Wersja WWW: https://gamestheory.org/shaffe/ (PL) i https://gamestheory.org/shaffe/en/ (EN), pliki w repo caspar-11-code/gamestheory-hub, folder shaffe/ (opis: landing/WWW.md) -->
+<title>SHAFFÈ: stroje z ubrań, które już masz</title>
+<meta name="description" content="SHAFFÈ to inteligentna szafa na Androida. Układa gotowe stroje z Twoich ubrań: pod okazję, pogodę i Twój typ urody. Bez konta, zdjęcia zostają na telefonie. Wypróbuj na stronie.">
+<!-- Plik budowany: landing/zrodlo/szablon.html + ubrania.py przez tools/zbuduj_landing.py (opis: landing/WWW.md). Nie edytować ręcznie. -->
 <link rel="canonical" href="https://gamestheory.org/shaffe/">
 <link rel="alternate" hreflang="pl" href="https://gamestheory.org/shaffe/">
 <link rel="alternate" hreflang="en" href="https://gamestheory.org/shaffe/en/">
 <link rel="alternate" hreflang="x-default" href="https://gamestheory.org/shaffe/en/">
+<meta property="og:title" content="Masz co na siebie włożyć.">
+<meta property="og:description" content="SHAFFÈ układa stroje z ubrań, które już masz. Pod okazję, pogodę i Ciebie. Prywatnie, na telefonie.">
 <meta property="og:url" content="https://gamestheory.org/shaffe/">
 <meta property="og:site_name" content="Games Theory">
 <meta property="og:locale" content="pl_PL">
-<meta property="og:description" content="Stroje dobrane do okazji, pogody i Ciebie. Prywatnie, na Twoim telefonie.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#3F5B42">
+<meta property="og:image" content="https://gamestheory.org/shaffe/og-shaffe-pl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF7F0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233F5B42'/%3E%3Cg fill='none' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M29.5 28V25.5C29.5 23 33.7 22 33.7 18.4A4.2 4.2 0 0 0 25.3 18.4M29.5 28 45.5 37.5H13.5Z' stroke='%23FAF7F0'/%3E%3Cpath d='M13.5 37.5V39.5A11.5 11.5 0 0 0 25 51H34A11.5 11.5 0 0 0 45.5 39.5V37.5M45.5 40.5H47A4.25 4.25 0 0 1 47 49H43.7' stroke='%23F2DEC8'/%3E%3C/g%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-  :root {
-    --cream: #FAF7F0;
-    --cream-2: #F3EDE1;
-    --beige: #E8E1D4;
-    --latte: #F2DEC8;
-    --sage: #3F5B42;
-    --sage-dark: #2C412F;
-    --sage-light: #D5E3CC;
-    --olive: #5D6537;
-    --espresso: #3B2716;
-    --brown: #7B5835;
-    --ink: #1F1C17;
-    --taupe: #4C463C;
-    --line: #D9D0C1;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --radius: 22px;
-    --shadow: 0 24px 60px -24px rgba(59, 39, 22, .35), 0 8px 20px -12px rgba(59, 39, 22, .25);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--cream); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
-  .skip { position: absolute; left: -999px; top: 8px; background: var(--sage); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 10; }
-  .skip:focus { left: 8px; }
-  :focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; border-radius: 6px; }
+:root{
+  --cream:#FAF7F0;--cream2:#F3EDE1;--beige:#E8E1D4;--latte:#F2DEC8;--line:#DDD4C4;
+  --sage:#3F5B42;--sage-d:#2F4632;--mint:#D5E3CC;--olive:#E3E6C3;--brown:#7B5835;--esp:#2B1D12;--esp2:#3A2718;
+  --ink:#1F1C17;--taupe:#574F43;--photo:#EDEDEB;--ok:#3F7A4B;--bad:#B3402F;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Noto Serif",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:26px;--sh:0 30px 70px -30px rgba(58,39,24,.38);--sh-s:0 10px 28px -14px rgba(58,39,24,.34);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--esp2);margin:0;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6.3vw,5rem);line-height:1.02}
+h2{font-size:clamp(2.05rem,4.3vw,3.35rem);line-height:1.08}
+h3{font-size:1.36rem;line-height:1.24}
+p{margin:0}
+em{font-style:italic;color:var(--sage)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+svg{display:block}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sage);color:#fff;padding:10px 16px;border-radius:10px;z-index:99}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-  /* Nagłówek */
-  header.top { position: sticky; top: 0; z-index: 5; background: rgba(250, 247, 240, .86); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
-  header.top.scrolled { border-bottom-color: var(--line); }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 1.45rem; letter-spacing: .04em; color: var(--espresso); }
-  .logo-mark { width: 34px; height: 34px; flex: none; display: block; }
-  .nav-links { display: flex; gap: 28px; font-size: .95rem; }
-  .nav-links a { text-decoration: none; color: var(--taupe); }
-  .nav-links a:hover { color: var(--sage); }
-  @media (max-width: 760px) { .nav-links { display: none; } }
+/* nagłówek */
+.top{position:sticky;top:0;z-index:50;background:rgba(250,247,240,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .25s}
+.top.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:68px}
+.logo{display:inline-flex;align-items:center;gap:11px;font:500 1.5rem/1 var(--serif);letter-spacing:.07em;color:var(--esp2);text-decoration:none}
+.logo svg{width:36px;height:36px}
+.links{display:flex;gap:4px;margin-inline:auto}
+.links a{text-decoration:none;font-size:.95rem;color:var(--taupe);padding:9px 13px;border-radius:999px;transition:background .2s,color .2s}
+.links a:hover{background:var(--cream2);color:var(--ink)}
+.right{display:flex;align-items:center;gap:10px}
+.lang{display:grid;place-items:center;width:44px;height:40px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:.84rem;text-decoration:none}
+.lang:hover{border-color:var(--brown)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:1px solid transparent;font-weight:650;font-size:1.02rem;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:none}
+.btn-p{background:var(--sage);color:#fff;box-shadow:0 16px 30px -14px rgba(47,70,50,.75)}
+.btn-p:hover{background:var(--sage-d)}
+.btn-g{border-color:#CDBFA9;background:rgba(255,255,255,.5)}
+.btn-g:hover{border-color:var(--brown);background:#fff}
+.btn-s{min-height:42px;padding:0 18px;font-size:.93rem}
 
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--sage); color: #fff; box-shadow: 0 10px 24px -12px rgba(63, 91, 66, .8); }
-  .btn-primary:hover { background: var(--sage-dark); }
-  .btn-ghost { border-color: var(--line); color: var(--espresso); background: transparent; }
-  .btn-ghost:hover { border-color: var(--brown); }
-  .btn-sm { padding: 9px 16px; font-size: .9rem; }
+/* hero */
+.hero{position:relative;padding:clamp(28px,4vw,56px) 0 clamp(52px,6vw,84px);overflow:clip}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto 38%;height:120%;background:radial-gradient(closest-side,rgba(242,222,200,.95),rgba(242,222,200,0));pointer-events:none}
+.hero::after{content:"";position:absolute;left:-14%;bottom:-34%;width:56%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(213,227,204,.85),rgba(213,227,204,0));pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.86rem;font-weight:650;color:var(--brown);margin-bottom:22px}
+.eyebrow i{width:26px;height:1px;background:currentColor;opacity:.6}
+.lead{font-size:clamp(1.08rem,1.5vw,1.24rem);color:var(--taupe);max-width:33em;margin-top:22px;text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:28px 0 0;font-size:.95rem;color:var(--taupe)}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{width:18px;height:18px;color:var(--sage)}
 
-  /* Hero */
-  /* The hero starts under the sticky header (68px), so the corner glow is not cut off at the header line. */
-  .hero { position: relative; overflow: hidden; margin-top: -68px; padding: 140px 0 96px; }
-  .hero::before { content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(closest-side, var(--latte), var(--latte) 30%, rgba(242, 222, 200, .55) 62%, rgba(242, 222, 200, 0)); z-index: -1; }
-  .hero::after { content: ""; position: absolute; left: -200px; bottom: -260px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(closest-side, var(--sage-light), rgba(213, 227, 204, 0)); z-index: -1; opacity: .8; }
-  .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; }
-  @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; gap: 48px; } .hero { padding-top: 108px; } }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--brown); background: var(--latte); padding: 6px 14px; border-radius: 999px; }
-  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sage); box-shadow: 0 0 0 3px rgba(63, 91, 66, .18); }
-  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 6vw, 4.3rem); line-height: 1.04; letter-spacing: -.01em; margin: 22px 0 20px; color: var(--espresso); }
-  h1 em { font-style: italic; color: var(--sage); }
-  .lead { font-size: 1.18rem; color: var(--taupe); max-width: 34em; margin: 0 0 32px; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .note { margin-top: 22px; font-size: .92rem; color: var(--taupe); display: flex; gap: 18px; flex-wrap: wrap; }
-  .note span { display: inline-flex; align-items: center; gap: 7px; }
-  .note svg { flex: none; }
+/* scena w hero: drążek z ubraniami i telefon */
+.scene{position:relative;height:690px;--pw:306px}
+.rail{position:absolute;left:-3%;right:-3%;top:30px;height:10px;border-radius:9px;background:linear-gradient(180deg,#B98A5B,#7B5835 62%,#5C3F24);box-shadow:0 8px 16px -8px rgba(58,39,24,.5)}
+.rail::before,.rail::after{content:"";position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D9AE80,#6B4A2A)}
+.rail::before{left:-6px}.rail::after{right:-6px}
+.hang{position:absolute;top:18px;width:186px;transform-origin:50% 12px;filter:drop-shadow(0 18px 16px rgba(58,39,24,.24))}
+.hang svg.hook{width:100%;height:auto;margin-bottom:-29.5%}
+.hang svg.g{position:relative;width:100%;height:auto}
+.h1{left:-7%}.h2{left:13%;top:18px;width:172px}.h3{right:12%;width:176px}.h4{right:-8%;width:178px}
+.scene .floor{position:absolute;filter:drop-shadow(0 16px 12px rgba(58,39,24,.24))}
+.f1{left:-2%;bottom:8px;width:172px}.f2{right:-4%;bottom:26px;width:150px}
+.rule{position:absolute;z-index:4;left:calc(50% + var(--pw)/2 - 12px);top:388px;display:grid;gap:9px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 15px 14px;box-shadow:var(--sh-s);font-size:.86rem;line-height:1.32;width:164px}
+.rule b{display:block;color:var(--esp2)}
+.rule span.ck{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--sage-d)}
+.rule .ck svg{width:18px;height:18px}
+@media (prefers-reduced-motion:no-preference){
+  .hang{animation:sway 5.4s ease-in-out infinite alternate}
+  .h2{animation-duration:6.6s;animation-delay:-2s}.h3{animation-duration:6s;animation-delay:-3.4s}.h4{animation-duration:7.2s;animation-delay:-1s}
+}
+@keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.7deg)}}
 
-  /* Telefon */
-  .phone-stage { display: flex; justify-content: center; position: relative; }
-  .phone { width: 318px; border-radius: 44px; background: var(--espresso); padding: 12px; box-shadow: var(--shadow); position: relative; }
-  .phone::before { content: ""; position: absolute; top: 20px; left: 50%; translate: -50% 0; width: 84px; height: 22px; border-radius: 12px; background: #23170c; z-index: 2; }
-  .screen { background: var(--cream); border-radius: 34px; overflow: hidden; height: 690px; display: flex; flex-direction: column; }
-  .scr-top { padding: 46px 18px 8px; }
-  .scr-title { font-family: var(--serif); font-size: 1.25rem; color: var(--espresso); margin: 0; }
-  .scr-sub { font-size: .78rem; color: var(--taupe); margin: 2px 0 10px; }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
-  .chip { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 11px; font-size: .78rem; font-weight: 600; color: var(--taupe); cursor: pointer; font-family: var(--sans); }
-  .chip[aria-pressed="true"] { background: var(--sage); border-color: var(--sage); color: #fff; }
-  .weather { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--espresso); background: var(--latte); border-radius: 12px; padding: 7px 10px; }
-  .board { position: relative; flex: 1; margin: 6px 14px 0; border-radius: 20px; background: linear-gradient(180deg, #fff, var(--cream-2)); border: 1px solid var(--beige); overflow: hidden; }
-  .board svg.body { position: absolute; left: 50%; top: 10px; translate: -50% 0; height: 92%; opacity: .9; }
-  .tile { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 66px; transition: opacity .35s, transform .35s; }
-  .tile .sw { width: 42px; height: 42px; border-radius: 13px; box-shadow: 0 6px 14px -8px rgba(31, 28, 23, .5), inset 0 0 0 1px rgba(255, 255, 255, .25); display: grid; place-items: center; font-size: 1.25rem; }
-  .tile .lb { font-size: .6rem; line-height: 1.15; text-align: center; color: var(--ink); font-weight: 600; background: rgba(250, 247, 240, .9); padding: 1px 4px; border-radius: 5px; }
-  .board.switching .tile { opacity: 0; transform: translateY(6px); }
-  .why { margin: 8px 14px 0; font-size: .72rem; color: var(--ink); background: #fff; border: 1px solid var(--beige); border-radius: 14px; padding: 9px 11px; min-height: 76px; }
-  .why b { color: var(--sage); }
-  .scr-actions { display: flex; gap: 8px; padding: 10px 14px 16px; }
-  .scr-actions span { flex: 1; text-align: center; font-size: .75rem; font-weight: 700; padding: 9px 0; border-radius: 999px; }
-  .scr-actions .ok { background: var(--sage); color: #fff; }
-  .scr-actions .alt { border: 1.5px solid var(--line); color: var(--taupe); }
-  .float-card { position: absolute; z-index: 3; background: #fff; border: 1px solid var(--beige); border-radius: 16px; padding: 10px 14px; box-shadow: var(--shadow); font-size: .82rem; display: flex; gap: 10px; align-items: center; max-width: 220px; }
-  .float-card b { display: block; color: var(--espresso); }
-  .fc-1 { left: -10px; top: 150px; animation: bob 6s ease-in-out infinite; }
-  .fc-2 { right: -10px; bottom: 170px; animation: bob 7s ease-in-out infinite reverse; }
-  @keyframes bob { 50% { transform: translateY(-8px); } }
-  @media (max-width: 1060px) { .fc-1 { left: 0; } .fc-2 { right: 0; } }
-  @media (max-width: 520px) { .float-card { display: none; } }
+/* telefon: ekrany jak w aplikacji, rozmiary w em, więc skaluje się z --pw */
+.phone{position:relative;width:var(--pw);font-size:calc(var(--pw)/30);line-height:1.35;border-radius:4.4em;padding:.85em;background:linear-gradient(140deg,#4a3524,#1f140b 40%,#3a2718);box-shadow:0 50px 80px -36px rgba(43,29,18,.62),0 0 0 .12em #6b4c31 inset}
+.phone .scr{position:relative;background:var(--cream);border-radius:3.6em;overflow:hidden;height:61.4em;color:var(--ink);display:flex;flex-direction:column}
+.phone.dark .scr{background:#161511;color:#E8E2D6}
+.scene .phone{position:absolute;z-index:3;left:50%;top:44px;margin-left:calc(var(--pw)/-2)}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:1.15em 2.1em .2em;font-size:1.04em;font-weight:600;color:var(--taupe)}
+.sb::before{content:"9:41"}
+.sb i{width:1.05em;height:1.05em;border-radius:50%;background:#17110b;position:absolute;left:50%;top:1.15em;margin-left:-.5em}
+.sb u{width:1.9em;height:.95em;border:.12em solid currentColor;border-radius:.28em;padding:.12em;opacity:.8}
+.sb u::before{content:"";display:block;width:72%;height:100%;background:currentColor;border-radius:.1em}
+.bar{display:flex;align-items:center;gap:.7em;padding:.9em 1.5em .5em;font:500 1.72em/1.2 var(--serif)}
+.bar svg{width:1em;height:1em}
+.bar.nb{padding-left:1.35em}
+.pad.even{justify-content:space-between}
+.pad.even .lst div{padding-block:1em}.pad.even .pal i{height:5.4em}
+.bar .sp{margin-left:auto;color:var(--sage);opacity:.85}
+.sum{display:flex;justify-content:space-between;gap:1em;padding:.2em 2.4em .9em;font-size:1.06em;color:var(--taupe)}
+.sum b{color:var(--sage);font-weight:650;align-self:center}
+.pcard{margin:0 1.2em;flex:1;min-height:0;border:.1em solid #D9CFBE;border-radius:1.6em;background:#F5F1E8;padding:1.1em 1.1em 0;display:flex;flex-direction:column;overflow:hidden}
+.pcard h4{font:500 1.62em/1.2 var(--serif);margin:0;color:var(--ink)}
+.conf{display:flex;align-items:center;gap:.4em;font-size:1em;margin-top:.25em;color:var(--taupe)}
+.conf b{color:var(--sage)}
+.conf svg{width:1.3em;height:1.3em;color:var(--sage)}
+.board{position:relative;flex:1;min-height:0;margin-top:.2em}
+.board .body{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%);width:auto}
+.tl{position:absolute;width:6em;margin-left:-3em;text-align:center;font-size:1em;line-height:1.16;transition:opacity .28s,transform .28s}
+.tl .ph{display:block;width:5.3em;height:5.3em;margin:0 auto .2em;border-radius:1.05em;background:var(--photo);border:.1em solid #CFC6B6;padding:.34em;box-shadow:0 .25em .5em -.2em rgba(0,0,0,.22)}
+.tl b{display:block;color:var(--sage);font-size:.9em;font-weight:700}
+.tl small{display:block;font-size:.8em;color:var(--taupe);line-height:1.15}
+.tl.lg .ph{width:6.3em;height:6.3em}
+.tl.lg{width:7em;margin-left:-3.5em}
+.sw .tl{opacity:0;transform:scale(.86)}
+.whyl{list-style:none;margin:0;padding:.7em 0 .8em;border-top:.1em solid #DDD4C4;font-size:.98em;color:var(--taupe);display:grid;gap:.28em}
+.whyl b{color:var(--ink)}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:.8em;padding:1em 1.4em 1.5em}
+.act span{display:grid;place-items:center;height:3.3em;border-radius:9em;font-weight:650;font-size:1.06em;border:.1em solid #CDBFA9}
+.act span:first-child{background:var(--sage);border-color:var(--sage);color:#fff}
 
-  /* Sekcje */
-  section { padding: 88px 0; }
-  .section-head { max-width: 640px; margin-bottom: 44px; }
-  .kicker { font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brown); }
-  h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.12; color: var(--espresso); margin: 10px 0 14px; }
-  .section-head p { color: var(--taupe); font-size: 1.08rem; margin: 0; }
+/* liczby */
+.nums{border-block:1px solid var(--line);background:var(--cream2)}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.nums div div{padding:30px 26px;border-left:1px solid var(--line)}
+.nums div div:first-child{border-left:0;padding-left:0}
+.nums b{display:block;font:500 2.9rem/1 var(--serif);color:var(--sage)}
+.nums span{display:block;margin-top:9px;font-size:.96rem;color:var(--taupe);line-height:1.42;max-width:17em}
 
-  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  @media (max-width: 860px) { .trio { grid-template-columns: 1fr; } }
-  .card { background: #fff; border: 1px solid var(--beige); border-radius: var(--radius); padding: 28px; }
-  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.4rem; color: var(--espresso); margin: 16px 0 8px; }
-  .card p { margin: 0; color: var(--taupe); }
-  .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--sage-light); color: var(--sage); }
-  .ico.brown { background: var(--latte); color: var(--brown); }
-  .ico.olive { background: #E3E6C3; color: var(--olive); }
+section{position:relative}
+.sec{padding:clamp(76px,10vw,132px) 0}
+.head{max-width:760px;margin-bottom:clamp(34px,5vw,58px)}
+.head.c{margin-inline:auto;text-align:center}
+.head p{margin-top:18px;font-size:1.13rem;color:var(--taupe);text-wrap:pretty}
+.head.c p{max-width:38em;margin-inline:auto}
 
-  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
-  .step { position: relative; padding: 30px 28px 28px; border-radius: var(--radius); background: var(--cream-2); border: 1px solid var(--beige); }
-  .step::before { counter-increment: step; content: counter(step); font-family: var(--serif); font-size: 3.2rem; line-height: 1; color: var(--brown); opacity: .55; }
-  .step h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; color: var(--espresso); margin: 10px 0 8px; }
-  .step p { margin: 0; color: var(--taupe); }
-  .step ul { margin: 12px 0 0; padding-left: 18px; color: var(--taupe); font-size: .95rem; }
+/* wypróbuj */
+.try{background:linear-gradient(180deg,var(--cream),#F6F0E4)}
+.play{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:34px;box-shadow:var(--sh);overflow:hidden}
+.ctrl{padding:34px 32px;display:flex;flex-direction:column;gap:28px;border-right:1px solid var(--line)}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;font-weight:650;font-size:.97rem;margin-bottom:12px}
+.lbl output{font:500 1.42rem/1 var(--serif);color:var(--sage)}
+.occ{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.occ button{display:flex;align-items:center;gap:11px;min-height:56px;padding:0 15px;border:1px solid var(--line);border-radius:16px;background:var(--cream);font-weight:600;cursor:pointer;text-align:left;transition:background .2s,border-color .2s,transform .2s}
+.occ button svg{width:22px;height:22px;color:var(--brown);flex:none}
+.occ button:hover{border-color:var(--sage)}
+.occ button[aria-pressed=true]{background:var(--mint);border-color:var(--sage)}
+.occ button[aria-pressed=true] svg{color:var(--sage-d)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#8FB1C9,#D5E3CC 46%,#EBC27E 76%,#DB8C55)}
+input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#8FB1C9,#D5E3CC 46%,#EBC27E 76%,#DB8C55)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;border:7px solid var(--sage);box-shadow:0 4px 10px rgba(0,0,0,.22)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:7px solid var(--sage);box-shadow:0 4px 10px rgba(0,0,0,.22)}
+.rain{display:flex;align-items:center;gap:12px;margin-top:10px;cursor:pointer;font-size:.98rem;min-height:44px}
+.rain input{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:99px;background:#D8CFBF;position:relative;margin:0;transition:background .2s;cursor:pointer;flex:none}
+.rain input::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .2s}
+.rain input:checked{background:var(--sage)}
+.rain input:checked::after{transform:translateX(20px)}
+.whybox{border-top:1px solid var(--line);padding-top:22px}
+.whybox h3{font-size:1.24rem;color:var(--sage-d)}
+.whybox ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px;font-size:.97rem;color:var(--taupe);line-height:1.48}
+.whybox b{color:var(--ink)}
+.stagebox{display:flex;flex-direction:column;background:radial-gradient(75% 62% at 50% 42%,#FBF7EF,#EFE7D8);min-width:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);background:rgba(255,255,255,.55)}
+.tabs button{border:0;background:none;padding:17px 8px;font-weight:600;font-size:.95rem;color:var(--taupe);cursor:pointer;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;line-height:1.25}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--sage-d);border-color:var(--sage)}
+.stage{position:relative;width:min(100%,650px);aspect-ratio:1;margin:6px auto 0}
+.it{position:absolute;border:0;background:none;padding:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2);filter:drop-shadow(0 10px 9px rgba(58,39,24,.24))}
+.it svg{width:100%;height:auto;overflow:visible;pointer-events:none}
+.it use{pointer-events:visiblePainted;cursor:pointer}
+.it:hover{filter:drop-shadow(0 16px 14px rgba(58,39,24,.34));transform:translateY(-3px) scale(1.02)}
+.it.in{animation:drop .5s cubic-bezier(.2,.9,.3,1.15) backwards}
+.it:focus-visible{outline:3px solid var(--sage);outline-offset:-2px;border-radius:18px}
+@keyframes drop{from{opacity:0;transform:translateY(-16px) scale(.92)}}
+.cap{position:absolute;transform:translateX(-50%);font-size:.8rem;line-height:1.2;color:var(--taupe);text-align:center;pointer-events:none;white-space:nowrap}
+.cap b{display:block;color:var(--sage-d);font-size:.84rem}
+.ghost{position:absolute;left:4%;top:16%;width:24%;border:1.6px dashed #C9BCA6;border-radius:18px;padding:22px 10px;text-align:center;font-size:.88rem;color:#75684F;line-height:1.35}
+.tip{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:10px 18px 18px;font-size:.97rem;color:var(--taupe);text-align:center}
+.tip svg{width:20px;height:20px;color:var(--sage);flex:none}
+.tip.hot{color:var(--sage-d);font-weight:600}
+.fine{margin-top:18px;font-size:.88rem;color:#6E6556;text-align:center}
 
-  .alt-bg { background: var(--espresso); color: var(--cream); }
-  .alt-bg h2, .alt-bg .card h3 { color: var(--cream); }
-  .alt-bg .kicker { color: var(--latte); }
-  .alt-bg .section-head p { color: #D8CDBF; }
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  @media (max-width: 960px) { .features { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 620px) { .features { grid-template-columns: 1fr; } }
-  .alt-bg .card { background: rgba(250, 247, 240, .06); border-color: rgba(242, 222, 200, .16); }
-  .alt-bg .card p { color: #D8CDBF; }
-  .alt-bg .ico { background: rgba(213, 227, 204, .14); color: var(--sage-light); }
-  .alt-bg .ico.brown { background: rgba(242, 222, 200, .14); color: var(--latte); }
+/* historia z telefonem */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(30px,7vw,110px)}
+.steps{display:grid;gap:0}
+.step{display:flex;flex-direction:column;justify-content:center;min-height:min(76vh,640px);padding:30px 0}
+.step h3{font-size:clamp(1.65rem,2.8vw,2.3rem);line-height:1.14}
+.step>p{margin-top:16px;font-size:1.1rem;color:var(--taupe);max-width:31em;text-wrap:pretty}
+.step ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:11px;max-width:32em}
+.step li{display:flex;gap:11px;font-size:1rem;color:var(--ink)}
+.step li svg{width:21px;height:21px;color:var(--sage);flex:none;margin-top:3px}
+.dock{position:sticky;top:96px;height:max-content;display:grid;place-items:center;--pw:314px;background:radial-gradient(closest-side,#EBDFC9,rgba(235,223,201,0));padding:14px 0}
+.shot{--pw:300px;display:grid;justify-content:center;margin-top:28px}
+.dock .shot{--pw:314px;grid-area:1/1;margin:0;opacity:0;transform:translateY(16px) scale(.985);transition:opacity .45s,transform .45s;pointer-events:none}
+.dock .shot.on{opacity:1;transform:none;pointer-events:auto}
+.story.sticky .step:last-child{min-height:716px}
+.js .story.sticky .step{opacity:.34;transition:opacity .4s}
+.js .story.sticky .step.on{opacity:1}
+.pad{padding:0 1.5em;display:flex;flex-direction:column;gap:1.1em;flex:1;min-height:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:.1em solid #7D7567;border-radius:9em;overflow:hidden;font-weight:600;font-size:1.05em;text-align:center}
+.seg span{padding:.62em}.seg .on{background:var(--olive)}
+.prog{height:.35em;border-radius:9em;background:var(--olive);overflow:hidden}.prog i{display:block;height:100%;width:28%;background:var(--sage)}
+.row{display:flex;justify-content:space-between;font-size:1.06em}.row b{font-weight:650}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:.7em}
+.kinds span{border:.1em solid #CFC6B6;border-radius:1.1em;background:#F5F1E8;text-align:center;padding:.5em .2em .6em;font-size:.94em;font-weight:600}
+.kinds svg{width:3em;height:3em;margin:0 auto .15em}
+.kinds .on{background:var(--mint);border-color:var(--sage)}
+.bigpic{display:grid;place-items:center;background:var(--photo);border-radius:1.6em;flex:1;min-height:0}
+.bigpic svg{height:17.5em;width:17.5em;transition:--c .3s;filter:drop-shadow(0 .8em .7em rgba(0,0,0,.2))}
+.sect{color:var(--sage);font-weight:650;font-size:1.06em}
+.cols{display:flex;flex-wrap:wrap;gap:.6em}
+.cols button,.cols span{display:inline-flex;align-items:center;gap:.45em;border:.1em solid #7D7567;border-radius:.8em;background:none;padding:.42em .75em;font-size:1.02em;font-weight:600;cursor:pointer}
+.cols span{cursor:default}
+.cols i{width:1.1em;height:1.1em;border-radius:50%;background:var(--c);box-shadow:0 0 0 .08em rgba(0,0,0,.35)}
+.cols .on{background:var(--olive);border-color:transparent}
+.big{display:grid;place-items:center;height:3.3em;border-radius:9em;background:var(--sage);color:#fff;font-weight:650;font-size:1.1em;margin:.2em 1.4em 1.5em;flex:none}
+.lst{border:.1em solid #D9CFBE;border-radius:1.6em;background:#F5F1E8;overflow:hidden}
+.lst div{display:flex;align-items:center;gap:.9em;padding:.74em 1.1em;border-top:.1em solid #E3DACA;font-size:1.05em}
+.lst div:first-child{border-top:0}
+.lst i{flex:none;width:2em;height:2em;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 .1em rgba(0,0,0,.16)}
+.lst b{display:block;font-weight:650}.lst small{font-size:.9em;color:var(--taupe)}
+.lst .dot{width:.7em;height:.7em;margin-left:auto;background:#FFB26B;box-shadow:0 0 0 .12em #C2671E}
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:.7em;text-align:center;font-size:.92em;line-height:1.2}
+.pal i{display:block;height:4.1em;border-radius:1em;background:var(--c);margin-bottom:.35em;box-shadow:inset 0 0 0 .1em rgba(0,0,0,.1)}
+.pal .no i{opacity:.6;background:repeating-linear-gradient(135deg,var(--c) 0 .55em,rgba(255,255,255,.45) .55em .9em)}
+.lst .itrow{display:grid;grid-template-columns:4em 1fr auto;gap:.9em;align-items:center;padding:.55em .9em;border-top:.1em solid #E3DACA;font-size:1.04em}
+.lst .itrow:first-child{border-top:0}
+.itrow svg{width:4em;height:4em;background:var(--photo);border-radius:.9em;padding:.3em}
+.itrow b{display:block;color:var(--sage)}
+.itrow u{text-decoration:none;border:.1em solid #7D7567;border-radius:9em;padding:.36em .85em;font-weight:650;font-size:.94em}
+.itrow u.lock{background:var(--mint);border-color:var(--sage);color:var(--sage-d)}
+.stars{color:#B5762E;letter-spacing:.12em;font-size:1.3em}
 
-  .privacy { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
-  @media (max-width: 900px) { .privacy { grid-template-columns: 1fr; gap: 32px; } }
-  .lock-visual { aspect-ratio: 1 / 1; max-width: 400px; width: 100%; margin-inline: auto; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #fff 0 36%, var(--sage-light) 37% 56%, var(--cream-2) 57%); display: grid; place-items: center; position: relative; }
-  .lock-visual .badge { position: absolute; background: #fff; border: 1px solid var(--beige); border-radius: 999px; padding: 7px 14px; font-size: .85rem; font-weight: 600; color: var(--espresso); box-shadow: 0 10px 24px -16px rgba(59, 39, 22, .5); white-space: nowrap; }
-  .b1 { top: 10%; left: 0; } .b2 { top: 46%; right: -4%; } .b3 { bottom: 8%; left: 8%; }
-  .checks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
-  .checks li { display: flex; gap: 12px; align-items: flex-start; }
-  .checks li svg { flex: none; margin-top: 3px; color: var(--sage); }
-  .checks b { color: var(--espresso); }
-  .fine { font-size: .88rem; color: var(--taupe); margin-top: 18px; }
+/* prawie dobrze / dobrze */
+.duel{background:var(--esp);color:#EADFCF}
+.duel h2,.duel h3{color:#FBF4E8}.duel .head p{color:#CDBEA9}
+.duel em{color:#E9C08F}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.side{border-radius:var(--r);overflow:hidden;background:#F6F0E4;color:var(--ink);position:relative}
+.side header{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);font-weight:650}
+.side header svg{width:26px;height:26px}
+.side.no header{color:var(--bad)}.side.yes header{color:var(--ok)}
+.mini{position:relative;aspect-ratio:1/.84;width:min(100%,540px);margin:auto}
+.mini .g{position:absolute;filter:drop-shadow(0 9px 8px rgba(58,39,24,.24))}
+.mini .g svg{width:100%;height:auto}
+.mk{position:absolute;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-weight:700;font-size:.95rem;color:#fff;background:var(--bad);box-shadow:0 0 0 5px rgba(179,64,47,.18)}
+.yes .mk{background:var(--ok);box-shadow:0 0 0 5px rgba(63,122,75,.18)}
+.expl{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.expl article{border-top:1px solid #5B4430;padding-top:20px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.expl span{grid-row:span 2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#E9C08F;color:var(--esp);font-weight:700}
+.expl h3{font-size:1.24rem;align-self:center}
+.expl p{color:#CDBEA9;font-size:1rem}
 
-  .closing { text-align: center; padding: 96px 0 104px; background: radial-gradient(ellipse at 50% 0%, var(--latte), var(--cream) 62%); }
-  .closing h2 { max-width: 18em; margin-inline: auto; }
-  .closing p { color: var(--taupe); max-width: 36em; margin: 0 auto 30px; font-size: 1.08rem; }
-  .cup { display: block; width: 64px; height: 64px; margin: 0 auto 6px; color: var(--brown); }
-  .steam path { animation: steam 3.2s ease-in-out infinite; transform-origin: center; }
-  .steam path:nth-child(2) { animation-delay: .6s; } .steam path:nth-child(3) { animation-delay: 1.2s; }
-  @keyframes steam { 0%, 100% { opacity: .15; transform: translateY(2px); } 50% { opacity: .9; transform: translateY(-2px); } }
+/* funkcje */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.b{grid-column:span 4;border-radius:var(--r);border:1px solid var(--line);background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(58,39,24,.04)}
+.b7{grid-column:span 7}.b5{grid-column:span 5}
+.b .art{position:relative;height:250px;background:var(--cream2);display:grid;place-items:center;overflow:hidden}
+.b .txt{padding:22px 26px 28px}
+.b p{margin-top:9px;color:var(--taupe);font-size:1.01rem;text-wrap:pretty}
+.b .art .g{filter:drop-shadow(0 10px 9px rgba(58,39,24,.22))}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;padding:18px 20px 0;align-self:end;height:100%}
+.trio figure{margin:0;background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;padding:14px 10px 0;text-align:center;overflow:hidden;position:relative}
+.trio figcaption{font-weight:650;font-size:.86rem;line-height:1.25;color:var(--sage-d);min-height:2.5em}
+.lay{position:relative;width:min(100%,190px);margin:0 auto;aspect-ratio:1/1.5}
+.lay svg{position:absolute;width:100%}
+.lay svg:nth-child(1){left:18%;width:64%;top:52%}
+.lay svg:nth-child(2){left:4%;width:92%;top:0}
+.lay svg:nth-child(3){left:0;width:100%;top:0}
+.pack{display:flex;gap:6px;align-items:end;justify-content:center;width:100%;padding:0 14px}
+.pack svg{width:104px;min-width:0;flex:0 1 auto}
+.badge{position:absolute;background:var(--olive);color:#3C421B;font-weight:650;font-size:.92rem;border-radius:999px;padding:7px 15px;box-shadow:var(--sh-s)}
+.dial{width:88%;max-width:310px}
+.hist{width:100%;padding:0 24px;display:grid;gap:10px}
+.hist div{display:grid;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 14px 8px 8px;font-size:.93rem;line-height:1.3}
+.hist svg{width:52px;background:var(--photo);border-radius:11px;padding:5px}
+.hist small{display:block;color:var(--taupe)}
+.hist span{color:#B5762E;letter-spacing:.06em;white-space:nowrap}
+.cats{display:flex;gap:10px;align-items:center;justify-content:center;width:100%;padding:0 18px}
+.cats svg{flex:1 1 0;min-width:0;max-width:92px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px}
+.cats svg:nth-child(even){transform:translateY(22px)}.cats svg:nth-child(odd){transform:translateY(-16px)}
 
-  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: .88rem; color: var(--taupe); }
-  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+/* prywatność */
+.priv{background:var(--cream2);border-block:1px solid var(--line)}
+.priv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(34px,6vw,84px);align-items:center}
+.checks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:17px}
+.checks li{display:grid;grid-template-columns:28px 1fr;gap:13px;color:var(--taupe)}
+.checks svg{width:28px;height:28px;padding:6px;border-radius:50%;background:var(--mint);color:var(--sage-d)}
+.checks b{color:var(--ink)}
+.flow{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--sh)}
+.dev{border:2px solid var(--sage);border-radius:22px;padding:20px;background:#F5F8F1}
+.dev h3,.net h3{font-size:1.16rem;display:flex;align-items:center;gap:10px}
+.dev h3 svg,.net h3 svg{width:24px;height:24px;color:var(--sage)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:.94rem;font-weight:600}
+.pills span{background:#fff;border:1px solid #C7D6BE;border-radius:999px;padding:7px 14px}
+.wire{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:12px;padding:12px 0 12px 26px;font-size:.93rem;color:var(--taupe);line-height:1.4}
+.wire svg{width:44px;height:64px;color:var(--brown)}
+.net{border:1.6px dashed #C9BCA6;border-radius:22px;padding:18px 20px}
+.net .pills span{border-color:var(--line);color:#8A6F5E;text-decoration:line-through;text-decoration-color:var(--bad);font-weight:500}
 
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
-  .lead, .card p, .step p, .section-head p, .privacy p, .faq p, .closing p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-  .closing p { text-align-last: center; }
-  .lang { font-size: .85rem; font-weight: 700; letter-spacing: .06em; color: var(--taupe); text-decoration: none; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); }
-  .lang:hover { color: var(--sage); border-color: var(--sage); }
-  .nav-right { display: flex; align-items: center; gap: 12px; }
-  @media (max-width: 420px) { .nav-right .btn { display: none; } }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: #fff; border: 1px solid var(--beige); border-radius: var(--radius); overflow: hidden; }
-  .stat { padding: 26px 24px; border-right: 1px solid var(--beige); }
-  .stat:last-child { border-right: 0; }
-  .stat b { display: block; font-family: var(--serif); font-weight: 500; font-size: 2.4rem; line-height: 1.05; color: var(--sage); }
-  .stat span { display: block; margin-top: 6px; font-size: .95rem; color: var(--taupe); }
-  @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, 1fr); } .stat:nth-child(2) { border-right: 0; } .stat:nth-child(-n+2) { border-bottom: 1px solid var(--beige); } }
-  @media (max-width: 460px) { .stats { grid-template-columns: 1fr; } .stat { border-right: 0; border-bottom: 1px solid var(--beige); } .stat:last-child { border-bottom: 0; } }
-  .faq { display: grid; gap: 12px; max-width: 820px; }
-  .faq details { background: #fff; border: 1px solid var(--beige); border-radius: 16px; padding: 4px 22px; }
-  .faq summary { cursor: pointer; list-style: none; font-weight: 700; color: var(--espresso); padding: 16px 0; display: flex; justify-content: space-between; gap: 16px; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--brown); transition: transform .2s; }
-  .faq details[open] summary::after { transform: rotate(45deg); }
-  .faq p { margin: 0 0 18px; color: var(--taupe); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* pytania */
+.faq{display:grid;gap:12px;max-width:860px;margin-inline:auto}
+.faq details{border:1px solid var(--line);border-radius:18px;background:#fff;transition:border-color .2s}
+.faq details[open]{border-color:#B9CBB0}
+.faq summary{list-style:none;cursor:pointer;padding:20px 60px 20px 24px;font-weight:650;font-size:1.06rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:25px;top:50%;width:11px;height:11px;border-right:2px solid var(--sage);border-bottom:2px solid var(--sage);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-20%) rotate(225deg)}
+.faq p{padding:0 24px 22px;color:var(--taupe)}
+
+/* zakończenie */
+.end{padding:0 0 clamp(60px,8vw,100px)}
+.endbox{position:relative;overflow:hidden;border-radius:38px;background:linear-gradient(150deg,#4C6B4F,#2F4632 70%);color:#EAF1E4;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:20px;padding:clamp(34px,6vw,76px)}
+.endbox h2{color:#fff}
+.endbox p{margin-top:18px;font-size:1.13rem;color:#D3E0CB;max-width:31em}
+.endbox .btn-p{background:#fff;color:var(--sage-d);box-shadow:none}
+.endbox .btn-g{background:none;border-color:rgba(255,255,255,.45);color:#fff}
+.endbox .btn-g:hover{border-color:#fff}
+.mark{width:min(100%,330px);margin:auto}
+@media (prefers-reduced-motion:no-preference){.steam path{animation:steam 3.4s ease-in-out infinite}.steam path:nth-child(2){animation-delay:-1.1s}.steam path:nth-child(3){animation-delay:-2.2s}}
+@keyframes steam{0%{opacity:0;transform:translateY(7px)}45%{opacity:.85}100%{opacity:0;transform:translateY(-9px)}}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:var(--taupe)}
+.foot{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+
+.js .rv{transform:translateY(26px);transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+.js .rv.in{transform:none}
+
+@media (max-width:1280px){
+  .scene{margin-bottom:34px}
+  .rule{left:auto;right:0;top:auto;bottom:-30px;width:auto;max-width:236px;grid-template-columns:auto 1fr;align-items:center;gap:11px;padding:10px 15px 10px 10px}
+}
+@media (max-width:1080px){
+  .links{display:none}.right{margin-left:auto}
+  .scene{--pw:276px;height:630px}.hang{width:150px}.h2{width:140px}.h3{width:142px}.h4{width:146px}.f1{width:138px}.f2{width:122px}
+  .play{grid-template-columns:minmax(0,320px) minmax(0,1fr)}.ctrl{padding:26px 22px}.occ button{padding:0 11px;gap:8px;font-size:.95rem}
+  .b,.b5,.b7{grid-column:span 6}.bento .b7:first-child{grid-column:1/-1}
+}
+@media (max-width:900px){
+  body{font-size:16.5px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero .txt{text-align:center}.lead{margin-inline:auto}.cta,.facts{justify-content:center}
+  .scene{width:min(100%,540px);margin:18px auto 0}
+  .play{grid-template-columns:1fr}.ctrl{border-right:0;border-bottom:1px solid var(--line)}
+  .story{grid-template-columns:1fr}.step{min-height:0;padding:0 0 64px}.dock{display:none}
+  .step{align-items:center;text-align:center}.step ul{text-align:left}
+  .pair,.priv .wrap,.endbox{grid-template-columns:1fr}
+  .expl{grid-template-columns:1fr;gap:20px}
+  .nums .wrap{grid-template-columns:1fr 1fr}.nums div div{padding:22px 16px}.nums div div:nth-child(odd){border-left:0;padding-left:0}.nums div div:nth-child(n+3){border-top:1px solid var(--line)}
+  .endbox{text-align:center}.endbox p{margin-inline:auto}.mark{max-width:210px;order:-1}
+}
+@media (max-width:680px){
+  .b,.b5,.b7{grid-column:1/-1}
+  .right .btn{display:none}
+  .trio{padding:14px 12px 0;gap:8px}.trio figcaption{font-size:.76rem}
+}
+@media (max-width:460px){
+  .wrap{width:calc(100% - 32px)}
+  .cta .btn{width:100%}.hero .btn-g{display:none}.hero{padding-top:18px}.eyebrow{margin-bottom:16px}.lead{margin-top:16px}.cta{margin-top:24px}.facts{margin-top:20px;gap:6px 16px;font-size:.88rem}
+  .scene{--pw:262px;height:600px}.hang{width:128px}.h1{left:-9%}.h2{left:3%;width:120px}.h3{right:3%;width:122px}.h4{right:-9%;width:126px}
+  .f1{width:104px;left:-3%}.f2{width:92px;right:-3%}
+  .rule{right:4px;bottom:-38px;max-width:210px;padding:9px 13px 9px 9px}
+  .ctrl{padding:24px 18px}.tabs button{font-size:.83rem;padding:14px 5px}.cap{font-size:0}.cap b{font-size:.7rem}.ghost{font-size:.74rem;padding:14px 6px}
+  .side header{padding:14px 16px}.mk{width:27px;height:27px;font-size:.85rem}
+  .hist{padding:0 14px}.bento .b7:first-child .art{height:196px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs><linearGradient id="g-lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient><linearGradient id="g-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".24" stop-color="#fff" stop-opacity=".1"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient><linearGradient id="g-down" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient><linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f4ee"/><stop offset=".5" stop-color="#b9b4aa"/><stop offset="1" stop-color="#8b867c"/></linearGradient><pattern id="p-stripe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="9" height="3.2" fill="var(--d,#fff)"/></pattern><pattern id="p-rib" width="3" height="6" patternUnits="userSpaceOnUse"><rect width="1" height="6" fill="#000" opacity=".16"/></pattern><pattern id="p-dot" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r=".95" fill="var(--d,#fff)"/></pattern></defs><symbol id="u-shirt" viewBox="0 0 100 100"><path d="M37 12 28 16Q20.5 19 18 27L8.6 69Q7.8 73 11.4 74L19.4 76Q22.6 76.6 23.6 73.2L30 49 29.4 89Q29.4 93 33.4 93H66.6Q70.6 93 70.6 89L70 49 76.4 73.2Q77.4 76.6 80.6 76L88.6 74Q92.2 73 91.4 69L82 27Q79.5 19 72 16L63 12 50 20Z" fill="var(--c)"/><path d="M37 12 28 16Q20.5 19 18 27L8.6 69Q7.8 73 11.4 74L19.4 76Q22.6 76.6 23.6 73.2L30 49 29.4 89Q29.4 93 33.4 93H66.6Q70.6 93 70.6 89L70 49 76.4 73.2Q77.4 76.6 80.6 76L88.6 74Q92.2 73 91.4 69L82 27Q79.5 19 72 16L63 12 50 20Z" fill="url(#g-lit)"/><path d="M30 49 32 27 29.4 89Q29.6 60 30 49ZM70 49 68 27 70.6 89Q70.4 60 70 49Z" fill="#000" opacity="0.12"/><path d="M31.6 28 30 49M68.4 28 70 49" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.22"/><path d="M50 24V93" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.2"/><path d="M47.6 27V93" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.5" opacity="0.14"/><path d="M37 12 50 21.6 42.4 33 32.4 15.4Z" fill="#fff" opacity="0.38"/><path d="M63 12 50 21.6 57.6 33 67.6 15.4Z" fill="#fff" opacity="0.3"/><path d="M37 12 50 21.6 42.4 33 32.4 15.4M63 12 50 21.6 57.6 33 67.6 15.4" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.3"/><path d="M10 66.6 23 70M90 66.6 77 70" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.24"/><circle cx="50" cy="38" r="1" fill="#000" opacity="0.34"/><circle cx="50" cy="50" r="1" fill="#000" opacity="0.34"/><circle cx="50" cy="62" r="1" fill="#000" opacity="0.34"/><circle cx="50" cy="74" r="1" fill="#000" opacity="0.34"/><circle cx="50" cy="86" r="1" fill="#000" opacity="0.34"/><path d="M57 44H65V52L61 54 57 52Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.6" opacity="0.18"/></symbol><symbol id="u-shirtc" viewBox="0 0 100 100"><path d="M37 12 28 16Q20.5 19 18 27L8.6 69Q7.8 73 11.4 74L19.4 76Q22.6 76.6 23.6 73.2L30 49 29.4 89Q29.4 93 33.4 93H66.6Q70.6 93 70.6 89L70 49 76.4 73.2Q77.4 76.6 80.6 76L88.6 74Q92.2 73 91.4 69L82 27Q79.5 19 72 16L63 12 50 20Z" fill="var(--c)"/><path d="M37 12 28 16Q20.5 19 18 27L8.6 69Q7.8 73 11.4 74L19.4 76Q22.6 76.6 23.6 73.2L30 49 29.4 89Q29.4 93 33.4 93H66.6Q70.6 93 70.6 89L70 49 76.4 73.2Q77.4 76.6 80.6 76L88.6 74Q92.2 73 91.4 69L82 27Q79.5 19 72 16L63 12 50 20Z" fill="url(#g-lit)"/><path d="M30 49 32 27 29.4 89Q29.6 60 30 49ZM70 49 68 27 70.6 89Q70.4 60 70 49Z" fill="#000" opacity="0.12"/><path d="M31.6 28 30 49M68.4 28 70 49" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.22"/><path d="M46 24H54V93H46Z" fill="#fff" opacity="0.28"/><path d="M46 27V93M54 27V93" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.5" opacity="0.18"/><path d="M37 12 50 21.6 42.4 33 32.4 15.4Z" fill="#fff" opacity="0.38"/><path d="M63 12 50 21.6 57.6 33 67.6 15.4Z" fill="#fff" opacity="0.3"/><path d="M37 12 50 21.6 42.4 33 32.4 15.4M63 12 50 21.6 57.6 33 67.6 15.4" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.3"/><path d="M10 64 23.6 67.6M90 64 76.4 67.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.24"/><circle cx="17" cy="71" r="1.5" fill="url(#g-metal)"/><circle cx="83" cy="71" r="1.5" fill="url(#g-metal)"/></symbol><symbol id="u-tee" viewBox="0 0 100 100"><path d="M36 13 23.5 18Q17 20.8 14 27.6L6.6 44.4 20.4 52.4 27.4 42.4 27 88.6Q27 92 30.4 92H69.6Q73 92 73 88.6L72.6 42.4 79.6 52.4 93.4 44.4 86 27.6Q83 20.8 76.5 18L64 13Q59.6 22.4 50 22.4T36 13Z" fill="var(--c)"/><path d="M36 13 23.5 18Q17 20.8 14 27.6L6.6 44.4 20.4 52.4 27.4 42.4 27 88.6Q27 92 30.4 92H69.6Q73 92 73 88.6L72.6 42.4 79.6 52.4 93.4 44.4 86 27.6Q83 20.8 76.5 18L64 13Q59.6 22.4 50 22.4T36 13Z" fill="url(#g-lit)"/><path d="M36 13Q40.4 22.4 50 22.4T64 13L66.6 14Q61.4 26 50 26T33.4 14Z" fill="#000" opacity="0.16"/><path d="M28.6 24 27.4 42.4M71.4 24 72.6 42.4" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.22"/><path d="M8.6 41.4 21.6 49M91.4 41.4 78.4 49" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.6" opacity="0.2"/><path d="M27.4 88.4H72.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.6" opacity="0.18"/></symbol><symbol id="u-turtle" viewBox="0 0 100 100"><path d="M36.5 14 26.5 18Q19.4 21 17.4 29L9.4 71.4Q9 74.4 12 75.2L20.6 77.2Q23.6 77.6 24.4 74.6L30 50 29 88Q29 92 33 92H67Q71 92 71 88L70 50 75.6 74.6Q76.4 77.6 79.4 77.2L88 75.2Q91 74.4 90.6 71.4L82.6 29Q80.6 21 73.5 18L63.5 14Q58 20 50 20T36.5 14Z" fill="var(--c)"/><path d="M36.5 14 26.5 18Q19.4 21 17.4 29L9.4 71.4Q9 74.4 12 75.2L20.6 77.2Q23.6 77.6 24.4 74.6L30 50 29 88Q29 92 33 92H67Q71 92 71 88L70 50 75.6 74.6Q76.4 77.6 79.4 77.2L88 75.2Q91 74.4 90.6 71.4L82.6 29Q80.6 21 73.5 18L63.5 14Q58 20 50 20T36.5 14Z" fill="url(#g-lit)"/><path d="M29 86H71V88Q71 92 67 92H33Q29 92 29 88ZM11 66 25.8 69.4 24.4 74.6Q23.6 77.6 20.6 77.2L12 75.2Q9 74.4 9.4 71.4ZM89 66 74.2 69.4 75.6 74.6Q76.4 77.6 79.4 77.2L88 75.2Q91 74.4 90.6 71.4Z" fill="url(#p-rib)"/><path d="M38.4 6.4Q50 2.8 61.6 6.4L63.4 16.4Q50 24.4 36.6 16.4Z" fill="var(--c)"/><path d="M38.4 6.4Q50 2.8 61.6 6.4L63.4 16.4Q50 24.4 36.6 16.4Z" fill="url(#p-rib)"/><path d="M38.4 6.4Q50 2.8 61.6 6.4L62.2 9.6Q50 14 37.8 9.6Z" fill="#fff" opacity="0.2"/><path d="M36.8 16.4Q50 24.4 63.2 16.4" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" opacity="0.26"/><path d="M31.4 28 30 50M68.6 28 70 50" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.2"/><path d="M29 86H71" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.7" opacity="0.18"/></symbol><symbol id="u-sweater" viewBox="0 0 100 100"><path d="M36.5 14 26.5 18Q19.4 21 17.4 29L9.4 71.4Q9 74.4 12 75.2L20.6 77.2Q23.6 77.6 24.4 74.6L30 50 29 88Q29 92 33 92H67Q71 92 71 88L70 50 75.6 74.6Q76.4 77.6 79.4 77.2L88 75.2Q91 74.4 90.6 71.4L82.6 29Q80.6 21 73.5 18L63.5 14Q58 20 50 20T36.5 14Z" fill="var(--c)"/><path d="M36.5 14 26.5 18Q19.4 21 17.4 29L9.4 71.4Q9 74.4 12 75.2L20.6 77.2Q23.6 77.6 24.4 74.6L30 50 29 88Q29 92 33 92H67Q71 92 71 88L70 50 75.6 74.6Q76.4 77.6 79.4 77.2L88 75.2Q91 74.4 90.6 71.4L82.6 29Q80.6 21 73.5 18L63.5 14Q58 20 50 20T36.5 14Z" fill="url(#g-lit)"/><path d="M29 86H71V88Q71 92 67 92H33Q29 92 29 88ZM11 66 25.8 69.4 24.4 74.6Q23.6 77.6 20.6 77.2L12 75.2Q9 74.4 9.4 71.4ZM89 66 74.2 69.4 75.6 74.6Q76.4 77.6 79.4 77.2L88 75.2Q91 74.4 90.6 71.4Z" fill="url(#p-rib)"/><path d="M36.5 14Q42 20 50 20T63.5 14L66.4 15.2Q59.6 24.4 50 24.4T33.6 15.2Z" fill="#000" opacity="0.2"/><path d="M31.4 28 30 50M68.6 28 70 50" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.2"/><path d="M29 86H71" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.7" opacity="0.18"/></symbol><symbol id="u-hoodie" viewBox="0 0 100 100"><path d="M36.5 14 26.5 18Q19.4 21 17.4 29L9.4 71.4Q9 74.4 12 75.2L20.6 77.2Q23.6 77.6 24.4 74.6L30 50 29 88Q29 92 33 92H67Q71 92 71 88L70 50 75.6 74.6Q76.4 77.6 79.4 77.2L88 75.2Q91 74.4 90.6 71.4L82.6 29Q80.6 21 73.5 18L63.5 14Q58 20 50 20T36.5 14Z" fill="var(--c)"/><path d="M36.5 14 26.5 18Q19.4 21 17.4 29L9.4 71.4Q9 74.4 12 75.2L20.6 77.2Q23.6 77.6 24.4 74.6L30 50 29 88Q29 92 33 92H67Q71 92 71 88L70 50 75.6 74.6Q76.4 77.6 79.4 77.2L88 75.2Q91 74.4 90.6 71.4L82.6 29Q80.6 21 73.5 18L63.5 14Q58 20 50 20T36.5 14Z" fill="url(#g-lit)"/><path d="M31 17Q30.6 5.6 50 5.6T69 17Q62 28.4 50 29.4 38 28.4 31 17Z" fill="#000" opacity="0.3"/><path d="M31 17Q30.6 5 50 5T69 17Q64.6 24 58.6 27 63 13.6 50 13.6T41.4 27Q35.4 24 31 17Z" fill="var(--c)"/><path d="M31 17Q30.6 5 50 5T69 17Q67 9.4 50 9.4T31 17Z" fill="#fff" opacity="0.16"/><path d="M31 17Q30.6 5 50 5T69 17Q64.6 24 58.6 27 63 13.6 50 13.6T41.4 27Q35.4 24 31 17Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.26"/><path d="M50 29V92" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1" opacity="0.34"/><path d="M35 66 40 60H48V80H35ZM65 66 60 60H52V80H65Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.24"/><path d="M45.6 27.4V41M54.4 27.4V39" stroke="#f3ede1" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M29 86.4H71" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.2"/></symbol><symbol id="u-blazer" viewBox="0 0 100 100"><path d="M39 10 50 54 61 10 50 14Z" fill="#000" opacity="0.62"/><path d="M37.6 9 25.6 14.6Q18.4 18 16.8 26L9.8 71.6Q9.4 74.8 12.4 75.6L21.4 77.4Q24.4 77.8 25 74.6L29 50 27 90Q27 94 31 94H46.4Q49 94 49.6 91.4L50 90 50.4 91.4Q51 94 53.6 94H69Q73 94 73 90L71 50 75 74.6Q75.6 77.8 78.6 77.4L87.6 75.6Q90.6 74.8 90.2 71.6L83.2 26Q81.6 18 74.4 14.6L62.4 9 50 13Z" fill="var(--c)"/><path d="M37.6 9 25.6 14.6Q18.4 18 16.8 26L9.8 71.6Q9.4 74.8 12.4 75.6L21.4 77.4Q24.4 77.8 25 74.6L29 50 27 90Q27 94 31 94H46.4Q49 94 49.6 91.4L50 90 50.4 91.4Q51 94 53.6 94H69Q73 94 73 90L71 50 75 74.6Q75.6 77.8 78.6 77.4L87.6 75.6Q90.6 74.8 90.2 71.6L83.2 26Q81.6 18 74.4 14.6L62.4 9 50 13Z" fill="url(#g-lit)"/><path d="M40.6 9.8 50 50 59.4 9.8Q50 14.6 40.6 9.8Z" fill="var(--d,#2b2622)"/><path d="M40.6 9.8 50 50 59.4 9.8Q50 14.6 40.6 9.8Z" fill="#000" opacity="0.34"/><path d="M37.6 9 30 24.4 37 27.4 33 32 49.4 58 50 50 40.8 9.9Z" fill="#fff" opacity="0.13"/><path d="M62.4 9 70 24.4 63 27.4 67 32 50.6 58 50 50 59.2 9.9Z" fill="#000" opacity="0.08"/><path d="M37.6 9 30 24.4 37 27.4 33 32 49.4 58M62.4 9 70 24.4 63 27.4 67 32 50.4 58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.36"/><path d="M49.6 58Q50 76 48.6 93" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.32"/><path d="M31.4 28 29 50M68.6 28 71 50" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.22"/><path d="M31 68.6 43 67.4 43.2 70.8 31.2 72ZM69 68.6 57 67.4 56.8 70.8 68.8 72Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.3"/><path d="M58.4 39.4 66 37.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1" opacity="0.3"/><circle cx="51.8" cy="62" r="1.5" fill="#000" opacity="0.5"/><circle cx="51.8" cy="72" r="1.5" fill="#000" opacity="0.5"/><circle cx="14.4" cy="70" r="0.7" fill="#000" opacity="0.4"/><circle cx="15" cy="67" r="0.7" fill="#000" opacity="0.4"/><circle cx="85.6" cy="70" r="0.7" fill="#000" opacity="0.4"/><circle cx="85" cy="67" r="0.7" fill="#000" opacity="0.4"/></symbol><symbol id="u-coat" viewBox="0 0 100 100"><path d="M42 4 50 34 58 4 50 7Z" fill="#000" opacity="0.6"/><path d="M41 3.6 30.4 8.4Q23.6 11.6 22.4 19L16.6 64.6Q16.2 67.8 19.2 68.4L26.8 69.6Q29.6 69.8 30 67L32.6 42 28.6 93Q28.4 97 32.4 97H67.6Q71.6 97 71.4 93L67.4 42 70 67Q70.4 69.8 73.2 69.6L80.8 68.4Q83.8 67.8 83.4 64.6L77.6 19Q76.4 11.6 69.6 8.4L59 3.6 50 7Z" fill="var(--c)"/><path d="M41 3.6 30.4 8.4Q23.6 11.6 22.4 19L16.6 64.6Q16.2 67.8 19.2 68.4L26.8 69.6Q29.6 69.8 30 67L32.6 42 28.6 93Q28.4 97 32.4 97H67.6Q71.6 97 71.4 93L67.4 42 70 67Q70.4 69.8 73.2 69.6L80.8 68.4Q83.8 67.8 83.4 64.6L77.6 19Q76.4 11.6 69.6 8.4L59 3.6 50 7Z" fill="url(#g-lit)"/><path d="M43.4 4.4 50 30 56.6 4.4Q50 7.8 43.4 4.4Z" fill="var(--d,#2b2622)"/><path d="M43.4 4.4 50 30 56.6 4.4Q50 7.8 43.4 4.4Z" fill="#000" opacity="0.3"/><path d="M41 3.6 33.4 17.4 40 20.4 36.4 24.4 47.6 41 50 30 43.6 4.6Z" fill="#fff" opacity="0.14"/><path d="M59 3.6 66.6 17.4 60 20.4 63.6 24.4 52.4 41 50 30 56.4 4.6Z" fill="#000" opacity="0.08"/><path d="M41 3.6 33.4 17.4 40 20.4 36.4 24.4 47.6 41M59 3.6 66.6 17.4 60 20.4 63.6 24.4 52.4 41" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.36"/><path d="M46.6 40 45.4 97" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.32"/><path d="M34.4 20 32.6 42M65.6 20 67.4 42" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.2"/><path d="M34.6 58 39.4 68M65.4 58 60.6 68" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" opacity="0.3"/><path d="M50 97V80" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.22"/><circle cx="49.4" cy="46" r="1.35" fill="#000" opacity="0.46"/><circle cx="49.4" cy="57" r="1.35" fill="#000" opacity="0.46"/><circle cx="49.4" cy="68" r="1.35" fill="#000" opacity="0.46"/><circle cx="57.6" cy="46" r="1.35" fill="#000" opacity="0.46"/><circle cx="57.6" cy="57" r="1.35" fill="#000" opacity="0.46"/><circle cx="57.6" cy="68" r="1.35" fill="#000" opacity="0.46"/><path d="M18 62 29.8 63.8M82 62 70.2 63.8" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.7" opacity="0.24"/></symbol><symbol id="u-trousers" viewBox="0 0 100 100"><path d="M32.4 5H67.6Q69 5 69.2 6.6L75.4 91.6Q75.6 95 72.2 95H58.4Q55.4 95 55 92L50.4 38H49.6L45 92Q44.6 95 41.6 95H27.8Q24.4 95 24.6 91.6L30.8 6.6Q31 5 32.4 5Z" fill="var(--c)"/><path d="M32.4 5H67.6Q69 5 69.2 6.6L75.4 91.6Q75.6 95 72.2 95H58.4Q55.4 95 55 92L50.4 38H49.6L45 92Q44.6 95 41.6 95H27.8Q24.4 95 24.6 91.6L30.8 6.6Q31 5 32.4 5Z" fill="url(#g-side)"/><path d="M31 5H69L69.6 10.8H30.4Z" fill="#000" opacity="0.16"/><path d="M30.4 10.8H69.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.7" opacity="0.3"/><path d="M50 11V26Q50 30 46.6 31" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.3"/><path d="M50 30V38" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.3"/><path d="M38.4 12 35.4 93M61.6 12 64.6 93" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.7" opacity="0.2"/><path d="M32 12Q33 21 29.8 24.4M68 12Q67 21 70.2 24.4" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.28"/><circle cx="51.6" cy="8" r="0.9" fill="#000" opacity="0.5"/><path d="M36 4.4V11.6M44 4.4V11.6M58 4.4V11.6M65 4.4V11.6" stroke="#000" stroke-width="1.4" opacity=".22"/></symbol><symbol id="u-shorts" viewBox="0 0 100 100"><path d="M28 16H72Q73.6 16 73.9 17.6L82 73Q82.4 76 79.4 76.4L57 78.6Q54.4 78.8 53.8 76.2L50.4 47H49.6L46.2 76.2Q45.6 78.8 43 78.6L20.6 76.4Q17.6 76 18 73L26.1 17.6Q26.4 16 28 16Z" fill="var(--c)"/><path d="M28 16H72Q73.6 16 73.9 17.6L82 73Q82.4 76 79.4 76.4L57 78.6Q54.4 78.8 53.8 76.2L50.4 47H49.6L46.2 76.2Q45.6 78.8 43 78.6L20.6 76.4Q17.6 76 18 73L26.1 17.6Q26.4 16 28 16Z" fill="url(#g-side)"/><path d="M27 16H73L73.9 23H26.1Z" fill="#000" opacity="0.18"/><path d="M26 23H74" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.7" opacity="0.28"/><path d="M50 24V47" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.26"/><path d="M47 22V33M53 22V31" stroke="#f3ede1" stroke-width="1.3" stroke-linecap="round"/><path d="M27.6 26 21.4 71M72.4 26 78.6 71" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" opacity="0.16"/></symbol><symbol id="u-tie" viewBox="0 0 100 100"><path d="M43.6 5H56.4Q58 5 57.8 6.6L55.6 17.4 61.6 78 50 94 38.4 78 44.4 17.4 42.2 6.6Q42 5 43.6 5Z" fill="var(--c)"/><path d="M43.6 5H56.4Q58 5 57.8 6.6L55.6 17.4 61.6 78 50 94 38.4 78 44.4 17.4 42.2 6.6Q42 5 43.6 5Z" fill="url(#g-lit)"/><path d="M43.6 5H56.4Q58 5 57.8 6.6L55.6 17.4 61.6 78 50 94 38.4 78 44.4 17.4 42.2 6.6Q42 5 43.6 5Z" fill="url(#p-stripe)" opacity=".5"/><path d="M43.6 5H56.4Q58 5 57.8 6.6L55.6 17.4H44.4L42.2 6.6Q42 5 43.6 5Z" fill="#000" opacity="0.14"/><path d="M44.4 17.4H55.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.34"/><path d="M55.6 17.4 61.6 78 50 94Z" fill="#000" opacity="0.12"/></symbol><symbol id="u-tieplain" viewBox="0 0 100 100"><path d="M43.6 5H56.4Q58 5 57.8 6.6L55.6 17.4 61.6 78 50 94 38.4 78 44.4 17.4 42.2 6.6Q42 5 43.6 5Z" fill="var(--c)"/><path d="M43.6 5H56.4Q58 5 57.8 6.6L55.6 17.4 61.6 78 50 94 38.4 78 44.4 17.4 42.2 6.6Q42 5 43.6 5Z" fill="url(#g-lit)"/><path d="M43.6 5H56.4Q58 5 57.8 6.6L55.6 17.4 61.6 78 50 94 38.4 78 44.4 17.4 42.2 6.6Q42 5 43.6 5Z" fill="url(#p-dot)" opacity=".55"/><path d="M43.6 5H56.4Q58 5 57.8 6.6L55.6 17.4H44.4L42.2 6.6Q42 5 43.6 5Z" fill="#000" opacity="0.14"/><path d="M44.4 17.4H55.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.34"/><path d="M55.6 17.4 61.6 78 50 94Z" fill="#000" opacity="0.12"/></symbol><symbol id="u-bow" viewBox="0 0 100 100"><path d="M46 44 18 30Q12 28 11.6 34 10.4 50 11.6 66 12 72 18 70L46 56ZM54 44 82 30Q88 28 88.4 34 89.6 50 88.4 66 88 72 82 70L54 56Z" fill="var(--c)"/><path d="M46 44 18 30Q12 28 11.6 34 10.4 50 11.6 66 12 72 18 70L46 56ZM54 44 82 30Q88 28 88.4 34 89.6 50 88.4 66 88 72 82 70L54 56Z" fill="url(#g-lit)"/><path d="M46 44 28 46 46 50 28 54 46 56ZM54 44 72 46 54 50 72 54 54 56Z" fill="#000" opacity="0.22"/><path d="M44.4 41.6Q50 39.6 55.6 41.6 57 50 55.6 58.4 50 60.4 44.4 58.4 43 50 44.4 41.6Z" fill="var(--c)"/><path d="M44.4 41.6Q50 39.6 55.6 41.6 57 50 55.6 58.4 50 60.4 44.4 58.4 43 50 44.4 41.6Z" fill="url(#g-down)"/></symbol><symbol id="u-scarf" viewBox="0 0 100 100"><path d="M27 12Q50 1.6 73 12 80 18 73.6 27 62 36 50 35T26.4 27Q20 18 27 12Z" fill="var(--c)"/><path d="M27 12Q50 1.6 73 12 80 18 73.6 27 62 36 50 35T26.4 27Q20 18 27 12Z" fill="url(#g-down)"/><path d="M34 15Q50 8.6 66 15 69 19.4 64.6 23 50 29.6 35.4 23 31 19.4 34 15Z" fill="#000" opacity="0.42"/><path d="M37.4 28 56 31 52.6 88H30.4Z" fill="var(--c)"/><path d="M37.4 28 56 31 52.6 88H30.4Z" fill="url(#g-side)"/><path d="M54 31 66.6 26.6 72.6 74H56Z" fill="var(--c)"/><path d="M54 31 66.6 26.6 72.6 74H56Z" fill="url(#g-side)"/><path d="M37.4 28 56 31M54 31 66.6 26.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.3"/><path d="M32 78H53M31.6 81.6H53M57 64.6H71M57 68H71.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" opacity="0.22"/><path d="M32 88V94M36 88V94.6M40 88V94M44 88V94.6M48 88V94M52 88V94.6M58 74V80M62 74V80.6M66 74V80M70 74V80.6" stroke="var(--c)" stroke-width="1.7" stroke-linecap="round"/></symbol><symbol id="u-beanie" viewBox="0 0 100 100"><path d="M17 60Q14 18 50 16 86 18 83 60Z" fill="var(--c)"/><path d="M17 60Q14 18 50 16 86 18 83 60Z" fill="url(#g-lit)"/><path d="M17 60Q14 18 50 16 86 18 83 60Z" fill="url(#p-rib)"/><path d="M50 16V58M34 21Q29 38 30 58M66 21Q71 38 70 58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.16"/><path d="M13 58Q50 50 87 58 90 70 87 80 50 72 13 80 10 70 13 58Z" fill="var(--c)"/><path d="M13 58Q50 50 87 58 90 70 87 80 50 72 13 80 10 70 13 58Z" fill="url(#g-down)"/><path d="M13 58Q50 50 87 58 90 70 87 80 50 72 13 80 10 70 13 58Z" fill="url(#p-rib)"/><path d="M13 58Q50 50 87 58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.3"/></symbol><symbol id="u-gloves" viewBox="0 0 100 100"><path d="M22 88 20 56Q10 50 9 41 11 36 16 40L22 46 20 18Q23 12.6 26.4 18L29 38 30 12Q33.4 7 36.6 12L37 38 40.6 14Q44 9.6 46.6 15L44.6 42 48 26Q51.6 22.6 53 28L49.6 60 47 88Z" fill="var(--c)"/><path d="M22 88 20 56Q10 50 9 41 11 36 16 40L22 46 20 18Q23 12.6 26.4 18L29 38 30 12Q33.4 7 36.6 12L37 38 40.6 14Q44 9.6 46.6 15L44.6 42 48 26Q51.6 22.6 53 28L49.6 60 47 88Z" fill="url(#g-lit)"/><path d="M22 80H47.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" opacity="0.26"/><path d="M58 92 54.6 62Q45 57 44 48 45.6 43.4 50.6 46.4L57 52 54 25Q56.8 19.6 60.4 24.6L64 44 64 18Q67.4 13 70.6 18L72 44 74.6 20Q78 15.4 80.8 21L79.6 47 82 32Q85.6 28.4 87.4 33.8L85 65 83 92Z" fill="var(--c)"/><path d="M58 92 54.6 62Q45 57 44 48 45.6 43.4 50.6 46.4L57 52 54 25Q56.8 19.6 60.4 24.6L64 44 64 18Q67.4 13 70.6 18L72 44 74.6 20Q78 15.4 80.8 21L79.6 47 82 32Q85.6 28.4 87.4 33.8L85 65 83 92Z" fill="url(#g-lit)"/><path d="M57.4 84H83.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" opacity="0.26"/></symbol><symbol id="u-watch" viewBox="0 0 100 100"><path d="M39 4H61L62.6 31H37.4Z" fill="var(--c)"/><path d="M39 4H61L62.6 31H37.4Z" fill="url(#g-side)"/><path d="M37.4 69H62.6L61 96H39Z" fill="var(--c)"/><path d="M37.4 69H62.6L61 96H39Z" fill="url(#g-side)"/><path d="M41.6 5V29M58.4 5V29M41.6 71V95M58.4 71V95" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.7" opacity="0.26"/><circle cx="50" cy="78" r="1" fill="#000" opacity="0.4"/><circle cx="50" cy="83" r="1" fill="#000" opacity="0.4"/><circle cx="50" cy="88" r="1" fill="#000" opacity="0.4"/><rect x="70.4" y="47" width="5" height="6" rx="1.4" fill="url(#g-metal)"/><circle cx="50" cy="50" r="22" fill="url(#g-metal)"/><circle cx="50" cy="50" r="18" fill="var(--d,#fbf8f1)"/><g stroke="#5b544a" stroke-width="1.4" stroke-linecap="round"><path d="M50 34.6V37.6M50 62.4V65.4M34.6 50H37.6M62.4 50H65.4"/></g><path d="M50 50V39.6M50 50 58 54" stroke="#3a2718" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="1.7" fill="#3a2718"/></symbol><symbol id="u-belt" viewBox="0 0 100 100"><g fill="none"><circle cx="48" cy="52" r="33" stroke="var(--c)" stroke-width="13"/><circle cx="48" cy="52" r="33" stroke="url(#g-lit)" stroke-width="13"/><circle cx="48" cy="52" r="38" stroke="#000" stroke-width=".7" opacity=".28" stroke-dasharray="2 1.6"/><circle cx="48" cy="52" r="28" stroke="#000" stroke-width=".7" opacity=".28" stroke-dasharray="2 1.6"/><circle cx="48" cy="52" r="17" stroke="var(--c)" stroke-width="12"/><circle cx="48" cy="52" r="17" stroke="#000" stroke-width="12" opacity=".2"/></g><rect x="66" y="25" width="25" height="24" rx="4.4" fill="none" stroke="url(#g-metal)" stroke-width="4.6" transform="rotate(38 78 37)"/><path d="M71 29 86 45" stroke="url(#g-metal)" stroke-width="3" stroke-linecap="round"/></symbol><symbol id="u-derby" viewBox="0 0 100 100"><g transform="translate(5 -15) scale(.94)" opacity=".94"><path d="M9 64Q7.4 46 13.4 38.6 21.6 34.6 33.4 33.4 40 34.6 45 41.6 56.4 49.4 75.6 52 92 54.6 92.4 66V69H9Z" fill="var(--c)"/><path d="M9 64Q7.4 46 13.4 38.6 21.6 34.6 33.4 33.4 40 34.6 45 41.6 56.4 49.4 75.6 52 92 54.6 92.4 66V69H9Z" fill="url(#g-lit)"/><path d="M9 64Q7.4 46 13.4 38.6 21.6 34.6 33.4 33.4 40 34.6 45 41.6 56.4 49.4 75.6 52 92 54.6 92.4 66V69H9Z" fill="#000" opacity="0.24"/><path d="M7.6 69H93V74Q93 76.6 90 76.6H40L38 74H26V79.4H10.4Q7.6 79.4 7.6 76Z" fill="#000" opacity="0.85"/></g><g transform="translate(0 10)"><path d="M9 64Q7.4 46 13.4 38.6 21.6 34.6 33.4 33.4 40 34.6 45 41.6 56.4 49.4 75.6 52 92 54.6 92.4 66V69H9Z" fill="var(--c)"/><path d="M9 64Q7.4 46 13.4 38.6 21.6 34.6 33.4 33.4 40 34.6 45 41.6 56.4 49.4 75.6 52 92 54.6 92.4 66V69H9Z" fill="url(#g-lit)"/><path d="M9 64Q7.4 46 13.4 38.6L33.4 33.4Q28 44 30.4 69H9Z" fill="#000" opacity="0.1"/><path d="M30.4 68Q28 44 33.4 33.4M45 41.6Q38 50 36.6 60 50 64 62 50M71 51.4Q66.6 60 69 68.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.36"/><path d="M36.6 44.4 43.6 48.4M39.6 40 47 44.6M42.4 53 50 50.4" stroke="#f3ede1" stroke-width="1.5" stroke-linecap="round" opacity=".62"/><path d="M74 54.6Q86 56 88.6 61.6 80 58.6 73 59Z" fill="#fff" opacity="0.3"/><path d="M7.6 69H93V73.6Q93 76.4 90 76.4H40L38 74H26V80H10.4Q7.6 80 7.6 76.6Z" fill="#2a1b10"/><path d="M8 69.6H92.6" stroke="#c9a37a" stroke-width="1" opacity=".7"/></g></symbol><symbol id="u-chelsea" viewBox="0 0 100 100"><g transform="translate(6 -4) scale(.92)" opacity=".94"><path d="M21.6 11.4Q36 8.4 49.6 11.4 49.4 30 53 42.6 62 51.4 78.4 54.2 92 57 92.4 67.4V71H17.8Q17.6 40 21.6 11.4Z" fill="var(--c)"/><path d="M21.6 11.4Q36 8.4 49.6 11.4 49.4 30 53 42.6 62 51.4 78.4 54.2 92 57 92.4 67.4V71H17.8Q17.6 40 21.6 11.4Z" fill="url(#g-lit)"/><path d="M21.6 11.4Q36 8.4 49.6 11.4 49.4 30 53 42.6 62 51.4 78.4 54.2 92 57 92.4 67.4V71H17.8Q17.6 40 21.6 11.4Z" fill="#000" opacity="0.24"/><path d="M16.6 71H93V76Q93 78 90 78H46L44 76H32V81H19Q16.6 81 16.6 78Z" fill="#000" opacity="0.85"/></g><g transform="translate(0 12)"><path d="M21.6 11.4Q36 8.4 49.6 11.4 49.4 30 53 42.6 62 51.4 78.4 54.2 92 57 92.4 67.4V71H17.8Q17.6 40 21.6 11.4Z" fill="var(--c)"/><path d="M21.6 11.4Q36 8.4 49.6 11.4 49.4 30 53 42.6 62 51.4 78.4 54.2 92 57 92.4 67.4V71H17.8Q17.6 40 21.6 11.4Z" fill="url(#g-lit)"/><path d="M33 10.4 44 10.8Q42 30 47 42L37 45Q31 30 33 10.4Z" fill="#000" opacity="0.36"/><path d="M33 10.4 44 10.8Q42 30 47 42L37 45Q31 30 33 10.4Z" fill="url(#p-rib)"/><path d="M37 45Q35 60 33.6 70M47 42Q56 56 70 58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.26"/><path d="M72 57Q86 59 88.6 64.6 80 61.6 71 61.4Z" fill="#fff" opacity="0.26"/><path d="M22 10.8Q20.6 5.6 25.4 5.6" stroke="var(--c)" stroke-width="2.4" fill="none"/><path d="M16.6 71H93V75.6Q93 78.4 90 78.4H46L44 76H32V82H19Q16.6 82 16.6 79Z" fill="#2a1b10"/><path d="M17 71.6H92.6" stroke="#c9a37a" stroke-width="1" opacity=".6"/></g></symbol><symbol id="u-runner" viewBox="0 0 100 100"><g transform="translate(5 -13) scale(.94)" opacity=".96"><path d="M8.4 62Q6.6 46 11.6 36.6 17.4 37.8 22 34.4 30.6 34 36.4 31.6 43 39.6 50 44.6 62 51 77.4 52.4 92.4 54.6 93 66H8.4Z" fill="var(--c)"/><path d="M8.4 62Q6.6 46 11.6 36.6 17.4 37.8 22 34.4 30.6 34 36.4 31.6 43 39.6 50 44.6 62 51 77.4 52.4 92.4 54.6 93 66H8.4Z" fill="url(#g-lit)"/><path d="M8.4 62Q6.6 46 11.6 36.6 17.4 37.8 22 34.4 30.6 34 36.4 31.6 43 39.6 50 44.6 62 51 77.4 52.4 92.4 54.6 93 66H8.4Z" fill="#000" opacity="0.16"/><path d="M6 65H94.4Q95.4 74 89 76.6H14Q5.4 75 6 65Z" fill="#d9d3c6"/></g><g transform="translate(0 11)"><path d="M8.4 62Q6.6 46 11.6 36.6 17.4 37.8 22 34.4 30.6 34 36.4 31.6 43 39.6 50 44.6 62 51 77.4 52.4 92.4 54.6 93 66H8.4Z" fill="var(--c)"/><path d="M8.4 62Q6.6 46 11.6 36.6 17.4 37.8 22 34.4 30.6 34 36.4 31.6 43 39.6 50 44.6 62 51 77.4 52.4 92.4 54.6 93 66H8.4Z" fill="url(#g-lit)"/><path d="M22 66Q30 50 50 44.6L58 48.2Q44 54 40 66Z" fill="var(--d,#3f5b42)"/><path d="M8.4 62Q6.6 46 11.6 36.6L22 34.4Q18 48 21 62Z" fill="var(--d,#3f5b42)" opacity=".9"/><path d="M36.4 31.6Q31 44 36 52M74 52.4Q69 58 70.6 66" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.24"/><path d="M35 42 42 37.4M38.6 46.6 46.4 41.6M43.4 50.4 51.4 45.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M6 65H94.4Q95.4 75 89 77.4H14Q5.4 76 6 65Z" fill="#fbf8f1"/><path d="M6.4 71.4H94" stroke="var(--d,#3f5b42)" stroke-width="1.6" opacity=".55"/><path d="M6 65H94.4" stroke="#000" stroke-width=".6" opacity=".2"/></g></symbol><symbol id="u-square" viewBox="0 0 100 100"><path d="M18 88 22 44 34 20 46 40 52 14 64 38 74 22 82 46 82 88Z" fill="var(--c)"/><path d="M18 88 22 44 34 20 46 40 52 14 64 38 74 22 82 46 82 88Z" fill="url(#g-lit)"/><path d="M18 88 22 44 34 20 46 40 52 14 64 38 74 22 82 46 82 88Z" fill="var(--p,none)" opacity=".6"/><path d="M34 20 46 40 40 62 22 44Z" fill="#fff" opacity="0.3"/><path d="M52 14 64 38 54 64 46 40Z" fill="#000" opacity="0.1"/><path d="M74 22 82 46 66 62 64 38Z" fill="#000" opacity="0.16"/><path d="M46 40 40 62M64 38 54 64M64 38 66 62M18 66Q50 58 82 66" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.26"/></symbol><symbol id="u-puffer" viewBox="0 0 100 100"><path d="M36.5 14 26.5 18Q19.4 21 17.4 29L9.4 71.4Q9 74.4 12 75.2L20.6 77.2Q23.6 77.6 24.4 74.6L30 50 29 88Q29 92 33 92H67Q71 92 71 88L70 50 75.6 74.6Q76.4 77.6 79.4 77.2L88 75.2Q91 74.4 90.6 71.4L82.6 29Q80.6 21 73.5 18L63.5 14Q58 20 50 20T36.5 14Z" fill="var(--c)"/><path d="M36.5 14 26.5 18Q19.4 21 17.4 29L9.4 71.4Q9 74.4 12 75.2L20.6 77.2Q23.6 77.6 24.4 74.6L30 50 29 88Q29 92 33 92H67Q71 92 71 88L70 50 75.6 74.6Q76.4 77.6 79.4 77.2L88 75.2Q91 74.4 90.6 71.4L82.6 29Q80.6 21 73.5 18L63.5 14Q58 20 50 20T36.5 14Z" fill="url(#g-lit)"/><path d="M36.5 14Q42 20 50 20T63.5 14L66 11Q60 4 50 4T34 11Z" fill="#000" opacity="0.34"/><path d="M35 15Q33 6 41 4.4 50 7.4 59 4.4 67 6 65 15 58 21 50 21T35 15Z" fill="var(--c)"/><path d="M35 15Q33 6 41 4.4 50 7.4 59 4.4 67 6 65 15 58 21 50 21T35 15Z" fill="url(#g-down)"/><path d="M50 8V92" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" opacity="0.36"/><path d="M30.6 34Q50 40 69.4 34M30 47Q50 53 70 47M29.6 60Q50 66 70.4 60M29.2 73Q50 79 70.8 73M29 85Q50 90 71 85" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1" opacity="0.26"/><path d="M15.6 40 29 43.6M13.4 51 27.4 54.6M11.2 62 26 65.6M84.4 40 71 43.6M86.6 51 72.6 54.6M88.8 62 74 65.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1" opacity="0.24"/><path d="M31.4 28 30 50M68.6 28 70 50" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.24"/></symbol><symbol id="u-socks" viewBox="0 0 100 100"><path d="M26 8H46V52Q46 60 38 66L26 76Q16 82 11.4 74 9 67 16 61L26 53Z" fill="var(--c)"/><path d="M26 8H46V52Q46 60 38 66L26 76Q16 82 11.4 74 9 67 16 61L26 53Z" fill="url(#g-side)"/><path d="M58 14H78V58Q78 66 70 72L58 82Q48 88 43.4 80 41 73 48 67L58 59Z" fill="var(--c)"/><path d="M58 14H78V58Q78 66 70 72L58 82Q48 88 43.4 80 41 73 48 67L58 59Z" fill="url(#g-side)"/><path d="M26 8H46V18H26ZM58 14H78V24H58Z" fill="url(#p-rib)"/><path d="M26 22H46M58 28H78" stroke="var(--d,transparent)" stroke-width="3"/><path d="M26 18H46M58 24H78M46 50Q38 51 36 58M78 56Q70 57 68 64" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.24"/></symbol><symbol id="u-links" viewBox="0 0 100 100"><g><circle cx="33" cy="42" r="15" fill="url(#g-metal)"/><circle cx="33" cy="42" r="10" fill="var(--c)"/><circle cx="33" cy="42" r="10" fill="url(#g-lit)"/><rect x="28" y="58" width="10" height="5" rx="2" fill="#8b867c"/><circle cx="67" cy="54" r="15" fill="url(#g-metal)"/><circle cx="67" cy="54" r="10" fill="var(--c)"/><circle cx="67" cy="54" r="10" fill="url(#g-lit)"/><rect x="62" y="70" width="10" height="5" rx="2" fill="#8b867c"/></g></symbol><symbol id="u-umbrella" viewBox="0 0 100 100"><path d="M50 12Q88 14 92 50 84 43 74 50 64 43 50 50 36 43 26 50 16 43 8 50 12 14 50 12Z" fill="var(--c)"/><path d="M50 12Q88 14 92 50 84 43 74 50 64 43 50 50 36 43 26 50 16 43 8 50 12 14 50 12Z" fill="url(#g-lit)"/><path d="M50 12Q30 24 26 50M50 12Q70 24 74 50M50 12V50" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.26"/><path d="M50 6V12M50 50V84Q50 92 58 92T66 84" fill="none" stroke="#5b3b22" stroke-width="3.6" stroke-linecap="round"/></symbol><symbol id="u-scent" viewBox="0 0 100 100"><rect x="40" y="8" width="20" height="16" rx="2.6" fill="#3a2718"/><rect x="44" y="24" width="12" height="6" fill="url(#g-metal)"/><path d="M28 30H72Q78 30 78 36V86Q78 92 72 92H28Q22 92 22 86V36Q22 30 28 30Z" fill="var(--c)"/><path d="M28 30H72Q78 30 78 36V86Q78 92 72 92H28Q22 92 22 86V36Q22 30 28 30Z" fill="url(#g-lit)"/><path d="M28 36H36V86H28Z" fill="#fff" opacity="0.3"/><rect x="36" y="52" width="28" height="20" rx="2" fill="#faf7f0"/><path d="M41 59H59M44 65H56" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1" opacity="0.4"/></symbol><symbol id="u-blazero" viewBox="0 0 100 100"><path d="M37.6 9 25.6 14.6Q18.4 18 16.8 26L9.8 71.6Q9.4 74.8 12.4 75.6L21.4 77.4Q24.4 77.8 25 74.6L29 50 27 90Q27 94 31 94H46.4Q49 94 49.6 91.4L50 90 50.4 91.4Q51 94 53.6 94H69Q73 94 73 90L71 50 75 74.6Q75.6 77.8 78.6 77.4L87.6 75.6Q90.6 74.8 90.2 71.6L83.2 26Q81.6 18 74.4 14.6L62.4 9 59.4 9.8 50 50 40.6 9.8Z" fill="var(--c)"/><path d="M37.6 9 25.6 14.6Q18.4 18 16.8 26L9.8 71.6Q9.4 74.8 12.4 75.6L21.4 77.4Q24.4 77.8 25 74.6L29 50 27 90Q27 94 31 94H46.4Q49 94 49.6 91.4L50 90 50.4 91.4Q51 94 53.6 94H69Q73 94 73 90L71 50 75 74.6Q75.6 77.8 78.6 77.4L87.6 75.6Q90.6 74.8 90.2 71.6L83.2 26Q81.6 18 74.4 14.6L62.4 9 59.4 9.8 50 50 40.6 9.8Z" fill="url(#g-lit)"/><path d="M37.6 9 30 24.4 37 27.4 33 32 49.4 58 50 50 40.8 9.9Z" fill="#fff" opacity="0.13"/><path d="M62.4 9 70 24.4 63 27.4 67 32 50.6 58 50 50 59.2 9.9Z" fill="#000" opacity="0.08"/><path d="M37.6 9 30 24.4 37 27.4 33 32 49.4 58M62.4 9 70 24.4 63 27.4 67 32 50.4 58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.36"/><path d="M49.6 58Q50 76 48.6 93" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.32"/><path d="M31.4 28 29 50M68.6 28 71 50" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" opacity="0.22"/><path d="M31 68.6 43 67.4 43.2 70.8 31.2 72ZM69 68.6 57 67.4 56.8 70.8 68.8 72Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8" opacity="0.3"/><path d="M58.4 39.4 66 37.6" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1" opacity="0.3"/><circle cx="51.8" cy="62" r="1.5" fill="#000" opacity="0.5"/><circle cx="51.8" cy="72" r="1.5" fill="#000" opacity="0.5"/><circle cx="14.4" cy="70" r="0.7" fill="#000" opacity="0.4"/><circle cx="15" cy="67" r="0.7" fill="#000" opacity="0.4"/><circle cx="85.6" cy="70" r="0.7" fill="#000" opacity="0.4"/><circle cx="85" cy="67" r="0.7" fill="#000" opacity="0.4"/></symbol>
+<symbol id="i-hook" viewBox="0 0 100 48"><path d="M50 26V20Q50 16.4 53.4 14.6 57.4 12 55.6 7.6 53.4 3.4 48.6 4.6 45 6 44.8 9.6" fill="none" stroke="#8b867c" stroke-width="2.4" stroke-linecap="round"/><path d="M50 26Q53 26 56 27.6L74 36M50 26Q47 26 44 27.6L26 36" fill="none" stroke="#9A6D40" stroke-width="4.4" stroke-linecap="round"/></symbol>
+<symbol id="i-ck" viewBox="0 0 24 24"><path d="M20 6.5 9.5 17 4 11.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-no" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+<symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 2.6 14.6 4.4 17.8 4.3 18.8 7.3 21.4 9.2 20.4 12.2 21.4 15.2 18.8 17 17.8 20 14.6 19.9 12 21.8 9.4 19.9 6.2 20 5.2 17 2.6 15.2 3.6 12.2 2.6 9.2 5.2 7.3 6.2 4.3 9.4 4.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.4 12.2 11 14.8 15.8 9.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 5 4 12 11 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7H13M18 7H20M4 17H6M11 17H20M15.5 4.5V9.5M8.5 14.5V19.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-work" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.4"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7.5M3 13H21M12 12V14.4"/></g></symbol>
+<symbol id="i-dine" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H17L16.4 9A4.4 4.4 0 0 1 7.6 9ZM12 13.4V20.6M8.4 20.6H15.6M7.4 7.6H16.6"/></g></symbol>
+<symbol id="i-wed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.6" cy="14.6" r="5.6"/><circle cx="15.4" cy="14.6" r="5.6"/><path d="M13.4 5.6 15.4 3.4 17.4 5.6 15.4 8.4Z"/></g></symbol>
+<symbol id="i-gym" viewBox="0 0 24 24"><path d="M3 9.5V14.5M6.4 6.5V17.5M17.6 6.5V17.5M21 9.5V14.5M6.4 12H17.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 11A8 8 0 0 1 18.4 6.8L20.5 9M20.5 4V9H15.5M20 13A8 8 0 0 1 5.6 17.2L3.5 15M3.5 20V15H8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6A4 4 0 0 1 16 7.6V10.5"/></g></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.4H13"/></g></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M3 4 20 20M8.6 13.4A5.4 5.4 0 0 1 11 12M5 9.6A11 11 0 0 1 8 7.8M12.6 7A11 11 0 0 1 19 9.6M15.4 13.4A5.4 5.4 0 0 0 14 12.4M12 17.4H12.1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.4A4.4 4.4 0 0 1 6.6 9.6 5.8 5.8 0 0 1 17.8 10.6 3.9 3.9 0 0 1 17.4 18.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="body" viewBox="0 0 150 300"><g fill="none" stroke="#A79B86" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M75 5C86 5 92.6 14 92 26 91.6 36 87 45 82 49V58C84 64 96 67 106 70 115 73 118 80 119 90L128 160C130 170 127 178 122 178 117 178 115 172 114 164L105 108 102 150 104 200 98 297H80L75.6 196H74.4L70 297H52L46 200 48 150 45 108 36 164C35 172 33 178 28 178 23 178 20 170 22 160L31 90C32 80 35 73 44 70 54 67 66 64 68 58V49C63 45 58.4 36 58 26 57.4 14 64 5 75 5Z"/><path d="M58 24Q53.6 23 55 29 56 34 59 34M92 24Q96.4 23 95 29 94 34 91 34" stroke-width="1.3"/></g></symbol>
+</svg>
 
 <header class="top" id="top">
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="SHAFFÈ — początek strony"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#3F5B42"/><g fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M29.5 28V25.5C29.5 23 33.7 22 33.7 18.4A4.2 4.2 0 0 0 25.3 18.4M29.5 28 45.5 37.5H13.5Z" stroke="#FAF7F0"/><path d="M13.5 37.5V39.5A11.5 11.5 0 0 0 25 51H34A11.5 11.5 0 0 0 45.5 39.5V37.5M45.5 40.5H47A4.25 4.25 0 0 1 47 49H43.7" stroke="#F2DEC8"/></g></svg>SHAFFÈ</a>
-    <nav class="nav-links" aria-label="Sekcje strony">
+    <a class="logo" href="#top" aria-label="SHAFFÈ, początek strony"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#3F5B42"/><g fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M29.5 28V25.5C29.5 23 33.7 22 33.7 18.4A4.2 4.2 0 0 0 25.3 18.4M29.5 28 45.5 37.5H13.5Z" stroke="#FAF7F0"/><path d="M13.5 37.5V39.5A11.5 11.5 0 0 0 25 51H34A11.5 11.5 0 0 0 45.5 39.5V37.5M45.5 40.5H47A4.25 4.25 0 0 1 47 49H43.7" stroke="#F2DEC8"/></g></svg>SHAFFÈ</a>
+    <nav class="links" aria-label="Sekcje strony">
+      <a href="#wyprobuj">Wypróbuj</a>
       <a href="#jak">Jak to działa</a>
       <a href="#funkcje">Funkcje</a>
       <a href="#prywatnosc">Prywatność</a>
       <a href="#pytania">Pytania</a>
     </nav>
-    <div class="nav-right">
+    <div class="right">
       <a class="lang" href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a>
-      <a class="btn btn-ghost btn-sm" href="#wkrotce">Wkrótce na Androida</a>
+      <a class="btn btn-g btn-s" href="#wkrotce">Wkrótce na Androida</a>
     </div>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Inteligentna szafa kapsułowa</span>
-        <h1 id="hero-title">Twoja szafa, dobrana jak <em>dobra kawa</em>.</h1>
-        <p class="lead">SHAFFÈ układa stroje z&nbsp;tego, co naprawdę masz. Dobiera je do okazji, pogody i&nbsp;Twojego typu urody, a&nbsp;przy każdej propozycji mówi, dlaczego pasuje. Bez chmury i&nbsp;bez zakładania konta.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#jak">Zobacz, jak to działa
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#prywatnosc">Twoje dane zostają u&nbsp;Ciebie</a>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="txt">
+      <span class="eyebrow"><i aria-hidden="true"></i>Szafa dobrana jak dobra kawa</span>
+      <h1 id="hero-title">Masz co na siebie <em>włożyć</em>.</h1>
+      <p class="lead">SHAFFÈ układa gotowe stroje z&nbsp;ubrań, które już wiszą w&nbsp;Twojej szafie. Pod okazję, pogodę i&nbsp;Twój typ urody. Przy każdym mówi, dlaczego pasuje.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#wyprobuj">Wypróbuj teraz <svg width="19" height="19" aria-hidden="true"><use href="#i-back" transform="rotate(270 9.5 9.5)"/></svg></a>
+        <a class="btn btn-g" href="#jak">Zobacz aplikację</a>
+      </div>
+      <ul class="facts">
+        <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Android 8.0 i&nbsp;nowsze</li>
+        <li><svg aria-hidden="true"><use href="#i-off"/></svg>Działa bez internetu</li>
+        <li><svg aria-hidden="true"><use href="#i-lock"/></svg>Bez konta i&nbsp;reklam</li>
+      </ul>
+    </div>
+    <div class="scene" role="img" aria-label="Telefon z propozycją stroju do pracy na tle drążka z ubraniami">
+      <div class="rail"></div>
+      <div class="hang h1"><svg class="hook" viewBox="0 0 100 48"><use href="#i-hook"/></svg><svg class="g" viewBox="0 0 100 100" style="--c:#B48A5A"><use href="#u-coat"/></svg></div>
+      <div class="hang h2"><svg class="hook" viewBox="0 0 100 48"><use href="#i-hook"/></svg><svg class="g" viewBox="0 0 100 100" style="--c:#6F7D5C"><use href="#u-sweater"/></svg></div>
+      <div class="hang h4"><svg class="hook" viewBox="0 0 100 48"><use href="#i-hook"/></svg><svg class="g" viewBox="0 0 100 100" style="--c:#5C2530"><use href="#u-blazer"/></svg></div>
+      <div class="hang h3"><svg class="hook" viewBox="0 0 100 48"><use href="#i-hook"/></svg><svg class="g" viewBox="0 0 100 100" style="--c:#BCD0E4"><use href="#u-shirt"/></svg></div>
+      <div class="floor f1"><svg viewBox="0 0 100 100" style="--c:#6B4A2E"><use href="#u-chelsea"/></svg></div>
+      <div class="floor f2"><svg viewBox="0 0 100 100" style="--c:#E9E5DC;--d:#3F5B42"><use href="#u-runner"/></svg></div>
+      <div class="phone"><div class="scr" id="hero-scr">
+        <div class="sb"><i></i><u></u></div>
+        <div class="bar"><svg><use href="#i-back"/></svg>Propozycje<svg class="sp"><use href="#i-tune"/></svg></div>
+        <div class="sum"><span id="h-sum"></span><b>Zmień</b></div>
+        <div class="pcard"><h4 id="h-name"></h4>
+          <div class="conf"><svg><use href="#i-seal"/></svg><b>Pewność: wysoka</b></div>
+          <div class="board" id="h-board"><svg class="body" viewBox="0 0 150 300"><use href="#body"/></svg><div id="h-tiles"></div></div>
+          <ul class="whyl" id="h-why"></ul>
         </div>
-        <p class="note">
-          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F5B42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Android</span>
-          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F5B42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Działa offline, na telefonie</span>
-          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F5B42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bez konta i&nbsp;bez reklam</span>
-        </p>
-      </div>
-
-      <div class="phone-stage">
-        <div class="float-card fc-1" aria-hidden="true">
-          <span class="ico brown" style="width:36px;height:36px;border-radius:10px">☕</span>
-          <span><b>3 propozycje</b>z&nbsp;uzasadnieniem</span>
-        </div>
-        <div class="float-card fc-2" aria-hidden="true">
-          <span class="ico" style="width:36px;height:36px;border-radius:10px">🌦️</span>
-          <span><b>Pod pogodę</b>odczuwalna, wiatr i&nbsp;opady</span>
-        </div>
-        <div class="phone">
-          <div class="screen">
-            <div class="scr-top">
-              <p class="scr-title">Dobierz do okazji</p>
-              <p class="scr-sub">Przykładowy ekran propozycji — stuknij okazję</p>
-              <div class="chips" role="group" aria-label="Przykładowa okazja">
-                <button class="chip" type="button" data-occ="praca" aria-pressed="true">💼 Praca</button>
-                <button class="chip" type="button" data-occ="randka" aria-pressed="false">🍷 Kolacja</button>
-                <button class="chip" type="button" data-occ="silownia" aria-pressed="false">🏋️ Siłownia</button>
-                <button class="chip" type="button" data-occ="wesele" aria-pressed="false">🥂 Wesele</button>
-              </div>
-              <div class="weather" id="weather">⛅ <span>−2&nbsp;°C odczuwalnie · wiatr 24&nbsp;km/h</span></div>
-            </div>
-            <div class="board" id="board" aria-live="polite">
-              <svg class="body" viewBox="0 0 120 300" aria-hidden="true">
-                <g fill="none" stroke="#CFC4B3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-                  <circle cx="60" cy="28" r="17"/>
-                  <path d="M52 44v8M68 44v8"/>
-                  <path d="M30 60c6-6 18-9 30-9s24 3 30 9l8 70-12 3-8-56"/>
-                  <path d="M30 60l-8 70 12 3 8-56"/>
-                  <path d="M42 77v70h36V77"/>
-                  <path d="M42 147l-4 140h16l6-110 6 110h16l-4-140"/>
-                </g>
-              </svg>
-              <div id="tiles"></div>
-            </div>
-            <div class="why" id="why"></div>
-            <div class="scr-actions" aria-hidden="true"><span class="ok">Akceptuję</span><span class="alt">Wymień rzecz</span></div>
-          </div>
-        </div>
-      </div>
+        <div class="act"><span>Akceptuję</span><span>Szczegóły</span></div>
+      </div></div>
+      <div class="rule"><span class="ck"><svg><use href="#i-ck"/></svg></span><span id="h-rule"></span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section aria-label="SHAFFÈ w liczbach" style="padding:0 0 8px">
-    <div class="wrap">
-      <div class="stats reveal">
-        <div class="stat"><b>~1,5&nbsp;s</b><span>tyle trwa ułożenie trzech różnych propozycji</span></div>
-        <div class="stat"><b>40+</b><span>reguł stylu: kolory, wzory, formalność, pogoda</span></div>
-        <div class="stat"><b>20</b><span>kategorii rzeczy — od koszul po zegarki i&nbsp;EDC</span></div>
-        <div class="stat"><b>0</b><span>zdjęć wysłanych do chmury. Nigdy.</span></div>
-      </div>
-    </div>
-  </section>
+<section class="nums" aria-label="SHAFFÈ w liczbach"><div class="wrap">
+  <div><b>3</b><span>różne propozycje na każdą okazję, od bezpiecznej po odważniejszą</span></div>
+  <div><b>40+</b><span>reguł stylu: kolory, wzory, formalność, pogoda</span></div>
+  <div><b>20</b><span>kategorii rzeczy, od koszul po zegarki i&nbsp;perfumy</span></div>
+  <div><b>0</b><span>zdjęć w&nbsp;chmurze. Wszystko zostaje na telefonie.</span></div>
+</div></section>
 
-  <section aria-labelledby="po-co" style="padding-top:64px">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="kicker">Po co to wszystko</span>
-        <h2 id="po-co">Mniej stania przed szafą, więcej pewności w&nbsp;lustrze.</h2>
-        <p>Większość z&nbsp;nas nosi w&nbsp;kółko te same rzeczy, choć szafa ma ich dużo więcej. SHAFFÈ przypomina Ci o&nbsp;nich i&nbsp;podsuwa zestawy, które naprawdę do siebie pasują.</p>
-      </div>
-      <div class="trio">
-        <article class="card reveal">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3>Szybciej rano</h3>
-          <p>Wybierasz okazję i&nbsp;po chwili masz trzy gotowe zestawy. Nie pasuje jedna rzecz? Wymieniasz tylko ją, resztę zostawiasz.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico brown"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.5"/><path d="M8 19h9.5"/></svg></div>
-          <h3>Pod pogodę</h3>
-          <p>Liczy się temperatura odczuwalna, wiatr i&nbsp;opady. Przy chłodzie dostaniesz płaszcz i&nbsp;czapkę „na drogę”, a&nbsp;przy upale lżejsze warstwy.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico olive"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
-          <h3>Pod Ciebie</h3>
-          <p>Profil wyglądu (karnacja, kolor włosów, kontrast, preferencje) sprawia, że kolory w&nbsp;propozycjach podkreślają Ciebie, a&nbsp;nie walczą z&nbsp;Tobą.</p>
-        </article>
-      </div>
+<section class="sec try" id="wyprobuj" aria-labelledby="t-try"><div class="wrap">
+  <div class="head c rv"><h2 id="t-try">Wybierz okazję. Resztę zrobi SHAFFÈ.</h2>
+    <p>Zmień pogodę, przełącz propozycję, stuknij rzecz, której nie chcesz. Reszta stroju dopasuje się sama.</p></div>
+  <div class="play rv">
+    <div class="ctrl">
+      <div><div class="lbl" id="l-occ">Dokąd idziesz?</div>
+        <div class="occ" role="group" aria-labelledby="l-occ">
+          <button type="button" data-occ="work" aria-pressed="true"><svg aria-hidden="true"><use href="#i-work"/></svg>Praca</button>
+          <button type="button" data-occ="dine" aria-pressed="false"><svg aria-hidden="true"><use href="#i-dine"/></svg>Kolacja</button>
+          <button type="button" data-occ="wed" aria-pressed="false"><svg aria-hidden="true"><use href="#i-wed"/></svg>Wesele</button>
+          <button type="button" data-occ="gym" aria-pressed="false"><svg aria-hidden="true"><use href="#i-gym"/></svg>Siłownia</button>
+        </div></div>
+      <div><label class="lbl" for="temp">Odczuwalna temperatura <output id="t-out" for="temp"></output></label>
+        <input type="range" id="temp" min="-10" max="28" value="4" step="1">
+        <label class="rain"><input type="checkbox" id="rain"> Zapowiadają deszcz</label></div>
+      <div class="whybox" aria-live="polite"><h3>Dlaczego ta?</h3><ul id="p-why"></ul></div>
     </div>
-  </section>
+    <div class="stagebox">
+      <div class="tabs" role="tablist" aria-label="Propozycje">
+        <button type="button" role="tab" aria-controls="stage" data-p="0" aria-selected="true">Bezpieczny wybór</button>
+        <button type="button" role="tab" aria-controls="stage" data-p="1" aria-selected="false">Z wyrazistym akcentem</button>
+        <button type="button" role="tab" aria-controls="stage" data-p="2" aria-selected="false">Odważniej, ale na temat</button>
+      </div>
+      <div class="stage" id="stage" role="tabpanel" aria-label="Ułożony strój"></div>
+      <div class="tip" id="tip" role="status"></div>
+    </div>
+  </div>
+  <p class="fine">Uproszczona próba z&nbsp;rysowanymi ubraniami. Aplikacja pracuje na Twojej szafie i&nbsp;pełnym zestawie reguł.</p>
+</div></section>
 
-  <section id="jak" aria-labelledby="jak-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="kicker">Jak to działa</span>
-        <h2 id="jak-title">Trzy kroki do pierwszej stylizacji.</h2>
-        <p>Zaczynasz od tego, co już masz. Nie trzeba niczego kupować ani fotografować wszystkiego naraz.</p>
-      </div>
-      <div class="steps">
-        <article class="step reveal">
-          <h3>Zbuduj szafę</h3>
-          <p>Na dwa sposoby, które możesz łączyć:</p>
-          <ul>
-            <li>dodaj zdjęcia swoich ubrań,</li>
-            <li>albo przejdź „po kolei” przez rzeczy podstawowe: rodzaj, materiał i&nbsp;kolory, bez zdjęć.</li>
-          </ul>
-        </article>
-        <article class="step reveal">
-          <h3>Opowiedz o&nbsp;sobie</h3>
-          <p>Krótka ankieta tworzy profil wyglądu. Ze zdjęcia referencyjnego aplikacja może odczytać wstępne cechy — zawsze jako szacunek, który zatwierdzasz Ty.</p>
-        </article>
-        <article class="step reveal">
-          <h3>Wybierz okazję</h3>
-          <p>Praca, kolacja, siłownia, wesele… Podajesz czas trwania i&nbsp;pogodę, a&nbsp;dostajesz trzy różne propozycje ułożone na sylwetce, każdą z&nbsp;krótkim „dlaczego”.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section class="sec" id="jak" aria-labelledby="t-how"><div class="wrap">
+  <div class="head rv"><h2 id="t-how">Od pełnej szafy do gotowego stroju.</h2>
+    <p>Zaczynasz z&nbsp;tym, co masz. Niczego nie trzeba kupować ani fotografować na raz.</p></div>
+  <div class="story" id="story"><div class="steps">
+    <article class="step"><h3>Dodaj ubrania. Ze zdjęciem albo bez.</h3>
+      <p>Zrób zdjęcia ulubionych rzeczy, a&nbsp;resztę przejdź „po kolei”: rodzaj, materiał, kolor i&nbsp;gotowe.</p>
+      <ul><li><svg aria-hidden="true"><use href="#i-ck"/></svg>Kilka kolorów tej samej rzeczy dodajesz jednym ruchem.</li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg>Od czapek po buty, zegarki i&nbsp;codzienne drobiazgi.</li></ul>
+      <div class="shot"><div class="phone"><div class="scr"><div class="sb"><i></i><u></u></div>
+        <div class="bar"><svg><use href="#i-back"/></svg>Rzeczy podstawowe</div>
+        <div class="pad"><div class="seg"><span>Dowolnie</span><span class="on">✓ Po kolei</span></div>
+          <div class="row"><b>Okrycia</b><span>Krok 2 z 7</span></div><div class="prog"><i></i></div>
+          <div class="kinds"><span class="on"><svg viewBox="0 0 100 100" style="--c:#3F5B42"><use href="#u-coat"/></svg>Płaszcz</span><span><svg viewBox="0 0 100 100" style="--c:#8d8573"><use href="#u-puffer"/></svg>Puchówka</span><span><svg viewBox="0 0 100 100" style="--c:#8d8573"><use href="#u-hoodie"/></svg>Bluza</span><span><svg viewBox="0 0 100 100" style="--c:#8d8573"><use href="#u-blazer"/></svg>Marynarka</span></div>
+          <div class="bigpic"><svg viewBox="0 0 100 100" id="add-g" style="--c:#B48A5A"><use href="#u-coat"/></svg></div>
+          <div class="sect">Kolory, możesz zaznaczyć kilka</div>
+          <div class="cols" id="add-c"><button type="button" class="on" style="--c:#B48A5A"><i></i>Karmel</button><button type="button" style="--c:#2B3650"><i></i>Granat</button><button type="button" style="--c:#55585C"><i></i>Grafit</button><button type="button" style="--c:#4E5238"><i></i>Oliwka</button><button type="button" style="--c:#CBB68F"><i></i>Beż</button></div></div>
+        <div style="height:1.2em"></div><div class="big">Dodaj</div></div></div></div>
+    </article>
+    <article class="step"><h3>Powiedz, w&nbsp;czym jest Ci dobrze.</h3>
+      <p>Krótka ankieta o&nbsp;oczach, włosach i&nbsp;karnacji. Możesz też stuknąć punkty na własnym zdjęciu, a&nbsp;aplikacja odczyta kolory i&nbsp;poprosi o&nbsp;potwierdzenie.</p>
+      <ul><li><svg aria-hidden="true"><use href="#i-ck"/></svg>Kolory przy twarzy liczą się bardziej niż kolor butów.</li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg>Bez rozpoznawania twarzy. Ostatnie słowo masz Ty.</li></ul>
+      <div class="shot"><div class="phone"><div class="scr"><div class="sb"><i></i><u></u></div>
+        <div class="bar nb">Profil</div>
+        <div class="pad even"><div class="sect">Twoje cechy</div>
+          <div class="lst"><div><i style="--c:#A8672A"></i><span><b>Oczy</b><small>Bursztynowe · Twoja odpowiedź</small></span></div><div><i style="--c:#33231A"></i><span><b>Włosy</b><small>Ciemny brąz · szacunek ze zdjęcia</small></span><i class="dot"></i></div><div><i style="--c:#E9C7A6"></i><span><b>Karnacja</b><small>Jasna · Twoja odpowiedź</small></span></div><div><i style="--c:linear-gradient(90deg,#33231A 50%,#E9C7A6 50%)"></i><span><b>Kontrast</b><small>Wysoki</small></span></div></div>
+          <div class="sect">Dobrze przy twarzy</div>
+          <div class="pal"><span style="--c:#24453A"><i></i>Butelkowa zieleń</span><span style="--c:#7A2E35"><i></i>Bordo</span><span style="--c:#DCCFB8"><i></i>Krem</span><span style="--c:#2B3650"><i></i>Granat</span></div>
+          <div class="sect">Lepiej dalej od twarzy</div>
+          <div class="pal"><span class="no" style="--c:#C9CC7A"><i></i>Limonka</span><span class="no" style="--c:#B9B6B0"><i></i>Popielaty</span><span class="no" style="--c:#E6B7C4"><i></i>Pudrowy róż</span><span class="no" style="--c:#D9D3C2"><i></i>Écru</span></div></div>
+        <div style="height:1.4em"></div></div></div></div>
+    </article>
+    <article class="step"><h3>Wskaż okazję i&nbsp;godzinę.</h3>
+      <p>Praca, wesele, spacer z&nbsp;psem albo siłownia. Prognoza pobiera się sama dla Twojej okolicy lub wybranego miasta.</p>
+      <ul><li><svg aria-hidden="true"><use href="#i-ck"/></svg>„Długo na zewnątrz” dokłada cieplejsze warstwy.</li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg>Możesz wymagać konkretnej rzeczy albo ją wykluczyć.</li></ul>
+      <div class="shot"><div class="phone"><div class="scr"><div class="sb"><i></i><u></u></div>
+        <div class="bar"><svg><use href="#i-back"/></svg>Dobierz do okazji</div>
+        <div class="pad even" style="margin-top:.4em"><div class="sect">Praca i spotkania</div><div class="cols"><span class="on">Praca</span><span>Spotkanie</span><span>Konferencja</span></div>
+          <div class="sect">Na co dzień</div><div class="cols"><span>Wyjście na miasto</span><span>Spacer z psem</span></div>
+          <div class="sect">Wieczór i uroczystości</div><div class="cols"><span>Kolacja</span><span>Impreza</span><span>Uroczystość</span></div>
+          <div class="sect">Kiedy i na jak długo</div><div class="cols"><span class="on">Dziś 8:00</span><span>Cały dzień</span><span>Inne…</span></div>
+          <div class="sect">Pogoda</div>
+          <div class="lst"><div><svg style="width:2.4em;height:2.4em;color:#7B5835"><use href="#i-cloud"/></svg><span><b>Odczuwalnie −2 °C, wiatr 24 km/h</b><small>Prognoza dla Twojego miejsca</small></span></div><div><span><b>Długo na zewnątrz</b><small>Cieplejsze warstwy</small></span><span style="margin-left:auto;width:3.4em;height:1.9em;border-radius:9em;background:#3F5B42;position:relative"><i style="position:absolute;right:.25em;top:.25em;width:1.4em;height:1.4em;--c:#fff"></i></span></div></div></div>
+        <div style="height:1em"></div><div class="big">Pokaż propozycje</div></div></div></div>
+    </article>
+    <article class="step"><h3>Weź cały strój albo wymień jedną rzecz.</h3>
+      <p>„Zostaw” blokuje to, co lubisz. „Wymień” podsuwa zamienniki, które pasują do reszty. Zaakceptowany strój trafia do historii.</p>
+      <ul><li><svg aria-hidden="true"><use href="#i-ck"/></svg>Każda propozycja ma krótkie „Dlaczego ta?”.</li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg>Oceny od 1 do 5 gwiazdek i&nbsp;ulubione.</li></ul>
+      <div class="shot"><div class="phone"><div class="scr"><div class="sb"><i></i><u></u></div>
+        <div class="bar"><svg><use href="#i-back"/></svg>Szczegóły</div>
+        <div class="pad"><div><div style="font:500 1.62em/1.2 var(--serif)">Bezpieczny wybór</div><div class="conf"><svg><use href="#i-seal"/></svg><b>Pewność: wysoka</b></div></div>
+          <ul class="whyl" style="border:0;padding:0;font-size:1.05em"><li><b>Formalność:</b> trafia w okazję (Business casual).</li><li><b>Kolory:</b> dobrze ze sobą współgrają.</li><li><b>Pogoda:</b> na drogę płaszcz i czapka.</li></ul>
+          <div class="lst">
+            <div class="itrow"><svg viewBox="0 0 100 100" style="--c:#2B3650"><use href="#u-blazer"/></svg><span><b>Marynarka</b>Granatowa</span><u class="lock">Zostaw</u></div>
+            <div class="itrow"><svg viewBox="0 0 100 100" style="--c:#F6F3EC"><use href="#u-shirt"/></svg><span><b>Koszula</b>Biała</span><u class="lock">Zostaw</u></div>
+            <div class="itrow"><svg viewBox="0 0 100 100" style="--c:#7A2E35;--d:#F3EDE1"><use href="#u-tie"/></svg><span><b>Krawat</b>Bordowy w paski</span><u>Wymień</u></div>
+            <div class="itrow"><svg viewBox="0 0 100 100" style="--c:#77746D"><use href="#u-trousers"/></svg><span><b>Spodnie</b>Flanelowe szare</span><u>Wymień</u></div>
+            <div class="itrow"><svg viewBox="0 0 100 100" style="--c:#5A3420"><use href="#u-derby"/></svg><span><b>Buty</b>Derby brązowe</span><u>Wymień</u></div></div>
+          <div class="row" style="align-items:center"><b>Twoja ocena</b><span class="stars">★★★★★</span></div></div>
+        <div class="act"><span>Akceptuję</span><span>Do ulubionych</span></div></div></div></div>
+    </article>
+  </div><div class="dock" id="dock" aria-hidden="true"></div></div>
+</div></section>
 
-  <section id="funkcje" class="alt-bg" aria-labelledby="funkcje-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="kicker">Funkcje</span>
-        <h2 id="funkcje-title">Stylista w&nbsp;kieszeni, który zna zasady.</h2>
-        <p>Pod spodem działa silnik zgodności z&nbsp;dziesiątkami reguł męskiej elegancji, od kolorów i&nbsp;wzorów po pasek dopasowany do butów.</p>
-      </div>
-      <div class="features">
-        <article class="card reveal">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.4 4.2 1 6L12 16.8 6.7 19.6l1-6L3.3 9.4l6-.9z"/></svg></div>
-          <h3>Trzy propozycje naraz</h3>
-          <p>Klasycznie, z&nbsp;charakterem albo odważniej. Możesz zablokować rzecz, którą chcesz mieć na sobie, i&nbsp;wymienić tylko tę, która nie pasuje.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico brown"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><circle cx="17.5" cy="16.5" r="2.5"/><path d="M12 22a10 10 0 1 1 10-10"/></svg></div>
-          <h3>Kolory i&nbsp;wzory</h3>
-          <p>Harmonia barw, kontrast z&nbsp;Twoim typem urody, zasady łączenia wzorów. Koszula z&nbsp;krytą plisą trafi do muchy, a&nbsp;do krawata wybrana zostanie inna.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></div>
-          <h3>Prognoza w&nbsp;tle</h3>
-          <p>Pogoda dla Twojej okolicy albo wybranego miasta. Opcja „Długo na zewnątrz” dokłada ciepłe warstwy i&nbsp;czapkę.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico brown"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-          <h3>Dobierz do tej rzeczy</h3>
-          <p>Nowa marynarka? Otwórz jej kartę i&nbsp;poproś o&nbsp;stylizacje, w&nbsp;których gra pierwsze skrzypce. Zobaczysz też, kiedy już ją nosiłeś.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
-          <h3>Historia i&nbsp;ulubione</h3>
-          <p>Zaakceptowane stroje trafiają do historii, a&nbsp;najlepsze do ulubionych. Łatwiej uniknąć powtórki na tym samym spotkaniu.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico brown"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
-          <h3>Cała szafa w&nbsp;jednym miejscu</h3>
-          <p>Ubrania, buty, dodatki, zegarki, a&nbsp;nawet sprzęt i&nbsp;drobiazgi EDC. Filtry, archiwum, „w praniu” — rzeczy niedostępne nie trafiają do propozycji.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section class="sec duel" aria-labelledby="t-duel"><div class="wrap">
+  <div class="head c rv"><h2 id="t-duel">Różnicę robi <em>pasek</em>.</h2>
+    <p>Marynarka, koszula i&nbsp;spodnie są po obu stronach takie same. Zmieniły się trzy drobiazgi, które SHAFFÈ sprawdza za Ciebie.</p></div>
+  <div class="pair rv">
+    <div class="side no"><header><svg aria-hidden="true"><use href="#i-no"/></svg>Prawie dobrze</header><div class="mini" role="img" aria-label="Czarny pasek do brązowych butów, sportowe skarpety, poszetka z tym samym wzorem co krawat">
+      <span class="g" style="left:16%;top:38%;width:40%"><svg viewBox="0 0 100 100" style="--c:#77746d"><use href="#u-trousers"/></svg></span><span class="g" style="left:13.4%;top:3%;width:45%"><svg viewBox="0 0 100 100" style="--c:#f6f3ec"><use href="#u-shirt"/></svg></span><span class="g" style="left:25.6%;top:8.6%;width:21%"><svg viewBox="0 0 100 100" style="--c:#23304a;--d:#e9dfcb"><use href="#u-tieplain"/></svg></span><span class="g" style="left:11%;top:1%;width:50%"><svg viewBox="0 0 100 100" style="--c:#2b3650"><use href="#u-blazero"/></svg></span><span class="g" style="left:60%;top:66%;width:25%"><svg viewBox="0 0 100 100" style="--c:#5a3420"><use href="#u-derby"/></svg></span><span class="g" style="left:63%;top:33%;width:21%"><svg viewBox="0 0 100 100" style="--c:#26241f"><use href="#u-belt"/></svg></span><span class="g" style="left:83%;top:64%;width:15%"><svg viewBox="0 0 100 100" style="--c:#f4f1ea;--d:#3f5b42"><use href="#u-socks"/></svg></span><span class="g" style="left:70%;top:4%;width:19%"><svg viewBox="0 0 100 100" style="--c:#23304a;--d:#e9dfcb;--p:url(#p-dot)"><use href="#u-square"/></svg></span><span class="g" style="left:84%;top:30%;width:15%"><svg viewBox="0 0 100 100" style="--c:#26241f"><use href="#u-watch"/></svg></span><span class="mk" style="left:63%;top:42%">1</span><span class="mk" style="left:91%;top:85%">2</span><span class="mk" style="left:89%;top:9%">3</span></div></div>
+    <div class="side yes"><header><svg aria-hidden="true"><use href="#i-ck"/></svg>Z&nbsp;SHAFFÈ</header><div class="mini" role="img" aria-label="Brązowy pasek do brązowych butów, granatowe skarpety, gładka kremowa poszetka">
+      <span class="g" style="left:16%;top:38%;width:40%"><svg viewBox="0 0 100 100" style="--c:#77746d"><use href="#u-trousers"/></svg></span><span class="g" style="left:13.4%;top:3%;width:45%"><svg viewBox="0 0 100 100" style="--c:#f6f3ec"><use href="#u-shirt"/></svg></span><span class="g" style="left:25.6%;top:8.6%;width:21%"><svg viewBox="0 0 100 100" style="--c:#23304a;--d:#e9dfcb"><use href="#u-tieplain"/></svg></span><span class="g" style="left:11%;top:1%;width:50%"><svg viewBox="0 0 100 100" style="--c:#2b3650"><use href="#u-blazero"/></svg></span><span class="g" style="left:60%;top:66%;width:25%"><svg viewBox="0 0 100 100" style="--c:#5a3420"><use href="#u-derby"/></svg></span><span class="g" style="left:63%;top:33%;width:21%"><svg viewBox="0 0 100 100" style="--c:#5a3a22"><use href="#u-belt"/></svg></span><span class="g" style="left:83%;top:64%;width:15%"><svg viewBox="0 0 100 100" style="--c:#2b3650"><use href="#u-socks"/></svg></span><span class="g" style="left:70%;top:4%;width:19%"><svg viewBox="0 0 100 100" style="--c:#efe6d4"><use href="#u-square"/></svg></span><span class="g" style="left:84%;top:30%;width:15%"><svg viewBox="0 0 100 100" style="--c:#6b4428"><use href="#u-watch"/></svg></span><span class="mk" style="left:63%;top:42%">1</span><span class="mk" style="left:91%;top:85%">2</span><span class="mk" style="left:89%;top:9%">3</span></div></div>
+  </div>
+  <div class="expl rv">
+    <article><span>1</span><h3>Pasek idzie za butami</h3><p>Brąz do brązu, czerń do czerni. Pasek zegarka też.</p></article>
+    <article><span>2</span><h3>Skarpety bez niespodzianek</h3><p>Sportowe zostają na trening, a&nbsp;do butów wizytowych idą ciemne.</p></article>
+    <article><span>3</span><h3>Poszetka to nie kopia krawata</h3><p>Ten sam wzór i&nbsp;kolor wygląda jak zestaw z&nbsp;pudełka. Inny wygląda jak styl.</p></article>
+  </div>
+</div></section>
 
-  <section id="prywatnosc" aria-labelledby="prywatnosc-title">
-    <div class="wrap privacy">
-      <div class="lock-visual reveal" aria-hidden="true">
-        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#3F5B42" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="#3F5B42"/></svg>
-        <span class="badge b1">📷 Zdjęcia zostają na telefonie</span>
-        <span class="badge b2">👤 Bez konta</span>
-        <span class="badge b3">💾 Kopia tylko na Twoje życzenie</span>
-      </div>
-      <div class="reveal">
-        <span class="kicker">Prywatność</span>
-        <h2 id="prywatnosc-title">Twoja szafa zostaje u&nbsp;Ciebie.</h2>
-        <p style="color:var(--taupe);font-size:1.08rem;margin:0">Garderoba i&nbsp;zdjęcia to sprawa prywatna. Dlatego SHAFFÈ od początku jest zbudowane tak, żeby działać w&nbsp;całości na telefonie.</p>
-        <ul class="checks">
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Wszystko liczy się lokalnie.</b> Dobór strojów, analiza kolorów i&nbsp;odczyt cech ze zdjęcia działają na urządzeniu.</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Żadnych zdjęć w&nbsp;chmurze.</b> Nie ma konta, serwera ani reklam, które by się nimi interesowały.</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Bez rozpoznawania twarzy.</b> Cechy ze zdjęcia to tylko kolory z&nbsp;miejsc, które wskażesz sam — i&nbsp;zawsze szacunek do potwierdzenia.</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Kopia zapasowa na Twoich warunkach.</b> Eksportujesz ją do pliku, kiedy chcesz, i&nbsp;trzymasz, gdzie chcesz.</span></li>
-        </ul>
-        <p class="fine">Jedyne połączenie z&nbsp;siecią to pobranie prognozy pogody (i&nbsp;wyszukanie miasta, jeśli wpiszesz je ręcznie). Wysyłane jest tylko położenie, nigdy zdjęcia ani dane o&nbsp;szafie.</p>
-      </div>
-    </div>
-  </section>
+<section class="sec" id="funkcje" aria-labelledby="t-feat"><div class="wrap">
+  <div class="head rv"><h2 id="t-feat">Stylista, który zna Twoją szafę.</h2></div>
+  <div class="bento">
+    <article class="b b7 rv"><div class="art"><div class="trio" aria-hidden="true">
+      <figure><figcaption>Bezpieczny wybór</figcaption><div class="lay"><svg viewBox="0 0 100 100" style="--c:#77746D"><use href="#u-trousers"/></svg><svg viewBox="0 0 100 100" style="--c:#F6F3EC"><use href="#u-shirt"/></svg><svg viewBox="0 0 100 100" style="--c:#2B3650"><use href="#u-blazero"/></svg></div></figure>
+      <figure><figcaption>Z wyrazistym akcentem</figcaption><div class="lay"><svg viewBox="0 0 100 100" style="--c:#C9B590"><use href="#u-trousers"/></svg><svg viewBox="0 0 100 100" style="--c:#BCD0E4"><use href="#u-shirt"/></svg><svg viewBox="0 0 100 100" style="--c:#6D4C33"><use href="#u-blazero"/></svg></div></figure>
+      <figure><figcaption>Odważniej, ale na temat</figcaption><div class="lay"><svg viewBox="0 0 100 100" style="--c:#3C3D41"><use href="#u-trousers"/></svg><svg viewBox="0 0 100 100" style="--c:#DCCFB8"><use href="#u-turtle"/></svg><svg viewBox="0 0 100 100" style="--c:#24453A"><use href="#u-blazero"/></svg></div></figure></div></div>
+      <div class="txt"><h3>Trzy propozycje, trzy charaktery</h3><p>Nie wiesz, którą wziąć? „Pomóż mi zdecydować” stawia je obok siebie i&nbsp;pokazuje mocne strony każdej.</p></div></article>
+    <article class="b b5 rv"><div class="art"><div class="pack" aria-hidden="true"><svg class="g" viewBox="0 0 100 100" style="--c:#5A3A22"><use href="#u-gloves"/></svg><svg class="g" viewBox="0 0 100 100" style="--c:#3F5B42;width:150px"><use href="#u-umbrella"/></svg><svg class="g" viewBox="0 0 100 100" style="--c:#8A3F3A"><use href="#u-scarf"/></svg></div></div>
+      <div class="txt"><h3>Zabierz ze sobą</h3><p>Parasol, gdy ma padać. Rękawiczki, gdy zawieje. Jedna krótka lista przed wyjściem.</p></div></article>
+    <article class="b rv"><div class="art"><svg class="g" aria-hidden="true" viewBox="0 0 100 100" style="--c:#BCD0E4;width:200px;opacity:.5"><use href="#u-shirt"/></svg><span class="badge">W praniu</span></div>
+      <div class="txt"><h3>W praniu znaczy w&nbsp;praniu</h3><p>Niedostępne rzeczy nie trafiają do propozycji. Także te u&nbsp;krawca i&nbsp;pożyczone.</p></div></article>
+    <article class="b rv"><div class="art"><svg class="dial" viewBox="0 0 330 172" aria-hidden="true"><path d="M30 150A130 130 0 0 1 290 150" fill="none" stroke="#DDD0BB" stroke-width="16" stroke-linecap="round"/><path d="M30 150A130 130 0 0 1 95 37.4" fill="none" stroke="#3F5B42" stroke-width="16" stroke-linecap="round"/><g fill="#fff" stroke="#7B5835" stroke-width="3"><circle cx="30" cy="150" r="7"/><circle cx="95" cy="37.4" r="7"/><circle cx="225" cy="37.4" r="7"/><circle cx="290" cy="150" r="7"/></g><path d="M160 150 103.6 52.4" stroke="#2B1D12" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="150" r="13" fill="#2B1D12"/><g font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#574F43"><text x="50" y="142">Klasyczny</text><text x="104" y="21" text-anchor="end" fill="#2F4632">Z charakterem</text><text x="216" y="21">Eksperymentalny</text><text x="270" y="142" text-anchor="end">Tryb Błazna</text></g></svg></div>
+      <div class="txt"><h3>Od klasyki do Trybu Błazna</h3><p>Ty ustawiasz, jak odważnie. Nawet najdziwniejszy zestaw ma pomysł i&nbsp;uzasadnienie.</p></div></article>
+    <article class="b rv"><div class="art"><svg class="g" aria-hidden="true" viewBox="0 0 100 100" style="--c:#4E5238;width:212px"><use href="#u-blazer"/></svg><span class="badge" style="bottom:22px;background:#3F5B42;color:#fff">Dobierz do tej rzeczy</span></div>
+      <div class="txt"><h3>Nowa marynarka w&nbsp;roli głównej</h3><p>Wskaż jedną rzecz, a&nbsp;SHAFFÈ zbuduje strój wokół niej.</p></div></article>
+    <article class="b b5 rv"><div class="art"><div class="hist" aria-hidden="true"><div><svg viewBox="0 0 100 100" style="--c:#2B3650"><use href="#u-blazer"/></svg><span style="color:inherit;letter-spacing:0;white-space:normal"><b>Praca</b><small>wtorek</small></span><span>★★★★★</span></div><div><svg viewBox="0 0 100 100" style="--c:#2F4A3B"><use href="#u-turtle"/></svg><span style="color:inherit;letter-spacing:0;white-space:normal"><b>Kolacja</b><small>sobota</small></span><span>★★★★☆</span></div><div><svg viewBox="0 0 100 100" style="--c:#7A2E35"><use href="#u-tee"/></svg><span style="color:inherit;letter-spacing:0;white-space:normal"><b>Siłownia</b><small>czwartek</small></span><span>★★★★☆</span></div></div></div>
+      <div class="txt"><h3>Historia, która pamięta</h3><p>Widać, co poszło ostatnio, co się sprawdziło i&nbsp;co dawno nie wychodziło z&nbsp;szafy.</p></div></article>
+    <article class="b b7 rv"><div class="art"><div class="cats" aria-hidden="true"><svg viewBox="0 0 100 100" style="--c:#7A2E35"><use href="#u-bow"/></svg><svg viewBox="0 0 100 100" style="--c:#6B4428"><use href="#u-watch"/></svg><svg viewBox="0 0 100 100" style="--c:#5A3A22"><use href="#u-belt"/></svg><svg viewBox="0 0 100 100" style="--c:#C9964F"><use href="#u-scent"/></svg><svg viewBox="0 0 100 100" style="--c:#2B3650"><use href="#u-links"/></svg><svg viewBox="0 0 100 100" style="--c:#5B5F66"><use href="#u-beanie"/></svg><svg viewBox="0 0 100 100" style="--c:#2B3650"><use href="#u-socks"/></svg></div></div>
+      <div class="txt"><h3>Nie tylko koszule i&nbsp;spodnie</h3><p>Zegarki, paski, spinki, poszetki, a&nbsp;nawet perfumy dobrane do pory dnia i&nbsp;okazji.</p></div></article>
+  </div>
+</div></section>
 
-  <section id="pytania" aria-labelledby="pytania-title" style="padding-top:24px">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="kicker">Pytania</span>
-        <h2 id="pytania-title">Konkretnie, bez lania kawy.</h2>
-      </div>
-      <div class="faq reveal">
-        <details><summary>Czy muszę fotografować całą szafę?</summary><p>Nie. Możesz zacząć od kilku zdjęć albo w&nbsp;ogóle bez nich: w&nbsp;trybie „po kolei” wybierasz rodzaj rzeczy, materiał i&nbsp;kolory, a&nbsp;SHAFFÈ od razu bierze je pod uwagę. Zdjęcia dodasz, kiedy zechcesz.</p></details>
-        <details><summary>Czy działa bez internetu?</summary><p>Tak. Szafa, profil i&nbsp;dobór strojów działają offline. Internet jest potrzebny tylko do pobrania prognozy pogody — bez niego wpiszesz temperaturę ręcznie.</p></details>
-        <details><summary>Co, jeśli propozycja mi nie pasuje?</summary><p>Wymieniasz pojedynczą rzecz, blokujesz te, które chcesz zostawić, albo przełączasz tryb: klasycznie, z&nbsp;charakterem lub odważniej. Każda propozycja ma uzasadnienie, więc wiesz, z&nbsp;czego wynika.</p></details>
-        <details><summary>Dla kogo jest SHAFFÈ?</summary><p>Na start dla mężczyzn: silnik zna zasady męskiej elegancji — od krawata dobranego do kołnierzyka po pasek w&nbsp;tonacji butów. Sprawdza się zarówno w&nbsp;biurze, jak i&nbsp;na siłowni czy weselu.</p></details>
-        <details><summary>Na jakich telefonach działa?</summary><p>Na Androidzie 8.0 lub nowszym. Aplikacja nie wymaga konta ani logowania.</p></details>
-        <details><summary>Gdzie trafiają moje zdjęcia?</summary><p>Nigdzie. Zostają w&nbsp;pamięci telefonu, a&nbsp;kopię zapasową tworzysz sam, do pliku, kiedy chcesz.</p></details>
-      </div>
-    </div>
-  </section>
+<section class="sec priv" id="prywatnosc" aria-labelledby="t-priv"><div class="wrap">
+  <div class="rv"><h2 id="t-priv">Twoja szafa nie wychodzi z&nbsp;telefonu.</h2>
+    <ul class="checks">
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Bez konta i&nbsp;serwera.</b> Dobór strojów i&nbsp;analiza kolorów liczą się na Twoim urządzeniu.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Bez rozpoznawania twarzy.</b> Ze zdjęcia aplikacja odczytuje tylko kolory z&nbsp;miejsc, które wskażesz.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Kopia na Twoich warunkach.</b> Zapisujesz szafę do pliku, kiedy chcesz i&nbsp;gdzie chcesz.</span></li>
+    </ul></div>
+  <div class="flow rv">
+    <div class="dev"><h3><svg aria-hidden="true"><use href="#i-lock"/></svg>Zostaje na telefonie</h3><div class="pills"><span>Zdjęcia</span><span>Szafa</span><span>Profil wyglądu</span><span>Historia</span><span>Oceny</span></div></div>
+    <div class="wire"><svg viewBox="0 0 44 64" aria-hidden="true"><path d="M22 4V54M13 46 22 56 31 46" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/></svg><span>Tylko pytanie o&nbsp;prognozę: miejsce zaokrąglone do ok.&nbsp;1&nbsp;km albo nazwa miasta.</span></div>
+    <div class="net"><h3><svg aria-hidden="true"><use href="#i-cloud"/></svg>Internet</h3><div class="pills"><span>Zdjęcia</span><span>Konto</span><span>Reklamy</span><span>Śledzenie</span></div></div>
+  </div>
+</div></section>
 
-  <section class="closing" id="wkrotce" aria-labelledby="wkrotce-title">
-    <div class="wrap">
-      <svg class="cup" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <g class="steam"><path d="M24 8c-3 4 3 6 0 10"/><path d="M32 6c-3 4 3 6 0 10"/><path d="M40 8c-3 4 3 6 0 10"/></g>
-        <path d="M12 26h36v12a16 16 0 0 1-16 16h-4a16 16 0 0 1-16-16z"/><path d="M48 30h3a6 6 0 0 1 0 12h-4"/><path d="M10 58h40"/>
-      </svg>
-      <span class="kicker">Wkrótce</span>
-      <h2 id="wkrotce-title">SHAFFÈ właśnie się parzy.</h2>
-      <p>Aplikacja jest w&nbsp;fazie testów na prawdziwej szafie. Pierwsza publiczna wersja na Androida pojawi się tutaj, gdy będzie gotowa na Twoją.</p>
-      <a class="btn btn-primary" href="#jak">Zobacz jeszcze raz, jak działa</a>
-    </div>
-  </section>
+<section class="sec" id="pytania" aria-labelledby="t-faq"><div class="wrap">
+  <div class="head c rv"><h2 id="t-faq">Konkretnie, bez lania kawy.</h2></div>
+  <div class="faq rv">
+    <details><summary>Czy muszę fotografować całą szafę?</summary><p>Nie. Możesz zacząć od kilku zdjęć albo w&nbsp;ogóle bez nich. W&nbsp;trybie „po kolei” wybierasz rodzaj rzeczy, materiał i&nbsp;kolory, a&nbsp;SHAFFÈ od razu bierze je pod uwagę.</p></details>
+    <details><summary>Czy działa bez internetu?</summary><p>Tak. Internet służy tylko do pobrania prognozy. Bez niego wpisujesz temperaturę ręcznie, a&nbsp;reszta działa tak samo.</p></details>
+    <details><summary>Co, jeśli propozycja mi nie pasuje?</summary><p>Wymieniasz jedną rzecz, blokujesz te, które mają zostać, albo zmieniasz tryb na odważniejszy. Każda propozycja ma uzasadnienie, więc wiesz, skąd się wzięła.</p></details>
+    <details><summary>Dla kogo jest SHAFFÈ?</summary><p>Na start dla mężczyzn, bo silnik zna zasady męskiej elegancji: od krawata dobranego do kołnierzyka po pasek w&nbsp;tonacji butów.</p></details>
+    <details><summary>Kiedy będzie można ją pobrać?</summary><p>Trwają testy na prawdziwej szafie. Pierwsza publiczna wersja na Androida pojawi się na tej stronie.</p></details>
+  </div>
+</div></section>
+
+<section class="end" id="wkrotce" aria-labelledby="t-end"><div class="wrap"><div class="endbox rv">
+  <div><h2 id="t-end">SHAFFÈ właśnie się parzy.</h2>
+    <p>Pierwsza wersja na Androida pojawi się tutaj. Znasz kogoś, kto codziennie rano mówi „nie mam co na siebie włożyć”?</p>
+    <div class="cta"><button class="btn btn-p" type="button" id="share">Wyślij znajomemu</button><a class="btn btn-g" href="#wyprobuj">Wypróbuj jeszcze raz</a></div></div>
+  <svg class="mark" viewBox="0 0 220 210" aria-hidden="true"><g class="steam" fill="none" stroke="#D5E3CC" stroke-width="4" stroke-linecap="round" opacity=".75"><path d="M54 74Q46 62 54 50T54 26"/><path d="M168 74Q160 62 168 50T168 26"/><path d="M190 88Q184 78 190 68T190 50"/></g><g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M106 84V74C106 65 121 62 121 49A14.6 14.6 0 0 0 92 49M106 84 163 118H49Z" stroke="#FAF7F0"/><path d="M49 118V125A41 41 0 0 0 90 166H122A41 41 0 0 0 163 125V118M163 129H168A15 15 0 0 1 168 159H157" stroke="#F2DEC8"/><path d="M46 190H166" stroke="#F2DEC8" opacity=".7"/></g></svg>
+</div></div></section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <span>© 2026 SHAFFÈ · szafa + <i>caffè</i></span>
-    <span>Android · działa offline · bez konta</span>
-    <span><a href="https://gamestheory.org/?lang=pl">← Games Theory: gry i aplikacje</a></span>
-  </div>
-</footer>
+<footer><div class="wrap foot"><span>© 2026 SHAFFÈ · szafa + <i>caffè</i></span><span><a href="https://gamestheory.org/?lang=pl">← Games Theory: gry i&nbsp;aplikacje</a></span></div></footer>
 
 <script>
-  // Przykładowe stylizacje do makiety telefonu (dane poglądowe, nie z prawdziwej szafy).
-  const OUTFITS = {
-    praca: {
-      weather: '⛅ −2 °C odczuwalnie · wiatr 24 km/h',
-      tiles: [
-        { x: 50, y: 0, c: '#5B5F66', e: '🧢', l: 'Czapka wełniana' },
-        { x: 4, y: 34, c: '#2F3A4F', e: '🧥', l: 'Płaszcz granatowy' },
-        { x: 50, y: 25, c: '#F4F1EA', e: '👔', l: 'Koszula biała' },
-        { x: 96, y: 34, c: '#7A2E35', e: '👔', l: 'Krawat bordowy' },
-        { x: 50, y: 56, c: '#6E6A63', e: '👖', l: 'Spodnie flanelowe' },
-        { x: 96, y: 62, c: '#6B4428', e: '⌚', l: 'Zegarek, brązowy pasek' },
-        { x: 50, y: 79, c: '#4A2E1C', e: '👞', l: 'Derby brązowe' },
-      ],
-      why: '<b>Dlaczego:</b> granat, biel i bordo to spokojny, pewny zestaw do biura. <b>Na drogę:</b> płaszcz i czapka — odczuwalnie −2 °C. Pasek zegarka w tonacji butów.'
-    },
-    randka: {
-      weather: '🌙 9 °C odczuwalnie · bez opadów',
-      tiles: [
-        { x: 4, y: 30, c: '#3B3F2E', e: '🧥', l: 'Marynarka oliwkowa' },
-        { x: 50, y: 25, c: '#DCCFB8', e: '👕', l: 'Golf kremowy' },
-        { x: 50, y: 56, c: '#2B2B2E', e: '👖', l: 'Spodnie grafitowe' },
-        { x: 96, y: 48, c: '#B08D57', e: '⌚', l: 'Zegarek złoty' },
-        { x: 50, y: 79, c: '#5A3A22', e: '🥾', l: 'Sztyblety zamszowe' },
-      ],
-      why: '<b>Dlaczego:</b> ciepłe ziemiste barwy i miękka faktura golfu — elegancko, ale bez sztywności. <b>Odważniej:</b> złoty zegarek zamiast srebrnego.'
-    },
-    silownia: {
-      weather: '🌤️ 14 °C odczuwalnie · trening w środku',
-      tiles: [
-        { x: 50, y: 25, c: '#3F5B42', e: '🎽', l: 'Koszulka treningowa' },
-        { x: 4, y: 34, c: '#2D2D30', e: '🧥', l: 'Bluza na drogę' },
-        { x: 50, y: 56, c: '#202124', e: '🩳', l: 'Spodenki' },
-        { x: 96, y: 56, c: '#E6E2DA', e: '🧦', l: 'Skarpety sportowe' },
-        { x: 50, y: 79, c: '#F0EEE9', e: '👟', l: 'Buty treningowe' },
-      ],
-      why: '<b>Dlaczego:</b> na siłownię tylko strój treningowy — oddychający i wygodny. <b>Na drogę:</b> bluza, którą zdejmujesz w szatni.'
-    },
-    wesele: {
-      weather: '☀️ 22 °C odczuwalnie · wieczorem 15 °C',
-      tiles: [
-        { x: 4, y: 30, c: '#1E2A44', e: '🤵', l: 'Garnitur granatowy' },
-        { x: 50, y: 25, c: '#F7F5F0', e: '👔', l: 'Koszula z krytą plisą' },
-        { x: 96, y: 26, c: '#7A2E35', e: '🎀', l: 'Mucha bordowa' },
-        { x: 96, y: 52, c: '#C7C9CC', e: '✨', l: 'Spinki srebrne' },
-        { x: 4, y: 62, c: '#F2EDE2', e: '🟫', l: 'Poszetka kremowa' },
-        { x: 50, y: 79, c: '#111114', e: '👞', l: 'Oksfordy czarne' },
-      ],
-      why: '<b>Dlaczego:</b> koszula z krytą plisą prosi się o muchę, a mankiety na spinki domykają formalny wieczór. <b>Uwaga:</b> poszetka nie powtarza wzoru muchy.'
-    }
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Rzeczy w próbie: rysunek, kolor, kolor dodatkowy, rodzaj, nazwa (dane poglądowe, nie z prawdziwej szafy).
+  var K = { mid: 'Marynarka', top: 'Koszula', neck: 'Krawat', bottom: 'Spodnie', shoes: 'Buty', belt: 'Pasek', watch: 'Zegarek',
+    socks: 'Skarpety', extra: 'Poszetka', outer: 'Na drogę', scarf: 'Szalik', hat: 'Czapka', umb: 'Parasol', glo: 'Rękawiczki' };
+  var G = {
+    bzNavy: ['blazer', '#2B3650', '', 'Granatowa'], bzGrey: ['blazer', '#6B6D70', '', 'Szara'], bzOlive: ['blazer', '#4E5238', '', 'Oliwkowa'], bzBrown: ['blazer', '#6D4C33', '', 'Brązowa'],
+    bzGreen: ['blazer', '#24453A', '', 'Butelkowa zieleń'], bzBurg: ['blazer', '#5C2530', '', 'Bordowa, aksamit'], bzBlack: ['blazer', '#232326', '', 'Czarna'],
+    shWhite: ['shirt', '#F6F3EC', '', 'Biała'], shBlue: ['shirt', '#BCD0E4', '', 'Błękitna'], shPink: ['shirt', '#EBD3D0', '', 'Jasnoróżowa'], shCov: ['shirtc', '#F8F6F1', '', 'Z krytą plisą'],
+    tuCream: ['turtle', '#DCCFB8', '', 'Golf kremowy'], tuGreen: ['turtle', '#2F4A3B', '', 'Golf zielony'], tuBlack: ['turtle', '#26272A', '', 'Golf czarny'], tuBurg: ['turtle', '#5E2A30', '', 'Golf bordowy'],
+    tiBurg: ['tie', '#7A2E35', '#F3EDE1', 'Bordowy w paski'], tiNavy: ['tieplain', '#23304A', '#E9DFCB', 'Granatowy w kropki'], tiGreen: ['tie', '#2F4A3B', '#C9A96A', 'Zielony w paski'],
+    boBurg: ['bow', '#7A2E35', '', 'Mucha bordowa'], boBlack: ['bow', '#26262A', '', 'Mucha czarna'], boNavy: ['bow', '#2B3650', '', 'Mucha granatowa'],
+    trGrey: ['trousers', '#77746D', '', 'Szare'], trChar: ['trousers', '#3C3D41', '', 'Grafitowe'], trBeige: ['trousers', '#C9B590', '', 'Beżowe'], trNavy: ['trousers', '#2B3650', '', 'Granatowe'],
+    trBlack: ['trousers', '#26262A', '', 'Czarne'], trCream: ['trousers', '#DDD0B8', '', 'Kremowe'], trGreen: ['trousers', '#24453A', '', 'Butelkowa zieleń'],
+    deBrown: ['derby', '#5A3420', 'brown', 'Derby brązowe'], deBlack: ['derby', '#26241F', 'black', 'Derby czarne'], chBrown: ['chelsea', '#6B4A2E', 'brown', 'Sztyblety brązowe'], chBlack: ['chelsea', '#2A2826', 'black', 'Sztyblety czarne'],
+    ruGreen: ['runner', '#E9E5DC', '#3F5B42', 'Treningowe'], ruRed: ['runner', '#E9E5DC', '#A8443A', 'Do biegania'], ruNavy: ['runner', '#4A5670', '#E8B25A', 'Granatowe sportowe'],
+    teGreen: ['tee', '#3F5B42', '', 'Koszulka zielona'], teBurg: ['tee', '#7A2E35', '', 'Koszulka bordowa'], teOch: ['tee', '#C98A3A', '', 'Koszulka miodowa'], teGrey: ['tee', '#8B8D90', '', 'Koszulka szara'],
+    soBlack: ['shorts', '#26282C', '', 'Spodenki czarne'], soNavy: ['shorts', '#2B3650', '', 'Spodenki granatowe'], soGrey: ['shorts', '#6B6D70', '', 'Spodenki szare'],
+    coCamel: ['coat', '#B48A5A', '', 'Płaszcz karmelowy'], coChar: ['coat', '#4A4C50', '', 'Płaszcz grafitowy'], coNavy: ['coat', '#2A3347', '', 'Płaszcz granatowy'], coTrench: ['coat', '#CDBB98', '', 'Trencz beżowy'], coTr2: ['coat', '#6B6A4C', '', 'Trencz oliwkowy'],
+    hoGrey: ['hoodie', '#4A4D52', '', 'Bluza grafitowa'], hoNavy: ['hoodie', '#2B3650', '', 'Bluza granatowa'], puOlive: ['puffer', '#4A5240', '', 'Kurtka puchowa'], puNavy: ['puffer', '#2B3650', '', 'Kurtka granatowa'],
+    scBurg: ['scarf', '#8A3F3A', '', 'Bordowy'], scGrey: ['scarf', '#7C7E80', '', 'Szary'], haGrey: ['beanie', '#5B5F66', '', 'Wełniana'], haBurg: ['beanie', '#7A2E35', '', 'Bordowa'],
+    sqCream: ['square', '#EFE6D4', '', 'Kremowa'], sqBlue: ['square', '#A9BFD6', '', 'Błękitna'], sqBurg: ['square', '#8A3F3A', '', 'Bordowa'], liNavy: ['links', '#2B3650', '', 'Spinki'], liBlack: ['links', '#26262A', '', 'Spinki'],
+    umGreen: ['umbrella', '#3F5B42', '', 'Zabierz'], glBrown: ['gloves', '#5A3A22', '', 'Zabierz'], glBlack: ['gloves', '#2A2826', '', 'Zabierz'],
+    be_brown: ['belt', '#5A3A22', '', 'Brązowy'], be_black: ['belt', '#28241F', '', 'Czarny'], wa_brown: ['watch', '#6B4428', '#FBF8F1', 'Na brązowym pasku'], wa_black: ['watch', '#2A2724', '#FBF8F1', 'Na czarnym pasku'],
+    skNavy: ['socks', '#2B3650', '', 'Granatowe'], skChar: ['socks', '#3C3D41', '', 'Grafitowe'], skBlack: ['socks', '#26262A', '', 'Czarne'], skWhite: ['socks', '#F1EEE7', '#3F5B42', 'Sportowe'], skBurg: ['socks', '#5E2A30', '', 'Bordowe']
+  };
+  // Strój: dla każdego miejsca lista zamienników (pierwszy = propozycja). warm = okrycie przy chłodzie, cold = na mróz.
+  var O = {
+    work: { f: 'Business casual', sets: [
+      { mid: 'bzNavy bzGrey bzOlive', top: 'shWhite shBlue', neck: 'tiBurg tiGreen', bottom: 'trGrey trBeige trChar', shoes: 'deBrown deBlack chBrown', socks: 'skNavy skChar', cold: 'coCamel coChar', warm: 'coTrench coTr2', c: 'granat, biel i&nbsp;bordo to spokojny, pewny zestaw.' },
+      { mid: 'bzBrown bzOlive', top: 'shBlue shWhite', neck: 'tiNavy tiGreen', bottom: 'trBeige trCream trNavy', shoes: 'chBrown deBrown', socks: 'skNavy skBurg', extra: 'sqCream sqBlue', cold: 'coNavy coCamel', warm: 'coTr2 coTrench', c: 'ciepły brąz ożywia błękit koszuli.' },
+      { mid: 'bzGreen bzBurg', top: 'tuCream tuBlack', bottom: 'trChar trGrey', shoes: 'chBlack deBlack chBrown', socks: 'skChar skBurg', extra: 'sqCream sqBurg', cold: 'coChar coCamel', warm: 'coTrench coTr2', c: 'butelkowa zieleń gra główną rolę, reszta jej ustępuje.' } ] },
+    dine: { f: 'Smart casual', sets: [
+      { mid: 'bzNavy bzGrey', top: 'tuCream tuBlack', bottom: 'trChar trGrey', shoes: 'chBrown chBlack', socks: 'skChar skNavy', cold: 'coCamel coNavy', warm: 'coTrench coTr2', c: 'kremowy golf rozjaśnia twarz przy ciemnej marynarce.' },
+      { mid: 'bzOlive bzBrown', top: 'shWhite shPink', bottom: 'trCream trBeige', shoes: 'chBrown deBrown', socks: 'skBurg skNavy', extra: 'sqBurg sqCream', cold: 'coNavy coChar', warm: 'coTr2 coTrench', c: 'ziemiste barwy i&nbsp;jeden mocniejszy akcent w&nbsp;poszetce.' },
+      { mid: 'bzBurg bzGreen', top: 'tuBlack tuCream', bottom: 'trBlack trChar', shoes: 'deBlack chBlack', socks: 'skBlack skBurg', cold: 'coChar coNavy', warm: 'coTrench coTr2', c: 'czerń jest tłem, a&nbsp;aksamit robi wejście.' } ] },
+    wed: { f: 'Formal / evening', sets: [
+      { mid: 'bzNavy', top: 'shCov', neck: 'boBurg boNavy boBlack', bottom: 'trNavy', shoes: 'deBlack', socks: 'skNavy skBlack', extra: 'sqCream sqBlue', cold: 'coChar coNavy', warm: 'coTrench coTr2', c: 'garnitur w&nbsp;komplecie, a&nbsp;koszula z&nbsp;krytą plisą prosi się o&nbsp;muchę.' },
+      { mid: 'bzGreen', top: 'shCov', neck: 'boBlack boBurg', bottom: 'trGreen', shoes: 'deBlack', socks: 'skBlack skChar', extra: 'liNavy liBlack', cold: 'coChar coNavy', warm: 'coTr2 coTrench', c: 'zielony garnitur uspokajają czerń i&nbsp;biel.' },
+      { mid: 'bzBurg', top: 'shCov', neck: 'boBlack', bottom: 'trBlack', shoes: 'deBlack', socks: 'skBlack', extra: 'liBlack liNavy', cold: 'coChar coNavy', warm: 'coTrench coTr2', c: 'aksamit zostaje jedyną ozdobą.' } ] },
+    gym: { f: '', gym: 1, sets: [
+      { top: 'teGreen teGrey', bottom: 'soBlack soNavy', shoes: 'ruGreen ruRed', socks: 'skWhite', cold: 'puOlive puNavy', warm: 'hoGrey hoNavy', c: 'jeden kolor, reszta neutralna.' },
+      { top: 'teBurg teGreen', bottom: 'soNavy soBlack', shoes: 'ruRed ruGreen', socks: 'skWhite', cold: 'puNavy puOlive', warm: 'hoNavy hoGrey', c: 'bordo na koszulce powtarza się na butach.' },
+      { top: 'teOch teBurg', bottom: 'soGrey soNavy', shoes: 'ruNavy ruGreen', socks: 'skWhite', cold: 'puNavy puOlive', warm: 'hoGrey hoNavy', c: 'miodowy akcent wraca na podeszwie.' } ] }
   };
 
-  const board = document.getElementById('board');
-  const tilesEl = document.getElementById('tiles');
-  const whyEl = document.getElementById('why');
-  const weatherEl = document.getElementById('weather');
-  const chips = document.querySelectorAll('.chip');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // „Golf” + „Golf kremowy” → „Kremowy”; „Bow tie” + „Navy bow tie” → „Navy”
+  function lab(kind, name) {
+    var k = kind.toLowerCase(), n = name.toLowerCase(), x = n.indexOf(k + ' ') === 0 ? name.slice(k.length + 1) : n.slice(-k.length - 1) === ' ' + k ? name.slice(0, -k.length - 1) : name;
+    return x.charAt(0).toUpperCase() + x.slice(1);
+  }
+  function art(id, sym) { var g = G[id]; return '<svg viewBox="0 0 100 100" style="--c:' + g[1] + (g[2].charAt(0) === '#' ? ';--d:' + g[2] : '') + '" aria-hidden="true" focusable="false"><use href="#u-' + (sym || g[0]) + '"/></svg>'; }
 
-  function nbsp(s) { return s.replace(/ (°C|km\/h)/g, '\u00a0$1').replace(/ ([wzioauWZIOAU]) /g, ' $1\u00a0'); }
+  /* ---- próba na stronie ---- */
+  var S = { occ: 'work', p: 0, t: 4, rain: false, alt: {} }, stage = $('#stage'), tip = $('#tip'), last = {};
+  // miejsce na planszy: lewo, góra, szerokość (%), podpis pod rzeczą (x, y)
+  var POS = { outer: [0, 7, 34, 17, 42], scarf: [2, 48, 17, 10.5, 65.6], hat: [18, 50, 14, 25, 64], top: [29.5, 5, 41], neck: [40.4, 9.6, 19.2], bow: [44, 7.4, 12], mid: [27.5, 3, 45], bottom: [32, 39.5, 36], shoes: [38, 73.4, 24, 50, 95.6],
+    watch: [74, 4, 18, 83, 22.6], belt: [74, 28.6, 18.4, 83, 47.6], extra: [75.6, 53, 14.6, 83, 68.4], socks: [74, 74.4, 16, 83, 90.4], umb: [1, 71.4, 18, 10.5, 90.4], glo: [18.6, 74.4, 14, 25.6, 90.4], gtop: [28, 6, 44], gbot: [31, 41, 38] };
 
-  function render(key) {
-    const o = OUTFITS[key];
-    const draw = () => {
-      tilesEl.innerHTML = o.tiles.map(t =>
-        `<div class="tile" style="left:calc(${t.x}% - ${t.x * 0.66}px);top:${t.y}%"><div class="sw" style="background:${t.c}" aria-hidden="true">${t.e}</div><span class="lb">${t.l}</span></div>`
-      ).join('');
-      whyEl.innerHTML = nbsp(o.why);
-      weatherEl.textContent = nbsp(o.weather);
-      board.setAttribute('aria-label', 'Przykładowa stylizacja: ' + o.tiles.map(t => t.l).join(', '));
-      board.classList.remove('switching');
-    };
-    if (reduce) { draw(); return; }
-    board.classList.add('switching');
-    setTimeout(draw, 220);
+  function pick() {
+    var o = O[S.occ], set = o.sets[S.p], r = {}, first = function (slot, list) { var a = list.split(' '); r[slot] = { id: a[(S.alt[slot] || 0) % a.length], n: a.length }; };
+    ['mid', 'top', 'neck', 'bottom', 'shoes', 'socks', 'extra'].forEach(function (s) { if (set[s]) first(s, set[s]); });
+    var cold = o.gym ? S.t <= 6 : S.t <= 8, warm = o.gym ? S.t <= 16 : S.t <= 15;
+    if (cold) first('outer', set.cold); else if (warm) first('outer', set.warm);
+    if (!o.gym && S.t <= 5) first('scarf', S.p === 1 ? 'scGrey scBurg' : 'scBurg scGrey');
+    if (S.t <= 0) { if (!o.gym) first('hat', 'haGrey haBurg'); }
+    var leather = o.gym ? '' : G[r.shoes.id][2];
+    if (leather) { if (S.occ !== 'wed') r.belt = { id: 'be_' + leather, n: 0 }; r.watch = { id: 'wa_' + leather, n: 0 }; }
+    if (S.t <= 2) r.glo = { id: leather === 'black' || o.gym ? 'glBlack' : 'glBrown', n: 0 };
+    if (S.rain) r.umb = { id: 'umGreen', n: 0 };
+    return r;
   }
 
-  chips.forEach(ch => ch.addEventListener('click', () => {
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c === ch)));
-    render(ch.dataset.occ);
-  }));
-  render('praca');
+  function why(r) {
+    var o = O[S.occ], t = S.t, w, li = [];
+    li.push('<b>Formalność:</b> ' + (o.gym ? 'strój treningowy, bez koszuli i&nbsp;chinosów.' : 'trafia w&nbsp;okazję (' + o.f + ').'));
+    var swapped = Object.keys(S.alt).length;
+    li.push('<b>Kolory:</b> ' + (!swapped ? o.sets[S.p].c : 'dobrze ze sobą współgrają.' + (o.gym ? '' : S.occ === 'wed' ? ' Pasek zegarka idzie za butami.' : ' Pasek i&nbsp;zegarek idą za butami.')));
+    if (o.gym) w = r.outer ? (t <= 6 ? 'kurtka tylko na drogę, zostaje w&nbsp;szatni.' : 'bluza na drogę, zostaje w&nbsp;szatni.') : 'ciepło, więc bez dodatkowej warstwy.';
+    else if (t <= 0) w = 'mróz. Płaszcz, szalik i&nbsp;czapka na drogę, rękawiczki do kieszeni.';
+    else if (t <= 5) w = 'chłodno. Na drogę płaszcz i&nbsp;szalik.';
+    else if (t <= 8) w = 'płaszcz wystarczy, szalik zostaje.';
+    else if (t <= 15) w = 'lekki trencz zamiast płaszcza.';
+    else w = 'okrycie niepotrzebne.';
+    if (S.rain) w += ' Zabierz parasol.';
+    li.push('<b>Pogoda:</b> ' + w);
+    return li;
+  }
 
-  // Delikatne pojawianie się sekcji przy przewijaniu.
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .12 }) : null;
-  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  function item(slot, x, r) {
+    var o = O[S.occ], key = slot, sym = '';
+    if (slot === 'neck' && G[x.id][0] === 'bow') key = 'bow';
+    if (o.gym && slot === 'top') key = 'gtop';
+    if (o.gym && slot === 'bottom') key = 'gbot';
+    if (slot === 'mid') sym = 'blazero';
+    var p = POS[key], b = document.createElement('button'), kind = slot === 'top' && G[x.id][0] === 'turtle' ? 'Golf' : slot === 'neck' && key === 'bow' ? 'Mucha' : slot === 'extra' && G[x.id][0] === 'links' ? 'Dodatki' : o.gym && slot === 'top' ? 'Koszulka' : o.gym && slot === 'bottom' ? 'Spodenki' : K[slot];
+    b.type = 'button'; b.className = 'it' + (last[slot] !== x.id && !calm ? ' in' : ''); b.dataset.slot = slot;
+    b.style.cssText = 'left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%';
+    b.setAttribute('aria-label', kind + ': ' + lab(kind, G[x.id][3]) + '. Wymień');
+    b.innerHTML = art(x.id, sym);
+    stage.appendChild(b);
+    if (p[3]) { var c = document.createElement('span'); c.className = 'cap'; c.style.cssText = 'left:' + p[3] + '%;top:' + p[4] + '%'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<b>' + kind + '</b>' + lab(kind, G[x.id][3]); stage.appendChild(c); }
+  }
 
-  const header = document.querySelector('header.top');
-  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  function draw(msg, focus) {
+    var r = pick();
+    stage.innerHTML = '';
+    if (!r.outer) stage.innerHTML = '<div class="ghost">Okrycie zostaje w&nbsp;szafie</div>';
+    ['bottom', 'top', 'neck', 'mid', 'shoes', 'outer', 'scarf', 'hat', 'watch', 'belt', 'extra', 'socks', 'umb', 'glo'].forEach(function (s) { if (r[s]) item(s, r[s], r); });
+    last = {}; Object.keys(r).forEach(function (s) { last[s] = r[s].id; });
+    $('#p-why').innerHTML = why(r).map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    $('#t-out').textContent = (S.t < 0 ? '\u2212' : '') + Math.abs(S.t) + '\u00a0°C';
+    tip.className = 'tip' + (msg ? ' hot' : '');
+    tip.innerHTML = '<svg aria-hidden="true"><use href="#' + (msg ? 'i-ck' : 'i-swap') + '"/></svg><span>' + (msg || 'Stuknij rzecz, żeby ją wymienić. Zacznij od butów.') + '</span>';
+    if (focus) { var f = $('[data-slot="' + focus + '"]', stage); if (f) f.focus({ preventScroll: true }); }
+  }
+
+  stage.addEventListener('click', function (e) {
+    var b = e.target.closest('.it'); if (!b) return;
+    var slot = b.dataset.slot, before = pick(), kb = e.detail === 0 ? slot : '', msg;
+    if (before[slot].n > 1) {
+      S.alt[slot] = (S.alt[slot] || 0) + 1;
+      var after = pick(), name = G[after[slot].id][3];
+      msg = 'Wymienione: ' + name + '.';
+      if (slot === 'shoes' && G[before.shoes.id][2] !== G[after.shoes.id][2] && !O[S.occ].gym) msg = 'Nowe buty, więc pasek i&nbsp;zegarek też się zmieniły.';
+    } else if (slot === 'belt' || slot === 'watch') msg = 'Ten element idzie za butami. Zmień buty, a&nbsp;zmieni się sam.';
+    else if (slot === 'umb' || slot === 'glo') msg = 'To podpowiedź na pogodę, nie część stroju.';
+    else msg = 'Ta rzecz musi zostać: trzyma formalność albo komplet.';
+    draw(msg, kb);
+  });
+  $$('.occ button').forEach(function (b) { b.addEventListener('click', function () { S.occ = b.dataset.occ; S.alt = {}; $$('.occ button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); }); });
+  var tabs = $$('.tabs button');
+  function tab(b) { S.p = +b.dataset.p; S.alt = {}; tabs.forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); x.tabIndex = x === b ? 0 : -1; }); draw(); }
+  tabs.forEach(function (b, i) { b.tabIndex = i ? -1 : 0; b.addEventListener('click', function () { tab(b); }); b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 2 : 0; if (d) { var n = tabs[(i + d) % 3]; tab(n); n.focus(); } }); });
+  $('#temp').addEventListener('input', function () { S.t = +this.value; draw(); });
+  $('#rain').addEventListener('change', function () { S.rain = this.checked; draw(); });
+  draw();
+
+  /* ---- telefon w hero: trzy okazje na zmianę ---- */
+  var H = [
+    { s: 'Praca · Business casual · dziś 8:00<br>odczuwalnie −2 °C, wiatr 24 km/h', n: 'Bezpieczny wybór', w: ['Formalność:|trafia w okazję.', 'Pogoda:|na drogę płaszcz i szalik.'],
+      r: 'Pasek w tonacji butów|brąz do brązu', g: [ ['mid', 'bzNavy', 50, 12.2, 1], ['top', 'shWhite', 50, 35.4, 1], ['bottom', 'trGrey', 50, 58.6, 0], ['shoes', 'deBrown', 50, 78.8, 0], ['outer', 'coCamel', 13, 18, 0], ['belt', 'be_brown', 13, 52, 0], ['neck', 'tiBurg', 87, 10, 0], ['scarf', 'scBurg', 87, 36, 0], ['watch', 'wa_brown', 87, 62, 0] ] },
+    { s: 'Kolacja · Smart casual · dziś 19:00<br>odczuwalnie 11 °C, bez opadów', n: 'Z wyrazistym akcentem', w: ['Kolory:|dobrze ze sobą współgrają.', 'Pogoda:|lekki trencz wystarczy.'],
+      r: 'Krem przy twarzy|rozjaśnia przy ciemnych włosach', g: [ ['mid', 'bzOlive', 50, 12.2, 1], ['top', 'tuCream', 50, 35.4, 1], ['bottom', 'trChar', 50, 58.6, 0], ['shoes', 'chBrown', 50, 78.8, 0], ['outer', 'coTrench', 13, 18, 0], ['belt', 'be_brown', 13, 52, 0], ['extra', 'sqBurg', 87, 20, 0], ['watch', 'wa_brown', 87, 52, 0] ] },
+    { s: 'Uroczystość · Formal / evening · sob. 16:00<br>odczuwalnie 18 °C, wieczorem 13 °C', n: 'Bezpieczny wybór', w: ['Formalność:|garnitur w komplecie.', 'Kolory:|bordowa mucha to jedyny akcent.'],
+      r: 'Kryta plisa? Mucha.|do krawata poszłaby inna koszula', g: [ ['mid', 'bzNavy', 50, 12.2, 1], ['top', 'shCov', 50, 35.4, 1], ['bottom', 'trNavy', 50, 58.6, 0], ['shoes', 'deBlack', 50, 78.8, 0], ['extra', 'liNavy', 13, 30, 0], ['neck', 'boBurg', 87, 10, 0], ['extra', 'sqCream', 87, 36, 0], ['watch', 'wa_black', 87, 62, 0] ] }
+  ];
+  var hb = $('#h-board'), hi = 0;
+  function hero(i) {
+    var h = H[i], two = function (x) { var a = x.split('|'); return '<b>' + a[0] + '</b> ' + a[1]; };
+    $('#h-sum').innerHTML = h.s; $('#h-name').textContent = h.n;
+    $('#h-why').innerHTML = h.w.map(function (x) { return '<li>' + two(x) + '</li>'; }).join('');
+    $('#h-rule').innerHTML = two(h.r);
+    $('#h-tiles').innerHTML = h.g.map(function (g) {
+      var a = G[ g[1] ], kind = a[0] === 'bow' ? 'Mucha' : a[0] === 'links' ? 'Spinki' : a[0] === 'turtle' ? 'Golf' : K[ g[0] ], sub = lab(kind, a[3]);
+      return '<div class="tl' + (g[4] ? ' lg' : '') + '" style="left:' + g[2] + '%;top:' + g[3] + '%"><span class="ph">' + art(g[1]) + '</span><b>' + kind + '</b>' + (g[2] === 50 ? '' : '<small>' + sub + '</small>') + '</div>';
+    }).join('');
+  }
+  hero(0);
+  if (!calm) setInterval(function () { if (document.hidden) return; hb.classList.add('sw'); setTimeout(function () { hi = (hi + 1) % H.length; hero(hi); hb.classList.remove('sw'); }, 300); }, 5200);
+
+  /* ---- przewijana historia: na szerokim ekranie telefony trafiają do przyklejonej kolumny ---- */
+  var story = $('#story'), dock = $('#dock'), steps = $$('.step', story), shots = steps.map(function (s) { return $('.shot', s); }), wide = matchMedia('(min-width: 901px)');
+  function place() {
+    story.classList.toggle('sticky', wide.matches);
+    shots.forEach(function (x, i) { (wide.matches ? dock : steps[i]).appendChild(x); });
+  }
+  function on(i) { steps.forEach(function (s, k) { s.classList.toggle('on', k === i); }); shots.forEach(function (s, k) { s.classList.toggle('on', k === i); }); }
+  place(); on(0); wide.addEventListener('change', place);
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) on(steps.indexOf(e.target)); }); }, { rootMargin: '-46% 0px -46% 0px' });
+    steps.forEach(function (s) { so.observe(s); });
+  }
+  $$('#add-c button').forEach(function (b) { b.addEventListener('click', function () { b.classList.toggle('on'); $('#add-g').style.setProperty('--c', b.style.getPropertyValue('--c')); }); });
+
+  /* ---- drobiazgi ---- */
+  var rv = $$('.rv');
+  if ('IntersectionObserver' in window && !calm) {
+    var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { rootMargin: '0px 0px 12% 0px' });
+    rv.forEach(function (x) { ro.observe(x); });
+  } else rv.forEach(function (x) { x.classList.add('in'); });
+  var top = $('.top'); addEventListener('scroll', function () { top.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+  $('#share').addEventListener('click', function () {
+    var b = this, url = 'https://gamestheory.org/shaffe/', done = function (t) { var o = b.textContent; b.textContent = t; setTimeout(function () { b.textContent = o; }, 2600); };
+    if (navigator.share) navigator.share({ title: 'SHAFFÈ', text: 'Masz co na siebie włożyć. Zobacz SHAFFÈ:', url: url }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { done('Link skopiowany'); }, function () { done(url); });
+    else done(url);
+  });
+})();
 </script>
 </body>
 </html>
