@@ -11,7 +11,7 @@ html.demo-shot { --demo-h: 0px; }
   overflow: hidden; }
 .demo-bar strong { font-weight: 750; letter-spacing: .01em; }
 .demo-bar-dot { width: .5rem; height: .5rem; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .28); flex: none; }
-.demo-bar-sep { opacity: .75; }
+.demo-bar-sep { opacity: .9; }
 .demo-bar-space { flex: 1; }
 .demo-bar a.demo-back { color: #ffffff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .demo-bar a.demo-back:hover { text-decoration-thickness: 2px; }

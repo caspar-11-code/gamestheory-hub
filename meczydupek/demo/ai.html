@@ -8,10 +8,10 @@
 <title>Demo · AI – Męczydupek – panel administratora</title>
 <script src="../assets/theme.js?v=768af56de5"></script>
 <link rel="icon" href="../assets/ikona-clock.svg?v=6b0ba7c210" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/panel.css?v=2b0f5c87a3">
+<link rel="stylesheet" href="../assets/panel.css?v=c2466127dd">
 <script src="../assets/panel.js?v=9f048d5925" defer></script>
 <script src="../assets/demo-head.js?v=d6c98fd344"></script>
-<link rel="stylesheet" href="../assets/demo.css?v=377fd95f8c">
+<link rel="stylesheet" href="../assets/demo.css?v=b0daa9a40f">
 <script src="../assets/demo.js?v=5a631207ae" defer></script>
 </head>
 <body class="app" data-confirm-ok="Tak, wykonaj" data-cancel="Anuluj">
@@ -90,12 +90,12 @@
     
     
 <h1>AI</h1>
-<p class="muted">Odpowiedzi AI tylko lokalnie (Ollama na tym serwerze), wyłącznie z Jiry i zatwierdzonych dokumentów.</p>
+<p class="muted">Odpowiedzi AI tylko lokalnie (Ollama na tym serwerze), wyłącznie z Jiry i zatwierdzonych dokumentów.</p>
 
 <form method="post" action="#" data-demo-action="/ai" class="card" data-dirty>
   <input type="hidden" name="csrf" value="demo">
   <input type="hidden" name="wersja" value="417e3a7ce3124fbe4e27c770304f8cdd0b8156ab52782b3abead6699f2bd77fe">
-  <div class="row"><span></span><div><label class="check"><input type="checkbox" name="enabled" value="1" checked> AI włączone (komendy /zapytaj i /podpowiedz)</label></div>
+  <div class="row"><span></span><div><label class="check"><input type="checkbox" name="enabled" value="1" checked> AI włączone (komendy /zapytaj i /podpowiedz)</label></div>
     <div class="help">po zmianie – restart bota</div></div>
   <div class="row"><label for="llm_model">Model językowy</label>
     <div class="inputs"><input type="text" id="llm_model" name="llm_model" class="wide" value="SpeakLeash/bielik-11b-v3.1-instruct:Q8_0" list="models" spellcheck="false"></div></div>
@@ -108,7 +108,7 @@
     <div class="inputs"><input type="number" id="per_day" name="per_day" min="1" max="500" value="20"></div></div>
   <div class="row"><label for="keep_days">Treść pytań przechowywana (dni)</label>
     <div class="inputs"><input type="number" id="keep_days" name="keep_days" min="0" max="3650" value="30"></div></div>
-  <div class="row"><label for="exclude">Pomijane nazwy plików (po jednym w wierszu)</label>
+  <div class="row"><label for="exclude">Pomijane nazwy plików (po jednym w wierszu)</label>
     <div><textarea id="exclude" name="exclude" rows="6" spellcheck="false">budżet
 budzet
 stawk

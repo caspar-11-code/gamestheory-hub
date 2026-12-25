@@ -8,10 +8,10 @@
 <title>Demo · Zadania – Męczydupek – panel administratora</title>
 <script src="../assets/theme.js?v=768af56de5"></script>
 <link rel="icon" href="../assets/ikona-clock.svg?v=6b0ba7c210" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/panel.css?v=2b0f5c87a3">
+<link rel="stylesheet" href="../assets/panel.css?v=c2466127dd">
 <script src="../assets/panel.js?v=9f048d5925" defer></script>
 <script src="../assets/demo-head.js?v=d6c98fd344"></script>
-<link rel="stylesheet" href="../assets/demo.css?v=377fd95f8c">
+<link rel="stylesheet" href="../assets/demo.css?v=b0daa9a40f">
 <script src="../assets/demo.js?v=5a631207ae" defer></script>
 </head>
 <body class="app" data-confirm-ok="Tak, wykonaj" data-cancel="Anuluj">
@@ -109,7 +109,7 @@
       <div class="task-meta">
         <span class="flag accept">ORG</span>
         <span class="dim">termin: 31/01/2027</span>
-        <span class="dim">· dodane: 14/12/2026 11:07</span>
+        <span class="dim"><span class="wide-only" aria-hidden="true">· </span>dodane: 14/12/2026 11:07</span>
       </div>
       <form method="post" action="#" data-demo-action="/zadania/akcja" data-confirm="Zaakceptować PROJ-171? Bot przypisze osobę i okno w Jirze i wyśle jej informację.">
         <input type="hidden" name="csrf" value="demo">
@@ -133,7 +133,7 @@
       <div class="task-meta">
         <span class="flag accept">ORG</span>
         <span class="dim">termin: bez terminu</span>
-        <span class="dim">· dodane: 14/12/2026 13:07</span>
+        <span class="dim"><span class="wide-only" aria-hidden="true">· </span>dodane: 14/12/2026 13:07</span>
       </div>
       <form method="post" action="#" data-demo-action="/zadania/akcja" data-confirm="Zaakceptować PROJ-172? Bot przypisze osobę i okno w Jirze i wyśle jej informację.">
         <input type="hidden" name="csrf" value="demo">
@@ -165,7 +165,7 @@
       <select id="f-status" name="status">
         <option value="" >Otwarte</option>
         <option value="todo" >Do zrobienia</option><option value="in_progress" >W toku</option><option value="blocked" selected>Zablokowane</option><option value="done" >Gotowe</option>
-        <option value="all" >wszyscy</option>
+        <option value="all" >wszystkie</option>
       </select></div>
     <div><label for="f-person">Osoba</label>
       <select id="f-person" name="osoba">
@@ -174,12 +174,12 @@
       </select></div>
     <div><label for="f-area">Obszar</label>
       <select id="f-area" name="obszar">
-        <option value="">wszyscy</option>
+        <option value="">wszystkie</option>
         <option value="DEC" >DEC</option><option value="ORG" >ORG</option><option value="P8" >P8</option><option value="R1" >R1</option><option value="R2" >R2</option><option value="R3" >R3</option><option value="R4" >R4</option><option value="R5" >R5</option>
       </select></div>
     <div><label for="f-kind">Rodzaj</label>
       <select id="f-kind" name="typ">
-        <option value="">wszyscy</option>
+        <option value="">wszystkie</option>
         <option value="task" >Zadania i podzadania</option>
         <option value="decision" >Decyzje</option>
       </select></div>

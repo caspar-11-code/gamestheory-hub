@@ -8,10 +8,10 @@
 <title>Demo · Tasks – AssPainer – admin panel</title>
 <script src="../../assets/theme.js?v=768af56de5"></script>
 <link rel="icon" href="../../assets/ikona-clock.svg?v=6b0ba7c210" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/panel.css?v=2b0f5c87a3">
+<link rel="stylesheet" href="../../assets/panel.css?v=c2466127dd">
 <script src="../../assets/panel.js?v=9f048d5925" defer></script>
 <script src="../../assets/demo-head.js?v=d6c98fd344"></script>
-<link rel="stylesheet" href="../../assets/demo.css?v=377fd95f8c">
+<link rel="stylesheet" href="../../assets/demo.css?v=b0daa9a40f">
 <script src="../../assets/demo.js?v=5a631207ae" defer></script>
 </head>
 <body class="app" data-confirm-ok="Yes, do it" data-cancel="Cancel">
@@ -109,7 +109,7 @@
       <div class="task-meta">
         <span class="flag accept">ORG</span>
         <span class="dim">due: 31/01/2027</span>
-        <span class="dim">· added: 14/12/2026 11:07</span>
+        <span class="dim"><span class="wide-only" aria-hidden="true">· </span>added: 14/12/2026 11:07</span>
       </div>
       <form method="post" action="#" data-demo-action="/zadania/akcja" data-confirm="Accept PROJ-171? The bot assigns the person and window in Jira and lets them know.">
         <input type="hidden" name="csrf" value="demo">
@@ -133,7 +133,7 @@
       <div class="task-meta">
         <span class="flag accept">ORG</span>
         <span class="dim">due: no due date</span>
-        <span class="dim">· added: 14/12/2026 13:07</span>
+        <span class="dim"><span class="wide-only" aria-hidden="true">· </span>added: 14/12/2026 13:07</span>
       </div>
       <form method="post" action="#" data-demo-action="/zadania/akcja" data-confirm="Accept PROJ-172? The bot assigns the person and window in Jira and lets them know.">
         <input type="hidden" name="csrf" value="demo">
@@ -165,7 +165,7 @@
       <select id="f-status" name="status">
         <option value="" >Open</option>
         <option value="todo" >To do</option><option value="in_progress" >In progress</option><option value="blocked" >Blocked</option><option value="done" selected>Done</option>
-        <option value="all" >everyone</option>
+        <option value="all" >all</option>
       </select></div>
     <div><label for="f-person">Person</label>
       <select id="f-person" name="osoba">
@@ -174,12 +174,12 @@
       </select></div>
     <div><label for="f-area">Area</label>
       <select id="f-area" name="obszar">
-        <option value="">everyone</option>
+        <option value="">all</option>
         <option value="DEC" >DEC</option><option value="ORG" >ORG</option><option value="P8" >P8</option><option value="R1" >R1</option><option value="R2" >R2</option><option value="R3" >R3</option><option value="R4" >R4</option><option value="R5" >R5</option>
       </select></div>
     <div><label for="f-kind">Kind</label>
       <select id="f-kind" name="typ">
-        <option value="">everyone</option>
+        <option value="">all</option>
         <option value="task" >Tasks and subtasks</option>
         <option value="decision" >Decisions</option>
       </select></div>
@@ -242,7 +242,7 @@
         </div></td>
       <td data-label="Status"><span class="ts ts-done">Done</span></td>
       <td data-label="Responsible">Bartek, Michał, Tomek, Franek</td>
-      <td data-label="Window" class="nowrap">… – …</td>
+      <td data-label="Window" class="nowrap">–</td>
     </tr>
     
     <tr>
@@ -255,7 +255,7 @@
         </div></td>
       <td data-label="Status"><span class="ts ts-done">Done</span></td>
       <td data-label="Responsible">Bartek, Michał, Tomek, Franek</td>
-      <td data-label="Window" class="nowrap">… – …</td>
+      <td data-label="Window" class="nowrap">–</td>
     </tr>
     
     </tbody>
