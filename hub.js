@@ -184,17 +184,18 @@
   function initTheme() {
     setTheme(isLight());
     const btn = document.getElementById("btn-theme");
+    let asked = isLight(); // the page itself changes with the next frame, a second click may come sooner
     if (btn) btn.addEventListener("click", () => {
-      const light = !isLight();
+      const light = (asked = !asked);
       try { localStorage.setItem(THEME_KEY, light ? "light" : "dark"); } catch { /* this page only */ }
       const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (document.startViewTransition && !calm) document.startViewTransition(() => setTheme(light)); else setTheme(light);
+      if (document.startViewTransition && !calm) document.startViewTransition(() => setTheme(light)).ready.catch(() => {}); else setTheme(light);
     });
     // Changed meanwhile on a product page or in another tab.
     const sync = () => {
       let t = null;
       try { t = localStorage.getItem(THEME_KEY); } catch { /* ignore */ }
-      if ((t === "light" || t === "dark") && (t === "light") !== isLight()) setTheme(t === "light");
+      if ((t === "light" || t === "dark") && (t === "light") !== isLight()) setTheme((asked = t === "light"));
     };
     window.addEventListener("storage", (e) => { if (e.key === THEME_KEY) sync(); });
     window.addEventListener("pageshow", (e) => { if (e.persisted) sync(); });
