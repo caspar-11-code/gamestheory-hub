@@ -1234,16 +1234,17 @@ docker compose --profile panel up -d panel</code></pre>
     if (shotsFollow) shotsFollow(t);
   }
   themeBtn.setAttribute('aria-pressed', String(pageTheme() === 'light'));
+  let asked = pageTheme(); // the page itself changes with the next frame, a second click may come sooner
   themeBtn.addEventListener('click', () => {
-    const t = pageTheme() === 'light' ? 'dark' : 'light';
+    const t = asked = asked === 'light' ? 'dark' : 'light';
     try { localStorage.setItem('gt-theme', t); } catch (_) { /* this page only */ }
-    if (document.startViewTransition && !reduce) document.startViewTransition(() => applyTheme(t)); else applyTheme(t);
+    if (document.startViewTransition && !reduce) document.startViewTransition(() => applyTheme(t)).ready.catch(() => {}); else applyTheme(t);
   });
   // The theme may have been changed meanwhile in another tab or in the panel demo.
   function syncTheme() {
     let t;
     try { t = localStorage.getItem('gt-theme'); } catch (_) { return; }
-    if ((t === 'light' || t === 'dark') && t !== pageTheme()) applyTheme(t);
+    if ((t === 'light' || t === 'dark') && t !== pageTheme()) applyTheme(asked = t);
   }
   window.addEventListener('storage', e => { if (e.key === 'gt-theme') syncTheme(); });
   window.addEventListener('pageshow', e => { if (e.persisted) syncTheme(); });
