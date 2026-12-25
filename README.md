@@ -36,6 +36,14 @@ After changing `styles.css`, `hub.js` or `theme.js` raise the `?v=` numbers in `
 `404.html` (browsers keep the files for a few hours). `404.html` is served for every address that
 does not exist. `python tools/og-image.py` rebuilds the share picture from the real artwork.
 
+## Content-Security-Policy of the product pages
+
+`/shaffe/` and `/meczydupek/` are single files with their scripts inside. `_headers` allows exactly those scripts, by their
+sha256; anything else inline is blocked. After every change of these pages run `python tools/csp.py` (the publish scripts of
+both products do it), `python tools/csp.py --check` only compares. Inline handlers such as `onclick=` do not work there.
+
+Security contact: `/.well-known/security.txt`, the same file on every subdomain; renew `Expires` once a year.
+
 ## Adding a new game tile
 
 1. Copy one of the `<a class="card">…</a>` blocks in `index.html` and point
