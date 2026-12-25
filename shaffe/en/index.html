@@ -63,6 +63,7 @@ svg{display:block}
 .skip{position:absolute;left:-999px;top:8px;background:var(--sage);color:var(--on);padding:10px 16px;border-radius:10px;z-index:99}
 .skip:focus{left:12px}
 :focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:8px}
+.nb{white-space:nowrap}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* nagłówek */
@@ -904,8 +905,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     </div>
     <label>Message <span>(optional)</span><textarea name="message" maxlength="600" aria-describedby="cf-long" placeholder="What’s the hardest part of getting dressed in the morning?"></textarea><span class="err" id="cf-long">Please shorten the message a little. E-mail apps can’t open one this long.</span></label>
     <button class="btn btn-p" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.5 13.5M21.5 2.5 14.6 21.5 10.5 13.5 2.5 9.4Z"/></svg>Write the e-mail</button>
-    <p class="fine">This form doesn’t store or send anything. The button opens your own e-mail app with the message ready, and you decide whether to send it.</p>
-    <div role="status"><div class="sent" id="cf-sent" hidden>Your e-mail app should open now with the message ready (<a id="cf-open" href="#kontakt">open it again</a>). If nothing happens, write to us directly:
+    <p class="fine">This form doesn’t store or send anything. The button opens your own <span class="nb">e-mail</span> app with the message ready, and you decide whether to send it.</p>
+    <div role="status"><div class="sent" id="cf-sent" hidden>Your <span class="nb">e-mail</span> app should open now with the message ready (<a id="cf-open" href="#kontakt">open it again</a>). If nothing happens, write to us directly:
       <div><b data-mail>k.holda [at] silsense.pl</b><button class="btn btn-g" type="button" id="cf-copy">Copy address</button></div></div></div>
     <noscript><p class="fine">Without JavaScript, write to: k.holda [at] silsense.pl</p></noscript>
   </form>
@@ -1454,20 +1455,21 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     S.out = r.out || !!O[S.occ].out; sync();
     draw();
   }
+  function said(b) { return b.textContent.replace(/\u00a0/g, ' '); }
   function warm(t) { if (t) { S.mine = false; S.t = +t; S.rain = false; sync(); } }
   box.addEventListener('input', function () { hush(); tell(); });
   box.addEventListener('focus', hush);
   box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); box.blur(); } });
   addEventListener('resize', grow);
   $('#tell-x').addEventListener('click', function () { hush(); forget(); S.f = ''; S.other = false; S.out = !!O[S.occ].out; sync(); draw(); box.focus(); });
-  $$('.tell-ex button').forEach(function (b) { b.addEventListener('click', function () { hush(); box.value = b.textContent; was = ''; tell(); warm(b.dataset.t); was = ''; tell('1'); }); });
+  $$('.tell-ex button').forEach(function (b) { b.addEventListener('click', function () { hush(); box.value = said(b); was = ''; tell(); warm(b.dataset.t); was = ''; tell('1'); }); });
   stage.addEventListener('click', hush, true);
   forget(); draw();
   // Pierwszy przykład pisze się sam, gdy pole wejdzie na ekran. Każde dotknięcie próby go zatrzymuje.
   if (!calm && 'IntersectionObserver' in window) new IntersectionObserver(function (es, io) {
     if (!es.some(function (e) { return e.isIntersecting; })) return;
     io.disconnect(); if (played) return;
-    var ex = $('.tell-ex button'), full = ex.textContent, i = 0;
+    var ex = $('.tell-ex button'), full = said(ex), i = 0;
     timer = setTimeout(function step() {
       box.value = full.slice(0, ++i); tell();
       if (i < full.length) { timer = setTimeout(step, 46 + (full.charAt(i) === ' ' ? 40 : 0)); return; }

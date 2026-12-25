@@ -12,7 +12,7 @@
 # no external origins). They need inline styles/scripts, so they get their own CSP.
 /shaffe/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-MTgb9/6+ekOa3N4aBc/G4kQsl9Cw86o1IiOaLITSbBc=' 'sha256-V0awQoKSVHBrWSliIGJkxoyUpU3D0pOVVwJ1sTpWbCs=' 'sha256-XV8tafEpqbuBleBTmCeGkzEvXlgQiBDUzqSBQKlovXo='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-GQCq9cyHwZTXDaxgCY6F3XWW0qw4vqBKNJQamDwMBKY=' 'sha256-MTgb9/6+ekOa3N4aBc/G4kQsl9Cw86o1IiOaLITSbBc=' 'sha256-g3ZlQPCB05GB55sepeVa5c/xh30QqwW0gyjqNsSVgfg='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 /meczydupek/*
   ! Content-Security-Policy
