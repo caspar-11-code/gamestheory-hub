@@ -21,16 +21,16 @@
     });
   }
   function fromHtml(text) {
-    var box = document.createElement("div");
+    var box = document.createElement("template"); // nie <div>: ten gubi wiersze tabeli
     box.innerHTML = String(text).trim();
-    return box.firstElementChild;
+    return document.importNode(box.content, true).firstElementChild;
   }
   function fromTemplate(id, values) {
     var tpl = document.getElementById(id);
     if (!tpl) { return null; }
     var text = tpl.innerHTML;
     Object.keys(values).forEach(function (key) { text = text.split(key).join(values[key]); });
-    return fromHtml(text);
+    return window.mdkDemo.freshen(fromHtml(text));
   }
 
   // --- komunikaty (jak powiadomienie po zapisie w panelu) --------------------------------------------
@@ -60,7 +60,7 @@
   function placeBox(box) {
     var old = document.querySelector("main section.card.request");
     if (old && old.parentNode) { old.parentNode.removeChild(old); }
-    var head = document.querySelector("main .page-head") || document.querySelector("main h1");
+    var head = document.querySelector("main .page-head") || document.querySelector("main h1 + p.muted") || document.querySelector("main h1");
     if (head && head.parentNode) { head.parentNode.insertBefore(box, head.nextSibling); }
     else { (document.getElementById("main") || document.body).prepend(box); }
     box.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
@@ -85,9 +85,8 @@
     var m = /^\s*(\d{1,2})\/(\d{4})\s*$/.exec(text || "");
     return m ? ("0" + m[1]).slice(-2) + "/" + m[2] : null;
   }
-  function earlier(a, b) {
-    var key = function (v) { return v.slice(3) + v.slice(0, 2); };
-    return key(a) <= key(b) ? a : b;
+  function untilDue(due) { // bez okna: od dziś do terminu (tak samo liczy bot)
+    return [due < window.mdkDemo.today ? due : window.mdkDemo.today, due].map(window.mdkDemo.month);
   }
   function window2(text) {
     var parts = String(text || "").split(/[–—-]/);
@@ -116,9 +115,12 @@
     if (!reply) { info(texts.nothing_saved); return; }
     var text;
     if (action === "accept") {
-      var span = window2(get("window")) || (item.due ? [earlier(data.today, item.due), item.due] : null);
+      var span = window2(get("window")) || (item.due ? untilDue(item.due) : null);
       if (!span) { return; }
       text = fill(reply, { item: item.label, name: get("person"), start: span[0], end: span[1] });
+    } else if (action === "reject") {
+      text = fill(reply, { item: item.label });
+      if (item.author) { text += " " + fill(data.replies.reject_notify, { name: item.author }); }
     } else {
       text = fill(reply, { item: item.label, ref: item.ref });
     }
@@ -134,6 +136,11 @@
         if (pill) { pill.textContent = String(left); }
         var section = article && article.closest("section");
         if (section && !left) { section.hidden = true; }
+      } else if (action === "reject") {
+        var card = form.closest("section.card"); // strona potwierdzenia: po odrzuceniu zostaje wynik i powrót do listy
+        if (card) { card.hidden = true; }
+        var back = document.querySelector("main a.back");
+        if (back) { back.focus(); }
       } else {
         setStatus({ done: "done", in_progress: "in_progress", blocked: "blocked", unblock: "in_progress" }[action]);
       }
@@ -198,6 +205,133 @@
     }
   }
 
+  // --- baza wiedzy: zmiany są tylko na tym ekranie, z pliku bierzemy nazwę i rozmiar; po odświeżeniu wracają przykłady --
+  var docs = data.docs;
+  var ORDER = ["new", "changed", "waiting", "unreadable", "empty", "indexed", "skipped"]; // jak w panelu: najpierw to, co czeka
+  function plainName(name) { return name.normalize("NFC").toLowerCase(); }
+  function docNames(state) {
+    return Object.keys(docs.files).filter(function (name) { return !state || docs.files[name].state === state; });
+  }
+  function docRow(name) {
+    return Array.prototype.filter.call(document.querySelectorAll("tr[data-doc]"), function (row) {
+      return row.getAttribute("data-doc") === name;
+    })[0];
+  }
+  function bullets(names) { return names.map(function (name) { return "• " + name; }).join("\n"); }
+  function sizeText(bytes) {
+    if (bytes < 1024) { return bytes + " B"; }
+    if (bytes < 1048576) { return Math.round(bytes / 1024) + " KB"; }
+    var text = (bytes / 1048576).toFixed(1) + " MB";
+    return data.lang === "pl" ? text.replace(".", ",") : text;
+  }
+  function setDocState(name, state, fragments) {
+    docs.files[name] = { state: state, fragments: fragments || null, size: docs.files[name] && docs.files[name].size };
+    var box = document.createElement("div");
+    box.innerHTML = document.getElementById("demo-docs-state-" + state).innerHTML.split("@@COUNT@@").join(fragments || "");
+    var cell = docRow(name).querySelector("[data-doc-state]");
+    cell.textContent = "";
+    while (box.firstChild) { cell.appendChild(box.firstChild); }
+  }
+  function drawDocs(rebuilt) { // kolejność wierszy, liczba plików, przycisk zatwierdzania, data przebudowy
+    var body = document.querySelector("table.docs tbody");
+    docNames().sort(function (a, b) {
+      return ORDER.indexOf(docs.files[a].state) - ORDER.indexOf(docs.files[b].state) || a.localeCompare(b);
+    }).forEach(function (name) { body.appendChild(docRow(name)); });
+    document.querySelector("[data-doc-count]").textContent = String(docNames().length);
+    var fresh = docNames("new");
+    var buttons = document.querySelector("[data-doc-count]").closest(".card-head").querySelector(".inputs");
+    var approve = buttons.querySelector("[name=approve]");
+    if (approve) { buttons.removeChild(approve.closest("form")); }
+    if (fresh.length) { buttons.insertBefore(fromTemplate("demo-docs-approve", {}), buttons.firstChild); }
+    document.querySelectorAll("main [name=approve]").forEach(function (input) {
+      var shown = bullets(fresh.slice(0, 10)) + (fresh.length > 10 ? "\n…" : "");
+      input.closest("form").setAttribute("data-confirm", fill(docs.approve, { names: shown }));
+    });
+    if (rebuilt) {
+      var facts = buttons.closest(".card-head").nextElementSibling;
+      facts.textContent = fill(docs.facts, { when: docs.now, count: rebuilt });
+      window.mdkDemo.freshen(facts);
+    }
+  }
+  function putText(el, mark, text) { // miejsce z szablonu → tekst (nigdy jako HTML)
+    var texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) { texts.currentNode.data = texts.currentNode.data.split(mark).join(text); }
+  }
+  function uploadResult(saved, replaced, refused) {
+    var fresh = saved.concat(replaced).some(function (name) { return docs.files[name].state === "new"; }); // jak next_step() w panelu
+    var card = fromTemplate(fresh ? "demo-docs-result-new" : "demo-docs-result-again", {});
+    var line = function (mark) {
+      return Array.prototype.filter.call(card.querySelectorAll("p"), function (p) { return p.textContent.indexOf(mark) >= 0; })[0];
+    };
+    [["@@SAVED@@", saved], ["@@REPLACED@@", replaced]].forEach(function (part) {
+      if (part[1].length) { putText(line(part[0]), part[0], part[1].join(", ")); } else { line(part[0]).remove(); }
+    });
+    var pattern = line("@@NAME@@");
+    refused.forEach(function (item) {
+      var copy = pattern.cloneNode(true);
+      putText(copy, "@@NAME@@", item[0]);
+      putText(copy, "@@WHY@@", item[1]);
+      card.insertBefore(copy, pattern);
+    });
+    pattern.remove();
+    if (!saved.length && !replaced.length) { card.querySelectorAll("p.muted, .formbar").forEach(function (el) { el.remove(); }); }
+    return card;
+  }
+  function uploadDocs(form) {
+    var files = Array.prototype.slice.call(form.querySelector("input[type=file]").files); // panel.js odrzucił już złe typy i rozmiary
+    window.setTimeout(function () {
+      var saved = [], replaced = [], refused = [];
+      files.forEach(function (file) {
+        var name = file.name.normalize("NFC");
+        var folded = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+        var match = docs.excluded.filter(function (word) { return folded.indexOf(word) >= 0; })[0];
+        if (match) { refused.push([name, fill(docs.refused, { match: match })]); return; }
+        var old = docNames().filter(function (other) { return plainName(other) === plainName(name); })[0];
+        var state = old && docs.files[old].state !== "new" ? "changed" : "new";
+        if (old) { docRow(old).remove(); }
+        (old ? replaced : saved).push(old || name);
+        docs.files[old || name] = { size: file.size };
+        document.querySelector("table.docs tbody").appendChild(fromTemplate("demo-docs-row", {
+          "@@NAME@@": esc(old || name), "@@SIZE@@": sizeText(file.size)
+        }));
+        setDocState(old || name, state);
+      });
+      form.reset();
+      form.querySelector("[data-busy]").hidden = true;
+      form.querySelector("button[type=submit]").disabled = false;
+      placeBox(uploadResult(saved, replaced, refused));
+      drawDocs();
+    }, reduced ? 100 : 700);
+  }
+  function deleteDoc(name) {
+    var count = docs.files[name].fragments || 0;
+    docRow(name).remove();
+    delete docs.files[name];
+    drawDocs();
+    showToast(fromTemplate("demo-toast-ok", { "@@TEXT@@": esc(docs.deleted) }));
+    showRequest("forget", fill(docs.forgotten, { names: name, count: count }));
+  }
+  function rebuildDocs(approve) {
+    var fresh = docNames("new");
+    var skipped = docNames("skipped");
+    var ready = docNames("changed").concat(approve ? fresh : []);
+    var found = {}; // liczba fragmentów jest przykładowa: w demie nikt nie czyta pliku
+    ready.forEach(function (name) { found[name] = Math.min(200, Math.ceil(docs.files[name].size / 4000)); });
+    var total = docNames().reduce(function (sum, name) { return sum + (found[name] || docs.files[name].fragments || 0); }, docs.jira);
+    var lines = [];
+    if (approve) { lines.push(fresh.length ? fill(docs.approved, { count: fresh.length }) + "\n" + bullets(fresh) : docs.nothing); }
+    lines.push(fill(docs.ready, { count: total }));
+    if (!approve && fresh.length) { lines.push(fill(docs.waiting, { count: fresh.length, names: bullets(fresh) })); }
+    if (skipped.length) {
+      lines.push(fill(docs.skipped, { count: skipped.length }) + "\n" +
+        bullets(skipped.map(function (name) { return name + " – " + docs.files[name].why; })));
+    }
+    showRequest("reindex", lines.join("\n"), function () {
+      ready.forEach(function (name) { if (docs.files[name]) { setDocState(name, "indexed", found[name]); } });
+      drawDocs(total);
+    });
+  }
+
   // --- przechwycenie formularzy ---------------------------------------------------------------------
   function handle(form) {
     var action = form.getAttribute("data-demo-action") || "";
@@ -213,6 +347,9 @@
       return;
     }
     if (action === "/zadania/akcja") { taskAction(form); return; }
+    if (docs && action === "/baza-wiedzy/wgraj") { uploadDocs(form); return; }
+    if (docs && action === "/baza-wiedzy/usun") { deleteDoc(form.querySelector("[name=name]").value); return; }
+    if (docs && action === "/prosba") { rebuildDocs(!!form.querySelector("[name=approve]")); return; }
     if ((data.saves || []).indexOf(action) >= 0) {
       if (action === "/wyglad") { saveLook(form); }
       saved(action);
@@ -232,6 +369,10 @@
     if (!link) { return; }
     event.preventDefault();
     info(link.getAttribute("data-demo-off") === "external" ? texts.external : texts.unavailable);
+  });
+
+  window.addEventListener("pageshow", function () { // powrót z demo na ekran logowania: hasło znowu jest wpisane
+    document.querySelectorAll("input[type=password]").forEach(function (el) { el.value = el.defaultValue; });
   });
 
   // --- zrzuty ekranu: ?shot=accept otwiera okno potwierdzenia akceptacji ----------------------------------

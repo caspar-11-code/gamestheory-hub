@@ -164,9 +164,9 @@
   h1 .grad { background: linear-gradient(90deg, var(--g1), var(--g2) 45%, var(--g3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lead { font-size: 1.16rem; color: var(--muted); max-width: 34em; margin: 0 0 30px; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .note { margin-top: 22px; font-size: .9rem; color: var(--muted); display: flex; gap: 8px 18px; flex-wrap: wrap; }
-  .note span { display: inline-flex; align-items: center; gap: 7px; }
-  .note svg { flex: none; color: var(--green); }
+  .note { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 11px; }
+  .note li { display: flex; align-items: center; gap: 12px; font-size: .97rem; font-weight: 600; color: var(--text); }
+  .note svg { flex: none; box-sizing: content-box; padding: 5px; border-radius: 50%; color: var(--green); background: var(--soft-g); }
 
   /* Discord mock */
   .dc { background: var(--dc); border: 1px solid var(--line-2); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; container: mock / inline-size; }
@@ -318,6 +318,17 @@
   .plan > p { color: var(--muted); margin: 0 0 6px; }
   .plan .checks { margin-bottom: 26px; flex: 1; align-content: start; }
   .plan .btn { align-self: flex-start; }
+  .chats { margin-top: 20px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px 48px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 28px 30px; }
+  .chats h3 { font-size: 1.3rem; margin: 0 0 8px; }
+  .chats p { margin: 0; color: var(--muted); }
+  .chat-list { list-style: none; margin: 0; padding: 0; }
+  .chat-list li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); }
+  .chat-list li:first-child { border-top: 0; }
+  .chat-list b { color: var(--text); }
+  .chat-list span { font-size: .8rem; font-weight: 700; text-align: right; padding: 4px 11px; border-radius: 999px; color: var(--violet-2); background: var(--soft-v); }
+  .chat-list .now { color: var(--green); background: var(--soft-g); }
+  @media (max-width: 880px) { .chats { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .chats { padding: 24px 20px; } }
 
   /* Specs */
   .specs { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: .95rem; }
@@ -506,11 +517,11 @@
           <a class="btn btn-ghost" href="demo/"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Try the live demo</a>
           <a class="btn btn-setup" href="#contact"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></svg>Talk to us about setup<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="note">
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Works with Jira Cloud Free</span>
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No open ports</span>
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free for non-commercial use</span>
-        </div>
+        <ul class="note">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Works with Jira Cloud Free</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No open ports</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free for non-commercial use</li>
+        </ul>
       </div>
 
       <div>
@@ -596,7 +607,7 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
           <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h7M9 11h5"/></svg></div>
           <h3>Project knowledge base</h3>
           <p>Local RAG over Jira and your documents. Answers come with sources, and an admin approves new files before they are indexed.</p>
-          <ul><li><code>.md</code> <code>.txt</code> <code>.docx</code> <code>.xlsx</code> <code>.pdf</code></li><li>Jira reindexed every night</li><li><code>/suggest</code> proposes next steps</li></ul>
+          <ul><li><code>.md</code> <code>.txt</code> <code>.docx</code> <code>.xlsx</code> <code>.pdf</code></li><li>Upload and delete files in the admin panel</li><li>Jira reindexed every night</li><li><code>/suggest</code> proposes next steps</li></ul>
         </article>
         <article class="card reveal">
           <div class="ic a" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
@@ -619,13 +630,14 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
       <div class="section-head reveal">
         <span class="kicker">Admin panel</span>
         <h2 id="panel-title">Run it from a browser, not from a YAML file.</h2>
-        <p>An optional web panel next to the bot. See at a glance that everything works, approve new tasks, review the plan and change schedules, reminders and people. The bot carries out every change the same way as the Discord commands, and the panel logs who did what.</p>
+        <p>An optional web panel next to the bot. See at a glance that everything works, approve or reject new tasks, upload documents to the knowledge base and change schedules, reminders and people. The bot makes the changes in Jira, the same way as the Discord commands, and the panel logs who did what.</p>
       </div>
       <div class="shots reveal">
         <div class="shot-bar">
           <div class="shot-tabs" role="tablist" aria-label="Admin panel screens">
             <button class="shot-tab" role="tab" aria-selected="true" aria-controls="shot-panel" data-shot="overview" data-path="/" data-cap="is the bot alive, when Jira was last read, how long the token stays valid and what goes out next – in green, amber or red." data-alt="AssPainer admin panel: the overview dashboard">Overview</button>
-            <button class="shot-tab" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1" data-shot="tasks" data-path="/zadania" data-cap="the whole plan with filters. New tasks from /add wait here for approval; every action asks for confirmation and goes into the log." data-alt="Tasks screen of the admin panel with an approval being confirmed">Tasks &amp; approvals</button>
+            <button class="shot-tab" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1" data-shot="tasks" data-path="/zadania" data-cap="the whole plan with filters. New tasks from /add wait here until you approve or reject them; every action asks for confirmation and goes into the log." data-alt="Tasks screen of the admin panel with an approval being confirmed">Tasks &amp; approvals</button>
+            <button class="shot-tab" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1" data-shot="knowledge" data-path="/baza-wiedzy" data-cap="drag documents in, replace or delete them and see which ones the bot uses. A new file waits for your approval." data-alt="Knowledge base screen of the admin panel with the list of documents">Knowledge base</button>
             <button class="shot-tab" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1" data-shot="schedule" data-path="/harmonogram" data-cap="working hours, the team meeting, the Friday summary and public holidays, checked as you type." data-alt="Schedule settings in the admin panel">Schedule</button>
             <button class="shot-tab" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1" data-shot="preview" data-path="/podglad" data-cap="exactly what the bot would send in the coming days and to whom – before you switch it on." data-alt="Preview of the messages the bot will send">Message preview</button>
             <button class="shot-tab" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1" data-shot="login" data-path="/logowanie" data-cap="personal accounts, a lockout after failed attempts and sign-out when idle. The panel listens only on the server's local address." data-alt="Sign-in screen of the admin panel">Sign-in</button>
@@ -646,7 +658,7 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
       </div>
       <div class="panel-points">
         <div class="pp reveal"><h3>Everything at a glance</h3><p>Bot status, the last Jira read, token expiry, the AI and the next messages on one screen.</p></div>
-        <div class="pp reveal"><h3>Tasks and approvals</h3><p>Filter by status, person or area, approve new tasks and mark work done, in progress or blocked.</p></div>
+        <div class="pp reveal"><h3>Tasks and approvals</h3><p>Filter by status, person or area, approve or reject new tasks and mark work done, in progress or blocked.</p></div>
         <div class="pp reveal"><h3>Safe by default</h3><p>Local address only, personal accounts with a lockout, and every settings change validated, logged and reversible.</p></div>
         <div class="pp reveal"><h3>Make it yours</h3><p>Light or dark, English or Polish, and four bot icons to choose from:</p><div class="pp-icons"><a href="demo/appearance.html?icon=clock" aria-label="Clock: try this icon in the demo"><img src="../assets/ikona-clock.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a><a href="demo/appearance.html?icon=bell" aria-label="Bell: try this icon in the demo"><img src="../assets/ikona-bell.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a><a href="demo/appearance.html?icon=calendar" aria-label="Calendar: try this icon in the demo"><img src="../assets/ikona-calendar.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a><a href="demo/appearance.html?icon=woodpecker" aria-label="Woodpecker: try this icon in the demo"><img src="../assets/ikona-woodpecker.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a></div></div>
       </div>
@@ -672,7 +684,7 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
       <div class="arch reveal">
         <svg class="wide" viewBox="0 0 1000 430" role="img" aria-labelledby="arch-t arch-d" focusable="false">
           <title id="arch-t">Architecture</title>
-          <desc id="arch-d">Your server runs the AssPainer bot, an optional Ollama container with the language model, and a read-only documents folder. The bot reads Jira Cloud every 10 minutes and writes on command, and talks to Discord over an outgoing connection.</desc>
+          <desc id="arch-d">Your server runs the AssPainer bot, an optional Ollama container with the language model, and a documents folder that the bot only reads. The bot reads Jira Cloud every 10 minutes and writes on command, and talks to Discord over an outgoing connection.</desc>
           <defs>
             <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--violet)"/></marker>
             <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--amber)"/></marker>
@@ -763,7 +775,7 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
         <ul class="checks">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Answers with sources, or honestly says “not found”.</b> The model answers only from retrieved fragments.</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Stays on your server.</b> Ollama runs next to the bot, with any model you like. The default is Bielik 11B with <code>bge-m3</code> embeddings.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>You decide what it reads.</b> New files are indexed only after an admin approves them, and finance or contract files are skipped automatically.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>You decide what it reads.</b> Upload, replace and delete documents in the admin panel. New files are indexed only after an admin approves them, and finance or contract files are skipped automatically.</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Answers stream in as they are written</b>, with a daily question limit per person. The AI has no tools, so it can never change anything.</span></li>
         </ul>
       </div>
@@ -780,7 +792,7 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
           <p>The model loads on the first question and is released after 20 minutes without questions, so the GPU is free for training and other jobs the rest of the time. The bot tells people when the model is loading, so nobody waits in silence. With the AI off, the bot uses no GPU at all.</p>
           <div class="sources">
             <div class="src-box"><b>Jira</b>tasks, decisions with their outcomes, ideas, epics – reindexed nightly</div>
-            <div class="src-box"><b>Your documents</b>one folder, read-only, approved file by file</div>
+            <div class="src-box"><b>Your documents</b>one folder, filled from the admin panel, used only after your approval</div>
           </div>
         </div>
       </div>
@@ -873,12 +885,25 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A commercial license for your company</span></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Jira project structure, work types, statuses and fields</span></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Service account, Discord bot and server, matched to your hardware</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Slack, Microsoft Teams or another company tool instead of Discord</span></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your plan imported into Jira, reminders tuned to your rhythm</span></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The knowledge base set up with your documents, and the team onboarded</span></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Adjustments you need, such as your own reports or workflow</span></li>
           </ul>
           <a class="btn btn-amber" href="#contact">Talk to us</a>
         </div>
+      </div>
+      <div class="chats reveal">
+        <div>
+          <h3>Your team isn't on Discord?</h3>
+          <p>Discord is ready from day one. We can also connect AssPainer to Slack, Microsoft Teams or another tool your company already works with. No two companies work the same way, so we do it as an individual deployment: first we talk, then we fit the bot to your tools.</p>
+        </div>
+        <ul class="chat-list">
+          <li><b>Discord</b><span class="now">ready today</span></li>
+          <li><b>Slack</b><span>individual deployment</span></li>
+          <li><b>Microsoft Teams</b><span>individual deployment</span></li>
+          <li><b>Other company tools</b><span>let's talk</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -935,7 +960,7 @@ docker compose --profile panel up -d panel</code></pre>
       <div class="road">
         <article class="card reveal"><span class="badge b-now">Available</span><h3>Bot, commands, knowledge base</h3><p>Reminders, briefs, summaries, Jira commands, local RAG, plan sync – in daily use.</p></article>
         <article class="card reveal"><span class="badge b-now">Available</span><h3>Web admin panel</h3><p>Schedules, reminder rules, people, the mode, the knowledge base and the tasks from the browser, with no YAML. On your server only, behind a login and with an audit log. <a href="demo/">Try the demo</a>.</p></article>
-        <article class="card reveal"><span class="badge b-plan">On request</span><h3>Your adjustments</h3><p>Your Jira workflow, extra reports, another language – tell us what your team needs.</p></article>
+        <article class="card reveal"><span class="badge b-plan">On request</span><h3>Your adjustments</h3><p>Slack, Microsoft Teams or another tool instead of Discord, your Jira workflow, extra reports, another language. Tell us what your team needs.</p></article>
       </div>
     </div>
   </section>
@@ -955,7 +980,7 @@ docker compose --profile panel up -d panel</code></pre>
         <details><summary>Do we need a GPU?</summary><p>Only for the AI part, and it's optional. Reminders, briefs, summaries and commands work without any model. With the AI on, the GPU is used only while people ask questions and is released after 20 minutes of quiet. Ollama can also run on a CPU, with slower answers.</p></details>
         <details><summary>Will it spam the team?</summary><p>Only if you configure it to. In our team it posts on its own twice a week, the brief before the meeting and the Friday summary, and writes privately only when something concerns you. Daily digests are optional.</p></details>
         <details><summary>Is the bot in English?</summary><p>Yes. Set <code>language: en</code> in <code>config.yaml</code> and the whole bot is English: command names such as <code>/my-tasks</code>, <code>/done</code> and <code>/ask</code>, replies, reminders, briefs and AI answers. With <code>language: pl</code> it speaks Polish. The documentation is in English and Polish.</p></details>
-        <details><summary>Slack or Microsoft Teams instead of Discord?</summary><p>Not today. The command logic is independent of Discord, so another chat front-end is possible, but it doesn't exist yet. Jira Server and Data Center aren't supported either; the bot uses the Jira Cloud API.</p></details>
+        <details><summary>Slack or Microsoft Teams instead of Discord?</summary><p>Yes, as an individual deployment. Discord is ready today. The bot's logic doesn't depend on Discord, so we can connect it to Slack, Microsoft Teams or another tool your company uses. <a href="#contact">Write to us</a> and we'll agree on the details. Jira stays the source: the bot works with Jira Cloud, not with Jira Server or Data Center.</p></details>
         <details><summary>Can it delete things in Jira or move deadlines on its own?</summary><p>No. On request it changes statuses, adds comments and ideas, and creates new tasks with the date you give. A request for a new date is recorded as a comment and a label, and moving an existing deadline stays with people. It never deletes anything, and the AI has no tools at all.</p></details>
         <details><summary>Does it track hours or budgets?</summary><p>No, by design. It handles tasks and deadlines only. It answers such questions with a neutral refusal and filters such content out of messages and AI answers.</p></details>
         <details><summary>What does it cost?</summary><p>Non-commercial use is free: private projects, schools, universities, public institutions and charities (PolyForm Noncommercial license). Companies need a commercial license from us. Write to us how big your team is and what you need, and we'll agree on the terms. The live demo is open to everyone.</p></details>
@@ -970,7 +995,7 @@ docker compose --profile panel up -d panel</code></pre>
         <h2 id="contact-title">Want AssPainer in your team?</h2>
         <p>Tell us a little about your team and what you need, whether that's a license for your company, help with the setup or a short call. We'll get back to you by <span class="nb">e-mail</span>.</p>
         <ul class="checks">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Setup on your server, with your Jira and Discord</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Setup on your server, with your Jira and your team chat</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Plan import and reminder tuning</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Adjustments to how your team works</span></li>
         </ul>
@@ -996,6 +1021,7 @@ docker compose --profile panel up -d panel</code></pre>
               <option>Help with the setup</option>
               <option>A commercial license for our company</option>
               <option>A short call / demo</option>
+              <option>Slack, Teams or another tool instead of Discord</option>
               <option>Adjustments to our workflow</option>
               <option>Something else</option>
             </select>
@@ -1083,6 +1109,27 @@ docker compose --profile panel up -d panel</code></pre>
       ]
     }
   };
+
+  // The examples were written for Tuesday 15/12/2026, but they always happen now: their dates follow the calendar.
+  // "Today" is the day of the visit, or the Friday before when it falls on a weekend or a Monday (yesterday is a working day too).
+  const DAY = 864e5, BASE = Date.UTC(2026, 11, 15), weekend = t => [0, 6].includes(new Date(t).getUTCDay()), visit = new Date();
+  let now = Date.UTC(visit.getFullYear(), visit.getMonth(), visit.getDate());
+  while (weekend(now) || weekend(now - DAY)) now -= DAY;
+  const two = n => String(n).padStart(2, '0');
+  const show = t => { const d = new Date(t); return [two(d.getUTCDate()), two(d.getUTCMonth() + 1), d.getUTCFullYear()]; };
+  function moved(day, month, year) {
+    const shift = Date.UTC(year, month - 1, day) - BASE;
+    let t = now + shift;
+    if (shift === -5 * DAY) { t = now; for (let n = 0; n < 3;) { t -= DAY; if (!weekend(t)) n++; } } // "3 working days overdue"
+    if (shift === 3 * DAY) while (weekend(t)) t += DAY;
+    return show(t);
+  }
+  const fresh = s => s
+    .replace(/(\d\d)\/(\d\d)\/(\d{4})/g, (all, d, m, y) => moved(d, m, y).join('/'))
+    .replace(/(^|[^\d\/])\d\d\/\d{4}/g, (all, before) => before + show(now + 47 * DAY).slice(1).join('/')) // the milestone: the month the stage ends
+    .replace(/_\d\d-\d\d\.docx/g, '_' + show(now - 7 * DAY).slice(0, 2).join('-') + '.docx');
+  for (const d of Object.values(DATA)) for (const m of [d.brief, d.remind, d.ask, d.update].flat())
+    for (const part of ['h', 'stream', 'tail']) if (m[part]) m[part] = fresh(m[part]);
 
   const PAGE_LANG = document.documentElement.lang === 'pl' ? 'pl' : 'en';
   let lang = PAGE_LANG;

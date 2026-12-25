@@ -6,13 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <title>Demo · Baza wiedzy – Męczydupek – panel administratora</title>
-<script src="../assets/theme.js?v=768af56de5"></script>
+<script src="../assets/theme.js?v=e573b63d31"></script>
 <link rel="icon" href="../assets/ikona-clock.svg?v=6b0ba7c210" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/panel.css?v=83f5a6c23e">
-<script src="../assets/panel.js?v=9f048d5925" defer></script>
-<script src="../assets/demo-head.js?v=d6c98fd344"></script>
-<link rel="stylesheet" href="../assets/demo.css?v=b0daa9a40f">
-<script src="../assets/demo.js?v=5a631207ae" defer></script>
+<link rel="stylesheet" href="../assets/panel.css?v=0fd7d4abbe">
+<script src="../assets/panel.js?v=77c400d73a" defer></script>
+<script src="../assets/demo-head.js?v=297a304a51" data-today="2027-02-09"></script>
+<link rel="stylesheet" href="../assets/demo.css?v=e595dffaa5">
+<script src="../assets/demo.js?v=7d70a2ba13" defer></script>
 </head>
 <body class="app" data-confirm-ok="Tak, wykonaj" data-cancel="Anuluj">
 <div class="demo-bar" role="note"><span class="demo-bar-dot" aria-hidden="true"></span><strong>Demo na żywo</strong><span class="demo-bar-sep" aria-hidden="true">·</span><span>dane fikcyjne</span><span class="demo-bar-sep demo-wide" aria-hidden="true">·</span><span class="demo-wide">nic nie jest zapisywane</span><span class="demo-bar-space"></span><a href="../" class="demo-back"><span class="demo-wide">← Wróć do Męczydupka</span><span class="demo-narrow">← Męczydupek</span></a></div>
@@ -22,7 +22,7 @@
 
 <header class="top">
   <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="side" aria-expanded="false" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brand" href="overview.html" aria-label="Męczydupek 0.6.0"><span class="logo-mark logo-30" aria-hidden="true"></span><span>Męczydupek</span><small>0.6.0</small></a>
+  <a class="brand" href="overview.html" aria-label="Męczydupek 0.7.0"><span class="logo-mark logo-30" aria-hidden="true"></span><span>Męczydupek</span><small>0.7.0</small></a>
   <span class="badge mode-live" title="normalny (live)">live</span>
   <span class="badge demo" title="Tryb demo – fikcyjne dane, nie produkcja">demo</span>
   <span class="spacer"></span>
@@ -90,72 +90,211 @@
     
     
 <h1>Baza wiedzy</h1>
-<p class="muted">Dokumenty kopiuje się do katalogu dokumentów na serwerze. Tutaj zatwierdzasz nowe pliki i przebudowujesz indeks.</p>
+<p class="muted">Pliki, z których bot korzysta w odpowiedziach AI. Nowy plik zadziała, gdy go zatwierdzisz i przebudujesz indeks.</p>
 
 
-<div class="grid">
-  <section class="card"><h2 class="sub">Katalog dokumentów</h2><p><code>/docs</code></p></section>
-  <section class="card"><h2 class="sub">Fragmentów w indeksie</h2><p class="big">41</p></section>
-  <section class="card"><h2 class="sub">Ostatnia przebudowa</h2><p class="big">15/12/2026 10:18</p></section>
-</div>
-<div class="actions">
-  <form method="post" action="#" data-demo-action="/prosba" class="inline">
-  <input type="hidden" name="csrf" value="demo">
-  <input type="hidden" name="kind" value="reindex">
-  <input type="hidden" name="next" value="/baza-wiedzy">
-  <input type="hidden" name="approve" value="1">
-  <button type="submit" class="primary">Zatwierdź nowe i przebuduj</button>
-</form>
-  <form method="post" action="#" data-demo-action="/prosba" class="inline">
+
+
+
+<section class="card">
+  <h2 class="sub">Wgraj pliki</h2>
+  
+  <form method="post" action="#" data-demo-action="/baza-wiedzy/wgraj" enctype="multipart/form-data" data-upload data-confirm="Wgrać na serwer?"
+    data-types=".docx .md .pdf .txt .xlsx" data-max="26214400" data-total="104857600" data-count="20"
+    data-say-confirm="Wgrać na serwer?" data-say-replace="zastąpi obecny plik" data-say-exists="już jest na serwerze; żeby go zastąpić, zaznacz to niżej"
+    data-say-type="nieobsługiwany typ" data-say-big="za duży (najwyżej 25 MB)" data-say-empty="plik jest pusty"
+    data-say-many="Za dużo naraz: najwyżej 20 plików i 100 MB.">
+    <input type="hidden" name="csrf" value="demo">
+    <div class="field">
+      <label class="drop">
+        <svg class="ic" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg><strong>Przeciągnij pliki tutaj albo kliknij i wybierz z dysku</strong>
+        <input type="file" id="files" name="files" multiple required accept=".docx,.md,.pdf,.txt,.xlsx" aria-describedby="up-rules" data-error="Wybierz co najmniej jeden plik.">
+      </label>
+    </div>
+    <p class="dim" id="up-rules">Word, Excel, PDF, .txt i .md. Do 25 MB na plik, najwyżej 20 plików i 100 MB naraz.</p>
+    <p class="dim">Demo: plik zostaje na Twoim komputerze, strona bierze tylko jego nazwę i rozmiar. Po odświeżeniu wracają pliki przykładowe.</p>
+    <ul class="picked" data-picked aria-live="polite" hidden></ul>
+    <div class="formbar">
+      <button type="submit" class="primary"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>Wgraj</button>
+      <label class="check"><input type="checkbox" name="replace" value="1" > Zastąp pliki o tej samej nazwie (poprzednia wersja zniknie)</label>
+      <span class="waiting" data-busy role="status" hidden>Wgrywanie…</span>
+    </div>
+  </form>
+  
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Pliki <span class="chip req-done" data-doc-count>5</span></h2>
+    <div class="inputs">
+      
+      <form method="post" action="#" data-demo-action="/prosba" class="inline" data-confirm="Przebudować indeks teraz?
+Może to chwilę potrwać. Bot działa w tym czasie normalnie.">
   <input type="hidden" name="csrf" value="demo">
   <input type="hidden" name="kind" value="reindex">
   <input type="hidden" name="next" value="/baza-wiedzy">
   
   <button type="submit" class="">Przebuduj teraz</button>
 </form>
-</div>
-
-<section class="card request">
-  <h2 class="sub">Ostatni wynik · #5 <span class="chip req-done">gotowe</span> <small>15/12/2026 10:18</small></h2>
-  <pre class="result">Zatwierdzone nowe dokumenty (4):
-• instrukcja_instalacji.md
-• notatki_spotkanie_08-12.docx
-• specyfikacja_modulu.md
-• wymagania_partnera.txt
-Indeks gotowy: 41 fragmentów.
-Pominięte (1):
-• logo.png – nieobsługiwany typ</pre>
+    </div>
+  </div>
+  <p class="dim docs-facts">Ostatnia przebudowa indeksu: 09/02/2027 10:18 · fragmentów z Jiry i plików: 60 · katalog: /docs</p>
+  
+  
+  <table class="list stack docs">
+    <thead><tr><th>Plik</th><th>stan</th><th><span class="sr-only">działanie</span></th></tr></thead>
+    <tbody>
+    <tr data-doc="instrukcja_instalacji.md">
+  <td class="doc-name"><strong><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>instrukcja_instalacji.md</strong> <span class="dim">6 KB · 05/02/2027 11:20</span></td>
+  <td data-label="stan" data-doc-state><span class="state ok">w indeksie</span> <span class="dim">7 fragm.</span></td>
+  <td class="doc-act">
+    <form method="post" action="#" data-demo-action="/baza-wiedzy/usun" class="inline" data-confirm="Usunąć „instrukcja_instalacji.md” z serwera?
+Bot od razu przestanie korzystać z tego pliku. Tego nie da się cofnąć." data-danger>
+      <input type="hidden" name="csrf" value="demo">
+      <input type="hidden" name="name" value="instrukcja_instalacji.md">
+      <input type="hidden" name="confirmed" value="">
+      <button type="submit" class="danger small" aria-label="Usuń: instrukcja_instalacji.md"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Usuń</button>
+    </form></td>
+</tr>
+    <tr data-doc="notatki_ze_spotkania.docx">
+  <td class="doc-name"><strong><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>notatki_ze_spotkania.docx</strong> <span class="dim">36 KB · 08/02/2027 17:52</span></td>
+  <td data-label="stan" data-doc-state><span class="state ok">w indeksie</span> <span class="dim">5 fragm.</span></td>
+  <td class="doc-act">
+    <form method="post" action="#" data-demo-action="/baza-wiedzy/usun" class="inline" data-confirm="Usunąć „notatki_ze_spotkania.docx” z serwera?
+Bot od razu przestanie korzystać z tego pliku. Tego nie da się cofnąć." data-danger>
+      <input type="hidden" name="csrf" value="demo">
+      <input type="hidden" name="name" value="notatki_ze_spotkania.docx">
+      <input type="hidden" name="confirmed" value="">
+      <button type="submit" class="danger small" aria-label="Usuń: notatki_ze_spotkania.docx"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Usuń</button>
+    </form></td>
+</tr>
+    <tr data-doc="specyfikacja_modulu.md">
+  <td class="doc-name"><strong><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>specyfikacja_modulu.md</strong> <span class="dim">9 KB · 05/02/2027 11:20</span></td>
+  <td data-label="stan" data-doc-state><span class="state ok">w indeksie</span> <span class="dim">10 fragm.</span></td>
+  <td class="doc-act">
+    <form method="post" action="#" data-demo-action="/baza-wiedzy/usun" class="inline" data-confirm="Usunąć „specyfikacja_modulu.md” z serwera?
+Bot od razu przestanie korzystać z tego pliku. Tego nie da się cofnąć." data-danger>
+      <input type="hidden" name="csrf" value="demo">
+      <input type="hidden" name="name" value="specyfikacja_modulu.md">
+      <input type="hidden" name="confirmed" value="">
+      <button type="submit" class="danger small" aria-label="Usuń: specyfikacja_modulu.md"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Usuń</button>
+    </form></td>
+</tr>
+    <tr data-doc="wymagania_partnera.txt">
+  <td class="doc-name"><strong><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>wymagania_partnera.txt</strong> <span class="dim">3 KB · 06/02/2027 09:41</span></td>
+  <td data-label="stan" data-doc-state><span class="state ok">w indeksie</span> <span class="dim">4 fragm.</span></td>
+  <td class="doc-act">
+    <form method="post" action="#" data-demo-action="/baza-wiedzy/usun" class="inline" data-confirm="Usunąć „wymagania_partnera.txt” z serwera?
+Bot od razu przestanie korzystać z tego pliku. Tego nie da się cofnąć." data-danger>
+      <input type="hidden" name="csrf" value="demo">
+      <input type="hidden" name="name" value="wymagania_partnera.txt">
+      <input type="hidden" name="confirmed" value="">
+      <button type="submit" class="danger small" aria-label="Usuń: wymagania_partnera.txt"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Usuń</button>
+    </form></td>
+</tr>
+    <tr data-doc="logo.png">
+  <td class="doc-name"><strong><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>logo.png</strong> <span class="dim">18 KB · 05/02/2027 11:21</span></td>
+  <td data-label="stan" data-doc-state><span class="state neutral">pominięty</span> <span class="dim">nieobsługiwany typ</span></td>
+  <td class="doc-act">
+    <form method="post" action="#" data-demo-action="/baza-wiedzy/usun" class="inline" data-confirm="Usunąć „logo.png” z serwera?
+Bot od razu przestanie korzystać z tego pliku. Tego nie da się cofnąć." data-danger>
+      <input type="hidden" name="csrf" value="demo">
+      <input type="hidden" name="name" value="logo.png">
+      <input type="hidden" name="confirmed" value="">
+      <button type="submit" class="danger small" aria-label="Usuń: logo.png"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Usuń</button>
+    </form></td>
+</tr>
+    
+    </tbody>
+  </table>
+  
 </section>
-
-
-<div class="grid two">
-  <section class="card"><h2 class="sub">Nowe – czekają na zatwierdzenie (0)</h2>
-    <p class="muted">Brak.</p></section>
-  <section class="card"><h2 class="sub">W indeksie (4)</h2>
-    <ul><li><code>instrukcja_instalacji.md</code></li><li><code>notatki_spotkanie_08-12.docx</code></li><li><code>specyfikacja_modulu.md</code></li><li><code>wymagania_partnera.txt</code></li></ul></section>
-</div>
-<section class="card"><h2 class="sub">Pominięte (z powodem) (1)</h2>
-  <ul><li><code>logo.png</code> – nieobsługiwany typ</li></ul></section>
 
 
     
   </main>
 </div>
 
-<script type="application/json" id="demo-data">{"lang": "pl", "texts": {"bar": "Demo na żywo", "bar_data": "dane fikcyjne", "bar_saved": "nic nie jest zapisywane", "back": "← Wróć do Męczydupka", "back_short": "← Męczydupek", "title": "Demo", "hint_title": "Demo na żywo", "hint": "Kliknij „Zaloguj” – login i hasło są już wpisane. Dane są fikcyjne.", "nothing_saved": "Demo – nic nie jest zapisywane. W działającym panelu ta zmiana trafiłaby do bota.", "external": "Demo – w działającym panelu ten przycisk otwiera zadanie w Jirze.", "one_filter": "W demo działa jeden filtr naraz – w panelu filtry łączą się dowolnie.", "unavailable": "Demo – ten widok jest tylko w działającym panelu."}, "replies": {"accept": "Zaakceptowane: {item} – {name}, {start}–{end}.", "done": "Brawo – {item} jest Gotowe.", "in_progress": "{item} – status: W toku.", "blocked": "Zapisane: {ref} – Zablokowane. Info idzie dalej.", "unblock": "{item} – znowu W toku.", "move": "Prośba zapisana w Jirze. Termin zmienia lider albo koordynacja."}, "items": {}, "today": "12/2026", "status": {"todo": "Do zrobienia", "in_progress": "W toku", "blocked": "Zablokowane", "done": "Gotowe"}, "saves": ["/ai", "/harmonogram", "/jira", "/osoby", "/przypomnienia", "/tryb/jezyk", "/tryb/plan", "/wyglad"], "kinds": {"task": "zadanie", "avatar": "awatar na Discordzie"}, "avatar": "Awatar na Discordzie zmieniony.", "next_request": 9, "saved": {"/harmonogram": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Bot przyjmie zmianę w ciągu ok. 30 s, bez restartu.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/przypomnienia": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Bot przyjmie zmianę w ciągu ok. 30 s, bez restartu.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/osoby": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Bot przyjmie zmianę w ciągu ok. 30 s, bez restartu.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/ai": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Bot przyjmie zmianę w ciągu ok. 30 s, bez restartu.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/jira": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Bot przyjmie zmianę w ciągu ok. 30 s, bez restartu.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/tryb/jezyk": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Bot przyjmie zmianę w ciągu ok. 30 s, bez restartu.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/tryb/plan": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Plan zapisany w config (live_from).<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/wyglad": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Panel ma już nową ikonę.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>"}}</script>
+<script type="application/json" id="demo-data">{"lang": "pl", "texts": {"bar": "Demo na żywo", "bar_data": "dane fikcyjne", "bar_saved": "nic nie jest zapisywane", "back": "← Wróć do Męczydupka", "back_short": "← Męczydupek", "title": "Demo", "hint_title": "Demo na żywo", "hint": "Kliknij „Zaloguj” – login i hasło są już wpisane. Dane są fikcyjne.", "nothing_saved": "Demo – nic nie jest zapisywane. W działającym panelu ta zmiana trafiłaby do bota.", "external": "Demo – w działającym panelu ten przycisk otwiera zadanie w Jirze.", "one_filter": "W demo działa jeden filtr naraz – w panelu filtry łączą się dowolnie.", "unavailable": "Demo – ten widok jest tylko w działającym panelu.", "docs_note": "Demo: plik zostaje na Twoim komputerze, strona bierze tylko jego nazwę i rozmiar. Po odświeżeniu wracają pliki przykładowe."}, "replies": {"accept": "Zaakceptowane: {item} – {name}, {start}–{end}.", "done": "Brawo – {item} jest Gotowe.", "in_progress": "{item} – status: W toku.", "blocked": "Zapisane: {ref} – Zablokowane. Info idzie dalej.", "unblock": "{item} – znowu W toku.", "move": "Prośba zapisana w Jirze. Termin zmienia lider albo koordynacja.", "reject": "Odrzucone: {item}. Zadanie zamknięte z etykietą „odrzucone”: zostaje w Jirze, bot go nie pokazuje.", "reject_notify": "{name} dostanie o tym wiadomość."}, "items": {}, "status": {"todo": "Do zrobienia", "in_progress": "W toku", "blocked": "Zablokowane", "done": "Gotowe"}, "saves": ["/ai", "/harmonogram", "/jira", "/osoby", "/przypomnienia", "/tryb/jezyk", "/tryb/plan", "/wyglad"], "kinds": {"task": "zadanie", "avatar": "awatar na Discordzie", "reindex": "baza wiedzy", "forget": "usunięcie z bazy wiedzy"}, "avatar": "Awatar na Discordzie zmieniony.", "next_request": 9, "docs": {"files": {"instrukcja_instalacji.md": {"state": "indexed", "fragments": 7, "why": null}, "notatki_ze_spotkania.docx": {"state": "indexed", "fragments": 5, "why": null}, "specyfikacja_modulu.md": {"state": "indexed", "fragments": 10, "why": null}, "wymagania_partnera.txt": {"state": "indexed", "fragments": 4, "why": null}, "logo.png": {"state": "skipped", "fragments": null, "why": "nieobsługiwany typ"}}, "jira": 34, "excluded": ["budzet", "budzet", "stawk", "wynagrodz", "roboczogodzin", "umow", "kosztorys", "faktur", "rachun", "wniosek", "finans", "budget", "salar", "payroll", "wage", "invoice", "billing", "receipt", "contract", "agreement", "financ", "funding", "cost", "estimat", "pricing", "quotation", "timesheet", "hourly"], "refused": "w nazwie jest „{match}”, a takich plików bot nie czyta (ekran AI, pomijane nazwy)", "facts": "Ostatnia przebudowa indeksu: {when} · fragmentów z Jiry i plików: {count} · katalog: /docs", "now": "09/02/2027 10:30", "approve": "Zatwierdzić nowe pliki i przebudować indeks?\n{names}\nBot zacznie z nich korzystać w odpowiedziach.", "deleted": "Plik usunięty z serwera.", "forgotten": "Usunięte z bazy wiedzy: {names}. Fragmentów usuniętych z indeksu: {count}.", "approved": "Zatwierdzone nowe dokumenty ({count}):", "nothing": "Nowych dokumentów do zatwierdzenia nie było.", "ready": "Indeks gotowy: {count} fragmentów.", "skipped": "Pominięte ({count}):", "waiting": "Nowych dokumentów czekających na akceptację: {count}\n{names}\nZatwierdzenie: /mdk-reindeks nowe:zatwierdz"}, "saved": {"/harmonogram": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Bot przyjmie zmianę w ciągu ok. 30 s, bez restartu.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/przypomnienia": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Bot przyjmie zmianę w ciągu ok. 30 s, bez restartu.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/osoby": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Bot przyjmie zmianę w ciągu ok. 30 s, bez restartu.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/ai": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Bot przyjmie zmianę w ciągu ok. 30 s, bez restartu.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/jira": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Bot przyjmie zmianę w ciągu ok. 30 s, bez restartu.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/tryb/jezyk": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Bot przyjmie zmianę w ciągu ok. 30 s, bez restartu.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/tryb/plan": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Plan zapisany w config (live_from).<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/wyglad": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Zapisano. Panel ma już nową ikonę.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Zamknij\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>"}}</script>
 <template id="demo-toast-info"><div class="toast info" role="status"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>@@TEXT@@</span><button type="button" class="toast-x" data-toast-close aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></template>
 <template id="demo-toast-ok"><div class="toast ok" role="status"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>@@TEXT@@</span><button type="button" class="toast-x" data-toast-close aria-label="Zamknij"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></template>
 <template id="demo-request-running"><section class="card request">
-  <h2 class="sub">@@KIND@@ · #@@ID@@ <span class="chip req-running">w toku</span> <small>15/12/2026 10:30 · admin</small></h2>
+  <h2 class="sub">@@KIND@@ · #@@ID@@ <span class="chip req-running">w toku</span> <small>09/02/2027 10:30 · admin</small></h2>
   
   <p class="waiting">Bot wykonuje prośbę…</p>
   
 </section></template>
 <template id="demo-request-done"><section class="card request">
-  <h2 class="sub">@@KIND@@ · #@@ID@@ <span class="chip req-done">gotowe</span> <small>15/12/2026 10:30 · admin</small></h2>
+  <h2 class="sub">@@KIND@@ · #@@ID@@ <span class="chip req-done">gotowe</span> <small>09/02/2027 10:30 · admin</small></h2>
   
   <pre class="result">@@TEXT@@</pre>
   
+</section></template>
+<template id="demo-docs-row"><tr data-doc="@@NAME@@">
+  <td class="doc-name"><strong><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>@@NAME@@</strong> <span class="dim">@@SIZE@@ · 09/02/2027 10:30</span></td>
+  <td data-label="stan" data-doc-state><span class="state warn">nowy, do zatwierdzenia</span></td>
+  <td class="doc-act">
+    <form method="post" action="#" data-demo-action="/baza-wiedzy/usun" class="inline" data-confirm="Usunąć „@@NAME@@” z serwera?
+Bot od razu przestanie korzystać z tego pliku. Tego nie da się cofnąć." data-danger>
+      <input type="hidden" name="csrf" value="demo">
+      <input type="hidden" name="name" value="@@NAME@@">
+      <input type="hidden" name="confirmed" value="">
+      <button type="submit" class="danger small" aria-label="Usuń: @@NAME@@"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Usuń</button>
+    </form></td>
+</tr></template>
+<template id="demo-docs-approve"><form method="post" action="#" data-demo-action="/prosba" class="inline" data-confirm="Zatwierdzić nowe pliki i przebudować indeks?
+• x
+Bot zacznie z nich korzystać w odpowiedziach.">
+  <input type="hidden" name="csrf" value="demo">
+  <input type="hidden" name="kind" value="reindex">
+  <input type="hidden" name="next" value="/baza-wiedzy">
+  <input type="hidden" name="approve" value="1"><input type="hidden" name="names" value="x">
+  <button type="submit" class="primary">Zatwierdź nowe i przebuduj</button>
+</form></template>
+<template id="demo-docs-state-new"><span class="state warn">nowy, do zatwierdzenia</span></template>
+<template id="demo-docs-state-changed"><span class="state warn">nowa wersja, czeka na przebudowę</span></template>
+<template id="demo-docs-state-indexed"><span class="state ok">w indeksie</span> <span class="dim">@@COUNT@@ fragm.</span></template>
+<template id="demo-docs-result-new"><section class="card request" data-upload-result>
+  <h2 class="sub">Wynik wgrywania</h2>
+  
+  <p><span class="state ok">zapisane</span> @@SAVED@@</p>
+  
+  <p><span class="state ok">zastąpione</span> @@REPLACED@@</p>
+  
+  
+  <p><span class="state error">nie zapisano</span> @@NAME@@: @@WHY@@</p>
+  
+  <p class="muted">Bot zacznie z nich korzystać, gdy zatwierdzisz nowe pliki i przebudujesz indeks.</p>
+  <div class="formbar"><form method="post" action="#" data-demo-action="/prosba" class="inline" data-confirm="Zatwierdzić nowe pliki i przebudować indeks?
+• x
+Bot zacznie z nich korzystać w odpowiedziach.">
+  <input type="hidden" name="csrf" value="demo">
+  <input type="hidden" name="kind" value="reindex">
+  <input type="hidden" name="next" value="/baza-wiedzy">
+  <input type="hidden" name="approve" value="1"><input type="hidden" name="names" value="x">
+  <button type="submit" class="primary">Zatwierdź nowe i przebuduj</button>
+</form></div>
+  
+</section></template>
+<template id="demo-docs-result-again"><section class="card request" data-upload-result>
+  <h2 class="sub">Wynik wgrywania</h2>
+  
+  <p><span class="state ok">zapisane</span> @@SAVED@@</p>
+  
+  <p><span class="state ok">zastąpione</span> @@REPLACED@@</p>
+  
+  
+  <p><span class="state error">nie zapisano</span> @@NAME@@: @@WHY@@</p>
+  
+  <p class="muted">Bot użyje nowej wersji po przebudowie indeksu: teraz albo w nocy.</p>
+  <div class="formbar"><form method="post" action="#" data-demo-action="/prosba" class="inline" data-confirm="Przebudować indeks teraz?
+Może to chwilę potrwać. Bot działa w tym czasie normalnie.">
+  <input type="hidden" name="csrf" value="demo">
+  <input type="hidden" name="kind" value="reindex">
+  <input type="hidden" name="next" value="/baza-wiedzy">
+  
+  <button type="submit" class="primary">Przebuduj teraz</button>
+</form></div>
 </section></template>
 </body>
 </html>
