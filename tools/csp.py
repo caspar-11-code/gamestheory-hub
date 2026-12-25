@@ -1,0 +1,63 @@
+"""Allow only our own inline scripts on the product pages (shaffe/, meczydupek/).
+
+The landing pages are single files with their scripts inside. Instead of letting every inline script run
+('unsafe-inline'), _headers lists the sha256 of each script that is really in the pages. Anything injected into a page
+does not match and is blocked by the browser.
+
+    python tools/csp.py            write the current hashes into _headers (the publish scripts of both products run this)
+    python tools/csp.py --check    compare only; exit code 1 when _headers is out of date
+"""
+import base64
+import hashlib
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HEADERS = ROOT / "_headers"
+FOLDERS = ("shaffe", "meczydupek")
+SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.S | re.I)
+DATA = re.compile(r"""type\s*=\s*["']?application/(?:ld\+)?json""", re.I)  # data blocks never run, so they need no hash
+HANDLER = re.compile(r"""<[a-z][^>]*?\s(on[a-z]+)\s*=\s*["']|(?:href|src|action)\s*=\s*["']\s*(javascript:)""", re.I)
+LINE_LIMIT = 2000  # Cloudflare Pages: characters per line in _headers
+
+
+def hashes(folder: str) -> list[str]:
+    found = set()
+    for page in sorted((ROOT / folder).rglob("*.html")):
+        if "demo" in page.relative_to(ROOT).parts:
+            continue  # the panel demo has its own, stricter rule: no inline code at all
+        html = page.read_bytes().decode("utf-8").replace("\r\n", "\n")
+        outside = SCRIPT.sub("", html)
+        if blocked := HANDLER.search(outside):
+            sys.exit(f"{page.relative_to(ROOT)}: {blocked.group(1) or blocked.group(2)} would be blocked, use addEventListener")
+        for attributes, code in SCRIPT.findall(html):
+            if re.search(r"\bsrc\s*=", attributes) or DATA.search(attributes):
+                continue
+            found.add("'sha256-" + base64.b64encode(hashlib.sha256(code.encode("utf-8")).digest()).decode() + "'")
+    if not found:
+        sys.exit(f"{folder}/: no inline scripts found, check the pages")
+    return sorted(found)
+
+
+def main() -> None:
+    old = HEADERS.read_bytes().decode("utf-8")
+    text = old
+    for folder in FOLDERS:
+        rule = re.compile(rf"(^/{folder}/\*\n(?:  .*\n)*?  Content-Security-Policy: .*?script-src )[^;]*(;.*$)", re.M)
+        text, count = rule.subn(lambda m: m.group(1) + " ".join(["'self'", *hashes(folder)]) + m.group(2), text)
+        if count != 1:
+            sys.exit(f"_headers: expected one rule for /{folder}/* with a script-src, found {count}")
+    if too_long := [line[:60] for line in text.splitlines() if len(line) > LINE_LIMIT]:
+        sys.exit(f"_headers: line longer than {LINE_LIMIT} characters: {too_long[0]}...")
+    if text == old:
+        print("_headers: script hashes are up to date")
+    elif "--check" in sys.argv[1:]:
+        sys.exit("_headers: script hashes are out of date, run python tools/csp.py")
+    else:
+        HEADERS.write_bytes(text.encode("utf-8"))
+        print("_headers: script hashes updated")
+
+
+if __name__ == "__main__":
+    main()
