@@ -292,7 +292,7 @@
 
   /* Config */
   pre.code { margin: 0; background: var(--code); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 20px 18px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .84rem; line-height: 1.65; color: var(--code-txt); box-shadow: var(--shadow); }
-  pre.code code { background: none; border: 0; border-radius: 0; padding: 0; }
+  pre.code code { background: none; border: 0; border-radius: 0; padding: 0; white-space: inherit; }
   .c-k { color: var(--code-key); } .c-s { color: var(--code-str); } .c-c { color: var(--code-dim); font-style: italic; } .c-n { color: var(--code-num); }
   @media (max-width: 560px) { .c-t { display: none; } }
   .code-cap { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--dim); margin: 0 0 8px; font-family: var(--mono); }
@@ -499,15 +499,15 @@
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Własny serwer · jawny kod · na co dzień</span>
-        <h1 id="hero-title">Bot, który pilnuje terminów zespołu <span class="grad">i zna Twój projekt.</span></h1>
-        <p class="lead">Męczydupek czyta Twoją Jira Cloud i przypomina ludziom na Discordzie, zanim coś się obsunie. Przed każdym spotkaniem zespołu daje krótki brief, a Jirę można zmienić jedną komendą. Zapytany o projekt odpowiada z Jiry i Twoich dokumentów – lokalnym modelem AI na Twoim serwerze. Nic nie trafia do zewnętrznych usług AI.</p>
+        <h1 id="hero-title">Bot, który pilnuje terminów zespołu <span class="grad">i zna Twój projekt.</span></h1>
+        <p class="lead">Męczydupek czyta Twoją Jira Cloud i przypomina ludziom na Discordzie, zanim coś się obsunie. Przed każdym spotkaniem zespołu daje krótki brief, a Jirę można zmienić jedną komendą. Zapytany o projekt odpowiada z Jiry i Twoich dokumentów – lokalnym modelem AI na Twoim serwerze. Nic nie trafia do zewnętrznych usług AI.</p>
         <div class="cta-row cta-hero">
-          <a class="btn btn-primary" href="https://github.com/caspar-11-code/meczydupek" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Pobierz z GitHuba</a>
+          <a class="btn btn-primary" href="https://github.com/caspar-11-code/meczydupek" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Pobierz z GitHuba</a>
           <a class="btn btn-ghost" href="demo/"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Wypróbuj demo</a>
-          <a class="btn btn-setup" href="#contact"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></svg>Porozmawiajmy o wdrożeniu<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-setup" href="#contact"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></svg>Porozmawiajmy o wdrożeniu<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <div class="note">
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Działa z darmową Jira Cloud</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Działa z darmową Jira Cloud</span>
           <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bez otwartych portów</span>
           <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bezpłatny do użytku niekomercyjnego</span>
         </div>
@@ -537,14 +537,14 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
           <div class="dc-typing" id="dc-typing" aria-hidden="true"></div>
           <div class="dc-input" id="dc-input" aria-hidden="true">Napisz: #terminy</div>
         </div>
-        <p class="mock-note"><span id="mock-lang-note">Przykładowe dane: fikcyjny zespół i plan. Bot mówi po polsku albo po angielsku.</span> <button class="linkbtn" id="mock-lang" type="button" aria-pressed="false">Zobacz po angielsku</button></p>
+        <p class="mock-note"><span id="mock-lang-note">Przykładowe dane: fikcyjny zespół i plan. Bot mówi po polsku albo po angielsku.</span> <button class="linkbtn" id="mock-lang" type="button" aria-pressed="false">Zobacz po angielsku</button></p>
       </div>
     </div>
   </section>
 
   <div class="wrap reveal">
     <div class="stats" role="list" aria-label="Męczydupek w liczbach">
-      <div class="stat" role="listitem"><b>zespół <em>12</em> osób</b><span>korzysta z niego codziennie – nasz</span></div>
+      <div class="stat" role="listitem"><b>zespół <em>12</em> osób</b><span>korzysta z niego codziennie – nasz</span></div>
       <div class="stat" role="listitem"><b>24/7</b><span>na naszym serwerze, bez doglądania</span></div>
       <div class="stat" role="listitem"><b>Jira Cloud <em>Free</em></b><span>wystarczy – bot nie zajmuje miejsca użytkownika</span></div>
       <div class="stat" role="listitem"><b>0</b><span>zewnętrznych usług AI – model działa na Twoim sprzęcie</span></div>
@@ -556,12 +556,12 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
       <div class="section-head reveal">
         <span class="kicker">Problem</span>
         <h2 id="pain-title">Jira zna każdy termin.<br>Nikt nie czyta maili z&nbsp;Jiry.</h2>
-        <p>Plany nie sypią się na wielkich decyzjach. Sypią się, kiedy małe terminy po cichu uciekają, spotkanie zaczyna się od „to na czym stoimy?”, a ustalenie sprzed miesiąca jest już tylko w czyjejś głowie.</p>
+        <p>Plany nie sypią się na wielkich decyzjach. Sypią się, kiedy małe terminy po cichu uciekają, spotkanie zaczyna się od „to na czym stoimy?”, a ustalenie sprzed miesiąca jest już tylko w czyjejś głowie.</p>
       </div>
       <div class="pains">
-        <div class="pain reveal"><p class="q">„Nie wiedziałem, że to na ten tydzień.”</p><p><b>Męczydupek:</b> przypomina przed startem i przed terminem, licząc dni robocze, tam, gdzie zespół i tak pisze. Zaległe sprawy trafiają do lidera obszaru.</p></div>
-        <div class="pain reveal"><p class="q">„To najpierw 20 minut statusu.”</p><p><b>Męczydupek:</b> przed każdym spotkaniem wrzuca na kanał brief – co w toku, co zrobione, co po terminie, co zablokowane i co czeka na decyzję. Spotkanie zaczyna się od decyzji.</p></div>
-        <div class="pain reveal"><p class="q">„Co my właściwie ustaliliśmy?”</p><p><b>Męczydupek:</b> <code>/zapytaj</code> przeszukuje decyzje w Jirze i Twoje dokumenty i odpowiada ze źródłami. Jeśli nic nie ma, mówi to wprost – nie zmyśla.</p></div>
+        <div class="pain reveal"><p class="q">„Nie wiedziałem, że to na ten tydzień.”</p><p><b>Męczydupek:</b> przypomina przed startem i przed terminem, licząc dni robocze, tam, gdzie zespół i tak pisze. Zaległe sprawy trafiają do lidera obszaru.</p></div>
+        <div class="pain reveal"><p class="q">„To najpierw 20 minut statusu.”</p><p><b>Męczydupek:</b> przed każdym spotkaniem wrzuca na kanał brief – co w toku, co zrobione, co po terminie, co zablokowane i co czeka na decyzję. Spotkanie zaczyna się od decyzji.</p></div>
+        <div class="pain reveal"><p class="q">„Co my właściwie ustaliliśmy?”</p><p><b>Męczydupek:</b> <code>/zapytaj</code> przeszukuje decyzje w Jirze i Twoje dokumenty i odpowiada ze źródłami. Jeśli nic nie ma, mówi to wprost – nie zmyśla.</p></div>
       </div>
     </div>
   </section>
@@ -571,43 +571,43 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
       <div class="section-head reveal">
         <span class="kicker">Funkcje</span>
         <h2 id="features-title">Wszystko, czego zespół potrzebuje, żeby trzymać terminy.<br>Nic ponad to.</h2>
-        <p>Zajmuje się tylko zarządzaniem zadaniami: co trzeba zrobić, kto odpowiada, kto wspiera, do kiedy i co jest ustalone. Bez śledzenia czasu i bez story pointów.</p>
+        <p>Zajmuje się tylko zarządzaniem zadaniami: co trzeba zrobić, kto odpowiada, kto wspiera, do kiedy i co jest ustalone. Bez śledzenia czasu i bez story pointów.</p>
       </div>
       <div class="grid">
         <article class="card reveal">
           <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
           <h3>Przypomnienia, które ustawiasz</h3>
-          <p>Przed startem, tydzień przed terminem, dwa dni robocze przed i w dniu terminu. Każdy odstęp ustawiasz sam.</p>
-          <ul><li>Dni robocze i święta brane pod uwagę</li><li>Wiadomości tylko w godzinach pracy</li><li>Eskalacja do lidera obszaru po N dniach</li><li><code>/urlop</code> wstrzymuje przypomnienia na czas urlopu</li></ul>
+          <p>Przed startem, tydzień przed terminem, dwa dni robocze przed i w dniu terminu. Każdy odstęp ustawiasz sam.</p>
+          <ul><li>Dni robocze i święta brane pod uwagę</li><li>Wiadomości tylko w godzinach pracy</li><li>Eskalacja do lidera obszaru po N dniach</li><li><code>/urlop</code> wstrzymuje przypomnienia na czas urlopu</li></ul>
         </article>
         <article class="card reveal">
           <div class="ic a" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15h4"/></svg></div>
-          <h3>Brief przed spotkaniem i podsumowanie tygodnia</h3>
-          <p>Brief na kanale przed cotygodniowym spotkaniem, podsumowanie w każdy piątek i codzienny raport zmian w planie dla koordynacji.</p>
-          <ul><li>Na kanale liczby, szczegóły prywatnie</li><li>Co tydzień plan w pliku XLSX</li><li>Opcjonalnie codzienne zestawienie i przegląd w poniedziałek</li></ul>
+          <h3>Brief przed spotkaniem i podsumowanie tygodnia</h3>
+          <p>Brief na kanale przed cotygodniowym spotkaniem, podsumowanie w każdy piątek i codzienny raport zmian w planie dla koordynacji.</p>
+          <ul><li>Na kanale liczby, szczegóły prywatnie</li><li>Co tydzień plan w pliku XLSX</li><li>Opcjonalnie codzienne zestawienie i przegląd w poniedziałek</li></ul>
         </article>
         <article class="card reveal">
           <div class="ic g" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6M12 19h8"/></svg></div>
           <h3>Komendy, które zmieniają Jirę</h3>
-          <p>Oznacz zadanie jako w toku, zrobione albo zablokowane, poproś o nowy termin, dodaj pomysł albo nowe zadanie – bez otwierania Jiry. Każda zmiana jest podpisana imieniem osoby, która o nią poprosiła.</p>
+          <p>Oznacz zadanie jako w toku, zrobione albo zablokowane, poproś o nowy termin, dodaj pomysł albo nowe zadanie – bez otwierania Jiry. Każda zmiana jest podpisana imieniem osoby, która o nią poprosiła.</p>
           <ul><li><code>/moje</code> – moje zadania na tydzień albo miesiąc</li><li><code>/zrobione</code>, <code>/blokada</code>, <code>/przesun</code></li><li><code>/dodaj</code> → <code>/akceptuj</code> dla nowych zadań</li></ul>
         </article>
         <article class="card reveal">
           <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h7M9 11h5"/></svg></div>
           <h3>Baza wiedzy projektu</h3>
-          <p>Lokalny RAG na Jirze i Twoich dokumentach. Odpowiedzi ze źródłami, a nowe pliki trafiają do indeksu dopiero po zatwierdzeniu przez administratora.</p>
+          <p>Lokalny RAG na Jirze i Twoich dokumentach. Odpowiedzi ze źródłami, a nowe pliki trafiają do indeksu dopiero po zatwierdzeniu przez administratora.</p>
           <ul><li><code>.md</code> <code>.txt</code> <code>.docx</code> <code>.xlsx</code> <code>.pdf</code></li><li>Jira indeksowana co noc</li><li><code>/podpowiedz</code> podsuwa kolejne kroki</li></ul>
         </article>
         <article class="card reveal">
           <div class="ic a" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
           <h3>Plan → Jira, zawsze zgodne</h3>
-          <p>Z planu powstają w Jirze epiki, zadania, podzadania, decyzje i zależności. Po każdym spotkaniu planistycznym synchronizujesz jeszcze raz, a kontrola różnic pokazuje wszystko, co się rozjechało.</p>
+          <p>Z planu powstają w Jirze epiki, zadania, podzadania, decyzje i zależności. Po każdym spotkaniu planistycznym synchronizujesz jeszcze raz, a kontrola różnic pokazuje wszystko, co się rozjechało.</p>
           <ul><li>Zawsze najpierw próba na sucho</li><li>Niczego nie usuwa</li><li>Zmiany masowe bez lawiny maili</li></ul>
         </article>
         <article class="card reveal">
           <div class="ic g" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <h3>Bezpieczny z założenia</h3>
-          <p>Na Twoim serwerze, bez portów przychodzących, kontener bez roota, sekrety tylko w <code>.env</code>. Filtr tematów nie przepuszcza do wiadomości kwot, stawek ani godzin.</p>
+          <h3>Bezpieczny z założenia</h3>
+          <p>Na Twoim serwerze, bez portów przychodzących, kontener bez roota, sekrety tylko w <code>.env</code>. Filtr tematów nie przepuszcza do wiadomości kwot, stawek ani godzin.</p>
           <ul><li>Tryb shadow: najpierw podgląd, potem start</li><li>AI niczego nie zmienia</li><li>Dane zostają na Twoim serwerze</li></ul>
         </article>
       </div>
@@ -618,14 +618,14 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
     <div class="wrap">
       <div class="section-head reveal">
         <span class="kicker">Panel administratora</span>
-        <h2 id="panel-title">Zarządzaj z przeglądarki, nie z pliku YAML.</h2>
-        <p>Opcjonalny panel w przeglądarce obok bota. Od razu widać, czy wszystko działa. Tu akceptujesz nowe zadania, przeglądasz plan i zmieniasz harmonogram, przypomnienia i osoby. Każdą zmianę wykonuje bot, tak samo jak komendy na Discordzie, a panel zapisuje, kto co zrobił.</p>
+        <h2 id="panel-title">Zarządzaj z przeglądarki, nie z pliku YAML.</h2>
+        <p>Opcjonalny panel w przeglądarce obok bota. Od razu widać, czy wszystko działa. Tu akceptujesz nowe zadania, przeglądasz plan i zmieniasz harmonogram, przypomnienia i osoby. Każdą zmianę wykonuje bot, tak samo jak komendy na Discordzie, a panel zapisuje, kto co zrobił.</p>
       </div>
       <div class="shots reveal">
         <div class="shot-bar">
           <div class="shot-tabs" role="tablist" aria-label="Ekrany panelu administratora">
             <button class="shot-tab" role="tab" aria-selected="true" aria-controls="shot-panel" data-shot="overview" data-path="/" data-cap="czy bot działa, kiedy ostatnio czytał Jirę, jak długo jest ważny token i co wyśle najbliżej – na zielono, żółto albo czerwono." data-alt="Panel administratora Męczydupka: pulpit z przeglądem">Przegląd</button>
-            <button class="shot-tab" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1" data-shot="tasks" data-path="/zadania" data-cap="cały plan z filtrami. Nowe zadania z /dodaj czekają tu na akceptację; każda akcja prosi o potwierdzenie i trafia do dziennika." data-alt="Ekran Zadania w panelu z potwierdzeniem akceptacji">Zadania i akceptacja</button>
+            <button class="shot-tab" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1" data-shot="tasks" data-path="/zadania" data-cap="cały plan z filtrami. Nowe zadania z /dodaj czekają tu na akceptację; każda akcja prosi o potwierdzenie i trafia do dziennika." data-alt="Ekran Zadania w panelu z potwierdzeniem akceptacji">Zadania i akceptacja</button>
             <button class="shot-tab" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1" data-shot="schedule" data-path="/harmonogram" data-cap="godziny pracy, spotkanie zespołu, piątkowe podsumowanie i święta, sprawdzane na bieżąco." data-alt="Ustawienia harmonogramu w panelu administratora">Harmonogram</button>
             <button class="shot-tab" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1" data-shot="preview" data-path="/podglad" data-cap="dokładnie to, co bot wyśle w najbliższych dniach i do kogo – zanim go włączysz." data-alt="Podgląd wiadomości, które wyśle bot">Podgląd wiadomości</button>
             <button class="shot-tab" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1" data-shot="login" data-path="/logowanie" data-cap="osobne konta, blokada po nieudanych próbach i wylogowanie po bezczynności. Panel słucha tylko na lokalnym adresie serwera." data-alt="Ekran logowania panelu administratora">Logowanie</button>
@@ -642,13 +642,13 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
           </figure>
           <figure class="phone"><img id="shot-phone" src="img/panel/pl/mobile-dark.webp" width="750" height="1624" alt="Przegląd na telefonie" loading="lazy" decoding="async"></figure>
         </div>
-        <p class="shot-cap" id="shot-cap" aria-live="polite"><b>Przegląd</b> – czy bot działa, kiedy ostatnio czytał Jirę, jak długo jest ważny token i co wyśle najbliżej – na zielono, żółto albo czerwono.</p>
+        <p class="shot-cap" id="shot-cap" aria-live="polite"><b>Przegląd</b> – czy bot działa, kiedy ostatnio czytał Jirę, jak długo jest ważny token i co wyśle najbliżej – na zielono, żółto albo czerwono.</p>
       </div>
       <div class="panel-points">
-        <div class="pp reveal"><h3>Wszystko na jednym ekranie</h3><p>Stan bota, ostatni odczyt Jiry, ważność tokenu, AI i najbliższe wiadomości w jednym miejscu.</p></div>
-        <div class="pp reveal"><h3>Zadania i akceptacja</h3><p>Filtry po statusie, osobie i obszarze, akceptacja nowych zadań i oznaczanie: zrobione, w toku, zablokowane.</p></div>
-        <div class="pp reveal"><h3>Bezpieczny od początku</h3><p>Tylko lokalny adres, osobne konta z blokadą po nieudanych próbach, a każda zmiana ustawień sprawdzona, zapisana w dzienniku i odwracalna.</p></div>
-        <div class="pp reveal"><h3>Po swojemu</h3><p>Jasny albo ciemny, po polsku albo po angielsku i cztery ikony bota do wyboru:</p><div class="pp-icons"><a href="demo/appearance.html?icon=clock" aria-label="Zegar: wypróbuj tę ikonę w demo"><img src="assets/ikona-clock.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a><a href="demo/appearance.html?icon=bell" aria-label="Dzwonek: wypróbuj tę ikonę w demo"><img src="assets/ikona-bell.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a><a href="demo/appearance.html?icon=calendar" aria-label="Kalendarz: wypróbuj tę ikonę w demo"><img src="assets/ikona-calendar.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a><a href="demo/appearance.html?icon=woodpecker" aria-label="Dzięcioł: wypróbuj tę ikonę w demo"><img src="assets/ikona-woodpecker.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a></div></div>
+        <div class="pp reveal"><h3>Wszystko na jednym ekranie</h3><p>Stan bota, ostatni odczyt Jiry, ważność tokenu, AI i najbliższe wiadomości w jednym miejscu.</p></div>
+        <div class="pp reveal"><h3>Zadania i akceptacja</h3><p>Filtry po statusie, osobie i obszarze, akceptacja nowych zadań i oznaczanie: zrobione, w toku, zablokowane.</p></div>
+        <div class="pp reveal"><h3>Bezpieczny od początku</h3><p>Tylko lokalny adres, osobne konta z blokadą po nieudanych próbach, a każda zmiana ustawień sprawdzona, zapisana w dzienniku i odwracalna.</p></div>
+        <div class="pp reveal"><h3>Po swojemu</h3><p>Jasny albo ciemny, po polsku albo po angielsku i cztery ikony bota do wyboru:</p><div class="pp-icons"><a href="demo/appearance.html?icon=clock" aria-label="Zegar: wypróbuj tę ikonę w demo"><img src="assets/ikona-clock.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a><a href="demo/appearance.html?icon=bell" aria-label="Dzwonek: wypróbuj tę ikonę w demo"><img src="assets/ikona-bell.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a><a href="demo/appearance.html?icon=calendar" aria-label="Kalendarz: wypróbuj tę ikonę w demo"><img src="assets/ikona-calendar.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a><a href="demo/appearance.html?icon=woodpecker" aria-label="Dzięcioł: wypróbuj tę ikonę w demo"><img src="assets/ikona-woodpecker.svg" width="40" height="40" alt="" loading="lazy" decoding="async"></a></div></div>
       </div>
       <div class="cta-row panel-cta reveal">
         <a class="btn btn-primary" href="demo/"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Otwórz demo na żywo</a>
@@ -667,7 +667,7 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
       <div class="section-head reveal">
         <span class="kicker">Jak to działa</span>
         <h2 id="how-title">Jeden kontener obok narzędzi, których już używasz.</h2>
-        <p>Bot działa na Twoim serwerze, czyta Jirę przez konto usługowe i rozmawia z zespołem na Discordzie. Opcjonalna AI działa obok. Bez webhooków, bez portów przychodzących i bez nowej aplikacji, której ktoś musiałby się uczyć.</p>
+        <p>Bot działa na Twoim serwerze, czyta Jirę przez konto usługowe i rozmawia z zespołem na Discordzie. Opcjonalna AI działa obok. Bez webhooków, bez portów przychodzących i bez nowej aplikacji, której ktoś musiałby się uczyć.</p>
       </div>
       <div class="arch reveal">
         <svg class="wide" viewBox="0 0 1000 430" role="img" aria-labelledby="arch-t arch-d" focusable="false">
@@ -747,9 +747,9 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
         </svg>
       </div>
       <div class="steps">
-        <div class="step reveal"><h3>Połącz</h3><p>Załóż konto usługowe Jiry (nie zajmuje miejsca użytkownika) i bota Discorda, uzupełnij <code>config.yaml</code>, wpisz dwa tokeny do <code>.env</code> i uruchom <code>docker compose up -d</code>.</p></div>
-        <div class="step reveal"><h3>Dostrój</h3><p>Ustaw dzień spotkania, godzinę podsumowania, jak wcześnie przypominać i kiedy eskalować. Przypisz obszary planu do liderów. Włącz AI, jeśli masz kartę graficzną.</p></div>
-        <div class="step reveal"><h3>Wystartuj bezpiecznie</h3><p>Bot zaczyna w <b>trybie shadow</b> – każda wiadomość trafia tylko do koordynacji. Podejrzyj kolejne dni przez <code>/mdk-podglad</code>, potem przełącz <code>/mdk-tryb live</code>.</p></div>
+        <div class="step reveal"><h3>Połącz</h3><p>Załóż konto usługowe Jiry (nie zajmuje miejsca użytkownika) i bota Discorda, uzupełnij <code>config.yaml</code>, wpisz dwa tokeny do <code>.env</code> i uruchom <code>docker compose up -d</code>.</p></div>
+        <div class="step reveal"><h3>Dostrój</h3><p>Ustaw dzień spotkania, godzinę podsumowania, jak wcześnie przypominać i kiedy eskalować. Przypisz obszary planu do liderów. Włącz AI, jeśli masz kartę graficzną.</p></div>
+        <div class="step reveal"><h3>Wystartuj bezpiecznie</h3><p>Bot zaczyna w <b>trybie shadow</b> – każda wiadomość trafia tylko do koordynacji. Podejrzyj kolejne dni przez <code>/mdk-podglad</code>, potem przełącz <code>/mdk-tryb live</code>.</p></div>
       </div>
     </div>
   </section>
@@ -758,13 +758,13 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
     <div class="wrap split">
       <div class="reveal">
         <span class="kicker">Baza wiedzy</span>
-        <h2 id="kb-title">Nie tylko męczy o terminy.<br>Pamięta każde ustalenie.</h2>
-        <p style="color:var(--muted)">Męczydupek trzyma lokalny indeks projektu: każde zadanie, decyzję i pomysł z Jiry oraz wybrane przez Ciebie dokumenty – specyfikacje, notatki ze spotkań, wymagania. Zadaj pytanie na Discordzie, a model odpowie na podstawie tego, co znajdzie, podając klucz z Jiry albo nazwę pliku.</p>
+        <h2 id="kb-title">Nie tylko męczy o terminy.<br>Pamięta każde ustalenie.</h2>
+        <p style="color:var(--muted)">Męczydupek trzyma lokalny indeks projektu: każde zadanie, decyzję i pomysł z Jiry oraz wybrane przez Ciebie dokumenty – specyfikacje, notatki ze spotkań, wymagania. Zadaj pytanie na Discordzie, a model odpowie na podstawie tego, co znajdzie, podając klucz z Jiry albo nazwę pliku.</p>
         <ul class="checks">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Odpowiada ze źródłami albo uczciwie mówi, że nie znalazł.</b> Model odpowiada tylko na podstawie znalezionych fragmentów.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Zostaje na Twoim serwerze.</b> Ollama działa obok bota, z dowolnym modelem. Domyślnie Bielik 11B i embeddingi <code>bge-m3</code>.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Ty decydujesz, co czyta.</b> Nowe pliki trafiają do indeksu dopiero po zatwierdzeniu przez administratora, a pliki finansowe i umowy są pomijane automatycznie.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Odpowiedź widać w trakcie pisania</b>, a każdy ma dzienny limit pytań. AI nie ma żadnych narzędzi, więc niczego nie zmieni.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Zostaje na Twoim serwerze.</b> Ollama działa obok bota, z dowolnym modelem. Domyślnie Bielik 11B i embeddingi <code>bge-m3</code>.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Ty decydujesz, co czyta.</b> Nowe pliki trafiają do indeksu dopiero po zatwierdzeniu przez administratora, a pliki finansowe i umowy są pomijane automatycznie.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Odpowiedź widać w trakcie pisania</b>, a każdy ma dzienny limit pytań. AI nie ma żadnych narzędzi, więc niczego nie zmieni.</span></li>
         </ul>
       </div>
       <div class="reveal">
@@ -777,9 +777,9 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
             <div class="l-rel">zwolniona</div>
           </div>
           <div class="lane-axis"><span>noc</span><span>pierwsze pytanie</span><span>gorąca godzina</span><span>+20 min ciszy</span></div>
-          <p>Model wczytuje się przy pierwszym pytaniu i zwalnia pamięć po 20 minutach bez pytań, więc przez resztę czasu karta jest wolna na trening i inne zadania. Bot uprzedza, że model się wczytuje, więc nikt nie czeka w ciszy. Z wyłączoną AI bot w ogóle nie używa karty.</p>
+          <p>Model wczytuje się przy pierwszym pytaniu i zwalnia pamięć po 20 minutach bez pytań, więc przez resztę czasu karta jest wolna na trening i inne zadania. Bot uprzedza, że model się wczytuje, więc nikt nie czeka w ciszy. Z wyłączoną AI bot w ogóle nie używa karty.</p>
           <div class="sources">
-            <div class="src-box"><b>Jira</b>zadania, decyzje z ustaleniami, pomysły, epiki – indeksowane co noc</div>
+            <div class="src-box"><b>Jira</b>zadania, decyzje z ustaleniami, pomysły, epiki – indeksowane co noc</div>
             <div class="src-box"><b>Twoje dokumenty</b>jeden folder, tylko do odczytu, zatwierdzane plik po pliku</div>
           </div>
         </div>
@@ -792,13 +792,13 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
       <div class="reveal">
         <span class="kicker">Konfigurowalny</span>
         <h2 id="cfg-title">Twój rytm, nie nasz.</h2>
-        <p style="color:var(--muted)">Każda wiadomość ma swój włącznik i godzinę. Spokojny zespół może dostawać wiadomości dwa razy w tygodniu, a zespół, który potrzebuje ścisłego pilnowania, codzienne zestawienie z eskalacją. Wszystko jest w jednym czytelnym pliku YAML, a zmienić to można także w panelu administratora.</p>
+        <p style="color:var(--muted)">Każda wiadomość ma swój włącznik i godzinę. Spokojny zespół może dostawać wiadomości dwa razy w tygodniu, a zespół, który potrzebuje ścisłego pilnowania, codzienne zestawienie z eskalacją. Wszystko jest w jednym czytelnym pliku YAML, a zmienić to można także w panelu administratora.</p>
         <ul class="checks">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Częstotliwość:</b> brief, podsumowanie, zestawienie i przegląd – każde z własną godziną albo wyłączone.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Zasady przypomnień:</b> dni przed startem i terminem, progi eskalacji, przypomnienia o decyzjach.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Synchronizacja z Jirą:</b> domyślnie odczyt co 10 minut, a zmiany z komend bot widzi od razu.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>AI:</b> włączona albo nie, model, jak długo zostaje w pamięci i dzienny limit.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Język:</b> polski albo angielski – nazwy komend, wiadomości i odpowiedzi AI.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Częstotliwość:</b> brief, podsumowanie, zestawienie i przegląd – każde z własną godziną albo wyłączone.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Zasady przypomnień:</b> dni przed startem i terminem, progi eskalacji, przypomnienia o decyzjach.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Synchronizacja z Jirą:</b> domyślnie odczyt co 10 minut, a zmiany z komend bot widzi od razu.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>AI:</b> włączona albo nie, model, jak długo zostaje w pamięci i dzienny limit.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Język:</b> polski albo angielski – nazwy komend, wiadomości i odpowiedzi AI.</span></li>
         </ul>
       </div>
       <div class="reveal">
@@ -829,16 +829,16 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
     <div class="wrap">
       <div class="dog reveal">
         <div>
-          <span class="kicker">Sami z niego korzystamy</span>
+          <span class="kicker">Sami z niego korzystamy</span>
           <h2 id="dog-title">Zbudowany przez zespół projektowy dla zespołów projektowych.</h2>
-          <p>Męczydupek to nie koncept, który liczymy komuś sprzedać. Napisaliśmy go do własnego projektu badawczo-rozwojowego i używamy go codziennie. Maile z Jiry nie wystarczały, a nikt nie chciał ręcznie gonić ludzi.</p>
-          <p>Nasz 12-osobowy zespół pracuje z nim na co dzień, a bot działa przez całą dobę. W Jirze jest wielokrotnie więcej epików, zadań i decyzji niż osób w zespole. Każda nowa funkcja powstała, bo była nam potrzebna w prawdziwym tygodniu pracy.</p>
+          <p>Męczydupek to nie koncept, który liczymy komuś sprzedać. Napisaliśmy go do własnego projektu badawczo-rozwojowego i używamy go codziennie. Maile z Jiry nie wystarczały, a nikt nie chciał ręcznie gonić ludzi.</p>
+          <p>Nasz 12-osobowy zespół pracuje z nim na co dzień, a bot działa przez całą dobę. W Jirze jest wielokrotnie więcej epików, zadań i decyzji niż osób w zespole. Każda nowa funkcja powstała, bo była nam potrzebna w prawdziwym tygodniu pracy.</p>
         </div>
         <div class="dog-list">
-          <div class="dog-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Działa 24/7 na naszym serwerze</b><span>Sam wstaje po restarcie, co noc robi kopię i przypomina, zanim wygaśnie token Jiry.</span></div></div>
-          <div class="dog-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><div><b>Zespół dodaje pracę z Discorda</b><span>Nowe zadania przez <code>/dodaj</code> – zaakceptować może każdy – a pomysły przez <code>/pomysl</code>.</span></div></div>
+          <div class="dog-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Działa 24/7 na naszym serwerze</b><span>Sam wstaje po restarcie, co noc robi kopię i przypomina, zanim wygaśnie token Jiry.</span></div></div>
+          <div class="dog-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><div><b>Zespół dodaje pracę z Discorda</b><span>Nowe zadania przez <code>/dodaj</code> – zaakceptować może każdy – a pomysły przez <code>/pomysl</code>.</span></div></div>
           <div class="dog-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><b>Spotkania zaczynają się od decyzji</b><span>Brief jest na kanale godzinę wcześniej, więc zespół przychodzi, wiedząc, co trzeba ustalić.</span></div></div>
-          <div class="dog-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg><div><b>Pytamy go o własny projekt</b><span>O ustalenia sprzed tygodni i o to, czego wymaga specyfikacja – każda odpowiedź ze źródłami.</span></div></div>
+          <div class="dog-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg><div><b>Pytamy go o własny projekt</b><span>O ustalenia sprzed tygodni i o to, czego wymaga specyfikacja – każda odpowiedź ze źródłami.</span></div></div>
         </div>
       </div>
     </div>
@@ -847,34 +847,34 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
   <section id="teams" aria-labelledby="teams-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="kicker">Dla zespołów i firm</span>
+        <span class="kicker">Dla zespołów i firm</span>
         <h2 id="teams-title">Wdróż sam albo zróbmy to razem.</h2>
-        <p>Kod jest jawny, a osoby prywatne, szkoły, uczelnie, urzędy i organizacje charytatywne korzystają z Męczydupka bezpłatnie. Firmy potrzebują licencji komercyjnej, którą dostaną od nas. A jeśli wolisz nie spędzać popołudnia nad schematami Jiry, kontami usługowymi i doborem karty graficznej, robiliśmy to już i chętnie pomożemy.</p>
+        <p>Kod jest jawny, a osoby prywatne, szkoły, uczelnie, urzędy i organizacje charytatywne korzystają z Męczydupka bezpłatnie. Firmy potrzebują licencji komercyjnej, którą dostaną od nas. A jeśli wolisz nie spędzać popołudnia nad schematami Jiry, kontami usługowymi i doborem karty graficznej, robiliśmy to już i chętnie pomożemy.</p>
       </div>
       <div class="offer">
         <div class="plan reveal">
           <span class="lbl">Samodzielnie</span>
           <h3>Zrób to sam</h3>
-          <p>Dla zespołów, w których ktoś swobodnie czuje się z Dockerem.</p>
+          <p>Dla zespołów, w których ktoś swobodnie czuje się z Dockerem.</p>
           <ul class="checks">
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Pełny kod źródłowy, bezpłatnie do użytku niekomercyjnego</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Dokumentacja po polsku i angielsku, krok po kroku</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Docker Compose na Linuksie albo Windowsie z WSL2</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Testy, które działają bez Jiry i Discorda</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Opcjonalny panel administratora w przeglądarce</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Dokumentacja po polsku i angielsku, krok po kroku</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Docker Compose na Linuksie albo Windowsie z WSL2</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Testy, które działają bez Jiry i Discorda</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Opcjonalny panel administratora w przeglądarce</span></li>
           </ul>
           <a class="btn btn-ghost" href="https://github.com/caspar-11-code/meczydupek/blob/main/QUICKSTART.pl.md" rel="noopener">Przeczytaj szybki start</a>
         </div>
         <div class="plan hl reveal">
-          <span class="lbl">Z naszą pomocą</span>
-          <h3>Wdrożymy go z Tobą</h3>
-          <p>Dla zespołów i firm, które chcą, żeby po prostu działał.</p>
+          <span class="lbl">Z naszą pomocą</span>
+          <h3>Wdrożymy go z Tobą</h3>
+          <p>Dla zespołów i firm, które chcą, żeby po prostu działał.</p>
           <ul class="checks">
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Licencja komercyjna dla Twojej firmy</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Struktura projektu w Jirze: typy, statusy i pola</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Konto usługowe, bot Discorda i serwer dopasowany do Twojego sprzętu</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Struktura projektu w Jirze: typy, statusy i pola</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Konto usługowe, bot Discorda i serwer dopasowany do Twojego sprzętu</span></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Import Twojego planu do Jiry, przypomnienia dopasowane do Waszego rytmu</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Baza wiedzy z Twoimi dokumentami i wprowadzenie zespołu</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Baza wiedzy z Twoimi dokumentami i wprowadzenie zespołu</span></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Potrzebne dostosowania, np. własne raporty albo sposób pracy</span></li>
           </ul>
           <a class="btn btn-amber" href="#contact">Porozmawiajmy</a>
@@ -887,21 +887,21 @@ Szczegóły: <span class="cmd">/moje</span> · <span class="cmd">/ustalenia</spa
     <div class="wrap">
       <div class="section-head reveal">
         <span class="kicker">Pod maską</span>
-        <h2 id="specs-title">Szczegóły techniczne bez owijania w bawełnę.</h2>
-        <p>Bez czarnej skrzynki: na czym jest zbudowany i czego potrzebuje.</p>
+        <h2 id="specs-title">Szczegóły techniczne bez owijania w bawełnę.</h2>
+        <p>Bez czarnej skrzynki: na czym jest zbudowany i czego potrzebuje.</p>
       </div>
       <div class="spec-grid">
         <table class="specs reveal">
           <caption class="sr">Specyfikacja techniczna</caption>
           <tr><th scope="row">Technologie</th><td>Python 3.12 · discord.py · httpx · pydantic · APScheduler · SQLite · openpyxl · pytest</td></tr>
-          <tr><th scope="row">Wdrożenie</th><td>Docker Compose; Linux albo Windows z WSL2 (własna dystrybucja, autostart, bez Docker Desktop)</td></tr>
-          <tr><th scope="row">Jira</th><td>Jira Cloud REST API v3 przez konto usługowe Atlassian; działa na planie Free; typy i statusy rozpoznawane po ID, w dowolnym języku interfejsu</td></tr>
-          <tr><th scope="row">Discord</th><td>Komendy z ukośnikiem na Twoim serwerze Discorda, wiadomości prywatne i jeden kanał; bez uprzywilejowanych intencji, minimalne uprawnienia</td></tr>
-          <tr><th scope="row">AI (opcjonalnie)</th><td>Ollama z wybranym modelem (domyślnie Bielik 11B, embeddingi <code>bge-m3</code>); na karcie graficznej albo wolniej na CPU</td></tr>
-          <tr><th scope="row">Sieć</th><td>Tylko połączenia wychodzące do Jiry i Discorda; bez portów przychodzących i webhooków</td></tr>
-          <tr><th scope="row">Bezpieczeństwo</th><td>Kontener bez roota, tylko do odczytu, bez dodatkowych uprawnień jądra (capabilities); sekrety tylko w <code>.env</code>; codzienne kopie</td></tr>
-          <tr><th scope="row">Język</th><td>Polski albo angielski, jeden na instalację (<code>language</code> w <code>config.yaml</code>); dokumentacja w obu językach</td></tr>
-          <tr><th scope="row">Panel administratora</th><td>Opcjonalny, w tym samym projekcie Compose (profil <code>panel</code>): FastAPI i Jinja, strony renderowane na serwerze, bez zasobów z zewnątrz; tylko 127.0.0.1, osobne konta, sesje z ochroną CSRF, dziennik zmian</td></tr>
+          <tr><th scope="row">Wdrożenie</th><td>Docker Compose; Linux albo Windows z WSL2 (własna dystrybucja, autostart, bez Docker Desktop)</td></tr>
+          <tr><th scope="row">Jira</th><td>Jira Cloud REST API v3 przez konto usługowe Atlassian; działa na planie Free; typy i statusy rozpoznawane po ID, w dowolnym języku interfejsu</td></tr>
+          <tr><th scope="row">Discord</th><td>Komendy z ukośnikiem na Twoim serwerze Discorda, wiadomości prywatne i jeden kanał; bez uprzywilejowanych intencji, minimalne uprawnienia</td></tr>
+          <tr><th scope="row">AI (opcjonalnie)</th><td>Ollama z wybranym modelem (domyślnie Bielik 11B, embeddingi <code>bge-m3</code>); na karcie graficznej albo wolniej na CPU</td></tr>
+          <tr><th scope="row">Sieć</th><td>Tylko połączenia wychodzące do Jiry i Discorda; bez portów przychodzących i webhooków</td></tr>
+          <tr><th scope="row">Bezpieczeństwo</th><td>Kontener bez roota, tylko do odczytu, bez dodatkowych uprawnień jądra (capabilities); sekrety tylko w <code>.env</code>; codzienne kopie</td></tr>
+          <tr><th scope="row">Język</th><td>Polski albo angielski, jeden na instalację (<code>language</code> w <code>config.yaml</code>); dokumentacja w obu językach</td></tr>
+          <tr><th scope="row">Panel administratora</th><td>Opcjonalny, w tym samym projekcie Compose (profil <code>panel</code>): FastAPI i Jinja, strony renderowane na serwerze, bez zasobów z zewnątrz; tylko 127.0.0.1, osobne konta, sesje z ochroną CSRF, dziennik zmian</td></tr>
           <tr><th scope="row">Licencja</th><td>PolyForm Noncommercial 1.0.0: bezpłatnie do użytku niekomercyjnego; firmy potrzebują licencji komercyjnej od nas</td></tr>
         </table>
         <div class="reveal">
@@ -930,12 +930,12 @@ docker compose --profile panel up -d panel</code></pre>
       <div class="section-head reveal">
         <span class="kicker">Plany</span>
         <h2 id="road-title">Dokąd zmierza.</h2>
-        <p>Co jest gotowe dziś i o co możesz poprosić.</p>
+        <p>Co jest gotowe dziś i o co możesz poprosić.</p>
       </div>
       <div class="road">
-        <article class="card reveal"><span class="badge b-now">Dostępne</span><h3>Bot, komendy, baza wiedzy</h3><p>Przypomnienia, briefy, podsumowania, komendy do Jiry, lokalny RAG, synchronizacja planu – w codziennym użyciu.</p></article>
-        <article class="card reveal"><span class="badge b-now">Dostępne</span><h3>Panel administratora w przeglądarce</h3><p>Harmonogram, zasady przypomnień, osoby, tryb, baza wiedzy i zadania – zmieniane w przeglądarce, bez YAML-a. Tylko na Twoim serwerze, za logowaniem i z dziennikiem zmian. <a href="demo/">Wypróbuj demo</a>.</p></article>
-        <article class="card reveal"><span class="badge b-plan">Na życzenie</span><h3>Twoje dostosowania</h3><p>Twój workflow w Jirze, dodatkowe raporty, kolejny język – powiedz, czego potrzebuje zespół.</p></article>
+        <article class="card reveal"><span class="badge b-now">Dostępne</span><h3>Bot, komendy, baza wiedzy</h3><p>Przypomnienia, briefy, podsumowania, komendy do Jiry, lokalny RAG, synchronizacja planu – w codziennym użyciu.</p></article>
+        <article class="card reveal"><span class="badge b-now">Dostępne</span><h3>Panel administratora w przeglądarce</h3><p>Harmonogram, zasady przypomnień, osoby, tryb, baza wiedzy i zadania – zmieniane w przeglądarce, bez YAML-a. Tylko na Twoim serwerze, za logowaniem i z dziennikiem zmian. <a href="demo/">Wypróbuj demo</a>.</p></article>
+        <article class="card reveal"><span class="badge b-plan">Na życzenie</span><h3>Twoje dostosowania</h3><p>Twój workflow w Jirze, dodatkowe raporty, kolejny język – powiedz, czego potrzebuje zespół.</p></article>
       </div>
     </div>
   </section>
@@ -948,17 +948,17 @@ docker compose --profile panel up -d panel</code></pre>
         <p>Nie ma tu Twojego? <a href="#contact">Napisz do nas</a>.</p>
       </div>
       <div class="faq reveal">
-        <details><summary>Czy to naprawdę działa na darmowym planie Jira Cloud?</summary><p>Tak. Bot używa konta usługowego Atlassian, które nie zajmuje żadnego z 10 miejsc użytkowników na planie Free. Sami tak go używamy.</p></details>
-        <details><summary>Czy można to wypróbować bez instalowania?</summary><p>Tak. Otwórz <a href="demo/">demo panelu administratora</a> – fikcyjny zespół, nic się nie zapisuje. Przykłady na górze strony to prawdziwe teksty bota. Na własnym komputerze <a href="https://github.com/caspar-11-code/meczydupek/blob/main/QUICKSTART.pl.md" rel="noopener">szybki start</a> w pięć minut pokaże każdą wiadomość, którą bot wysłałby dla przykładowego planu – bez Jiry i Discorda.</p></details>
-        <details><summary>Czy trzeba edytować pliki YAML?</summary><p>Nie, jeśli nie chcesz. Opcjonalny panel administratora zmienia harmonogram, zasady przypomnień, osoby, tryb, AI i bazę wiedzy z przeglądarki, a każdą zmianę sprawdza tak samo jak bot przy czytaniu pliku. Plik YAML zostaje jedynym miejscem ustawień, więc nadal możesz go edytować ręcznie.</p></details>
-        <details><summary>Czy nasze dane trafiają do OpenAI albo innej usługi AI?</summary><p>Nie. Model działa w Ollamie na Twoim serwerze. Jedyne zewnętrzne usługi to Jira i Discord, z których i tak korzystasz.</p></details>
-        <details><summary>Czy potrzebna jest karta graficzna?</summary><p>Tylko do części AI, która jest opcjonalna. Przypomnienia, briefy, podsumowania i komendy działają bez żadnego modelu. Z włączoną AI karta pracuje tylko, gdy ktoś pyta, i zwalnia się po 20 minutach ciszy. Ollama może też działać na CPU – odpowiedzi są wtedy wolniejsze.</p></details>
-        <details><summary>Czy nie zaspamuje zespołu?</summary><p>Tylko jeśli tak go ustawisz. U nas sam pisze na kanale dwa razy w tygodniu – brief przed spotkaniem i piątkowe podsumowanie – a prywatnie tylko wtedy, gdy coś Cię dotyczy. Codzienne zestawienia są opcjonalne.</p></details>
-        <details><summary>W jakim języku mówi bot?</summary><p>Po polsku albo po angielsku – jeden język na instalację: <code>language: pl</code> albo <code>language: en</code> w <code>config.yaml</code>. Po angielsku są wtedy też nazwy komend, np. <code>/my-tasks</code>, <code>/done</code> i <code>/ask</code>, odpowiedzi, przypomnienia, briefy i odpowiedzi AI. Dokumentacja jest po polsku i angielsku.</p></details>
-        <details><summary>Slack albo Microsoft Teams zamiast Discorda?</summary><p>Na razie nie. Logika komend nie zależy od Discorda, więc inny komunikator jest możliwy, ale jeszcze go nie ma. Nie ma też obsługi Jira Server i Data Center – bot korzysta z API Jira Cloud.</p></details>
-        <details><summary>Czy bot może coś usunąć w Jirze albo sam przesunąć termin?</summary><p>Nie. Na prośbę zmienia statusy, dodaje komentarze i pomysły oraz zakłada nowe zadania z podanym terminem. Prośbę o nowy termin zapisuje jako komentarz i etykietę, a przesunięcie istniejącego terminu zostaje w rękach ludzi. Niczego nie usuwa, a AI nie ma żadnych narzędzi.</p></details>
-        <details><summary>Czy liczy godziny albo budżet?</summary><p>Nie, celowo. Zajmuje się tylko zadaniami i terminami. Na takie pytania odpowiada neutralną odmową i odfiltrowuje takie treści z wiadomości i odpowiedzi AI.</p></details>
-        <details><summary>Ile to kosztuje?</summary><p>Użytek niekomercyjny jest bezpłatny: projekty prywatne, szkoły, uczelnie, urzędy i organizacje charytatywne (licencja PolyForm Noncommercial). Firmy potrzebują licencji komercyjnej od nas. Napisz, jak duży jest zespół i czego potrzebujecie, a ustalimy warunki. Demo na żywo jest otwarte dla wszystkich.</p></details>
+        <details><summary>Czy to naprawdę działa na darmowym planie Jira Cloud?</summary><p>Tak. Bot używa konta usługowego Atlassian, które nie zajmuje żadnego z 10 miejsc użytkowników na planie Free. Sami tak go używamy.</p></details>
+        <details><summary>Czy można to wypróbować bez instalowania?</summary><p>Tak. Otwórz <a href="demo/">demo panelu administratora</a> – fikcyjny zespół, nic się nie zapisuje. Przykłady na górze strony to prawdziwe teksty bota. Na własnym komputerze <a href="https://github.com/caspar-11-code/meczydupek/blob/main/QUICKSTART.pl.md" rel="noopener">szybki start</a> w pięć minut pokaże każdą wiadomość, którą bot wysłałby dla przykładowego planu – bez Jiry i Discorda.</p></details>
+        <details><summary>Czy trzeba edytować pliki YAML?</summary><p>Nie, jeśli nie chcesz. Opcjonalny panel administratora zmienia harmonogram, zasady przypomnień, osoby, tryb, AI i bazę wiedzy z przeglądarki, a każdą zmianę sprawdza tak samo jak bot przy czytaniu pliku. Plik YAML zostaje jedynym miejscem ustawień, więc nadal możesz go edytować ręcznie.</p></details>
+        <details><summary>Czy nasze dane trafiają do OpenAI albo innej usługi AI?</summary><p>Nie. Model działa w Ollamie na Twoim serwerze. Jedyne zewnętrzne usługi to Jira i Discord, z których i tak korzystasz.</p></details>
+        <details><summary>Czy potrzebna jest karta graficzna?</summary><p>Tylko do części AI, która jest opcjonalna. Przypomnienia, briefy, podsumowania i komendy działają bez żadnego modelu. Z włączoną AI karta pracuje tylko, gdy ktoś pyta, i zwalnia się po 20 minutach ciszy. Ollama może też działać na CPU – odpowiedzi są wtedy wolniejsze.</p></details>
+        <details><summary>Czy nie zaspamuje zespołu?</summary><p>Tylko jeśli tak go ustawisz. U nas sam pisze na kanale dwa razy w tygodniu – brief przed spotkaniem i piątkowe podsumowanie – a prywatnie tylko wtedy, gdy coś Cię dotyczy. Codzienne zestawienia są opcjonalne.</p></details>
+        <details><summary>W jakim języku mówi bot?</summary><p>Po polsku albo po angielsku – jeden język na instalację: <code>language: pl</code> albo <code>language: en</code> w <code>config.yaml</code>. Po angielsku są wtedy też nazwy komend, np. <code>/my-tasks</code>, <code>/done</code> i <code>/ask</code>, odpowiedzi, przypomnienia, briefy i odpowiedzi AI. Dokumentacja jest po polsku i angielsku.</p></details>
+        <details><summary>Slack albo Microsoft Teams zamiast Discorda?</summary><p>Na razie nie. Logika komend nie zależy od Discorda, więc inny komunikator jest możliwy, ale jeszcze go nie ma. Nie ma też obsługi Jira Server i Data Center – bot korzysta z API Jira Cloud.</p></details>
+        <details><summary>Czy bot może coś usunąć w Jirze albo sam przesunąć termin?</summary><p>Nie. Na prośbę zmienia statusy, dodaje komentarze i pomysły oraz zakłada nowe zadania z podanym terminem. Prośbę o nowy termin zapisuje jako komentarz i etykietę, a przesunięcie istniejącego terminu zostaje w rękach ludzi. Niczego nie usuwa, a AI nie ma żadnych narzędzi.</p></details>
+        <details><summary>Czy liczy godziny albo budżet?</summary><p>Nie, celowo. Zajmuje się tylko zadaniami i terminami. Na takie pytania odpowiada neutralną odmową i odfiltrowuje takie treści z wiadomości i odpowiedzi AI.</p></details>
+        <details><summary>Ile to kosztuje?</summary><p>Użytek niekomercyjny jest bezpłatny: projekty prywatne, szkoły, uczelnie, urzędy i organizacje charytatywne (licencja PolyForm Noncommercial). Firmy potrzebują licencji komercyjnej od nas. Napisz, jak duży jest zespół i czego potrzebujecie, a ustalimy warunki. Demo na żywo jest otwarte dla wszystkich.</p></details>
       </div>
     </div>
   </section>
@@ -967,18 +967,18 @@ docker compose --profile panel up -d panel</code></pre>
     <div class="wrap contact">
       <div class="contact-intro reveal">
         <span class="kicker">Kontakt</span>
-        <h2 id="contact-title">Chcesz Męczydupka w swoim zespole?</h2>
-        <p>Napisz kilka słów o zespole i o tym, czego potrzebujesz: licencji dla firmy, pomocy przy wdrożeniu albo krótkiej rozmowy. Odpowiemy mailem.</p>
+        <h2 id="contact-title">Chcesz Męczydupka w swoim zespole?</h2>
+        <p>Napisz kilka słów o zespole i o tym, czego potrzebujesz: licencji dla firmy, pomocy przy wdrożeniu albo krótkiej rozmowy. Odpowiemy mailem.</p>
         <ul class="checks">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Wdrożenie na Twoim serwerze, z Twoją Jirą i Discordem</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Import planu i dostrojenie przypomnień</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Wdrożenie na Twoim serwerze, z Twoją Jirą i Discordem</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Import planu i dostrojenie przypomnień</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Dostosowania do sposobu pracy zespołu</span></li>
         </ul>
         <p class="form-note" style="margin-top:22px">Wolisz GitHuba? <a href="https://github.com/caspar-11-code/meczydupek/issues" rel="noopener">Załóż zgłoszenie (issue)</a>.</p>
       </div>
       <form class="cf reveal" id="cf" novalidate>
         <div class="row2">
-          <label>Imię i nazwisko<input name="name" autocomplete="name" required maxlength="80"></label>
+          <label>Imię i nazwisko<input name="name" autocomplete="name" required maxlength="80"></label>
           <label>Firma albo zespół <span>(opcjonalnie)</span><input name="company" autocomplete="organization" maxlength="100"></label>
         </div>
         <div class="row2">
@@ -1003,9 +1003,9 @@ docker compose --profile panel up -d panel</code></pre>
         </div>
         <label>Wiadomość<textarea name="message" required maxlength="1200" placeholder="Jak Twój zespół pracuje dziś z Jirą? Co bot miałby robić?"></textarea></label>
         <button class="btn btn-primary" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Przygotuj e-mail</button>
-        <p class="form-note">Formularz niczego nie zapisuje ani nie wysyła. Przycisk otwiera Twój program pocztowy z gotową wiadomością, a o wysłaniu decydujesz Ty.</p>
+        <p class="form-note">Formularz niczego nie zapisuje ani nie wysyła. Przycisk otwiera Twój program pocztowy z gotową wiadomością, a o wysłaniu decydujesz Ty.</p>
         <div class="status" id="cf-status" role="status" aria-live="polite">
-          Teraz powinien otworzyć się Twój program pocztowy z gotową wiadomością (<a id="cf-open" href="#contact">otwórz ponownie</a>). Jeśli nic się nie dzieje, napisz bezpośrednio:
+          Teraz powinien otworzyć się Twój program pocztowy z gotową wiadomością (<a id="cf-open" href="#contact">otwórz ponownie</a>). Jeśli nic się nie dzieje, napisz bezpośrednio:
           <div class="mailline"><code data-mail>k.holda [at] silsense.pl</code><button class="btn btn-ghost btn-sm" type="button" id="cf-copy">Kopiuj adres</button></div>
         </div>
         <noscript><p class="form-note">Bez JavaScriptu napisz na: k.holda [at] silsense.pl</p></noscript>
@@ -1016,9 +1016,9 @@ docker compose --profile panel up -d panel</code></pre>
   <section class="closing" aria-labelledby="close-title">
     <div class="wrap">
       <h2 id="close-title" class="reveal">Przestań ręcznie gonić terminy.</h2>
-      <p class="reveal">Niech bot przypomina, przygotowuje spotkania i pamięta ustalenia, a zespół robi swoje.</p>
+      <p class="reveal">Niech bot przypomina, przygotowuje spotkania i pamięta ustalenia, a zespół robi swoje.</p>
       <div class="cta-row reveal">
-        <a class="btn btn-primary" href="https://github.com/caspar-11-code/meczydupek" rel="noopener">Pobierz z GitHuba</a>
+        <a class="btn btn-primary" href="https://github.com/caspar-11-code/meczydupek" rel="noopener">Pobierz z GitHuba</a>
         <a class="btn btn-ghost" href="demo/">Wypróbuj demo</a>
         <a class="btn btn-ghost" href="https://github.com/caspar-11-code/meczydupek/blob/main/docs/README.md" rel="noopener">Dokumentacja</a>
         <a class="btn btn-ghost" href="#contact">Porozmawiajmy</a>
@@ -1031,7 +1031,7 @@ docker compose --profile panel up -d panel</code></pre>
   <div class="wrap foot">
     <span>© 2026 Męczydupek (AssPainer) · licencja PolyForm Noncommercial · <a href="https://github.com/caspar-11-code/meczydupek" rel="noopener">GitHub</a></span>
     <span>Jira Cloud · Discord · lokalna AI</span>
-    <span><a href="https://gamestheory.org/?lang=pl">← Games Theory: gry i aplikacje</a></span>
+    <span><a href="https://gamestheory.org/?lang=pl">← Games Theory: gry i aplikacje</a></span>
   </div>
 </footer>
 

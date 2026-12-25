@@ -292,7 +292,7 @@
 
   /* Config */
   pre.code { margin: 0; background: var(--code); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 20px 18px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .84rem; line-height: 1.65; color: var(--code-txt); box-shadow: var(--shadow); }
-  pre.code code { background: none; border: 0; border-radius: 0; padding: 0; }
+  pre.code code { background: none; border: 0; border-radius: 0; padding: 0; white-space: inherit; }
   .c-k { color: var(--code-key); } .c-s { color: var(--code-str); } .c-c { color: var(--code-dim); font-style: italic; } .c-n { color: var(--code-num); }
   @media (max-width: 560px) { .c-t { display: none; } }
   .code-cap { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--dim); margin: 0 0 8px; font-family: var(--mono); }
@@ -602,7 +602,7 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
           <div class="ic a" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
           <h3>Plan → Jira, kept in sync</h3>
           <p>Start from a plan and get epics, tasks, subtasks, decisions and dependencies in Jira. After every planning meeting, sync again. A drift check shows anything that no longer matches.</p>
-          <ul><li>Dry run first, always</li><li>Never deletes anything</li><li>Bulk edits without e-mail floods</li></ul>
+          <ul><li>Dry run first, always</li><li>Never deletes anything</li><li>Bulk edits without <span class="nb">e-mail</span> floods</li></ul>
         </article>
         <article class="card reveal">
           <div class="ic g" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div>
@@ -831,7 +831,7 @@ Details: <span class="cmd">/my-tasks</span> · <span class="cmd">/decisions</spa
         <div>
           <span class="kicker">We use it ourselves</span>
           <h2 id="dog-title">Built by a project team, for a project team.</h2>
-          <p>AssPainer isn't a concept we hope someone will buy. We wrote it for our own R&amp;D project and we run it every day. Jira e-mails weren't enough, and nobody wanted to chase people by hand.</p>
+          <p>AssPainer isn't a concept we hope someone will buy. We wrote it for our own R&amp;D project and we run it every day. Jira <span class="nb">e-mails</span> weren't enough, and nobody wanted to chase people by hand.</p>
           <p>Our 12-person team works with it every day, and the bot runs around the clock. Jira holds many times more epics, tasks and decisions than there are people on the team. Each new feature exists because we needed it in a real week of work.</p>
         </div>
         <div class="dog-list">
@@ -968,7 +968,7 @@ docker compose --profile panel up -d panel</code></pre>
       <div class="contact-intro reveal">
         <span class="kicker">Contact</span>
         <h2 id="contact-title">Want AssPainer in your team?</h2>
-        <p>Tell us a little about your team and what you need, whether that's a license for your company, help with the setup or a short call. We'll get back to you by e-mail.</p>
+        <p>Tell us a little about your team and what you need, whether that's a license for your company, help with the setup or a short call. We'll get back to you by <span class="nb">e-mail</span>.</p>
         <ul class="checks">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Setup on your server, with your Jira and Discord</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Plan import and reminder tuning</span></li>
@@ -1003,9 +1003,9 @@ docker compose --profile panel up -d panel</code></pre>
         </div>
         <label>Message<textarea name="message" required maxlength="1200" placeholder="How does your team work with Jira today? What would you like the bot to do?"></textarea></label>
         <button class="btn btn-primary" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Write the e-mail</button>
-        <p class="form-note">This form doesn't store or send anything. The button opens your own e-mail app with the message ready, and you decide whether to send it.</p>
+        <p class="form-note">This form doesn't store or send anything. The button opens your own <span class="nb">e-mail</span> app with the message ready, and you decide whether to send it.</p>
         <div class="status" id="cf-status" role="status" aria-live="polite">
-          Your e-mail app should open now with the message ready (<a id="cf-open" href="#contact">open it again</a>). If nothing happens, write to us directly:
+          Your <span class="nb">e-mail</span> app should open now with the message ready (<a id="cf-open" href="#contact">open it again</a>). If nothing happens, write to us directly:
           <div class="mailline"><code data-mail>k.holda [at] silsense.pl</code><button class="btn btn-ghost btn-sm" type="button" id="cf-copy">Copy address</button></div>
         </div>
         <noscript><p class="form-note">Without JavaScript, write to: k.holda [at] silsense.pl</p></noscript>

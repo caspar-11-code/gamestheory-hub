@@ -8,10 +8,10 @@
 <title>Demo · Osoby i liderzy – Męczydupek – panel administratora</title>
 <script src="../assets/theme.js?v=768af56de5"></script>
 <link rel="icon" href="../assets/ikona-clock.svg?v=6b0ba7c210" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/panel.css?v=2b0f5c87a3">
+<link rel="stylesheet" href="../assets/panel.css?v=c2466127dd">
 <script src="../assets/panel.js?v=9f048d5925" defer></script>
 <script src="../assets/demo-head.js?v=d6c98fd344"></script>
-<link rel="stylesheet" href="../assets/demo.css?v=377fd95f8c">
+<link rel="stylesheet" href="../assets/demo.css?v=b0daa9a40f">
 <script src="../assets/demo.js?v=5a631207ae" defer></script>
 </head>
 <body class="app" data-confirm-ok="Tak, wykonaj" data-cancel="Anuluj">
@@ -99,68 +99,68 @@
   <section class="card">
     <div class="table-wrap">
     <table class="edit people-grid">
-      <tr><th>Imię</th><th>Koordynacja</th><th>Dostaje zadania</th><th>Konto Jiry (accountId)</th>
-        <th>ID Discorda</th><th>Jira / Discord</th><th>usuń</th></tr>
+      <tr><th>Imię</th><th class="c">Koordynacja</th><th class="c">Dostaje zadania</th><th>Konto Jiry (accountId)</th>
+        <th>ID Discorda</th><th>Jira / Discord</th><th class="c">usuń</th></tr>
       
       
       <tr>
         <td><input type="text" name="p-0-name" value="Damian" maxlength="40" required></td>
-        <td><input type="radio" name="coord" value="0" checked aria-label="Koordynacja"></td>
-        <td><input type="checkbox" name="p-0-assign" value="1"  aria-label="Dostaje zadania"></td>
+        <td class="c"><input type="radio" name="coord" value="0" checked aria-label="Koordynacja"></td>
+        <td class="c"><input type="checkbox" name="p-0-assign" value="1"  aria-label="Dostaje zadania"></td>
         <td><input type="text" name="p-0-jira" value="demo-damian" maxlength="128" spellcheck="false"></td>
         <td><input type="text" name="p-0-discord" value="100000000000000010" inputmode="numeric" maxlength="25"></td>
         <td><span class="st-ok">jest</span> / <span class="st-ok">jest</span></td>
-        <td><input type="checkbox" name="p-0-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="p-0-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       
       <tr>
         <td><input type="text" name="p-1-name" value="Bartek" maxlength="40" required></td>
-        <td><input type="radio" name="coord" value="1"  aria-label="Koordynacja"></td>
-        <td><input type="checkbox" name="p-1-assign" value="1" checked aria-label="Dostaje zadania"></td>
+        <td class="c"><input type="radio" name="coord" value="1"  aria-label="Koordynacja"></td>
+        <td class="c"><input type="checkbox" name="p-1-assign" value="1" checked aria-label="Dostaje zadania"></td>
         <td><input type="text" name="p-1-jira" value="demo-bartek" maxlength="128" spellcheck="false"></td>
         <td><input type="text" name="p-1-discord" value="100000000000000011" inputmode="numeric" maxlength="25"></td>
         <td><span class="st-ok">jest</span> / <span class="st-ok">jest</span></td>
-        <td><input type="checkbox" name="p-1-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="p-1-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       
       <tr>
         <td><input type="text" name="p-2-name" value="Michał" maxlength="40" required></td>
-        <td><input type="radio" name="coord" value="2"  aria-label="Koordynacja"></td>
-        <td><input type="checkbox" name="p-2-assign" value="1" checked aria-label="Dostaje zadania"></td>
+        <td class="c"><input type="radio" name="coord" value="2"  aria-label="Koordynacja"></td>
+        <td class="c"><input type="checkbox" name="p-2-assign" value="1" checked aria-label="Dostaje zadania"></td>
         <td><input type="text" name="p-2-jira" value="demo-michal" maxlength="128" spellcheck="false"></td>
         <td><input type="text" name="p-2-discord" value="100000000000000012" inputmode="numeric" maxlength="25"></td>
         <td><span class="st-ok">jest</span> / <span class="st-ok">jest</span></td>
-        <td><input type="checkbox" name="p-2-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="p-2-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       
       <tr>
         <td><input type="text" name="p-3-name" value="Tomek" maxlength="40" required></td>
-        <td><input type="radio" name="coord" value="3"  aria-label="Koordynacja"></td>
-        <td><input type="checkbox" name="p-3-assign" value="1" checked aria-label="Dostaje zadania"></td>
+        <td class="c"><input type="radio" name="coord" value="3"  aria-label="Koordynacja"></td>
+        <td class="c"><input type="checkbox" name="p-3-assign" value="1" checked aria-label="Dostaje zadania"></td>
         <td><input type="text" name="p-3-jira" value="demo-tomek" maxlength="128" spellcheck="false"></td>
         <td><input type="text" name="p-3-discord" value="100000000000000013" inputmode="numeric" maxlength="25"></td>
         <td><span class="st-ok">jest</span> / <span class="st-ok">jest</span></td>
-        <td><input type="checkbox" name="p-3-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="p-3-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       
       <tr>
         <td><input type="text" name="p-4-name" value="Franek" maxlength="40" required></td>
-        <td><input type="radio" name="coord" value="4"  aria-label="Koordynacja"></td>
-        <td><input type="checkbox" name="p-4-assign" value="1" checked aria-label="Dostaje zadania"></td>
+        <td class="c"><input type="radio" name="coord" value="4"  aria-label="Koordynacja"></td>
+        <td class="c"><input type="checkbox" name="p-4-assign" value="1" checked aria-label="Dostaje zadania"></td>
         <td><input type="text" name="p-4-jira" value="demo-franek" maxlength="128" spellcheck="false"></td>
         <td><input type="text" name="p-4-discord" value="100000000000000014" inputmode="numeric" maxlength="25"></td>
         <td><span class="st-ok">jest</span> / <span class="st-ok">jest</span></td>
-        <td><input type="checkbox" name="p-4-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="p-4-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
         <td><input type="text" name="p-new-name" value="" maxlength="40" placeholder="Nowa osoba (imię)"></td>
-        <td><input type="radio" name="coord" value="new"  aria-label="Koordynacja"></td>
-        <td><input type="checkbox" name="p-new-assign" value="1" checked aria-label="Dostaje zadania"></td>
+        <td class="c"><input type="radio" name="coord" value="new"  aria-label="Koordynacja"></td>
+        <td class="c"><input type="checkbox" name="p-new-assign" value="1" checked aria-label="Dostaje zadania"></td>
         <td><input type="text" name="p-new-jira" value="" maxlength="128" spellcheck="false"></td>
         <td><input type="text" name="p-new-discord" value="" inputmode="numeric" maxlength="25"></td>
         <td></td><td></td>
@@ -175,7 +175,7 @@
     <p class="muted">Obszar = prefiks ID z planu (np. R1, ORG). „koordynacja” = bez osobnej eskalacji.</p>
     
     <table class="edit">
-      <tr><th>Obszar</th><th>Lider</th><th>usuń</th></tr>
+      <tr><th>Obszar</th><th>Lider</th><th class="c">usuń</th></tr>
       
       <tr>
         <td><input type="text" name="l-0-code" value="R1" maxlength="10" required></td>
@@ -184,7 +184,7 @@
           <option value="koordynacja" >koordynacja</option>
           
         </select></td>
-        <td><input type="checkbox" name="l-0-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="l-0-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
@@ -194,7 +194,7 @@
           <option value="koordynacja" >koordynacja</option>
           
         </select></td>
-        <td><input type="checkbox" name="l-1-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="l-1-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
@@ -204,7 +204,7 @@
           <option value="koordynacja" >koordynacja</option>
           
         </select></td>
-        <td><input type="checkbox" name="l-2-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="l-2-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
@@ -214,7 +214,7 @@
           <option value="koordynacja" >koordynacja</option>
           
         </select></td>
-        <td><input type="checkbox" name="l-3-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="l-3-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
@@ -224,7 +224,7 @@
           <option value="koordynacja" >koordynacja</option>
           
         </select></td>
-        <td><input type="checkbox" name="l-4-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="l-4-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
@@ -234,7 +234,7 @@
           <option value="koordynacja" >koordynacja</option>
           
         </select></td>
-        <td><input type="checkbox" name="l-5-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="l-5-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
@@ -244,7 +244,7 @@
           <option value="koordynacja" >koordynacja</option>
           
         </select></td>
-        <td><input type="checkbox" name="l-6-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="l-6-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
@@ -254,7 +254,7 @@
           <option value="koordynacja" >koordynacja</option>
           
         </select></td>
-        <td><input type="checkbox" name="l-7-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="l-7-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
@@ -264,7 +264,7 @@
           <option value="koordynacja" >koordynacja</option>
           
         </select></td>
-        <td><input type="checkbox" name="l-8-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="l-8-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
@@ -274,7 +274,7 @@
           <option value="koordynacja" >koordynacja</option>
           
         </select></td>
-        <td><input type="checkbox" name="l-9-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="l-9-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
@@ -284,7 +284,7 @@
           <option value="koordynacja" selected>koordynacja</option>
           
         </select></td>
-        <td><input type="checkbox" name="l-10-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="l-10-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
@@ -294,7 +294,7 @@
           <option value="koordynacja" selected>koordynacja</option>
           
         </select></td>
-        <td><input type="checkbox" name="l-11-remove" value="1"  aria-label="usuń"></td>
+        <td class="c"><input type="checkbox" name="l-11-remove" value="1"  aria-label="usuń"></td>
       </tr>
       
       <tr>
