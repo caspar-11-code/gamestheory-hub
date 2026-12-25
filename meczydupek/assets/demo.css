@@ -25,6 +25,8 @@ html.demo-shot { --demo-h: 0px; }
 .auth { min-height: calc(100vh - var(--demo-h)); }
 body.public .toast { top: calc(var(--demo-h) + 1rem); }
 .demo-hint p { margin: .4rem 0 0; }
+/* do chwili ustawienia świeżych dat (demo-head.js) strona jest niewidoczna, żeby daty nie przeskakiwały */
+.demo-wait body { visibility: hidden; }
 
 @media (max-width: 960px) {
   .js .side { top: calc(var(--top-h) + var(--demo-h)); }
