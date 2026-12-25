@@ -141,7 +141,7 @@ svg{display:block}
 .sum{display:flex;justify-content:space-between;gap:1em;padding:.2em 2.4em .9em;font-size:1.06em;color:var(--taupe)}
 .sum b{color:var(--sage);font-weight:650;align-self:center}
 .pcard{margin:0 1.2em;flex:1;min-height:0;border:.1em solid var(--pl);border-radius:1.6em;background:var(--pc);padding:1.1em 1.1em 0;display:flex;flex-direction:column;overflow:hidden}
-.pcard h4{font:500 1.62em/1.2 var(--serif);margin:0;color:var(--ink)}
+.pcard .pn{font:500 1.62em/1.2 var(--serif);margin:0;color:var(--ink)}
 .conf{display:flex;align-items:center;gap:.4em;font-size:1em;margin-top:.25em;color:var(--taupe)}
 .conf b{color:var(--sage)}
 .conf svg{width:1.3em;height:1.3em;color:var(--sage)}
@@ -661,7 +661,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
         <div class="sb"><i></i><u></u></div>
         <div class="bar"><svg><use href="#i-back"/></svg>Propozycje<svg class="sp"><use href="#i-tune"/></svg></div>
         <div class="sum"><span id="h-sum"></span><b>Zmień</b></div>
-        <div class="pcard"><h4 id="h-name"></h4>
+        <div class="pcard"><div class="pn" id="h-name"></div>
           <div class="conf"><svg><use href="#i-seal"/></svg><b>Pewność: wysoka</b></div>
           <div class="board" id="h-board"><svg class="body" viewBox="0 0 150 300"><use href="#body"/></svg><div id="h-tiles"></div></div>
           <ul class="whyl" id="h-why"></ul>
