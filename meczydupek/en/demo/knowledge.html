@@ -6,13 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <title>Demo · Knowledge base – AssPainer – admin panel</title>
-<script src="../../assets/theme.js?v=768af56de5"></script>
+<script src="../../assets/theme.js?v=e573b63d31"></script>
 <link rel="icon" href="../../assets/ikona-clock.svg?v=6b0ba7c210" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/panel.css?v=83f5a6c23e">
-<script src="../../assets/panel.js?v=9f048d5925" defer></script>
-<script src="../../assets/demo-head.js?v=d6c98fd344"></script>
-<link rel="stylesheet" href="../../assets/demo.css?v=b0daa9a40f">
-<script src="../../assets/demo.js?v=5a631207ae" defer></script>
+<link rel="stylesheet" href="../../assets/panel.css?v=0fd7d4abbe">
+<script src="../../assets/panel.js?v=77c400d73a" defer></script>
+<script src="../../assets/demo-head.js?v=297a304a51" data-today="2027-02-09"></script>
+<link rel="stylesheet" href="../../assets/demo.css?v=e595dffaa5">
+<script src="../../assets/demo.js?v=7d70a2ba13" defer></script>
 </head>
 <body class="app" data-confirm-ok="Yes, do it" data-cancel="Cancel">
 <div class="demo-bar" role="note"><span class="demo-bar-dot" aria-hidden="true"></span><strong>Live demo</strong><span class="demo-bar-sep" aria-hidden="true">·</span><span>fictional data</span><span class="demo-bar-sep demo-wide" aria-hidden="true">·</span><span class="demo-wide">nothing is saved</span><span class="demo-bar-space"></span><a href="../" class="demo-back"><span class="demo-wide">← Back to AssPainer</span><span class="demo-narrow">← AssPainer</span></a></div>
@@ -22,7 +22,7 @@
 
 <header class="top">
   <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="side" aria-expanded="false" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brand" href="overview.html" aria-label="AssPainer 0.6.0"><span class="logo-mark logo-30" aria-hidden="true"></span><span>AssPainer</span><small>0.6.0</small></a>
+  <a class="brand" href="overview.html" aria-label="AssPainer 0.7.0"><span class="logo-mark logo-30" aria-hidden="true"></span><span>AssPainer</span><small>0.7.0</small></a>
   <span class="badge mode-live" title="normal (live)">live</span>
   <span class="badge demo" title="Demo mode – fictional data, not production">demo</span>
   <span class="spacer"></span>
@@ -90,72 +90,211 @@
     
     
 <h1>Knowledge base</h1>
-<p class="muted">Documents are copied into the documents folder on the server. Here you approve new files and rebuild the index.</p>
+<p class="muted">Files the bot uses in its AI answers. A new file takes effect once you approve it and rebuild the index.</p>
 
 
-<div class="grid">
-  <section class="card"><h2 class="sub">Documents folder</h2><p><code>/docs</code></p></section>
-  <section class="card"><h2 class="sub">Fragments in the index</h2><p class="big">41</p></section>
-  <section class="card"><h2 class="sub">Last rebuild</h2><p class="big">15/12/2026 10:18</p></section>
-</div>
-<div class="actions">
-  <form method="post" action="#" data-demo-action="/prosba" class="inline">
-  <input type="hidden" name="csrf" value="demo">
-  <input type="hidden" name="kind" value="reindex">
-  <input type="hidden" name="next" value="/baza-wiedzy">
-  <input type="hidden" name="approve" value="1">
-  <button type="submit" class="primary">Approve new and rebuild</button>
-</form>
-  <form method="post" action="#" data-demo-action="/prosba" class="inline">
+
+
+
+<section class="card">
+  <h2 class="sub">Upload files</h2>
+  
+  <form method="post" action="#" data-demo-action="/baza-wiedzy/wgraj" enctype="multipart/form-data" data-upload data-confirm="Upload to the server?"
+    data-types=".docx .md .pdf .txt .xlsx" data-max="26214400" data-total="104857600" data-count="20"
+    data-say-confirm="Upload to the server?" data-say-replace="replaces the current file" data-say-exists="already on the server; tick the box below to replace it"
+    data-say-type="unsupported type" data-say-big="too large (at most 25 MB)" data-say-empty="the file is empty"
+    data-say-many="Too much at once: at most 20 files and 100 MB.">
+    <input type="hidden" name="csrf" value="demo">
+    <div class="field">
+      <label class="drop">
+        <svg class="ic" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg><strong>Drag files here, or click to choose them</strong>
+        <input type="file" id="files" name="files" multiple required accept=".docx,.md,.pdf,.txt,.xlsx" aria-describedby="up-rules" data-error="Choose at least one file.">
+      </label>
+    </div>
+    <p class="dim" id="up-rules">Word, Excel, PDF, .txt and .md. Up to 25 MB per file, at most 20 files and 100 MB at a time.</p>
+    <p class="dim">Demo: the file stays on your computer, this page only uses its name and size. Refresh to get the sample files back.</p>
+    <ul class="picked" data-picked aria-live="polite" hidden></ul>
+    <div class="formbar">
+      <button type="submit" class="primary"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>Upload</button>
+      <label class="check"><input type="checkbox" name="replace" value="1" > Replace files with the same name (the previous version is gone)</label>
+      <span class="waiting" data-busy role="status" hidden>Uploading…</span>
+    </div>
+  </form>
+  
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Files <span class="chip req-done" data-doc-count>5</span></h2>
+    <div class="inputs">
+      
+      <form method="post" action="#" data-demo-action="/prosba" class="inline" data-confirm="Rebuild the index now?
+This can take a moment. The bot keeps working as usual.">
   <input type="hidden" name="csrf" value="demo">
   <input type="hidden" name="kind" value="reindex">
   <input type="hidden" name="next" value="/baza-wiedzy">
   
   <button type="submit" class="">Rebuild now</button>
 </form>
-</div>
-
-<section class="card request">
-  <h2 class="sub">Last result · #5 <span class="chip req-done">done</span> <small>15/12/2026 10:18</small></h2>
-  <pre class="result">New documents approved (4):
-• installation_guide.md
-• meeting_notes_08-12.docx
-• module_specification.md
-• partner_requirements.txt
-Index ready: 41 fragments.
-Skipped (1):
-• logo.png – unsupported type</pre>
+    </div>
+  </div>
+  <p class="dim docs-facts">Last index rebuild: 09/02/2027 10:18 · fragments from Jira and files: 60 · folder: /docs</p>
+  
+  
+  <table class="list stack docs">
+    <thead><tr><th>File</th><th>state</th><th><span class="sr-only">action</span></th></tr></thead>
+    <tbody>
+    <tr data-doc="installation_guide.md">
+  <td class="doc-name"><strong><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>installation_guide.md</strong> <span class="dim">6 KB · 05/02/2027 11:20</span></td>
+  <td data-label="state" data-doc-state><span class="state ok">in the index</span> <span class="dim">fragments: 7</span></td>
+  <td class="doc-act">
+    <form method="post" action="#" data-demo-action="/baza-wiedzy/usun" class="inline" data-confirm="Delete “installation_guide.md” from the server?
+The bot stops using this file right away. This cannot be undone." data-danger>
+      <input type="hidden" name="csrf" value="demo">
+      <input type="hidden" name="name" value="installation_guide.md">
+      <input type="hidden" name="confirmed" value="">
+      <button type="submit" class="danger small" aria-label="Delete: installation_guide.md"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete</button>
+    </form></td>
+</tr>
+    <tr data-doc="meeting_notes.docx">
+  <td class="doc-name"><strong><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>meeting_notes.docx</strong> <span class="dim">36 KB · 08/02/2027 17:52</span></td>
+  <td data-label="state" data-doc-state><span class="state ok">in the index</span> <span class="dim">fragments: 5</span></td>
+  <td class="doc-act">
+    <form method="post" action="#" data-demo-action="/baza-wiedzy/usun" class="inline" data-confirm="Delete “meeting_notes.docx” from the server?
+The bot stops using this file right away. This cannot be undone." data-danger>
+      <input type="hidden" name="csrf" value="demo">
+      <input type="hidden" name="name" value="meeting_notes.docx">
+      <input type="hidden" name="confirmed" value="">
+      <button type="submit" class="danger small" aria-label="Delete: meeting_notes.docx"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete</button>
+    </form></td>
+</tr>
+    <tr data-doc="module_specification.md">
+  <td class="doc-name"><strong><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>module_specification.md</strong> <span class="dim">8 KB · 05/02/2027 11:20</span></td>
+  <td data-label="state" data-doc-state><span class="state ok">in the index</span> <span class="dim">fragments: 10</span></td>
+  <td class="doc-act">
+    <form method="post" action="#" data-demo-action="/baza-wiedzy/usun" class="inline" data-confirm="Delete “module_specification.md” from the server?
+The bot stops using this file right away. This cannot be undone." data-danger>
+      <input type="hidden" name="csrf" value="demo">
+      <input type="hidden" name="name" value="module_specification.md">
+      <input type="hidden" name="confirmed" value="">
+      <button type="submit" class="danger small" aria-label="Delete: module_specification.md"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete</button>
+    </form></td>
+</tr>
+    <tr data-doc="partner_requirements.txt">
+  <td class="doc-name"><strong><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>partner_requirements.txt</strong> <span class="dim">3 KB · 06/02/2027 09:41</span></td>
+  <td data-label="state" data-doc-state><span class="state ok">in the index</span> <span class="dim">fragments: 4</span></td>
+  <td class="doc-act">
+    <form method="post" action="#" data-demo-action="/baza-wiedzy/usun" class="inline" data-confirm="Delete “partner_requirements.txt” from the server?
+The bot stops using this file right away. This cannot be undone." data-danger>
+      <input type="hidden" name="csrf" value="demo">
+      <input type="hidden" name="name" value="partner_requirements.txt">
+      <input type="hidden" name="confirmed" value="">
+      <button type="submit" class="danger small" aria-label="Delete: partner_requirements.txt"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete</button>
+    </form></td>
+</tr>
+    <tr data-doc="logo.png">
+  <td class="doc-name"><strong><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>logo.png</strong> <span class="dim">18 KB · 05/02/2027 11:21</span></td>
+  <td data-label="state" data-doc-state><span class="state neutral">skipped</span> <span class="dim">unsupported type</span></td>
+  <td class="doc-act">
+    <form method="post" action="#" data-demo-action="/baza-wiedzy/usun" class="inline" data-confirm="Delete “logo.png” from the server?
+The bot stops using this file right away. This cannot be undone." data-danger>
+      <input type="hidden" name="csrf" value="demo">
+      <input type="hidden" name="name" value="logo.png">
+      <input type="hidden" name="confirmed" value="">
+      <button type="submit" class="danger small" aria-label="Delete: logo.png"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete</button>
+    </form></td>
+</tr>
+    
+    </tbody>
+  </table>
+  
 </section>
-
-
-<div class="grid two">
-  <section class="card"><h2 class="sub">New – waiting for approval (0)</h2>
-    <p class="muted">None.</p></section>
-  <section class="card"><h2 class="sub">In the index (4)</h2>
-    <ul><li><code>installation_guide.md</code></li><li><code>meeting_notes_08-12.docx</code></li><li><code>module_specification.md</code></li><li><code>partner_requirements.txt</code></li></ul></section>
-</div>
-<section class="card"><h2 class="sub">Skipped (with reason) (1)</h2>
-  <ul><li><code>logo.png</code> – unsupported type</li></ul></section>
 
 
     
   </main>
 </div>
 
-<script type="application/json" id="demo-data">{"lang": "en", "texts": {"bar": "Live demo", "bar_data": "fictional data", "bar_saved": "nothing is saved", "back": "← Back to AssPainer", "back_short": "← AssPainer", "title": "Demo", "hint_title": "Live demo", "hint": "Click “Sign in” – the login and password are already filled in. All data is fictional.", "nothing_saved": "Demo – nothing is saved. In a running panel this change would go to the bot.", "external": "Demo – in a running panel this button opens the task in Jira.", "one_filter": "The demo applies one filter at a time – the panel combines them freely.", "unavailable": "Demo – this view exists only in a running panel."}, "replies": {"accept": "Accepted: {item} – {name}, {start}–{end}.", "done": "Well done – {item} is Done.", "in_progress": "{item} – status: In progress.", "blocked": "Saved: {ref} – Blocked. The info has been passed on.", "unblock": "{item} – In progress again.", "move": "Request saved in Jira. The area lead or the coordinator changes the deadline."}, "items": {}, "today": "12/2026", "status": {"todo": "To do", "in_progress": "In progress", "blocked": "Blocked", "done": "Done"}, "saves": ["/ai", "/harmonogram", "/jira", "/osoby", "/przypomnienia", "/tryb/jezyk", "/tryb/plan", "/wyglad"], "kinds": {"task": "task", "avatar": "Discord avatar"}, "avatar": "The avatar on Discord has been changed.", "next_request": 9, "saved": {"/harmonogram": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The bot picks up the change within about 30 s, no restart needed.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/przypomnienia": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The bot picks up the change within about 30 s, no restart needed.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/osoby": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The bot picks up the change within about 30 s, no restart needed.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/ai": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The bot picks up the change within about 30 s, no restart needed.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/jira": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The bot picks up the change within about 30 s, no restart needed.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/tryb/jezyk": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The bot picks up the change within about 30 s, no restart needed.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/tryb/plan": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Plan saved in config (live_from).<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/wyglad": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The panel already shows the new icon.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>"}}</script>
+<script type="application/json" id="demo-data">{"lang": "en", "texts": {"bar": "Live demo", "bar_data": "fictional data", "bar_saved": "nothing is saved", "back": "← Back to AssPainer", "back_short": "← AssPainer", "title": "Demo", "hint_title": "Live demo", "hint": "Click “Sign in” – the login and password are already filled in. All data is fictional.", "nothing_saved": "Demo – nothing is saved. In a running panel this change would go to the bot.", "external": "Demo – in a running panel this button opens the task in Jira.", "one_filter": "The demo applies one filter at a time – the panel combines them freely.", "unavailable": "Demo – this view exists only in a running panel.", "docs_note": "Demo: the file stays on your computer, this page only uses its name and size. Refresh to get the sample files back."}, "replies": {"accept": "Accepted: {item} – {name}, {start}–{end}.", "done": "Well done – {item} is Done.", "in_progress": "{item} – status: In progress.", "blocked": "Saved: {ref} – Blocked. The info has been passed on.", "unblock": "{item} – In progress again.", "move": "Request saved in Jira. The area lead or the coordinator changes the deadline.", "reject": "Rejected: {item}. The task is closed with the label “odrzucone”: it stays in Jira, the bot no longer shows it.", "reject_notify": "{name} will get a message about it."}, "items": {}, "status": {"todo": "To do", "in_progress": "In progress", "blocked": "Blocked", "done": "Done"}, "saves": ["/ai", "/harmonogram", "/jira", "/osoby", "/przypomnienia", "/tryb/jezyk", "/tryb/plan", "/wyglad"], "kinds": {"task": "task", "avatar": "Discord avatar", "reindex": "knowledge base", "forget": "removal from the knowledge base"}, "avatar": "The avatar on Discord has been changed.", "next_request": 9, "docs": {"files": {"installation_guide.md": {"state": "indexed", "fragments": 7, "why": null}, "meeting_notes.docx": {"state": "indexed", "fragments": 5, "why": null}, "module_specification.md": {"state": "indexed", "fragments": 10, "why": null}, "partner_requirements.txt": {"state": "indexed", "fragments": 4, "why": null}, "logo.png": {"state": "skipped", "fragments": null, "why": "unsupported type"}}, "jira": 34, "excluded": ["budget", "salar", "payroll", "wage", "invoice", "billing", "receipt", "contract", "agreement", "financ", "funding", "cost", "estimat", "pricing", "quotation", "timesheet", "hourly"], "refused": "the name contains “{match}”, and the bot skips such files (AI screen, skipped names)", "facts": "Last index rebuild: {when} · fragments from Jira and files: {count} · folder: /docs", "now": "09/02/2027 10:30", "approve": "Approve the new files and rebuild the index?\n{names}\nThe bot will start using them in its answers.", "deleted": "The file has been deleted from the server.", "forgotten": "Removed from the knowledge base: {names}. Fragments removed from the index: {count}.", "approved": "New documents approved ({count}):", "nothing": "There were no new documents to approve.", "ready": "Index ready: {count} fragments.", "skipped": "Skipped ({count}):", "waiting": "New documents waiting for approval: {count}\n{names}\nTo approve: /admin-reindex new:approve"}, "saved": {"/harmonogram": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The bot picks up the change within about 30 s, no restart needed.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/przypomnienia": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The bot picks up the change within about 30 s, no restart needed.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/osoby": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The bot picks up the change within about 30 s, no restart needed.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/ai": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The bot picks up the change within about 30 s, no restart needed.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/jira": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The bot picks up the change within about 30 s, no restart needed.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/tryb/jezyk": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The bot picks up the change within about 30 s, no restart needed.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/tryb/plan": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Plan saved in config (live_from).<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>", "/wyglad": "<div class=\"toast ok\" role=\"status\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/><\/svg><span>Saved. The panel already shows the new icon.<\/span>\n      <button type=\"button\" class=\"toast-x\" data-toast-close aria-label=\"Close\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/><\/svg><\/button><\/div>"}}</script>
 <template id="demo-toast-info"><div class="toast info" role="status"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>@@TEXT@@</span><button type="button" class="toast-x" data-toast-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></template>
 <template id="demo-toast-ok"><div class="toast ok" role="status"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>@@TEXT@@</span><button type="button" class="toast-x" data-toast-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></template>
 <template id="demo-request-running"><section class="card request">
-  <h2 class="sub">@@KIND@@ · #@@ID@@ <span class="chip req-running">running</span> <small>15/12/2026 10:30 · admin</small></h2>
+  <h2 class="sub">@@KIND@@ · #@@ID@@ <span class="chip req-running">running</span> <small>09/02/2027 10:30 · admin</small></h2>
   
   <p class="waiting">The bot is working on it…</p>
   
 </section></template>
 <template id="demo-request-done"><section class="card request">
-  <h2 class="sub">@@KIND@@ · #@@ID@@ <span class="chip req-done">done</span> <small>15/12/2026 10:30 · admin</small></h2>
+  <h2 class="sub">@@KIND@@ · #@@ID@@ <span class="chip req-done">done</span> <small>09/02/2027 10:30 · admin</small></h2>
   
   <pre class="result">@@TEXT@@</pre>
   
+</section></template>
+<template id="demo-docs-row"><tr data-doc="@@NAME@@">
+  <td class="doc-name"><strong><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>@@NAME@@</strong> <span class="dim">@@SIZE@@ · 09/02/2027 10:30</span></td>
+  <td data-label="state" data-doc-state><span class="state warn">new, needs approval</span></td>
+  <td class="doc-act">
+    <form method="post" action="#" data-demo-action="/baza-wiedzy/usun" class="inline" data-confirm="Delete “@@NAME@@” from the server?
+The bot stops using this file right away. This cannot be undone." data-danger>
+      <input type="hidden" name="csrf" value="demo">
+      <input type="hidden" name="name" value="@@NAME@@">
+      <input type="hidden" name="confirmed" value="">
+      <button type="submit" class="danger small" aria-label="Delete: @@NAME@@"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete</button>
+    </form></td>
+</tr></template>
+<template id="demo-docs-approve"><form method="post" action="#" data-demo-action="/prosba" class="inline" data-confirm="Approve the new files and rebuild the index?
+• x
+The bot will start using them in its answers.">
+  <input type="hidden" name="csrf" value="demo">
+  <input type="hidden" name="kind" value="reindex">
+  <input type="hidden" name="next" value="/baza-wiedzy">
+  <input type="hidden" name="approve" value="1"><input type="hidden" name="names" value="x">
+  <button type="submit" class="primary">Approve new and rebuild</button>
+</form></template>
+<template id="demo-docs-state-new"><span class="state warn">new, needs approval</span></template>
+<template id="demo-docs-state-changed"><span class="state warn">new version, needs a rebuild</span></template>
+<template id="demo-docs-state-indexed"><span class="state ok">in the index</span> <span class="dim">fragments: @@COUNT@@</span></template>
+<template id="demo-docs-result-new"><section class="card request" data-upload-result>
+  <h2 class="sub">Upload result</h2>
+  
+  <p><span class="state ok">saved</span> @@SAVED@@</p>
+  
+  <p><span class="state ok">replaced</span> @@REPLACED@@</p>
+  
+  
+  <p><span class="state error">not saved</span> @@NAME@@: @@WHY@@</p>
+  
+  <p class="muted">The bot will start using them once you approve the new files and rebuild the index.</p>
+  <div class="formbar"><form method="post" action="#" data-demo-action="/prosba" class="inline" data-confirm="Approve the new files and rebuild the index?
+• x
+The bot will start using them in its answers.">
+  <input type="hidden" name="csrf" value="demo">
+  <input type="hidden" name="kind" value="reindex">
+  <input type="hidden" name="next" value="/baza-wiedzy">
+  <input type="hidden" name="approve" value="1"><input type="hidden" name="names" value="x">
+  <button type="submit" class="primary">Approve new and rebuild</button>
+</form></div>
+  
+</section></template>
+<template id="demo-docs-result-again"><section class="card request" data-upload-result>
+  <h2 class="sub">Upload result</h2>
+  
+  <p><span class="state ok">saved</span> @@SAVED@@</p>
+  
+  <p><span class="state ok">replaced</span> @@REPLACED@@</p>
+  
+  
+  <p><span class="state error">not saved</span> @@NAME@@: @@WHY@@</p>
+  
+  <p class="muted">The bot will use the new version after the index is rebuilt: now or at night.</p>
+  <div class="formbar"><form method="post" action="#" data-demo-action="/prosba" class="inline" data-confirm="Rebuild the index now?
+This can take a moment. The bot keeps working as usual.">
+  <input type="hidden" name="csrf" value="demo">
+  <input type="hidden" name="kind" value="reindex">
+  <input type="hidden" name="next" value="/baza-wiedzy">
+  
+  <button type="submit" class="primary">Rebuild now</button>
+</form></div>
 </section></template>
 </body>
 </html>
