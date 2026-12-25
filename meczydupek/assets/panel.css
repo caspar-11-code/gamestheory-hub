@@ -57,8 +57,7 @@ a { color: var(--accent-text); text-underline-offset: 2px; }
 a:hover { color: var(--accent-hover); }
 h1 { font-size: 1.6rem; line-height: 1.25; margin: 0; letter-spacing: -.01em; }
 h2 { font-size: 1.12rem; margin: 1.6rem 0 .7rem; }
-h3 { font-size: 1rem; margin: 0 0 .55rem; }
-h4 { margin: 0 0 .3rem; font-size: .92rem; }
+h3, h2.sub { font-size: 1rem; margin: 0 0 .55rem; } /* .sub: card headings right under the page title */
 p { margin: .35rem 0; }
 code, pre, kbd { font-family: var(--mono); font-size: .86rem; }
 code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: .05rem .35rem; overflow-wrap: anywhere; }
@@ -283,12 +282,12 @@ button[disabled] { opacity: .55; cursor: not-allowed; }
 .waiting { display: flex; align-items: center; gap: .6rem; color: var(--muted); }
 .waiting::before { content: ""; display: inline-block; width: .95rem; height: .95rem; border: 2px solid var(--accent); border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; flex: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.card.request h3 { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.card.request h2 { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .card.request small { color: var(--dim); font-weight: 500; }
 
 /* podgląd */
 .entry { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); padding: .6rem .8rem; margin: .6rem 0; background: var(--surface); }
-.entry h4 { margin: 0 0 .3rem; font-size: .9rem; }
+.entry h3 { margin: 0 0 .3rem; font-size: .9rem; }
 pre.msg { font-family: var(--sans); font-size: .92rem; line-height: 1.55; }
 .tags span { display: inline-block; background: var(--accent-soft); color: var(--accent-text); border-radius: 6px; padding: .05rem .45rem; margin: 0 .3rem .3rem 0; font-size: .85rem; font-weight: 600; }
 details summary { cursor: pointer; color: var(--accent-text); font-weight: 650; }
@@ -370,8 +369,8 @@ body.public { background: var(--bg); }
 .auth-brand-inner { max-width: 470px; position: relative; }
 .auth-brand .brand { font-size: 1.35rem; }
 .auth-brand .brand small { color: #b9bedb; }
-.auth-brand h1 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.18; margin: 2rem 0 1rem; color: #fff; letter-spacing: -.02em; }
-.auth-brand h1 em { font-style: normal; color: #b0a6ff; }
+.auth-brand .auth-headline { font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 700; line-height: 1.18; margin: 2rem 0 1rem; color: #fff; letter-spacing: -.02em; }
+.auth-headline em { font-style: normal; color: #b0a6ff; }
 .auth-brand p { color: #c3c8e3; font-size: 1.02rem; margin: .6rem 0; text-wrap: pretty; }
 .auth-points { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .6rem; }
 .auth-points li { display: flex; gap: .6rem; align-items: center; color: #dfe2f3; font-weight: 550; text-wrap: pretty; }
@@ -381,7 +380,7 @@ body.public { background: var(--bg); }
 .auth-tools .top-link, .auth-tools .icon-btn { color: var(--text); }
 .auth-tools .top-link:hover, .auth-tools .icon-btn:hover { background: var(--surface-2); color: var(--text); }
 .auth-card { width: 100%; max-width: 410px; margin: auto; padding: 2rem 0; }
-.auth-card h2 { font-size: 1.55rem; margin: 0 0 .35rem; letter-spacing: -.01em; }
+.auth-card h1 { font-size: 1.55rem; line-height: 1.55; margin: 0 0 .35rem; letter-spacing: -.01em; }
 .auth-card > .muted { margin: 0 0 1.4rem; }
 .auth-mobile-brand { display: none; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.15rem; margin-bottom: 1.6rem; }
 .pw { position: relative; }
