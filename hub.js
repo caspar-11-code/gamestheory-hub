@@ -130,13 +130,20 @@
 
   let lang = getLang();
 
+  // Polish typography: one-letter words (a, i, o, u, w, z) never stay alone at the end of a line.
+  const glue = (x) => x.replace(/(^|[\s(„])([aiouwz]) (?=\S|$)/gi, "$1$2\u00a0");
+  const text = (key) => {
+    const s = STR[lang][key];
+    return lang !== "pl" || s == null ? s : s.replace(/<[^>]*>|[^<]+/g, (m) => (m[0] === "<" ? m : glue(glue(m))));
+  };
+
   function apply() {
     document.documentElement.lang = lang;
     const btn = document.getElementById("btn-lang");
     // The button shows the language you can switch TO (EN page → "PL", PL page → "EN").
     if (btn) { btn.textContent = lang === "pl" ? "EN" : "PL"; btn.title = STR[lang].aria_lang; }
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const s = STR[lang][el.dataset.i18n];
+      const s = text(el.dataset.i18n);
       if (s == null) return;
       if (s.indexOf("<") >= 0) el.innerHTML = s; else el.textContent = s;  // notice text carries markup
     });
