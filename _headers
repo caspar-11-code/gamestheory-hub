@@ -16,7 +16,7 @@
 
 /meczydupek/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-+Ep/MVlHdVZG8/6TL6NJvtB4gzKn9CwZ1mYXpzTsT9U=' 'sha256-qiChqFXpP0NikEA83JTSrwjwSIvkldOIyEVjbPnUzXg=' 'sha256-zFN+t4fHS0evffEg/F897F7JXWpHUbV0t4AR38yE4Xw='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-iLHfBQKqVcpU62W6+9bIIQmgGFrhDDq0LhCJ+GESeeY=' 'sha256-uljDZljbi8lAQCENHp+rIgXZX7PQ5950iic7ymp67is=' 'sha256-zFN+t4fHS0evffEg/F897F7JXWpHUbV0t4AR38yE4Xw='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 # Clickable admin-panel demo: plain HTML with external CSS/JS only (no inline code, no requests),
 # so it gets a stricter policy than the landing page above, and stays out of search results.
