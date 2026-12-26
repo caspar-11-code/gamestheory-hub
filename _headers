@@ -20,7 +20,7 @@
 
 /meczydupek/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-EdKr6UCS+TDQDeb0p58muX98tmmYLMyWyMXvM66YBic='; script-src 'self' 'sha256-0hh2wThoZkjNaSJDBKisoVrDhU7/8vclHDqM3/un23M=' 'sha256-8PjGsYVdActplmhSnYAp5abmwrMIjolOrEUwo1bPQx0=' 'sha256-zFN+t4fHS0evffEg/F897F7JXWpHUbV0t4AR38yE4Xw='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-FJzFLMQns8ziscVil66elpCedtxgScnC+77aiE9oji0='; script-src 'self' 'sha256-0hh2wThoZkjNaSJDBKisoVrDhU7/8vclHDqM3/un23M=' 'sha256-8PjGsYVdActplmhSnYAp5abmwrMIjolOrEUwo1bPQx0=' 'sha256-zFN+t4fHS0evffEg/F897F7JXWpHUbV0t4AR38yE4Xw='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 # Clickable admin-panel demo: plain HTML with external CSS/JS only (no inline code, no requests),
 # so it gets a stricter policy than the landing page above, and stays out of search results.
