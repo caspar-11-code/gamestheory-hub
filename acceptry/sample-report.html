@@ -3,103 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acceptance report: session audit, first working version</title>
-<style>
-  :root { --ink:#16202b; --soft:#526070; --line:#d5dce3; --bg:#eef1f4; --paper:#fff; --ok:#0d6b4a; --ok-bg:#e3f3ec; --part:#855000; --part-bg:#fdf0d9; --no:#5a6470; --no-bg:#e9edf1; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
-  main { max-width:860px; margin:32px auto; background:var(--paper); padding:48px 56px 40px; border-top:6px solid var(--ink); }
-  h1 { font-size:30px; line-height:1.2; margin:4px 0 6px; font-weight:650; letter-spacing:-.01em; text-wrap:balance; }
-  h2 { font-size:19px; margin:40px 0 10px; font-weight:650; }
-  p { margin:0 0 10px; max-width:68ch; }
-  .kind { color:var(--soft); margin:0; }
-  code, .mono { font:13.5px/1.5 Consolas, "Cascadia Mono", ui-monospace, monospace; overflow-wrap:anywhere; }
-  dl { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px 24px; margin:26px 0 0; padding:18px 0; border-block:1px solid var(--line); }
-  dt { color:var(--soft); font-size:13.5px; } dd { margin:0; font-weight:550; overflow-wrap:anywhere; }
-  .verdict { margin:28px 0 0; padding:20px 24px; background:var(--part-bg); border-radius:6px; }
-  .verdict strong { display:block; font-size:20px; margin-bottom:4px; }
-  .verdict p { margin:0; }
-  table { width:100%; border-collapse:collapse; }
-  th { text-align:left; font-size:13.5px; font-weight:550; color:var(--soft); padding:8px 14px 8px 0; border-bottom:1px solid var(--ink); }
-  td { vertical-align:top; padding:13px 14px 13px 0; border-bottom:1px solid var(--line); }
-  td:last-child, th:last-child { padding-right:0; }
-  td small { display:block; color:var(--soft); font-size:14px; margin-top:3px; }
-  .st { display:inline-block; white-space:nowrap; font-size:13.5px; font-weight:600; padding:2px 10px; border-radius:4px; }
-  .ok { color:var(--ok); background:var(--ok-bg); } .part { color:var(--part); background:var(--part-bg); } .no { color:var(--no); background:var(--no-bg); }
-  ul { margin:0; padding-left:20px; max-width:70ch; } li { margin-bottom:7px; }
-  .sign { display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px; margin-top:16px; }
-  .sign div { border-bottom:1px solid var(--ink); height:52px; } .sign span { color:var(--soft); font-size:13.5px; }
-  .choice { display:flex; gap:28px; margin-top:6px; } .choice span::before { content:""; display:inline-block; width:14px; height:14px; border:1.5px solid var(--ink); margin-right:9px; vertical-align:-2px; }
-  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); color:var(--soft); font-size:14px; }
-  footer .mono { display:block; font-size:12px; }
-  @media (max-width:700px) { main { margin:0; padding:28px 20px; } dl { grid-template-columns:1fr 1fr; } .sign { grid-template-columns:1fr; gap:14px; }
-    thead { display:none; } tr { display:block; border-bottom:1px solid var(--line); padding:12px 0; } td { display:block; border:0; padding:3px 0; } }
-  @media print { @page { size:A4; margin:16mm; } body { background:#fff; font-size:11pt; } main { margin:0; padding:0; max-width:none; border-top-width:4px; } tr, .verdict, .signoff { break-inside:avoid; } h2 { break-after:avoid; } * { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
-</style>
+<title>Sample acceptance report: discount codes in the checkout</title>
+<meta name="description" content="Sample. The companies and all data are made up.">
+<style>:root{color-scheme:light;--ink:#141413;--dim:#55554f;--plane:#d8d8d4;--line:#c9c9c3;--mark:#ffe600;--ff:"Hanken Grotesk","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;--mono:"Cascadia Code",Consolas,ui-monospace,Menlo,monospace;--x:clamp(22px,6vw,64px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 var(--ff);-webkit-text-size-adjust:100%}
+h1,h2,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.bar{max-width:920px;margin:0 auto;padding:16px 18px;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center}
+.bar a{font-weight:600;display:inline-flex;min-height:44px;align-items:center}
+.hl{background:var(--mark);padding:2px 8px}
+main{max-width:920px;margin:0 auto 56px;background:#fff}
+section,.head{padding-inline:var(--x)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:34px}
+.who{display:flex;align-items:center;gap:14px;font-weight:600}
+.who span{display:grid;place-items:center;width:92px;height:46px;border:2px dashed #8a8a83;color:var(--dim);font-size:14px;font-weight:400}
+.kind{text-align:right;font-weight:600;line-height:1.35}.kind span{display:block;font-weight:400;color:var(--dim)}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.05;letter-spacing:-.03em;font-weight:600;text-wrap:balance;padding:clamp(30px,5vw,46px) var(--x) 0}
+.meta{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:12px 24px;padding:22px var(--x) 34px}
+dt{color:var(--dim);font-size:14px}dd{font-weight:600;line-height:1.35}
+.verdict{background:var(--ink);color:#f2f2ee;padding-block:30px 32px;display:grid;grid-template-columns:auto 1fr;gap:8px 48px;align-items:center}
+.of b{font-size:clamp(64px,10vw,96px);line-height:.85;letter-spacing:-.05em;font-weight:600}.of span{font-size:clamp(26px,3.6vw,34px);font-weight:600;letter-spacing:-.02em;margin-left:10px}.of p{margin-top:12px;color:#c9c9c3}
+.verdict h2{font-size:clamp(23px,3.2vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:600;text-wrap:balance}.verdict h2+p{margin-top:10px;max-width:46ch;color:#d8d8d4}
+.six{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:16px}.six i{height:12px;background:#f2f2ee}.six i:last-child{background:var(--mark)}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
+.time{padding-top:34px}.time>p{margin-top:6px;max-width:66ch}
+.pts,.run{display:grid;grid-template-columns:3fr 4fr 3fr auto}.pts{margin-top:20px;font-size:14px;line-height:1.35}
+.pts b{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}.pts li{padding-right:12px}.pts li:last-child{padding:0;text-align:right}
+.run{margin-top:10px;font-size:14px;font-weight:600;line-height:1.25;grid-template-columns:3fr 4fr 3fr}.run li{min-height:50px;padding:8px 12px;display:flex;align-items:flex-end;background:var(--ink);color:#fff}.run li:nth-child(2){background:var(--mark);color:var(--ink)}
+.pts{grid-template-columns:3fr 4fr 1.7fr 1.3fr}
+.tab{padding-top:36px}.tab ol{margin-top:12px;border-top:2px solid var(--ink)}
+.tab li{display:grid;grid-template-columns:26px 1.15fr 1fr 124px;gap:4px 16px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.tab svg{width:20px;height:20px;margin-top:1px}.tab b{font-weight:600}.tab .ev{color:var(--dim)}.tab .st{font-weight:600;text-align:right}
+.tab li.n{background:var(--mark);margin-inline:-14px;padding-inline:14px;border:0}.tab li.n .ev{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding-top:32px}.two h2{font-size:18px}.two p{margin-top:8px;font-size:15px}
+.dec{padding-top:32px}.dec ul{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:12px;font-weight:600}.dec li{display:flex;align-items:center;gap:10px}.dec li::before{content:"";width:18px;height:18px;border:2px solid var(--ink)}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:26px}
+.sig svg{display:block;width:100%;height:58px;border-bottom:2px solid var(--ink)}.sig p{margin-top:8px;font-size:14px;color:var(--dim)}.sig p b{display:block;color:var(--ink);font-size:16px}
+.sig div{position:relative}.flag{position:absolute;right:0;top:12px;background:var(--mark);font-weight:600;font-size:14px;padding:5px 12px 5px 22px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%)}
+footer{margin-top:36px;padding:18px var(--x) 26px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between}
+footer code{font:12.5px var(--mono);color:var(--ink);overflow-wrap:anywhere}footer p{max-width:62ch}
+@media(max-width:680px){.meta{grid-template-columns:1fr 1fr}.verdict{grid-template-columns:1fr;gap:20px}.two,.sig{grid-template-columns:1fr}
+.pts,.run{display:none}.steps{display:block!important}
+.tab li{grid-template-columns:24px 1fr}.tab .ev,.tab .st{grid-column:2;text-align:left}}
+.steps{display:none;margin-top:18px}.steps li{display:grid;grid-template-columns:62px 1fr;gap:0 14px;padding:10px 12px;background:var(--ink);color:#fff;border-bottom:3px solid #fff}.steps li:nth-child(2){background:var(--mark);color:var(--ink)}.steps b{font-variant-numeric:tabular-nums}
+@page{size:A4;margin:0}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}:root{--x:15mm}body{background:#fff;font-size:9.4pt;line-height:1.35}main{margin:0;max-width:none}
+.bar{max-width:none;padding:6mm 15mm 0;font-size:8.5pt}.bar a{display:none}.head{padding-top:3mm}.who span{width:24mm;height:11mm;font-size:8.5pt}
+h1{font-size:25pt;padding-top:4.5mm}h2{font-size:12.5pt}.meta{padding-block:3mm 5mm}dt{font-size:8.5pt}
+.verdict{padding-block:5mm}.of b{font-size:42pt}.of span{font-size:17pt}.of p{margin-top:2mm}.verdict h2{font-size:15.5pt}.verdict h2+p{margin-top:1mm;max-width:none}.six{margin-top:1.5mm}.six i{height:2.4mm}
+.time,.tab,.two,.dec{padding-top:5mm}.time>p{margin-top:1mm;max-width:none}.pts{margin-top:2.5mm;font-size:8.5pt}.pts b{font-size:11.5pt}.run{margin-top:1.5mm;font-size:8.5pt}.run li{min-height:7mm;padding:1.4mm 3mm}
+.tab ol{margin-top:2mm}.tab li{grid-template-columns:5mm 1.05fr 1.15fr 25mm;padding-block:1.5mm}.tab svg{width:4mm;height:4mm}
+.two h2{font-size:11pt}.two p{font-size:9pt;margin-top:1mm}.dec ul{margin-top:2mm}.dec li::before{width:4mm;height:4mm}.sig{margin-top:2mm}.sig svg{height:11mm}.sig p{margin-top:1.5mm;font-size:8.5pt}.sig p b{font-size:10pt}.flag{top:3mm;font-size:8.5pt}
+footer{margin-top:4mm;padding-block:0;font-size:7.6pt;border:0}footer code{font-size:7.4pt}section,li{break-inside:avoid}}</style>
 </head>
 <body>
+<div class="bar"><p><span class="hl">Sample. The companies and all data are made up.</span></p><a href="./en/">Acceptry</a></div>
 <main>
-  <p class="kind">Acceptry acceptance report (sample made from a real task)</p>
-  <h1>Session audit, first working version</h1>
-  <p>A command-line tool that compares what an AI coding agent said it did with what the session log shows.</p>
-
-  <dl>
-    <div><dt>Ordered by</dt><dd>The Acceptry team</dd></div>
-    <div><dt>Made by</dt><dd>AI agent (Claude Code)</dd></div>
-    <div><dt>Version checked</dt><dd class="mono">2a56e2da2f4c</dd></div>
-    <div><dt>Checked on</dt><dd>26/12/2026, 10:33 UTC</dd></div>
-  </dl>
-
-  <div class="verdict">
-    <strong>Four of five requirements met, one only partly</strong>
-    <p>The false alarm limit still has to be confirmed on a project the tool has not seen. No person has reviewed the code yet.</p>
-  </div>
-
-  <h2>What was ordered and what proves it</h2>
-  <table>
-    <thead><tr><th style="width:36%">Requirement</th><th>Evidence</th><th style="width:104px">Result</th></tr></thead>
-    <tbody>
-      <tr><td>Runs only on this computer and sends nothing out</td><td>The code imports only file, path, system and line-reading modules. It has no network calls.<small>Checked by listing all imports in <code>audit/*.mjs</code></small></td><td><span class="st ok">Met</span></td></tr>
-      <tr><td>Does not change the sessions it reads</td><td>The only write in the code is the result file, and only when the user asks for it with <code>--json</code>.</td><td><span class="st ok">Met</span></td></tr>
-      <tr><td>Finds claims about tests, builds, linting, commits and pushes, in English and Polish</td><td>Automatic test “recognises claims in English and Polish, skips plans and negations” passed.<small>In the trial it found 48 claims in 34 real sessions</small></td><td><span class="st ok">Met</span></td></tr>
-      <tr><td>Shows when code changed after the last passing check</td><td>Tests for edits made in the editor and from the shell passed.<small>All 5 such alarms in the trial were confirmed by reading the raw log</small></td><td><span class="st ok">Met</span></td></tr>
-      <tr><td>At most 5 false alarms in 50 checked claims</td><td>0 false alarms in 48 claims, but the rules were tuned on those same sessions. In 109 other messages an earlier version raised 11 alarms and only 1 was clearly right. The rules were then made stricter.</td><td><span class="st part">Partly met</span></td></tr>
-    </tbody>
-  </table>
-
-  <h2>Checks that were run</h2>
-  <table>
-    <thead><tr><th>Command</th><th>Outcome</th><th style="width:104px">Result</th></tr></thead>
-    <tbody>
-      <tr><td><code>node --test "audit/*.test.mjs"</code><small>Fresh copy of the version above, Node.js 24.24.0, Windows 11</small></td><td>10 tests passed, 0 failed, exit code 0</td><td><span class="st ok">Passed</span></td></tr>
-      <tr><td><code>node audit/audit.mjs --project …</code><small>Four private projects, 34 sessions</small></td><td>43 claims backed by a recorded check, 5 with code changed afterwards</td><td><span class="st ok">Completed</span></td></tr>
-    </tbody>
-  </table>
-
-  <h2>Not checked</h2>
-  <ul>
-    <li>A project that was not used while the rules were being written.</li>
-    <li>False claims the tool may have missed. One claim marked as backed was matched to a different set of tests than the one it described.</li>
-    <li>macOS and Linux.</li>
-    <li>Sessions of agents other than Claude Code. They were not part of this order.</li>
-    <li>Whether the tests themselves are good. A passing test shows that the command ran and passed, nothing more.</li>
-  </ul>
-
-  <section class="signoff">
-    <h2>Decision</h2>
-    <div class="choice"><span>Accepted</span><span>Accepted with the open point</span><span>Returned</span></div>
-    <div class="sign">
-      <div></div><div></div><div></div>
-      <span>Name</span><span>Date</span><span>Signature</span>
-    </div>
-  </section>
-
-  <footer>
-    <p>File fingerprints (SHA-256). If a file changes, its fingerprint changes and this report no longer describes it.</p>
-    <span class="mono">audit/audit.mjs 21e9c20d0f0a669cf5c6d2377b4f2e383238b8c9794ee86ed49be70373d95544</span>
-    <span class="mono">audit/lib.mjs 6710652178ebae9b647922f447e5cee7e9e3e6b9334a787aad5ec23be8f6a709</span>
-    <span class="mono">audit/lib.test.mjs ca1d8232a7925462b82899aec1fffb2add82a00056c4d34f4c4e89a6795b3fd6</span>
-  </footer>
+<div class="head"><div class="who"><span>Your logo</span>Your agency</div><p class="kind">Acceptance report<span>No. 2026-014</span></p></div>
+<h1>Discount codes in the checkout</h1>
+<dl class="meta"><div><dt>Ordered by</dt><dd>Example Shop</dd></div><div><dt>Ordered on</dt><dd>7 December 2026</dd></div><div><dt>Delivered on</dt><dd>15 December 2026</dd></div><div><dt>Made with</dt><dd>Claude Code, reviewed by a person</dd></div></dl>
+<section class="verdict"><div class="of"><b>5</b><span>of 6</span><p>requirements proven</p></div><div><h2>Ready to accept, with one open point</h2><p>Discount codes work in the browser. Nobody has checked them in the mobile app yet.</p></div><div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+<section class="time"><h2>The final code was checked</h2><p>The agent reported the work as done, but it had changed the code after the last tests. We ran the tests again before sending you this report.</p>
+<ol class="pts"><li><b>13:20</b>Tests passed</li><li><b>13:41</b>Agent changes the code</li><li><b>14:05</b>Tests passed again</li><li><b>14:20</b>Report made</li></ol>
+<ul class="run"><li>Checked</li><li>Changed, not checked</li><li>Final code, checked</li></ul>
+<ol class="steps"><li><b>13:20</b><span>Tests passed</span></li><li><b>13:41</b><span>Agent changes the code</span></li><li><b>14:05</b><span>Tests passed again</span></li><li><b>14:20</b><span>Report made</span></li></ol></section>
+<section class="tab"><h2>What you ordered and what proves it</h2><ol><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10.5 4.5 4.5L17 5" fill="none" stroke="#141413" stroke-width="2.8"/></svg><b>A customer can enter a code in the cart</b><span class="ev">14 new tests passed</span><span class="st">Proven</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10.5 4.5 4.5L17 5" fill="none" stroke="#141413" stroke-width="2.8"/></svg><b>An expired code is refused with a clear message</b><span class="ev">6 new tests passed, message read by a person</span><span class="st">Proven</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10.5 4.5 4.5L17 5" fill="none" stroke="#141413" stroke-width="2.8"/></svg><b>Two codes cannot be used together</b><span class="ev">5 new tests passed</span><span class="st">Proven</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10.5 4.5 4.5L17 5" fill="none" stroke="#141413" stroke-width="2.8"/></svg><b>The discount is shown on the invoice</b><span class="ev">4 new tests passed, sample invoice attached</span><span class="st">Proven</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10.5 4.5 4.5L17 5" fill="none" stroke="#141413" stroke-width="2.8"/></svg><b>Shopping without a code works as before</b><span class="ev">All 212 earlier tests passed</span><span class="st">Proven</span></li><li class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10H16" stroke="#141413" stroke-width="2.8"/></svg><b>Codes work in the mobile app</b><span class="ev">No test and no check by a person</span><span class="st">Not checked</span></li></ol></section>
+<section class="two"><div><h2>Open point: mobile app</h2><p>What it means for you: customers who shop in the app may not be able to use a code.</p><p>What happens next: we check it by 22 December 2026 and send you a new report.</p></div><div><h2>What this report does not cover</h2><p>How the shop behaves with very many customers at once. It was not ordered.</p><p>How good the tests are. A passed test means that it ran and gave the expected result.</p></div></section>
+<section class="dec"><h2>Your decision</h2><ul><li>Accepted</li><li>Accepted with the open point</li><li>Returned</li></ul>
+<div class="sig"><div><span class="flag">Sign here</span><svg viewBox="0 0 360 58" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="m6 24 18 20M24 24 6 44" fill="none" stroke="#141413" stroke-width="2.6"/></svg><p><b>For Example Shop</b>Name, date, signature</p></div>
+<div><svg viewBox="0 0 360 58" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="M8 44C22 14 36 6 32 26c-3 16-12 24-6 22 10-4 14-22 22-22 6 0-4 20 4 20s10-18 16-18 0 16 6 16 10-16 18-16-4 16 4 16c14 0 20-30 32-38-8 14-18 40-10 40 10 0 16-18 24-18 6 0-2 14 6 14s18-8 40-10" fill="none" stroke="#141413" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>For your agency</b>Project manager, 15 December 2026</p></div></div></section>
+<footer><p>Version <code>4f2a91c</code>. Fingerprint of the delivered files: <code>9c1e77b04d25</code>. If any file changes, the fingerprint changes too and this report no longer applies.</p><p>Made with Acceptry</p></footer>
 </main>
 </body>
 </html>

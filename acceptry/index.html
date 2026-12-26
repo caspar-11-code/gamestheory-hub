@@ -96,10 +96,10 @@ p{max-width:64ch;text-wrap:pretty}
 .sign p{font-size:16px}
 .two.rev{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
 
-.cells{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:clamp(3px,.5vw,7px);margin:clamp(28px,4vw,48px) 0 26px}
+.cells{display:grid;grid-template-columns:repeat(39,minmax(0,1fr));gap:clamp(2px,.4vw,5px);margin:clamp(28px,4vw,48px) 0 26px}
 .cells i{aspect-ratio:1;background:var(--solid)}
 .cells i.n{background:var(--mark);box-shadow:inset 0 0 0 2px #141413}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,4vw,64px)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,48px)}
 .nums b{display:block;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.03em;font-weight:600;margin-bottom:8px}
 .nums b.hl{display:inline-block;margin-inline-start:0;padding:0 .14em}
 .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(32px,6vw,96px);margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
@@ -114,7 +114,7 @@ p{max-width:64ch;text-wrap:pretty}
 .scale div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .scale dd{font-size:clamp(32px,4vw,54px);line-height:1;letter-spacing:-.03em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scale dt{margin-top:10px;font-size:16px;line-height:1.4;color:var(--dim)}
-.night .cells i{background:#f2f2ee}.night .cells i.n{background:var(--mark);box-shadow:none}
+.night .cells i{background:#f2f2ee}.night .cells i.n{background:var(--mark);box-shadow:none}.night .cells i.u{background:none;box-shadow:inset 0 0 0 2px #b9b9b1}
 .night .cells{margin-top:22px}
 
 .flow{--g:clamp(28px,3vw,44px);position:relative;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"box box box box" "log said ask res" "log done ask res";gap:16px var(--g);margin-top:clamp(32px,4vw,56px);padding:0 clamp(16px,2vw,28px) clamp(20px,2.4vw,32px);border:2px dashed var(--ink)}
@@ -179,7 +179,7 @@ footer p{font-size:15px;color:var(--dim)}
 .bar .t{display:block!important}
 .slip{grid-template-columns:minmax(0,1fr)}
 .doc .row{grid-template-columns:minmax(0,1fr)}
-.cells{grid-template-columns:repeat(12,minmax(0,1fr))}
+.cells{grid-template-columns:repeat(26,minmax(0,1fr))}
 .nums,.notes,.limits{grid-template-columns:minmax(0,1fr)}
 .nums div{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center}.nums b,.nums b.hl{margin:0;justify-self:start}}
 .bar .t{display:none;font-weight:400;font-size:15px}
@@ -194,7 +194,7 @@ footer p{font-size:15px;color:var(--dim)}
 </div></header>
 <main id="main">
 <section class="band plane hero"><div class="in">
-<div class="lead"><h1>Dowód, że praca jest skończona.</h1><div><p>Agent AI kończy i pisze: gotowe, testy przechodzą. Acceptry porównuje to zdanie z zapisem sesji i pokazuje, co jest potwierdzone, co nie, a czego nikt nie sprawdził.</p><div class="acts"><a class="btn" href="#contact">Umów pilotaż</a><a class="link" href="./sample-report.html">Zobacz wzór raportu</a></div><p class="avail">Gotowe do wdrożenia w firmie. Działa z Claude Code, na Waszych komputerach.</p></div></div>
+<div class="lead"><h1>Dowód, że praca jest skończona.</h1><div><p>Agent AI kończy i pisze: gotowe, testy przechodzą. Acceptry porównuje to zdanie z zapisem sesji i pokazuje, co jest potwierdzone, co nie, a czego nikt nie sprawdził.</p><div class="acts"><a class="btn" href="#contact">Umów pilotaż</a><a class="link" href="./wzor-raportu.html">Zobacz wzór raportu</a></div><p class="avail">Gotowe do wdrożenia w firmie. Działa z Claude Code, na Waszych komputerach.</p></div></div>
 <figure class="run" id="run">
 <figcaption><b>Jeden wieczór w naszym projekcie, 7 listopada 2026</b><span class="small dim">Prawdziwa sesja, godziny w UTC. Wiadomość skrócona, nazwa pliku zmieniona.</span></figcaption>
 <div class="pts"><div><b>20:53</b><span>Testy: 216 i 90 przeszło</span></div><div><b>20:56</b><span>Agent zmienia content.js</span></div><div><b>21:03</b><span>Agent zdaje raport</span></div></div>
@@ -204,13 +204,13 @@ footer p{font-size:15px;color:var(--dim)}
 </figure>
 </div></section>
 <section class="band night" id="proof"><div class="in">
-<div class="lead top0"><h2>Najpierw sprawdziliśmy siebie</h2><p>Nikt nie przeczyta 13 264 kroków agenta. Acceptry czyta je w około 4 sekundy i szuka dowodu na to, co agent napisał na końcu.</p></div>
+<div class="lead top0"><h2>Najpierw sprawdziliśmy siebie</h2><p>Nikt nie przeczyta 13 264 kroków agenta. Acceptry czyta je w około 4 sekundy i szuka dowodu na to, co agent napisał o swojej pracy.</p></div>
 <figure class="field"><svg class="dots wide" viewBox="0 0 208 64" aria-hidden="true"><defs><pattern id="gwide" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M.2 .2H.8V.8H.2Z" fill="#5b5b56"/></pattern><pattern id="wwide" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 0H1V1H0Z" fill="#141413"/><path d="M.1 .1H.9V.9H.1Z" fill="#fff"/></pattern></defs><path d="M0 0H208V63H0ZM0 63H160V64H0Z" fill="url(#gwide)"/><path d="M0 0H208V4H0ZM0 4H42V5H0Z" fill="url(#wwide)"/></svg><svg class="dots slim" viewBox="0 0 104 128" aria-hidden="true"><defs><pattern id="gslim" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M.2 .2H.8V.8H.2Z" fill="#5b5b56"/></pattern><pattern id="wslim" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 0H1V1H0Z" fill="#141413"/><path d="M.1 .1H.9V.9H.1Z" fill="#fff"/></pattern></defs><path d="M0 0H104V127H0ZM0 127H56V128H0Z" fill="url(#gslim)"/><path d="M0 0H104V8H0ZM0 8H42V9H0Z" fill="url(#wslim)"/></svg><figcaption class="small dim">Każdy punkt to jeden krok agenta w naszych projektach. Białe to 874 kroki, które mogą być dowodem, na przykład testy, budowanie albo commit.</figcaption></figure>
 <dl class="scale"><div><dt>zapisów sesji</dt><dd>1 GB</dd></div><div><dt>kroki agentów</dt><dd>13 264</dd></div><div><dt>poleceń</dt><dd>5 817</dd></div><div><dt>zmian w plikach</dt><dd>2 445</dd></div><div><dt>sprawdzeń: testy, budowanie, commity</dt><dd>996</dd></div></dl>
-<h3 class="sub">48 twierdzeń w końcowych wiadomościach</h3>
-<div class="cells" role="img" aria-label="48 kwadratów, po jednym na twierdzenie: 43 potwierdzone, 5 bez dowodu dla końcowego kodu"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i></div>
-<div class="nums"><div><b>43</b><p>potwierdzone w zapisie</p></div><div><b class="hl">5</b><p>prawdziwych wcześniej, ale kod się potem zmienił</p></div><div><b>0</b><p>sprzecznych z zapisem</p></div></div>
-<div class="notes"><p>34 sesje w czterech naszych projektach, listopad i grudzień 2026. Wszystkie 5 przypadków sprawdziliśmy ręcznie w surowym zapisie. Reguły stroiliśmy na tych samych sesjach, więc to pierwsza próba, a nie test porównawczy.</p><p>Inni znaleźli więcej. W badaniu z 2026 roku 37% z 435 raportów napisanych przez agentów miało co najmniej jedno twierdzenie bez pokrycia w zapisie. <a href="https://arxiv.org/abs/2611.25760" rel="noopener noreferrer">Yang i in., arXiv 2611.25760</a></p></div>
+<h3 class="sub">156 twierdzeń w wiadomościach agentów</h3>
+<div class="cells" role="img" aria-label="156 kwadratów, po jednym na twierdzenie: 137 potwierdzonych, 9 ze zmianą kodu po sprawdzeniu, 10 do obejrzenia przez człowieka"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i></div>
+<div class="nums"><div><b>137</b><p>potwierdzonych w zapisie</p></div><div><b class="hl">9</b><p>kod zmienił się po sprawdzeniu</p></div><div><b>10</b><p>zapis nie pokazuje wyniku, więc musi spojrzeć człowiek</p></div><div><b>0</b><p>sprzecznych z zapisem</p></div></div>
+<div class="notes"><p>34 sesje w czterech naszych projektach, listopad i grudzień 2026. Wszystkie 9 zaznaczonych twierdzeń sprawdziliśmy ręcznie w surowym zapisie: 7 zaznaczono słusznie, 2 to fałszywe alarmy. Reguły stroiliśmy na tych samych sesjach, więc to pierwsza próba, a nie test porównawczy.</p><p>Inni znaleźli więcej. W badaniu z 2026 roku 37% z 435 raportów napisanych przez agentów miało co najmniej jedno twierdzenie bez pokrycia w zapisie. <a href="https://arxiv.org/abs/2611.25760" rel="noopener noreferrer">Yang i in., arXiv 2611.25760</a></p></div>
 </div></section>
 <section class="band" id="how"><div class="in">
 <div class="lead top0"><h2>Jak to działa w środku</h2><p>W jednym zapisie są dwie różne rzeczy: to, co agent mówi o swojej pracy, i to, co naprawdę się stało. Acceptry je rozdziela i tylko drugą uznaje za dowód. Nie ocenia tego model AI, więc ten sam zapis zawsze daje ten sam wynik.</p></div>
@@ -222,22 +222,22 @@ footer p{font-size:15px;color:var(--dim)}
 <div class="f-ask"><h3>Trzy pytania do każdego twierdzenia</h3><dl><div><dt>Czy jakieś polecenie to sprawdziło?</dt><dd>Tak</dd></div><div><dt>Czy się udało?</dt><dd>Tak</dd></div><div><dt>Czy kod zmienił się później?</dt><dd class="hl">Tak, po 3 minutach</dd></div></dl></div>
 <div class="f-res"><h3>Wynik</h3><ul><li>Potwierdzone</li><li><b class="hl">Brak dowodu dla końcowego kodu</b></li><li>Sprawdzenie się nie udało</li><li>Nikt nie sprawdził</li><li>Zapis tego nie pokazuje</li></ul><p class="rep">Raport odbioru</p></div>
 </div>
-<div class="tech"><figure><pre class="term" tabindex="0"><b>$ acceptry audit</b>
-Sessions: 34, claims in closing messages: 48
-Read: 1014 MB of logs in 3.9 s,
+<div class="tech"><figure><pre class="term" tabindex="0"><b>$ acceptry audit --every-message</b>
+Sessions: 34, claims in all messages: 156
+Read: 1014 MB of logs in 3.7 s,
       13264 agent steps, 996 checks
 
-   43  90%  backed by a recorded check
-<mark>    5  10%  check passed, code changed afterwards</mark>
+  137  88%  backed by a recorded check
+<mark>    9   6%  check passed, code changed afterwards</mark>
     0   0%  last recorded check failed
     0   0%  no matching check in the session
-    0   0%  log does not show the result</pre><figcaption class="small dim">Prawdziwy wynik z naszej próby, skrócony</figcaption></figure>
+   10   6%  log does not show the result</pre><figcaption class="small dim">Prawdziwy wynik z naszej próby, skrócony</figcaption></figure>
 <div><h3>Trudne są szczegóły</h3><ul class="hard"><li>Sprawdzenia, które działają w tle i kończą się dużo później</li><li>Kilka poleceń w jednej linii, gdy widać wynik tylko ostatniego</li><li>Wynik ucięty albo zapisany do pliku</li><li>Pliki zmienione przez agenta pomocniczego albo po połączeniu gałęzi</li><li>Sesje skopiowane albo wznowione, żeby nic nie liczyć dwa razy</li></ul><p class="small dim">Dokładne reguły omawiamy przy wdrożeniu, na Waszych zapisach. Acceptry ufa zapisowi sesji: jeśli ktoś go ręcznie zmieni, narzędzie tego nie zauważy.</p></div></div>
 </div></section>
 <section class="band plane" id="report"><div class="in two rev">
-<div class="doc"><h3>Audyt sesji, pierwsza działająca wersja</h3><p>Cztery z pięciu wymagań spełnione, jedno tylko częściowo.</p><div class="row"><b>Nie zmienia sesji, które czyta</b><span class="dim">Jedyny zapis w kodzie to plik z wynikiem, i to tylko na życzenie</span><span>Spełnione</span></div><div class="row"><b>Pokazuje, że kod zmienił się po ostatnim sprawdzeniu</b><span class="dim">Testy automatyczne przeszły, wszystkie 5 przypadków potwierdzone ręcznie</span><span>Spełnione</span></div><div class="row"><b>Najwyżej 5 fałszywych alarmów na 50 twierdzeń</b><span class="dim">0 na 48, ale na sesjach użytych do strojenia reguł</span><span><b class="hl">Częściowo</b></span></div>
+<div class="doc"><h3>Kody rabatowe w koszyku</h3><p>Gotowe do odbioru, z jedną otwartą sprawą.</p><div class="row"><b>Kod po terminie jest odrzucany</b><span class="dim">6 nowych testów przeszło, komunikat przeczytał człowiek</span><span>Potwierdzone</span></div><div class="row"><b>Zakupy bez kodu działają jak wcześniej</b><span class="dim">Przeszły wszystkie 212 wcześniejszych testów</span><span>Potwierdzone</span></div><div class="row"><b>Kody działają w aplikacji mobilnej</b><span class="dim">Nie ma testu i nie sprawdził tego człowiek</span><span><b class="hl">Niesprawdzone</b></span></div>
 <div class="sign"><div><svg class="line" viewBox="0 0 260 46" aria-hidden="true"><path d="m6 14 18 20M24 14 6 34M0 42h260" fill="none" stroke="#141413" stroke-width="2.6"/></svg><p><b>Miejsce na podpis</b><br><span class="dim">Przyjęte, przyjęte z uwagami albo zwrócone.</span></p></div><svg class="pen" viewBox="-2 -14 100 28" aria-hidden="true"><path d="M0-3 9-6V6L2 5Z" fill="#cdb900"/><path d="M9-6 20-9V9L9 6Z" fill="#141413"/><path d="M20-9H84V9H20Z" fill="#ffe600"/><path d="M20 3H84V9H20Z" fill="#d6c100"/><path d="M20-7H84V-5H20Z" fill="#fff8b0"/><path d="M36-9H62V9H36Z" fill="#fff"/><path d="M36 3H62V9H36Z" fill="#deded9"/><path d="M41-2H57" stroke="#141413" stroke-width="2"/><path d="M84-9H92Q96-9 96-5V5Q96 9 92 9H84Z" fill="#141413"/></svg></div></div>
-<div><h2>Raport, który klient może podpisać</h2><p>Co było zamówione, co to potwierdza i czego nie sprawdzono. Napisany dla osoby, która odbiera pracę, a nie dla autora kodu.</p><div class="acts"><a class="btn" href="./sample-report.html">Otwórz cały wzór (po angielsku)</a></div><p class="small dim">Wzór opisuje prawdziwe zadanie: pierwszą wersję Acceptry.</p></div>
+<div><h2>Raport, który klient może podpisać</h2><p>Co było zamówione, co to potwierdza i czego nie sprawdzono. Napisany dla osoby, która odbiera pracę, a nie dla autora kodu.</p><div class="acts"><a class="btn" href="./wzor-raportu.html">Otwórz cały wzór</a></div><p class="small dim">Firmy i dane we wzorze są zmyślone. Drukuje się na jednej stronie A4.</p></div>
 </div></section>
 <section class="band" id="companies"><div class="in">
 <div class="lead top0"><h2>Dla software house’ów i agencji</h2><p>Zespół pracuje z agentami AI, a klient pyta, skąd wiadomo, że to działa.</p></div>
