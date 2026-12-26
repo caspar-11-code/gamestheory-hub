@@ -364,11 +364,11 @@ body {
 .row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; align-items: center; gap: 2px 20px; padding: 11px 4px; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
 .row b { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 10px; font-size: 1.02rem; transition: color .15s ease; }
 .row .tag { font-style: normal; font-size: .64rem; padding: 2px 8px; }
-.row > span { color: var(--dim); font-size: .97rem; line-height: 1.45; }
+.row > span { color: var(--dim); font-size: .97rem; line-height: 1.45; text-wrap: pretty; }
 .row::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border: solid var(--faint); border-width: 2px 2px 0 0; transform: rotate(45deg); transition: border-color .15s ease, translate .15s ease; }
 .row:hover b { color: var(--accent); }
 .row:hover::after { border-color: var(--accent); translate: 3px 0; }
-.more { margin: -10px 0 0; color: var(--dim); font-size: .96rem; }
+.more { margin: -10px 0 0; color: var(--dim); font-size: .96rem; text-wrap: pretty; }
 /* "For companies": a dark band from edge to edge in both themes */
 .firms { --text: #f0f4fb; --dim: #bcc8dc; --line-2: #4c6190; --accent: #8fbaff; --band: #182746; padding: clamp(34px, 4.2vw, 54px) 0; background: var(--band); border-image: conic-gradient(var(--band) 0 0) fill 0 / 0 / 0 100vmax; color: var(--text); }
 @media (forced-colors: active) { .firms { border-image: none; } }
@@ -377,7 +377,7 @@ body {
 .steps li { counter-increment: step; padding-top: 16px; border-top: 2px solid var(--line-2); }
 .steps li::before { content: counter(step, decimal-leading-zero); color: var(--accent); font: 600 .95rem/1 var(--ff-mono); }
 .firms__end { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; }
-.firms__end p { flex: 1 1 320px; margin: 0; color: var(--dim); line-height: 1.55; }
+.firms__end p { flex: 1 1 320px; margin: 0; color: var(--dim); line-height: 1.55; text-wrap: pretty; }
 .write__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .ab .btn { min-height: 46px; padding-inline: 20px; font-size: .95rem; text-decoration: none; }
 .ab .mail-note { margin: 0; }
