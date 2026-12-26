@@ -11,7 +11,7 @@ Games (tiles):
 - **Wind Tunnel** → https://tunnel.gamestheory.org
 - **Morse Trainer** → https://morse.gamestheory.org (repo: caspar-11-code/morse-trainer, Android APK in its releases)
 
-Apps (stages): **SHAFFÈ** (`/shaffe/`) and **Męczydupek / AssPainer** (`/meczydupek/`), self-contained
+Apps (stages): **SHAFFÈ** (`/shaffe/`), **Męczydupek / AssPainer** (`/meczydupek/`) and **Acceptry** (`/acceptry/`), self-contained
 product pages copied here from their own projects.
 
 ## Stages, tiles and their little scenes
@@ -38,9 +38,9 @@ does not exist. `python tools/og-image.py` rebuilds the share picture from the r
 
 ## Content-Security-Policy of the product pages
 
-`/shaffe/` and `/meczydupek/` are single files with their scripts and styles inside. `_headers` allows exactly those scripts and
+`/shaffe/`, `/meczydupek/` and `/acceptry/` are single files with their scripts and styles inside. `_headers` allows exactly those scripts and
 `<style>` blocks, by their sha256; anything else inline is blocked, only `style="..."` attributes work. After every change of these pages run `python tools/csp.py` (the publish scripts of
-both products do it), `python tools/csp.py --check` only compares. Inline handlers such as `onclick=` do not work there.
+the products do it), `python tools/csp.py --check` only compares. Inline handlers such as `onclick=` do not work there.
 
 Security contact: `/.well-known/security.txt`, the same file on every subdomain; renew `Expires` once a year.
 

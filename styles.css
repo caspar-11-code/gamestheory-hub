@@ -233,6 +233,9 @@ body {
   --p1: #5a4be0; --p2: #3427a4; --pt: #fff; --pd: #e9e6ff; --pb: #fff; --pbh: #ece9ff; --pbt: #2f2496; --pl: rgba(255, 255, 255, .16); --ptag: rgba(255, 255, 255, .42);
   --a-mz: transparent; --a-msg-1: #fff; --a-msg-2: #f6f4ff; --a-msg-line: #fff; --a-msg-t: #2a2450; --a-msg-g: #8e92b6; --a-chip: #ecebfd; --a-chip-t: #3a34a8; --a-face: #fff; --a-hand: #b8700f; --a-red-t2: #b42318; --a-green-t: #0f6d3a; --a-amber: #e39b34; --a-amber-t: #8a5300;
 }
+.poster--acc {
+  --p1: #e2e2de; --p2: #d0d0cb; --pt: #141413; --pd: #474742; --pb: #141413; --pbh: #33332f; --pbt: #fff; --pl: rgba(20, 20, 19, .14); --ptag: rgba(20, 20, 19, .4);
+}
 @media (hover: hover) { .poster:hover, .poster:focus-within { transform: translateY(-4px); } }
 .poster__art { flex: none; padding: 12px; }
 .poster__art svg { display: block; width: 100%; height: 100%; max-height: 330px; overflow: visible; }
@@ -259,10 +262,10 @@ body {
 /* side by side from a tablet up; SHAFFÈ is mirrored */
 @media (min-width: 640px) {
   .poster { flex-direction: row; }
-  .poster--shaffe { flex-direction: row-reverse; }
+  .poster--shaffe, .poster--acc { flex-direction: row-reverse; }
   .poster__art { flex: 0 0 44%; padding: 14px; }
   .poster__body { flex: 1; padding: 26px 22px 26px 10px; }
-  .poster--shaffe .poster__body { padding: 26px 0 26px 28px; }
+  :is(.poster--shaffe, .poster--acc) .poster__body { padding: 26px 0 26px 28px; }
   /* the circle sits in the corner of the stage, whatever the size of the picture */
   .sh-sun { display: none; }
   .poster--shaffe {
@@ -274,7 +277,7 @@ body {
   .poster { min-height: 368px; }
   .poster__art { flex-basis: 53%; padding: 20px; }
   .poster__body { padding: 28px 30px 28px 18px; gap: 11px; }
-  .poster--shaffe .poster__body { padding: 28px 10px 28px 44px; }
+  :is(.poster--shaffe, .poster--acc) .poster__body { padding: 28px 10px 28px 44px; }
 }
 
 /* ---------- Artwork: a little scene on hover, on keyboard focus and, on a touch screen,
@@ -324,6 +327,15 @@ body {
 .mz-badge { transform-box: fill-box; transform-origin: center; }
 :is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .mz-badge { animation: mz-pop .8s ease-in-out infinite alternate; }
 @keyframes mz-pop { to { transform: scale(1.2); } }
+/* Acceptry (paper, black, highlighter yellow): the missing check runs, the report gets its tick and its signature */
+.ac-run { transform-box: fill-box; transform-origin: right; transform: scaleX(0); transition: transform .35s ease; }
+.ac-ok { opacity: 0; transition: opacity .2s ease .3s; }
+.ac-gap { transition: opacity .2s ease .3s; }
+.ac-sign { stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: stroke-dashoffset .8s ease .5s, opacity .05s linear .5s; }
+:is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .ac-run { transform: none; }
+:is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .ac-ok { opacity: 1; }
+:is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .ac-gap { opacity: 0; }
+:is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .ac-sign { stroke-dashoffset: 0; opacity: 1; }
 
 /* ---------- About page (about.html) ---------- */
 .ab .hero p { max-width: 780px; }

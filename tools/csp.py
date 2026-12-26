@@ -1,4 +1,4 @@
-"""Allow only our own inline scripts and style blocks on the product pages (shaffe/, meczydupek/).
+"""Allow only our own inline scripts and style blocks on the product pages (shaffe/, meczydupek/, acceptry/).
 
 The landing pages are single files with their scripts and styles inside. Instead of letting everything inline work
 ('unsafe-inline'), _headers lists the sha256 of each script and each <style> block that is really in the pages. Anything
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADERS = ROOT / "_headers"
-FOLDERS = ("shaffe", "meczydupek")
+FOLDERS = ("shaffe", "meczydupek", "acceptry")
 SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script\b[^>]*>", re.S | re.I)
 STYLE = re.compile(r"<style\b[^>]*>(.*?)</style\b[^>]*>", re.S | re.I)
 DATA = re.compile(r"""type\s*=\s*["']?application/(?:ld\+)?json""", re.I)  # data blocks never run, so they need no hash

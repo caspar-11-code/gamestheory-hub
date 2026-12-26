@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceptance report: session audit, first working version</title>
+<style>
+  :root { --ink:#16202b; --soft:#526070; --line:#d5dce3; --bg:#eef1f4; --paper:#fff; --ok:#0d6b4a; --ok-bg:#e3f3ec; --part:#855000; --part-bg:#fdf0d9; --no:#5a6470; --no-bg:#e9edf1; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  main { max-width:860px; margin:32px auto; background:var(--paper); padding:48px 56px 40px; border-top:6px solid var(--ink); }
+  h1 { font-size:30px; line-height:1.2; margin:4px 0 6px; font-weight:650; letter-spacing:-.01em; text-wrap:balance; }
+  h2 { font-size:19px; margin:40px 0 10px; font-weight:650; }
+  p { margin:0 0 10px; max-width:68ch; }
+  .kind { color:var(--soft); margin:0; }
+  code, .mono { font:13.5px/1.5 Consolas, "Cascadia Mono", ui-monospace, monospace; overflow-wrap:anywhere; }
+  dl { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px 24px; margin:26px 0 0; padding:18px 0; border-block:1px solid var(--line); }
+  dt { color:var(--soft); font-size:13.5px; } dd { margin:0; font-weight:550; overflow-wrap:anywhere; }
+  .verdict { margin:28px 0 0; padding:20px 24px; background:var(--part-bg); border-radius:6px; }
+  .verdict strong { display:block; font-size:20px; margin-bottom:4px; }
+  .verdict p { margin:0; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:13.5px; font-weight:550; color:var(--soft); padding:8px 14px 8px 0; border-bottom:1px solid var(--ink); }
+  td { vertical-align:top; padding:13px 14px 13px 0; border-bottom:1px solid var(--line); }
+  td:last-child, th:last-child { padding-right:0; }
+  td small { display:block; color:var(--soft); font-size:14px; margin-top:3px; }
+  .st { display:inline-block; white-space:nowrap; font-size:13.5px; font-weight:600; padding:2px 10px; border-radius:4px; }
+  .ok { color:var(--ok); background:var(--ok-bg); } .part { color:var(--part); background:var(--part-bg); } .no { color:var(--no); background:var(--no-bg); }
+  ul { margin:0; padding-left:20px; max-width:70ch; } li { margin-bottom:7px; }
+  .sign { display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px; margin-top:16px; }
+  .sign div { border-bottom:1px solid var(--ink); height:52px; } .sign span { color:var(--soft); font-size:13.5px; }
+  .choice { display:flex; gap:28px; margin-top:6px; } .choice span::before { content:""; display:inline-block; width:14px; height:14px; border:1.5px solid var(--ink); margin-right:9px; vertical-align:-2px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); color:var(--soft); font-size:14px; }
+  footer .mono { display:block; font-size:12px; }
+  @media (max-width:700px) { main { margin:0; padding:28px 20px; } dl { grid-template-columns:1fr 1fr; } .sign { grid-template-columns:1fr; gap:14px; }
+    thead { display:none; } tr { display:block; border-bottom:1px solid var(--line); padding:12px 0; } td { display:block; border:0; padding:3px 0; } }
+  @media print { @page { size:A4; margin:16mm; } body { background:#fff; font-size:11pt; } main { margin:0; padding:0; max-width:none; border-top-width:4px; } tr, .verdict, .signoff { break-inside:avoid; } h2 { break-after:avoid; } * { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kind">Acceptry acceptance report (sample made from a real task)</p>
+  <h1>Session audit, first working version</h1>
+  <p>A command-line tool that compares what an AI coding agent said it did with what the session log shows.</p>
+
+  <dl>
+    <div><dt>Ordered by</dt><dd>The Acceptry team</dd></div>
+    <div><dt>Made by</dt><dd>AI agent (Claude Code)</dd></div>
+    <div><dt>Version checked</dt><dd class="mono">2a56e2da2f4c</dd></div>
+    <div><dt>Checked on</dt><dd>26/12/2026, 10:33 UTC</dd></div>
+  </dl>
+
+  <div class="verdict">
+    <strong>Four of five requirements met, one only partly</strong>
+    <p>The false alarm limit still has to be confirmed on a project the tool has not seen. No person has reviewed the code yet.</p>
+  </div>
+
+  <h2>What was ordered and what proves it</h2>
+  <table>
+    <thead><tr><th style="width:36%">Requirement</th><th>Evidence</th><th style="width:104px">Result</th></tr></thead>
+    <tbody>
+      <tr><td>Runs only on this computer and sends nothing out</td><td>The code imports only file, path, system and line-reading modules. It has no network calls.<small>Checked by listing all imports in <code>audit/*.mjs</code></small></td><td><span class="st ok">Met</span></td></tr>
+      <tr><td>Does not change the sessions it reads</td><td>The only write in the code is the result file, and only when the user asks for it with <code>--json</code>.</td><td><span class="st ok">Met</span></td></tr>
+      <tr><td>Finds claims about tests, builds, linting, commits and pushes, in English and Polish</td><td>Automatic test “recognises claims in English and Polish, skips plans and negations” passed.<small>In the trial it found 48 claims in 34 real sessions</small></td><td><span class="st ok">Met</span></td></tr>
+      <tr><td>Shows when code changed after the last passing check</td><td>Tests for edits made in the editor and from the shell passed.<small>All 5 such alarms in the trial were confirmed by reading the raw log</small></td><td><span class="st ok">Met</span></td></tr>
+      <tr><td>At most 5 false alarms in 50 checked claims</td><td>0 false alarms in 48 claims, but the rules were tuned on those same sessions. In 109 other messages an earlier version raised 11 alarms and only 1 was clearly right. The rules were then made stricter.</td><td><span class="st part">Partly met</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Checks that were run</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Outcome</th><th style="width:104px">Result</th></tr></thead>
+    <tbody>
+      <tr><td><code>node --test "audit/*.test.mjs"</code><small>Fresh copy of the version above, Node.js 24.24.0, Windows 11</small></td><td>10 tests passed, 0 failed, exit code 0</td><td><span class="st ok">Passed</span></td></tr>
+      <tr><td><code>node audit/audit.mjs --project …</code><small>Four private projects, 34 sessions</small></td><td>43 claims backed by a recorded check, 5 with code changed afterwards</td><td><span class="st ok">Completed</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Not checked</h2>
+  <ul>
+    <li>A project that was not used while the rules were being written.</li>
+    <li>False claims the tool may have missed. One claim marked as backed was matched to a different set of tests than the one it described.</li>
+    <li>macOS and Linux.</li>
+    <li>Sessions of agents other than Claude Code. They were not part of this order.</li>
+    <li>Whether the tests themselves are good. A passing test shows that the command ran and passed, nothing more.</li>
+  </ul>
+
+  <section class="signoff">
+    <h2>Decision</h2>
+    <div class="choice"><span>Accepted</span><span>Accepted with the open point</span><span>Returned</span></div>
+    <div class="sign">
+      <div></div><div></div><div></div>
+      <span>Name</span><span>Date</span><span>Signature</span>
+    </div>
+  </section>
+
+  <footer>
+    <p>File fingerprints (SHA-256). If a file changes, its fingerprint changes and this report no longer describes it.</p>
+    <span class="mono">audit/audit.mjs 21e9c20d0f0a669cf5c6d2377b4f2e383238b8c9794ee86ed49be70373d95544</span>
+    <span class="mono">audit/lib.mjs 6710652178ebae9b647922f447e5cee7e9e3e6b9334a787aad5ec23be8f6a709</span>
+    <span class="mono">audit/lib.test.mjs ca1d8232a7925462b82899aec1fffb2add82a00056c4d34f4c4e89a6795b3fd6</span>
+  </footer>
+</main>
+</body>
+</html>

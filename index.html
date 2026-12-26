@@ -16,7 +16,7 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
 
   <title data-i18n="doc_title">Games Theory: free browser games, experiments &amp; apps</title>
   <link rel="canonical" href="https://gamestheory.org/" />
-  <meta name="description" content="Free browser games and experiments: Two Buttons Dilemma, CANDLE chart puzzle, Wind Tunnel physics and Morse Trainer. Plus our apps: SHAFFÈ smart wardrobe and the AssPainer team bot. No accounts, no ads, no tracking." />
+  <meta name="description" content="Free browser games and experiments: Two Buttons Dilemma, CANDLE chart puzzle, Wind Tunnel physics and Morse Trainer. Plus our apps: SHAFFÈ smart wardrobe, the AssPainer team bot and Acceptry, which checks the work of AI coding agents. No accounts, no ads, no tracking." />
   <meta name="author" content="Kacper (KWH)" />
   <link rel="license" href="https://github.com/caspar-11-code/gamestheory-hub/blob/main/LICENSE" />
 
@@ -63,16 +63,17 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
         "name": "Apps",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareApplication", "name": "SHAFFÈ", "url": "https://gamestheory.org/shaffe/en/", "operatingSystem": "Android", "applicationCategory": "LifestyleApplication", "description": "A smart capsule wardrobe for Android: outfits from the clothes you own, for the occasion, the weather and your colouring. Works on the phone, no account, no cloud." } },
-          { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareApplication", "name": "AssPainer", "alternateName": "Męczydupek", "url": "https://gamestheory.org/meczydupek/en/", "operatingSystem": "Linux (Docker)", "applicationCategory": "BusinessApplication", "description": "A self-hosted Discord bot that keeps a team on schedule with Jira Cloud: reminders, weekly briefs, summaries and answers from a local AI model." } }
+          { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareApplication", "name": "AssPainer", "alternateName": "Męczydupek", "url": "https://gamestheory.org/meczydupek/en/", "operatingSystem": "Linux (Docker)", "applicationCategory": "BusinessApplication", "description": "A self-hosted Discord bot that keeps a team on schedule with Jira Cloud: reminders, weekly briefs, summaries and answers from a local AI model." } },
+          { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareApplication", "name": "Acceptry", "url": "https://gamestheory.org/acceptry/en/", "operatingSystem": "Windows", "applicationCategory": "DeveloperApplication", "description": "Compares what an AI coding agent said it did with what the session log recorded and shows what is proven and what is not. Runs on your computer." } }
         ]
       }
     ]
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=24" />
   <script src="theme.js?v=2"></script>
-  <script src="hub.js?v=27" defer></script>
+  <script src="hub.js?v=28" defer></script>
 </head>
 <body id="top">
   <header class="top-bar"><div class="top">
@@ -228,6 +229,35 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
           <p class="poster__lead" data-i18n="mdk_lead">Keeps your team on schedule and knows your project.</p>
           <ul class="poster__list"><li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.6l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span data-i18n="mdk_1">Reminds people on Discord about their Jira deadlines</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.6l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span data-i18n="mdk_2">A brief before the meeting, a summary on Friday</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.6l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span data-i18n="mdk_3">Answers about the project from AI on your own server</span></li></ul>
           <div class="poster__btns"><a class="pbtn" href="/meczydupek/en/" data-href-en="/meczydupek/en/" data-href-pl="/meczydupek/"><span data-i18n="mdk_cta">Meet AssPainer</span></a><a class="plink" href="/meczydupek/en/demo/" data-href-en="/meczydupek/en/demo/" data-href-pl="/meczydupek/demo/"><span data-i18n="mdk_demo">Live demo</span></a></div>
+        </div>
+      </article>
+
+      <article class="poster poster--acc">
+        <div class="poster__art" aria-hidden="true"><svg viewBox="0 0 240 150" focusable="false">
+            <!-- the evening as one bar: checked, then changed and not checked again -->
+            <rect x="8" y="16" width="224" height="26" fill="#ffe600" />
+            <rect x="8" y="16" width="73" height="26" fill="#141413" />
+            <rect class="ac-run" x="190" y="16" width="42" height="26" fill="#141413" />
+            <path d="M8 10 V42 M81 10 V42 M232 10 V42" stroke="#141413" stroke-width="2" />
+            <!-- the acceptance report -->
+            <path d="M58 50 H196 V150 H58 Z" fill="#141413" opacity=".16" />
+            <rect x="52" y="42" width="138" height="104" fill="#fff" />
+            <rect x="64" y="53" width="62" height="6" fill="#141413" />
+            <g fill="#b4b4ad"><rect x="64" y="69" width="70" height="4" /><rect x="64" y="82" width="56" height="4" /><rect x="64" y="95" width="64" height="4" /></g>
+            <g fill="none" stroke="#141413" stroke-width="2.6"><path d="M164 71 l3.4 3.4 6.6 -7.4" /><path d="M164 84 l3.4 3.4 6.6 -7.4" /></g>
+            <rect x="60" y="91" width="120" height="12" fill="#ffe600" />
+            <rect x="64" y="95" width="64" height="4" fill="#141413" />
+            <path class="ac-gap" d="M163 97 H175" stroke="#141413" stroke-width="2.6" />
+            <path class="ac-ok" d="M164 97 l3.4 3.4 6.6 -7.4" fill="none" stroke="#141413" stroke-width="2.6" />
+            <path d="M64 122 l9 11 M73 122 l-9 11 M62 137 H180" fill="none" stroke="#141413" stroke-width="2" />
+            <path class="ac-sign" d="M80 132 C86 114 92 116 90 128 C89 135 97 128 101 123 C105 118 107 122 105 128 C104 133 113 128 118 122 C123 116 125 127 131 127 C138 127 141 121 150 123" fill="none" stroke="#141413" stroke-width="2.2" stroke-linecap="round" pathLength="100" />
+          </svg></div>
+        <div class="poster__body">
+          <span class="tags"><span class="tag" data-i18n="tag_cli">Command line</span><span class="tag" data-i18n="soon">Coming soon</span></span>
+          <h2>Acceptry</h2>
+          <p class="poster__lead" data-i18n="acc_lead">Shows whether the AI agent really finished the job.</p>
+          <ul class="poster__list"><li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.6l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span data-i18n="acc_1">Compares what the agent said with the session log</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.6l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span data-i18n="acc_2">A report your client can sign</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.6l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span data-i18n="acc_3">Runs on your computer, sends nothing out</span></li></ul>
+          <div class="poster__btns"><a class="pbtn" href="/acceptry/en/" data-href-en="/acceptry/en/" data-href-pl="/acceptry/"><span data-i18n="acc_cta">See Acceptry</span></a><a class="plink" href="/acceptry/sample-report.html"><span data-i18n="acc_sample">Sample report</span></a></div>
         </div>
       </article>
     </section>
@@ -425,7 +455,7 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
           </svg></div><h3>Morse Trainer</h3><p data-i18n="morse_desc">Morse code, one button</p></a>
     </section>
     <section class="about">
-      <p data-i18n="about">Games Theory is a small collection of free web games, interactive experiments and useful apps: a live game-theory poll, a daily chart-reading puzzle, a real fluid-dynamics wind tunnel, a one-button Morse code trainer, the SHAFFÈ wardrobe app, the AssPainer team bot and much more. The games run in your browser, on a phone or a computer, with no sign-up, no ads and no tracking.</p>
+      <p data-i18n="about">Games Theory is a small collection of free web games, interactive experiments and useful apps: a live game-theory poll, a daily chart-reading puzzle, a real fluid-dynamics wind tunnel, a one-button Morse code trainer, the SHAFFÈ wardrobe app, the AssPainer team bot, Acceptry for checking the work of AI agents and much more. The games run in your browser, on a phone or a computer, with no sign-up, no ads and no tracking.</p>
     </section>
   </main>
 
