@@ -32,7 +32,7 @@ kept in `localStorage` under `gt-theme`, shared with the Męczydupek page and it
 the card artwork, is a variable at the top of `styles.css` (`:root` and `:root[data-theme="light"]`),
 so new artwork should use `var(--a-…)` for anything that must change with the theme.
 
-After changing `styles.css`, `hub.js` or `theme.js` raise the `?v=` numbers in `index.html` and
+After changing `styles.css`, `hub.js` or `theme.js` raise the `?v=` numbers in `index.html`, `about.html` and
 `404.html` (browsers keep the files for a few hours). `404.html` is served for every address that
 does not exist. `python tools/og-image.py` rebuilds the share picture from the real artwork.
 
@@ -44,13 +44,22 @@ both products do it), `python tools/csp.py --check` only compares. Inline handle
 
 Security contact: `/.well-known/security.txt`, the same file on every subdomain; renew `Expires` once a year.
 
-## Adding a new game tile
+## Adding a product (game or app)
 
-1. Copy one of the `<a class="card">…</a>` blocks in `index.html` and point
-   it at the new subdomain.
-2. Add the description strings (EN + PL) to the `STR` dictionary in `hub.js`
-   and reference them via `data-i18n`.
-3. Commit + push. Cloudflare Pages deploys automatically.
+Both the home page and the About page list every product, so a new one always goes into both:
+
+1. **Home page** (`index.html`). A game is a copy of one `<a class="card">…</a>` tile, an app is a stage (see above). Point it
+   at the new subdomain or folder and name it in the structured data, in the meta description and in the last paragraph.
+2. **About page** (`about.html`). One `<a class="row">` under Apps or Games, with the same description key as on the home page.
+   The story on top gives examples, not a list: change it only when the new product tells it better. The page speaks as a small
+   team ("we"), not as one person. It is the only About page: games and products do not get their own.
+3. **Texts** (EN + PL) go to `STR` in `hub.js`, referenced with `data-i18n`.
+4. **Address.** A folder of this site: its pages in `sitemap.xml` and the folder in `FOLDERS` in `tools/csp.py`. A new subdomain:
+   one more `Canonical` line in `/.well-known/security.txt`, here and in every game.
+5. The list at the top of this file and the `?v=` numbers of the changed files.
+6. `python tools/products.py` tells what is still missing. Then commit and push, Cloudflare Pages deploys automatically.
+
+The same goes for changes: a new name, a new address, or a product that is out and loses its "Coming soon" tag.
 
 ## License
 

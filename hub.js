@@ -42,6 +42,46 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
       aria_theme: "Light theme",
       theme_title: "Light or dark theme",
       aria_close: "Close",
+      foot_about: "About",
+      ab_doc: "Games Theory: about",
+      ab_h: "About",
+      ab_lead: "Games Theory is a collection of games and apps. Each of them does one thing and does it well. The collection keeps growing.",
+      ab_story: "For ourselves first",
+      ab_s1: "Every app here exists because we needed it ourselves. The team had a plan, meetings and dozens of deadlines, so we built a bot that remembers all of them. The wardrobe was full and there was still nothing to wear in the morning, so we built SHAFFÈ.",
+      ab_s2: "That is why we do not have to guess what gets in the way. We work with these tools ourselves, and we start by fixing what annoys us.",
+      ab_s3: "Others get to see a product only once it works for us.",
+      ab_who: "Who is behind it",
+      ab_who_p: "We are a small team. We combine AI, cybersecurity and software development. We design, build and deploy together, so you always talk to people who know the product from the inside.",
+      ab_who_p2: "We do not take our own code at its word. “Works on my machine” is only where our testing starts.",
+      ab_rules: "What we stick to",
+      ab_1h: "Works right away",
+      ab_1p: "The games open in your browser, on a phone or a computer. Nothing to install, no sign-up.",
+      ab_2h: "No ads, no tracking",
+      ab_2p: "The site collects no personal data. Your settings and scores stay in your browser.",
+      ab_3h: "Your data stays with you",
+      ab_3p: "The apps run on your phone or on your own server, not on ours.",
+      ab_4h: "Source you can read",
+      ab_4p: "The code of most of our projects is on GitHub: free for noncommercial use, companies get a license from us.",
+      ab_find: "What you will find here",
+      ab_write: "Write to us",
+      ab_more: "More products are on the way. They will show up here when they are ready.",
+      ab_firms: "For companies",
+      ab_firms_p: "No two companies work the same way, so we do every deployment individually.",
+      ab_f1h: "First we talk",
+      ab_f1p: "Tell us what takes up your time and which tools you use. We start with the problem, not with a list of features.",
+      ab_f2h: "Then we fit it to you",
+      ab_f2p: "We set the tool up around the way you work and connect it to what you already have, such as Jira, Slack or Microsoft Teams.",
+      ab_f3h: "Then it runs at your place",
+      ab_f3p: "We start it on your own server, show your team how it works and fine-tune the details.",
+      ab_firms_btn: "Talk to us about a deployment",
+      ab_firms_end: "Before you decide, read the code and try the demo. Companies get a commercial license from us.",
+      ab_write_p: "A question, an idea, or something that could be simpler? Write to us and we will answer by e-mail. You can also report a bug in a game on GitHub.",
+      ab_write_btn: "Write an e-mail",
+      mail_note: "If your mail app did not open, write to:",
+      mail_any: "Games Theory: message",
+      mail_any_b: "Hello,\n\n",
+      mail_firms: "Games Theory: deployment for a company",
+      mail_firms_b: "Hello,\n\nWhat takes up most of our time: \nTools we use: \nHow many people are in the team: \n\n",
       footer_gh: "Source code on GitHub",
       doc_title: "Games Theory: free browser games, experiments & apps",
       lost_title: "Games Theory: page not found",
@@ -56,7 +96,7 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
       pb_text: "This site collects no personal data and uses no tracking. Local storage only remembers your language and theme, on your device.",
       pb_more: "Details",
       pb_ok: "Got it",
-      privacy_body: "<p><strong>Games Theory is a free collection of browser games and app pages.</strong> No accounts, no sign-in, no payments.</p><ul><li><strong>No personal data.</strong> The site does not collect, store or share any personal data. No advertising, no analytics (e.g. Google Analytics), no tracking cookies, no third parties.</li><li><strong>Contact forms.</strong> The contact forms on the SHAFFÈ and AssPainer product pages only prepare an e-mail in your own e-mail app. The forms themselves store and send nothing. If you choose to send that e-mail, it reaches us like any other e-mail and we use it only to reply to you.</li><li><strong>Local storage.</strong> This page stores only your chosen language and theme (light or dark) in your browser, and the fact that you closed this notice. It stays on your device and is never sent anywhere. The product pages use the same theme setting. Each game likewise keeps only its own settings and progress locally. You can remove it anytime with the button below.</li><li><strong>Hosting.</strong> The site runs on Cloudflare Pages. Like any web host, Cloudflare processes technical connection data (e.g. your IP address) to deliver the page and protect against attacks. See the <a href='https://www.cloudflare.com/privacypolicy/' target='_blank' rel='noopener noreferrer'>Cloudflare privacy policy</a>.</li><li><strong>Your rights (GDPR / RODO).</strong> Because this site collects no personal data, there is nothing on our side to access, correct or delete. You keep your rights under the GDPR and may lodge a complaint with the Polish Data Protection Authority (<a href='https://uodo.gov.pl/' target='_blank' rel='noopener noreferrer'>PUODO</a>).</li><li><strong>Why there is no consent prompt.</strong> The local storage above is strictly necessary to provide the feature you asked for, so under the ePrivacy rules it needs no consent. This notice is for your information.</li></ul>",
+      privacy_body: "<p><strong>Games Theory is a free collection of browser games and app pages.</strong> No accounts, no sign-in, no payments.</p><ul><li><strong>No personal data.</strong> The site does not collect, store or share any personal data. No advertising, no analytics (e.g. Google Analytics), no tracking cookies, no third parties.</li><li><strong>Contact.</strong> The contact forms on the product pages and the e-mail buttons on the About page only prepare an e-mail in your own e-mail app. The pages themselves store and send nothing. If you choose to send that e-mail, it reaches us like any other e-mail and we use it only to reply to you.</li><li><strong>Local storage.</strong> This page stores only your chosen language and theme (light or dark) in your browser, and the fact that you closed this notice. It stays on your device and is never sent anywhere. The product pages use the same theme setting. Each game likewise keeps only its own settings and progress locally. You can remove it anytime with the button below.</li><li><strong>Hosting.</strong> The site runs on Cloudflare Pages. Like any web host, Cloudflare processes technical connection data (e.g. your IP address) to deliver the page and protect against attacks. See the <a href='https://www.cloudflare.com/privacypolicy/' target='_blank' rel='noopener noreferrer'>Cloudflare privacy policy</a>.</li><li><strong>Your rights (GDPR / RODO).</strong> Because this site collects no personal data, there is nothing on our side to access, correct or delete. You keep your rights under the GDPR and may lodge a complaint with the Polish Data Protection Authority (<a href='https://uodo.gov.pl/' target='_blank' rel='noopener noreferrer'>PUODO</a>).</li><li><strong>Why there is no consent prompt.</strong> The local storage above is strictly necessary to provide the feature you asked for, so under the ePrivacy rules it needs no consent. This notice is for your information.</li></ul>",
     },
     pl: {
       tagline: "Od teorii gier <br>do codziennych decyzji.",
@@ -93,6 +133,46 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
       aria_theme: "Jasny motyw",
       theme_title: "Jasny lub ciemny motyw",
       aria_close: "Zamknij",
+      foot_about: "O nas",
+      ab_doc: "Games Theory: o nas",
+      ab_h: "O nas",
+      ab_lead: "Games Theory to gry i aplikacje. Każda robi jedną rzecz, za to porządnie. Kolekcja stale rośnie.",
+      ab_story: "Najpierw dla siebie",
+      ab_s1: "Każda z naszych aplikacji powstała, bo sami jej potrzebowaliśmy. Zespół miał plan, spotkania i dziesiątki terminów, więc powstał bot, który pamięta o wszystkich. Szafa była pełna, a rano i tak nie było co założyć, więc powstało SHAFFÈ.",
+      ab_s2: "Dlatego nie zgadujemy, co przeszkadza. Sami na tym pracujemy i najpierw poprawiamy to, co drażni nas.",
+      ab_s3: "Pokazujemy coś innym dopiero wtedy, gdy działa u nas.",
+      ab_who: "Kto za tym stoi",
+      ab_who_p: "Jesteśmy małym zespołem. Łączymy AI, cyberbezpieczeństwo i tworzenie oprogramowania. Projektujemy, budujemy i wdrażamy razem, więc zawsze rozmawiasz z ludźmi, którzy znają produkt od środka.",
+      ab_who_p2: "Własnemu kodowi nie ufamy na słowo. „U mnie działa” to u nas dopiero początek testów.",
+      ab_rules: "Czego się trzymamy",
+      ab_1h: "Działa od razu",
+      ab_1p: "Gry otwierają się w przeglądarce, na telefonie i na komputerze. Bez instalacji i rejestracji.",
+      ab_2h: "Bez reklam i śledzenia",
+      ab_2p: "Strony nie zbierają danych osobowych. Ustawienia i wyniki zostają w Twojej przeglądarce.",
+      ab_3h: "Twoje dane u Ciebie",
+      ab_3p: "Aplikacje działają na Twoim telefonie albo na Twoim serwerze, nie na naszym.",
+      ab_4h: "Jawny kod",
+      ab_4p: "Kod większości projektów jest na GitHubie: bezpłatny do użytku niekomercyjnego, firmy dostają od nas licencję.",
+      ab_find: "Co tu znajdziesz",
+      ab_write: "Napisz do nas",
+      ab_more: "Kolejne produkty są w drodze. Pojawią się tutaj, gdy będą gotowe.",
+      ab_firms: "Dla firm",
+      ab_firms_p: "Każda firma pracuje trochę inaczej, dlatego każde wdrożenie robimy indywidualnie.",
+      ab_f1h: "Najpierw rozmawiamy",
+      ab_f1p: "Piszesz, co zabiera Wam czas i z jakich narzędzi korzystacie. Zaczynamy od problemu, nie od listy funkcji.",
+      ab_f2h: "Potem dopasowujemy",
+      ab_f2p: "Ustawiamy narzędzie pod Wasz sposób pracy i łączymy je z tym, co już macie, na przykład z Jirą, Slackiem albo Microsoft Teams.",
+      ab_f3h: "Na końcu działa u Was",
+      ab_f3p: "Uruchamiamy je na Waszym serwerze, pokazujemy zespołowi, jak działa, i dostrajamy szczegóły.",
+      ab_firms_btn: "Porozmawiajmy o wdrożeniu",
+      ab_firms_end: "Zanim się zdecydujesz, przejrzyj kod i wypróbuj demo. Firmy dostają od nas licencję komercyjną.",
+      ab_write_p: "Pytanie, pomysł albo sprawa, którą dałoby się uprościć? Napisz, odpowiemy mailem. Błąd w grze możesz też zgłosić na GitHubie.",
+      ab_write_btn: "Napisz e-mail",
+      mail_note: "Jeśli program pocztowy się nie otworzył, napisz na adres:",
+      mail_any: "Games Theory: wiadomość",
+      mail_any_b: "Dzień dobry,\n\n",
+      mail_firms: "Games Theory: wdrożenie w firmie",
+      mail_firms_b: "Dzień dobry,\n\nCo zabiera nam najwięcej czasu: \nZ jakich narzędzi korzystamy: \nIle osób liczy zespół: \n\n",
       footer_gh: "Kod źródłowy na GitHubie",
       doc_title: "Games Theory: darmowe gry w przeglądarce, eksperymenty i aplikacje",
       lost_title: "Games Theory: nie ma takiej strony",
@@ -107,7 +187,7 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
       pb_text: "Ten serwis nie zbiera danych osobowych i nie używa śledzenia. Pamięć lokalna trzyma tylko wybrany język i motyw, na Twoim urządzeniu.",
       pb_more: "Szczegóły",
       pb_ok: "Rozumiem",
-      privacy_body: "<p><strong>Games Theory to darmowy zbiór gier przeglądarkowych i stron aplikacji.</strong> Bez kont, logowania i płatności.</p><ul><li><strong>Brak danych osobowych.</strong> Serwis nie zbiera, nie przechowuje ani nie udostępnia żadnych danych osobowych. Bez reklam, bez analityki (np. Google Analytics), bez śledzących plików cookie, bez podmiotów trzecich.</li><li><strong>Formularze kontaktowe.</strong> Formularze na stronach produktów SHAFFÈ i Męczydupek tylko przygotowują e-mail w Twoim programie pocztowym. Same formularze niczego nie zapisują ani nie wysyłają. Jeśli zdecydujesz się wysłać tę wiadomość, trafi do nas jak każdy inny e-mail i użyjemy jej wyłącznie do odpowiedzi.</li><li><strong>Pamięć lokalna.</strong> Ta strona zapisuje w przeglądarce jedynie wybrany język, motyw (jasny albo ciemny) i to, że zamknięto tę informację. Zostaje to na Twoim urządzeniu i nie jest nigdzie wysyłane. Z tego samego ustawienia motywu korzystają strony produktów. Każda gra również trzyma tylko własne ustawienia i postęp lokalnie. Możesz je usunąć przyciskiem poniżej.</li><li><strong>Hosting.</strong> Serwis działa na Cloudflare Pages. Jak każdy host, Cloudflare przetwarza techniczne dane połączenia (np. adres IP) w celu dostarczenia strony i ochrony przed atakami. Zob. <a href='https://www.cloudflare.com/privacypolicy/' target='_blank' rel='noopener noreferrer'>politykę prywatności Cloudflare</a>.</li><li><strong>Twoje prawa (RODO).</strong> Ponieważ serwis nie zbiera danych osobowych, po naszej stronie nie ma czego udostępniać, poprawiać ani usuwać. Zachowujesz prawa wynikające z RODO i możesz wnieść skargę do <a href='https://uodo.gov.pl/' target='_blank' rel='noopener noreferrer'>PUODO</a>.</li><li><strong>Dlaczego nie ma pytania o zgodę.</strong> Powyższa pamięć lokalna jest niezbędna do świadczenia funkcji, o którą prosisz, więc zgodnie z przepisami ePrivacy nie wymaga zgody. Ta informacja ma charakter informacyjny.</li></ul>",
+      privacy_body: "<p><strong>Games Theory to darmowy zbiór gier przeglądarkowych i stron aplikacji.</strong> Bez kont, logowania i płatności.</p><ul><li><strong>Brak danych osobowych.</strong> Serwis nie zbiera, nie przechowuje ani nie udostępnia żadnych danych osobowych. Bez reklam, bez analityki (np. Google Analytics), bez śledzących plików cookie, bez podmiotów trzecich.</li><li><strong>Kontakt.</strong> Formularze na stronach produktów i przyciski e-mail na stronie „O nas” tylko przygotowują wiadomość w Twoim programie pocztowym. Same strony niczego nie zapisują ani nie wysyłają. Jeśli zdecydujesz się wysłać tę wiadomość, trafi do nas jak każdy inny e-mail i użyjemy jej wyłącznie do odpowiedzi.</li><li><strong>Pamięć lokalna.</strong> Ta strona zapisuje w przeglądarce jedynie wybrany język, motyw (jasny albo ciemny) i to, że zamknięto tę informację. Zostaje to na Twoim urządzeniu i nie jest nigdzie wysyłane. Z tego samego ustawienia motywu korzystają strony produktów. Każda gra również trzyma tylko własne ustawienia i postęp lokalnie. Możesz je usunąć przyciskiem poniżej.</li><li><strong>Hosting.</strong> Serwis działa na Cloudflare Pages. Jak każdy host, Cloudflare przetwarza techniczne dane połączenia (np. adres IP) w celu dostarczenia strony i ochrony przed atakami. Zob. <a href='https://www.cloudflare.com/privacypolicy/' target='_blank' rel='noopener noreferrer'>politykę prywatności Cloudflare</a>.</li><li><strong>Twoje prawa (RODO).</strong> Ponieważ serwis nie zbiera danych osobowych, po naszej stronie nie ma czego udostępniać, poprawiać ani usuwać. Zachowujesz prawa wynikające z RODO i możesz wnieść skargę do <a href='https://uodo.gov.pl/' target='_blank' rel='noopener noreferrer'>PUODO</a>.</li><li><strong>Dlaczego nie ma pytania o zgodę.</strong> Powyższa pamięć lokalna jest niezbędna do świadczenia funkcji, o którą prosisz, więc zgodnie z przepisami ePrivacy nie wymaga zgody. Ta informacja ma charakter informacyjny.</li></ul>",
     },
   };
 
@@ -168,7 +248,7 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
       a.setAttribute("href", a.getAttribute("data-href-" + lang));
     });
     // Game tiles open the game in the language chosen here.
-    document.querySelectorAll("a.card[href]").forEach((a) => {
+    document.querySelectorAll("a.card[href], a.row[href]").forEach((a) => {
       try {
         const u = new URL(a.getAttribute("href"), location.href);
         if (!u.hostname.endsWith(".gamestheory.org")) return;
@@ -224,7 +304,19 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
           /* ignore */
         }
         apply();
+        document.querySelectorAll(".mail-note").forEach((n) => n.replaceChildren());
       });
+
+    // E-mail buttons (About page): the message is only prepared in the visitor's own mail app, nothing is sent or stored here.
+    const address = ["k.holda", "silsense.pl"].join("@");
+    document.querySelectorAll("[data-mailto]").forEach((b) => b.addEventListener("click", () => {
+      const k = "mail_" + b.dataset.mailto;
+      const a = document.createElement("a");
+      a.href = "mailto:" + address + "?subject=" + encodeURIComponent(STR[lang][k]) + "&body=" + encodeURIComponent(STR[lang][k + "_b"]);
+      a.textContent = address;
+      b.closest(".panel").querySelector(".mail-note").replaceChildren(STR[lang].mail_note + " ", a);
+      if (!b.hasAttribute("data-preview")) location.href = a.href; // data-preview: page checks only
+    }));
 
     // Phones have no hover, so the picture in the middle of the screen plays its little scene instead.
     if (window.matchMedia && window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
