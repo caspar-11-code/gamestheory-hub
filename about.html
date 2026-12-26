@@ -28,9 +28,9 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icon-180.png" />
   <meta name="theme-color" content="#121929" />
-  <link rel="stylesheet" href="/styles.css?v=25" />
+  <link rel="stylesheet" href="/styles.css?v=26" />
   <script src="/theme.js?v=2"></script>
-  <script src="/hub.js?v=29" defer></script>
+  <script src="/hub.js?v=30" defer></script>
 </head>
 <body id="top">
   <header class="top-bar"><div class="top">
@@ -55,80 +55,84 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
   </div></header>
 
   <main class="wrap ab">
-    <section class="hero">
+    <section class="ab-row">
       <h1 data-i18n="ab_h">About</h1>
-      <p data-i18n="ab_lead">Games Theory is a collection of games and apps. Each of them does one thing and does it well. The collection keeps growing.</p>
+      <p class="lead" data-i18n="ab_lead">Games Theory is a collection of games and apps. Each of them does one thing and does it well. The collection keeps growing.</p>
     </section>
 
-    <div class="origin">
-      <section class="panel story" aria-labelledby="ab-story">
-        <svg class="story__art" viewBox="0 0 104 48" aria-hidden="true" focusable="false">
-          <rect width="48" height="48" rx="13" fill="var(--green)" /><path d="M13 19a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4ZM19 11.5v6M29 11.5v6M18.8 26.4l3.6 3.6 6.8-6.8" />
-          <rect x="56" width="48" height="48" rx="13" fill="var(--amber)" /><path d="M76.6 16.6a3.6 3.6 0 1 1 4.6 3.5c-.8.3-1.2.9-1.2 1.7v.8l13.2 8.6c1.5 1 .8 3.3-1 3.3H67.8c-1.8 0-2.5-2.3-1-3.3L80 22.6" />
-        </svg>
-        <h2 id="ab-story" data-i18n="ab_story">For ourselves first</h2>
-        <p data-i18n="ab_s1">Every app here exists because we needed it ourselves. The team had a plan, meetings and dozens of deadlines, so we built a bot that remembers all of them. The wardrobe was full and there was still nothing to wear in the morning, so we built SHAFFÈ.</p>
-        <p data-i18n="ab_s2">That is why we do not have to guess what gets in the way. We work with these tools ourselves, and we start by fixing what annoys us.</p>
-        <p data-i18n="ab_s3">Others get to see a product only once it works for us.</p>
-      </section>
-      <section class="panel who" aria-labelledby="ab-who">
-        <h2 id="ab-who" data-i18n="ab_who">Who is behind it</h2>
-        <p data-i18n="ab_who_p">We are a small team. We combine AI, cybersecurity and software development. We design, build and deploy together, so you always talk to people who know the product from the inside.</p>
-        <p data-i18n="ab_who_p2">We do not take our own code at its word. “Works on my machine” is only where our testing starts.</p>
+    <section class="ab-row" aria-labelledby="ab-story">
+      <h2 id="ab-story" data-i18n="ab_story">For ourselves first</h2>
+      <div class="ab-text">
+        <p class="even" data-i18n="ab_s1">Every app here exists because we needed it ourselves. The team had a plan, meetings and dozens of deadlines, so we built a bot that remembers all of them. The wardrobe was full and there was still nothing to wear in the morning, so we built SHAFFÈ.</p>
+        <p class="even" data-i18n="ab_s2">That is why we do not have to guess what gets in the way. We work with these tools ourselves, and we start by fixing what annoys us.</p>
+        <p class="say" data-i18n="ab_s3">Others get to see a product only once it works for us.</p>
+      </div>
+    </section>
+
+    <section class="ab-row" aria-labelledby="ab-who">
+      <h2 id="ab-who" data-i18n="ab_who">Who is behind it</h2>
+      <div class="ab-text">
+        <p class="even" data-i18n="ab_who_p">We are a small team. We combine AI, cybersecurity and software development. We design, build and deploy together, so you always talk to people who know the product from the inside.</p>
+        <p class="even" data-i18n="ab_who_p2">We do not take our own code at its word. “Works on my machine” is only where our testing starts.</p>
         <ul class="stack"><li>JavaScript</li><li>Python</li><li>Kotlin</li></ul>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <div class="section-head"><h2 data-i18n="ab_rules">What we stick to</h2></div>
-    <ul class="rules">
-      <li>
-        <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="var(--rose)" /><path d="M18.4 15.2v13.6L29.4 22Z" /></svg>
-        <h3 data-i18n="ab_1h">Works right away</h3>
-        <p data-i18n="ab_1p">The games open in your browser, on a phone or a computer. Nothing to install, no sign-up.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="var(--blue)" /><path d="M11.5 22s3.9-6.6 10.5-6.6S32.5 22 32.5 22s-3.9 6.6-10.5 6.6S11.5 22 11.5 22ZM19.3 22a2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0-5.4 0M13.5 31.5l17-19" /></svg>
-        <h3 data-i18n="ab_2h">No ads, no tracking</h3>
-        <p data-i18n="ab_2p">The site collects no personal data. Your settings and scores stay in your browser.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="11" fill="var(--green)" /><path d="M12.5 21.5 22 13l9.5 8.5M15.2 19.6V31h13.6V19.6M19.6 31v-6.2h4.8V31" /></svg>
-        <h3 data-i18n="ab_3h">Your data stays with you</h3>
-        <p data-i18n="ab_3p">The apps run on your phone, your computer or your own server, not on ours.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="11" fill="var(--amber)" /><path d="m16.5 16-6 6 6 6M27.5 16l6 6-6 6M24.2 13.2l-4.4 17.6" /></svg>
-        <h3 data-i18n="ab_4h">Source you can read</h3>
-        <p data-i18n="ab_4p">The code of most of our projects is on GitHub: free for noncommercial use, companies get a license from us.</p>
-      </li>
-    </ul>
+    <section class="ab-row" aria-labelledby="ab-rules">
+      <h2 id="ab-rules" data-i18n="ab_rules">What we stick to</h2>
+      <ul class="rules">
+        <li>
+          <svg viewBox="9 11 26 22" aria-hidden="true" focusable="false"><path d="M18.4 15.2v13.6L29.4 22Z" /></svg>
+          <h3 data-i18n="ab_1h">Works right away</h3>
+          <p data-i18n="ab_1p">The games open in your browser, on a phone or a computer. Nothing to install, no sign-up.</p>
+        </li>
+        <li>
+          <svg viewBox="9 11 26 22" aria-hidden="true" focusable="false"><path d="M11.5 22s3.9-6.6 10.5-6.6S32.5 22 32.5 22s-3.9 6.6-10.5 6.6S11.5 22 11.5 22ZM19.3 22a2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0-5.4 0M13.5 31.5l17-19" /></svg>
+          <h3 data-i18n="ab_2h">No ads, no tracking</h3>
+          <p data-i18n="ab_2p">The site collects no personal data. Your settings and scores stay in your browser.</p>
+        </li>
+        <li>
+          <svg viewBox="9 11 26 22" aria-hidden="true" focusable="false"><path d="M12.5 21.5 22 13l9.5 8.5M15.2 19.6V31h13.6V19.6M19.6 31v-6.2h4.8V31" /></svg>
+          <h3 data-i18n="ab_3h">Your data stays with you</h3>
+          <p data-i18n="ab_3p">The apps run on your phone, your computer or your own server, not on ours.</p>
+        </li>
+        <li>
+          <svg viewBox="9 11 26 22" aria-hidden="true" focusable="false"><path d="m16.5 16-6 6 6 6M27.5 16l6 6-6 6M24.2 13.2l-4.4 17.6" /></svg>
+          <h3 data-i18n="ab_4h">Source you can read</h3>
+          <p data-i18n="ab_4p">The code of most of our projects is on GitHub: free for noncommercial use, companies get a license from us.</p>
+        </li>
+      </ul>
+    </section>
 
-    <div class="section-head"><h2 data-i18n="ab_find">What you will find here</h2></div>
-    <div class="finds">
-      <section class="panel" aria-labelledby="ab-apps">
-        <h3 id="ab-apps" data-i18n="nav_apps">Apps</h3>
-        <div class="rows">
-          <a class="row" href="/shaffe/en/" data-href-en="/shaffe/en/" data-href-pl="/shaffe/"><b>SHAFFÈ <i class="tag" data-i18n="soon">Coming soon</i></b><span data-i18n="shaffe_lead">Outfit ready before your coffee gets cold.</span></a>
-          <a class="row" href="/meczydupek/en/" data-href-en="/meczydupek/en/" data-href-pl="/meczydupek/"><b data-i18n="mdk_name">AssPainer</b><span data-i18n="mdk_lead">Keeps your team on schedule and knows your project.</span></a>
-          <a class="row" href="/acceptry/en/" data-href-en="/acceptry/en/" data-href-pl="/acceptry/"><b>Acceptry <i class="tag" data-i18n="tag_ready">Ready to deploy</i></b><span data-i18n="acc_lead">Shows whether the AI agent really finished the job.</span></a>
-        </div>
-      </section>
-      <section class="panel" aria-labelledby="ab-games">
-        <h3 id="ab-games" data-i18n="nav_games">Games</h3>
-        <div class="rows rows--2">
-          <a class="row" href="https://twobuttons.gamestheory.org/"><b>Two Buttons Dilemma</b><span data-i18n="tb_desc">One choice, live results</span></a>
-          <a class="row" href="https://candles.gamestheory.org/"><b>CANDLE</b><span data-i18n="candle_desc">Call the next candle</span></a>
-          <a class="row" href="https://tunnel.gamestheory.org/"><b>Wind Tunnel</b><span data-i18n="wt_desc">Draw a shape, add wind</span></a>
-          <a class="row" href="https://morse.gamestheory.org/"><b>Morse Trainer</b><span data-i18n="morse_desc">Morse code, one button</span></a>
-        </div>
-      </section>
-    </div>
+    <section class="ab-row" aria-labelledby="ab-find">
+      <h2 id="ab-find" data-i18n="ab_find">What you will find here</h2>
+      <div class="finds">
+        <section aria-labelledby="ab-apps">
+          <h3 id="ab-apps" data-i18n="nav_apps">Apps</h3>
+          <div class="rows">
+            <a class="row" href="/shaffe/en/" data-href-en="/shaffe/en/" data-href-pl="/shaffe/"><b>SHAFFÈ <i class="tag" data-i18n="soon">Coming soon</i></b><span data-i18n="shaffe_lead">Outfit ready before your coffee gets cold.</span></a>
+            <a class="row" href="/meczydupek/en/" data-href-en="/meczydupek/en/" data-href-pl="/meczydupek/"><b data-i18n="mdk_name">AssPainer</b><span data-i18n="mdk_lead">Keeps your team on schedule and knows your project.</span></a>
+            <a class="row" href="/acceptry/en/" data-href-en="/acceptry/en/" data-href-pl="/acceptry/"><b>Acceptry <i class="tag" data-i18n="tag_ready">Ready to deploy</i></b><span data-i18n="acc_lead">Shows whether the AI agent really finished the job.</span></a>
+          </div>
+        </section>
+        <section aria-labelledby="ab-games">
+          <h3 id="ab-games" data-i18n="nav_games">Games</h3>
+          <div class="rows">
+            <a class="row" href="https://twobuttons.gamestheory.org/"><b>Two Buttons Dilemma</b><span data-i18n="tb_desc">One choice, live results</span></a>
+            <a class="row" href="https://candles.gamestheory.org/"><b>CANDLE</b><span data-i18n="candle_desc">Call the next candle</span></a>
+            <a class="row" href="https://tunnel.gamestheory.org/"><b>Wind Tunnel</b><span data-i18n="wt_desc">Draw a shape, add wind</span></a>
+            <a class="row" href="https://morse.gamestheory.org/"><b>Morse Trainer</b><span data-i18n="morse_desc">Morse code, one button</span></a>
+          </div>
+        </section>
+        <p class="more" data-i18n="ab_more">More products are on the way. They will show up here when they are ready.</p>
+      </div>
+    </section>
 
-    <p class="more" data-i18n="ab_more">More products are on the way. They will show up here when they are ready.</p>
-
-    <section class="panel firms" aria-labelledby="ab-firms">
-      <h2 id="ab-firms" data-i18n="ab_firms">For companies</h2>
-      <p data-i18n="ab_firms_p">No two companies work the same way, so we do every deployment individually.</p>
+    <section class="firms" aria-labelledby="ab-firms">
+      <div class="firms__head">
+        <h2 id="ab-firms" data-i18n="ab_firms">For companies</h2>
+        <p class="lead" data-i18n="ab_firms_p">No two companies work the same way, so we do every deployment individually.</p>
+      </div>
       <ol class="steps">
         <li><h3 data-i18n="ab_f1h">First we talk</h3><p data-i18n="ab_f1p">Tell us what takes up your time and which tools you use. We start with the problem, not with a list of features.</p></li>
         <li><h3 data-i18n="ab_f2h">Then we fit it to you</h3><p data-i18n="ab_f2p">We set the tool up around the way you work and connect it to what you already have, such as Jira, Slack or Microsoft Teams.</p></li>
@@ -141,15 +145,15 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
       <p class="mail-note" role="status"></p>
     </section>
 
-    <section class="panel write" aria-labelledby="ab-write">
-      <div>
-        <h2 id="ab-write" data-i18n="ab_write">Write to us</h2>
-        <p data-i18n="ab_write_p">A question, an idea, or something that could be simpler? Write to us and we will answer by e-mail. You can also report a bug in a game on GitHub.</p>
+    <section class="ab-row" aria-labelledby="ab-write">
+      <h2 id="ab-write" data-i18n="ab_write">Write to us</h2>
+      <div class="ab-text">
+        <p class="even" data-i18n="ab_write_p">A question, an idea, or something that could be simpler? Write to us and we will answer by e-mail. You can also report a bug in a game on GitHub.</p>
+        <div class="write__btns">
+          <button class="btn btn--primary" type="button" data-mailto="any" data-i18n="ab_write_btn">Write an e-mail</button>
+          <a class="btn" href="https://github.com/caspar-11-code" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
         <p class="mail-note" role="status"></p>
-      </div>
-      <div class="write__btns">
-        <button class="btn btn--primary" type="button" data-mailto="any" data-i18n="ab_write_btn">Write an e-mail</button>
-        <a class="btn" href="https://github.com/caspar-11-code" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </section>
   </main>

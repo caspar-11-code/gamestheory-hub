@@ -241,6 +241,17 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
     return lang !== "pl" || s == null ? s : s.replace(/<[^>]*>|[^<]+/g, (m) => (m[0] === "<" ? m : glue(glue(m))));
   };
 
+  // Justified paragraphs (class "even", About page): Chrome and Edge cannot hyphenate Polish, so the longer words carry soft hyphens.
+  // After changing such a text add its long words here; a word that is not on the list simply stays in one piece.
+  const BREAKS = {};
+  ("apli-kacji pow-stała pow-stało pow-stał potrze-bowa-liśmy spot-kania dzie-siątki ter-minów wszyst-kich zało-żyć dla-tego zgadu-jemy " +
+   "prze-szka-dza pracu-jemy naj-pierw popra-wiamy zespo-łem cyber-bez-pie-czeń-stwo two-rzenie opro-gra-mo-wania projek-tujemy budu-jemy " +
+   "wdra-żamy zaw-sze rozma-wiasz któ-rzy pro-dukt dopie-ro począ-tek tes-tów pyta-nie dało-by upro-ścić odpo-wiemy mai-lem może-cie zgło-sić").split(" ").forEach((w) => { BREAKS[w.replace(/-/g, "")] = w.split("-"); });
+  const soft = (x) => x.replace(/\p{L}{5,}/gu, (w) => {
+    let i = 0;
+    return (BREAKS[w.toLowerCase()] || [w]).map((part) => w.slice(i, (i += part.length))).join("\u00ad");
+  }).replace(/\be-(?=mail)/gi, "$&\u2060"); // "e-mail" stays on one line
+
   function apply() {
     document.documentElement.lang = lang;
     const btn = document.getElementById("btn-lang");
@@ -249,7 +260,7 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const s = text(el.dataset.i18n);
       if (s == null) return;
-      if (s.indexOf("<") >= 0) el.innerHTML = s; else el.textContent = s;  // notice text carries markup
+      if (s.indexOf("<") >= 0) el.innerHTML = s; else el.textContent = el.classList.contains("even") ? soft(s) : s;  // notice text carries markup
     });
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
       const s = STR[lang][el.dataset.i18nAria];
@@ -330,7 +341,7 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
       const a = document.createElement("a");
       a.href = "mailto:" + address + "?subject=" + encodeURIComponent(STR[lang][k]) + "&body=" + encodeURIComponent(STR[lang][k + "_b"]);
       a.textContent = address;
-      b.closest(".panel").querySelector(".mail-note").replaceChildren(STR[lang].mail_note + " ", a);
+      b.closest("section").querySelector(".mail-note").replaceChildren(STR[lang].mail_note + " ", a);
       if (!b.hasAttribute("data-preview")) location.href = a.href; // data-preview: page checks only
     }));
 

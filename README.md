@@ -53,7 +53,8 @@ Both the home page and the About page list every product, so a new one always go
 2. **About page** (`about.html`). One `<a class="row">` under Apps or Games, with the same description key as on the home page.
    The story on top gives examples, not a list: change it only when the new product tells it better. The page speaks as a small
    team ("we"), not as one person. It is the only About page: games and products do not get their own.
-3. **Texts** (EN + PL) go to `STR` in `hub.js`, referenced with `data-i18n`.
+3. **Texts** (EN + PL) go to `STR` in `hub.js`, referenced with `data-i18n`. The long paragraphs of the About page
+   (class `even`) are justified; Chrome cannot hyphenate Polish, so `BREAKS` in `hub.js` says where their longer words may break.
 4. **Address.** A folder of this site: its pages in `sitemap.xml` and the folder in `FOLDERS` in `tools/csp.py`. A new subdomain:
    one more `Canonical` line in `/.well-known/security.txt`, here and in every game.
 5. The list at the top of this file and the `?v=` numbers of the changed files.
