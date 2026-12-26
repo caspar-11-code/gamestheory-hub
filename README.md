@@ -38,8 +38,8 @@ does not exist. `python tools/og-image.py` rebuilds the share picture from the r
 
 ## Content-Security-Policy of the product pages
 
-`/shaffe/` and `/meczydupek/` are single files with their scripts inside. `_headers` allows exactly those scripts, by their
-sha256; anything else inline is blocked. After every change of these pages run `python tools/csp.py` (the publish scripts of
+`/shaffe/` and `/meczydupek/` are single files with their scripts and styles inside. `_headers` allows exactly those scripts and
+`<style>` blocks, by their sha256; anything else inline is blocked, only `style="..."` attributes work. After every change of these pages run `python tools/csp.py` (the publish scripts of
 both products do it), `python tools/csp.py --check` only compares. Inline handlers such as `onclick=` do not work there.
 
 Security contact: `/.well-known/security.txt`, the same file on every subdomain; renew `Expires` once a year.
