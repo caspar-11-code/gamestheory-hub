@@ -14,6 +14,10 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-qyAo/DHtt02bLbRlpHnRUXKYKC08TUCYzLCyEa96904='; script-src 'self' 'sha256-M3OL2lEPzcPwH5eeXlPY8KIFRwHnpIP+zTMal26wsGU=' 'sha256-MTgb9/6+ekOa3N4aBc/G4kQsl9Cw86o1IiOaLITSbBc=' 'sha256-Miq/PWMwVIgq02Bjx1YdS4kn3w8i3/u3S/eejYtu3bI='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
+/acceptry/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-/429j/Tdrc0lv5G/pYqKeS4E0NARqLFf6gX3RlFEO74=' 'sha256-hL1rdKejk+tno8i9sNIV10OXjDfUU5PvTkKP5fbsJT8='; script-src 'self' 'sha256-MOAePm1GBSqza1RJKx8kfMv17mgfKhkW+yngv6n0cks='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
 /meczydupek/*
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-EdKr6UCS+TDQDeb0p58muX98tmmYLMyWyMXvM66YBic='; script-src 'self' 'sha256-0hh2wThoZkjNaSJDBKisoVrDhU7/8vclHDqM3/un23M=' 'sha256-8PjGsYVdActplmhSnYAp5abmwrMIjolOrEUwo1bPQx0=' 'sha256-zFN+t4fHS0evffEg/F897F7JXWpHUbV0t4AR38yE4Xw='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

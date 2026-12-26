@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceptry: dowód, że praca jest skończona</title>
+<meta name="description" content="Acceptry porównuje to, co agent AI napisał o swojej pracy, z zapisem sesji i pokazuje, co jest potwierdzone, co nie, a czego nikt nie sprawdził. Działa na Twoim komputerze.">
+<link rel="canonical" href="https://gamestheory.org/acceptry/">
+<link rel="alternate" hreflang="en" href="https://gamestheory.org/acceptry/en/">
+<link rel="alternate" hreflang="pl" href="https://gamestheory.org/acceptry/">
+<link rel="alternate" hreflang="x-default" href="https://gamestheory.org/acceptry/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Acceptry">
+<meta property="og:title" content="Acceptry: dowód, że praca jest skończona">
+<meta property="og:description" content="Acceptry porównuje to, co agent AI napisał o swojej pracy, z zapisem sesji i pokazuje, co jest potwierdzone, co nie, a czego nikt nie sprawdził. Działa na Twoim komputerze.">
+<meta property="og:url" content="https://gamestheory.org/acceptry/">
+<meta property="og:image" content="https://gamestheory.org/acceptry/og-pl.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23ffe600%22%20d%3D%22M0%200h32v32H0z%22%2F%3E%3Cpath%20d%3D%22m9%207%2014%2014M23%207%209%2021M5%2027h22%22%20fill%3D%22none%22%20stroke%3D%22%23141413%22%20stroke-width%3D%223.4%22%2F%3E%3C%2Fsvg%3E">
+<style>:root{color-scheme:light;--bg:#fff;--ink:#141413;--dim:#55554f;--plane:#d8d8d4;--line:#bdbdb7;--solid:#141413;--on-solid:#fff;--mark:#ffe600;--paper:#fff;--paper-ink:#141413;--paper-dim:#55554f;--ff:"Hanken Grotesk","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;--mono:"Cascadia Code",Consolas,ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--ff);overflow-x:clip}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:9;padding:10px 16px;background:var(--bg)}
+.band{padding-block:clamp(52px,7vw,104px);padding-inline:max(5vw,18px)}
+.in{max-width:1240px;margin:0 auto}
+.plane{background:var(--plane)}
+.night{background:#141413;color:#f2f2ee;--dim:#b9b9b1;--line:#4a4a46}
+h1,h2,h3,p,ul,dl,dd,blockquote,figure{margin:0;padding:0}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.022em;font-weight:600;max-width:20ch;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;font-weight:600}
+p{max-width:64ch;text-wrap:pretty}
+.dim{color:var(--dim)}
+.small{font-size:15px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;background:var(--solid);color:var(--on-solid);font:600 16px/1.3 var(--ff);text-decoration:none;border:0;cursor:pointer}
+.btn:hover{text-decoration:underline}
+.link{display:inline-flex;align-items:center;min-height:48px;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px}
+
+.top{padding:18px max(5vw,18px)}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px}
+.logo{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;margin-inline-end:auto}
+.logo svg{display:block;height:30px;width:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.top nav a,.lang{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px}
+.top nav a:hover,.lang:hover{text-decoration:underline}
+.lang{font-weight:600}
+
+.hero{padding-top:clamp(28px,4vw,56px)}
+.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end}
+.lead p{font-size:18px}
+.run{margin-top:clamp(36px,5vw,68px)}
+.run figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;margin-bottom:16px}
+.pts{display:grid;grid-template-columns:32.4% minmax(0,1fr) auto;gap:0;margin-bottom:14px}
+.pts div:last-child{text-align:end}
+.pts b{display:block;font-size:clamp(20px,2.2vw,28px);line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.pts span{display:block;padding-inline-end:16px;font-size:16px;line-height:1.4}
+.pts div:last-child span{padding:0}
+.bar{display:flex;height:clamp(84px,10vw,132px);color:#141413;font-weight:600;font-size:clamp(15px,1.5vw,19px);line-height:1.25}
+.bar div{display:flex;align-items:flex-end;padding:14px 16px;overflow:hidden}
+.bar .ok{flex:0 0 32.4%;background:#141413;color:#fff}
+.bar .no{flex:1 1 auto;background:var(--mark)}
+.bar .re{flex:0 0 0;padding:0;background:#141413;color:#fff}
+.bar .re span{display:none}
+.slip{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:20px clamp(20px,3vw,48px);background:var(--paper);color:var(--paper-ink);padding:clamp(20px,2.6vw,34px) clamp(16px,2.6vw,34px)}
+.slip dt{font-size:15px;color:var(--paper-dim);margin-bottom:4px}
+.slip dd{font-size:clamp(18px,1.7vw,22px);line-height:1.35;font-weight:600}
+.hl{background:var(--mark);color:#141413;padding:.08em .3em;margin-inline-start:-.3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.try{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:20px}
+.try p{flex:1 1 320px}
+.sw{min-height:48px;padding:10px 20px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 16px/1.3 var(--ff);cursor:pointer;text-align:start}
+.sw:hover{text-decoration:underline}
+.run.fixed .bar .no{flex:0 0 53%}
+.run.fixed .bar .re{flex:1 1 auto;padding:14px 16px}
+.run.fixed .bar .re span{display:inline}
+.run.fixed .bar .no{background:repeating-linear-gradient(135deg,#ffe600 0 10px,#fff27a 10px 20px)}
+.run .after,.run.fixed .before{display:none}
+.run.fixed .after{display:inline}
+.run.fixed .hl{background:#141413;color:#fff}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:32px clamp(32px,6vw,96px)}
+.two>div>p{margin-top:18px}
+.proof{width:100%;border-collapse:collapse;font-size:17px}
+.proof th{font-weight:600;text-align:start;vertical-align:top}
+.proof thead th{font-size:15px;color:var(--dim);font-weight:400;padding-bottom:10px}
+.proof td,.proof tbody th{border-top:1px solid var(--line);padding:16px 0;vertical-align:top}
+.proof tbody th{width:38%;padding-inline-end:24px;font-size:19px;line-height:1.35}
+.proof tr:last-child>*{border-bottom:1px solid var(--line)}
+
+.doc{background:#fff;color:#141413;padding:clamp(20px,3.4vw,48px);--line:#cfcfca;--dim:#55554f}
+.doc h3{font-size:clamp(21px,2.2vw,28px);letter-spacing:-.01em}
+.doc .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(108px,auto);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.doc .row:first-of-type{margin-top:22px}
+.doc .row b{font-weight:600}
+.sign{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:flex-end;margin-top:12px;padding-top:26px;border-top:1px solid var(--line)}
+.sign svg{width:min(100%,260px);height:auto}
+.sign p{font-size:16px}
+.two.rev{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+
+.cells{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:clamp(3px,.5vw,7px);margin:clamp(28px,4vw,48px) 0 26px}
+.cells i{aspect-ratio:1;background:var(--solid)}
+.cells i.n{background:var(--mark);box-shadow:inset 0 0 0 2px #141413}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,4vw,64px)}
+.nums b{display:block;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.03em;font-weight:600;margin-bottom:8px}
+.nums b.hl{display:inline-block;margin-inline-start:0;padding:0 .14em}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(32px,6vw,96px);margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,52px)}
+.three li,.three div{border-top:3px solid currentColor;padding-top:16px}
+.three p{margin-top:8px}
+.three .st{margin-top:14px;font-size:15px;color:var(--dim)}
+.limits{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,72px)}
+.limits li{padding:16px 0;border-top:1px solid var(--line)}
+.end h2{max-width:24ch}
+.end p{margin-top:18px}
+footer{padding:28px max(5vw,18px) 40px;border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px}
+footer p{font-size:15px;color:var(--dim)}
+
+@media(max-width:860px){.lead,.two,.two.rev{grid-template-columns:minmax(0,1fr)}.two.rev>:last-child{order:-1}.slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slip>:first-child{grid-column:1/-1}.three{grid-template-columns:minmax(0,1fr)}h2{max-width:26ch}}
+@media(max-width:600px){
+.top nav{order:3;width:100%;gap:0 20px}
+.pts{display:none}
+.bar{flex-direction:column;height:auto}
+.bar div{align-items:flex-start;flex:none!important;padding:14px 16px!important}
+.bar .ok{min-height:84px}.bar .no{min-height:172px}.run.fixed .bar .no{min-height:140px}
+.bar .re{display:none}.run.fixed .bar .re{display:flex;min-height:60px}
+.bar .t{display:block!important}
+.slip{grid-template-columns:minmax(0,1fr)}
+.proof thead{display:none}.proof tr,.proof th,.proof td{display:block;width:auto!important}.proof tbody th{padding:16px 0 2px}.proof td{border:0!important;padding:0 0 16px}.proof tr:last-child{border-bottom:1px solid var(--line)}
+.doc .row{grid-template-columns:minmax(0,1fr)}
+.cells{grid-template-columns:repeat(12,minmax(0,1fr))}
+.nums,.notes,.limits{grid-template-columns:minmax(0,1fr)}
+.nums div{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center}.nums b,.nums b.hl{margin:0;justify-self:start}}
+.bar .t{display:none;font-weight:400;font-size:15px}
+.bar span{display:block}</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top plane"><div class="in">
+<a class="logo" href="https://gamestheory.org/acceptry/"><svg viewBox="0 0 150 34" role="img" aria-label="Acceptry"><path d="M4 11 16 25M16 11 4 25M0 31H148" fill="none" stroke="currentColor" stroke-width="2.6"/><text x="25" y="25" font-size="26" font-weight="600" letter-spacing="-.6" fill="currentColor" textLength="112">Acceptry</text></svg></a>
+<nav aria-label="Acceptry"><a href="#how">Jak to działa</a><a href="#report">Raport</a><a href="#companies">Dla firm</a></nav>
+<a class="lang" href="./en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+</div></header>
+<main id="main">
+<section class="band plane hero"><div class="in">
+<div class="lead"><h1>Dowód, że praca jest skończona.</h1><div><p>Agent AI kończy i pisze: gotowe, testy przechodzą. Acceptry porównuje to zdanie z zapisem sesji i pokazuje, co jest potwierdzone, co nie, a czego nikt nie sprawdził.</p><div class="acts"><a class="btn" href="./sample-report.html">Zobacz wzór raportu</a><a class="link" href="#contact">Porozmawiajmy</a></div></div></div>
+<figure class="run" id="run">
+<figcaption><b>Jeden wieczór w naszym projekcie, 7 listopada 2026</b><span class="small dim">Prawdziwa sesja, godziny w UTC. Wiadomość skrócona, nazwa pliku zmieniona.</span></figcaption>
+<div class="pts"><div><b>20:53</b><span>Testy: 216 i 90 przeszło</span></div><div><b>20:56</b><span>Agent zmienia content.js</span></div><div><b>21:03</b><span>Agent zdaje raport</span></div></div>
+<div class="bar"><div class="ok"><span><span class="t">20:53 do 20:56</span>Sprawdzone testami</span></div><div class="no"><span><span class="t"><span class="before">20:56 do 21:03</span><span class="after">20:56 do 21:02</span></span>Zmienione po testach, bez ponownego sprawdzenia</span></div><div class="re"><span><span class="t">21:02 do 21:03</span>Sprawdzone ponownie</span></div></div>
+<dl class="slip" aria-live="polite"><div><dt>Agent napisał</dt><dd>„Testy przechodzą: 216 w Pythonie i 90 w JS”.</dd></div><div><dt>Co wynika z zapisu</dt><dd><span class="hl"><span class="before">Brak dowodu dla końcowego kodu</span><span class="after">Potwierdzone</span></span></dd></div><div><dt>Czego brakuje</dt><dd><span class="before">Testów po 20:56</span><span class="after">Niczego</span></dd></div></dl>
+<div class="try"><button class="sw" id="sw" type="button" aria-pressed="false" hidden><span class="before">Dodaj testy o 21:02</span><span class="after">Wróć do tego, co było naprawdę</span></button><p><span class="before">To zdanie może być prawdziwe. Ale ostatnie testy są starsze niż ostatnia zmiana, więc nikt tego nie wie.</span><span class="after">Tych testów naprawdę nie było, pokazują tylko różnicę: jedno polecenie i to samo zdanie ma dowód.</span></p></div>
+</figure>
+</div></section>
+<section class="band" id="how"><div class="in two">
+<div><h2>Każde twierdzenie potrzebuje dowodu</h2><p>Acceptry znajduje twierdzenia w końcowej wiadomości agenta i szuka polecenia, które potwierdza każde z nich. Nie ocenia tego model AI, tylko stałe reguły, więc ten sam zapis zawsze daje ten sam wynik.</p></div>
+<table class="proof"><thead><tr><th scope="col">Gdy agent pisze</th><th scope="col">Acceptry szuka</th></tr></thead><tbody><tr><th scope="row">Testy przechodzą</th><td>testów, które przeszły po ostatniej zmianie w kodzie</td></tr><tr><th scope="row">Aplikacja się buduje</th><td>udanego budowania, po którym kod się nie zmienił</td></tr><tr><th scope="row">Kod jest czysty</th><td>udanej kontroli stylu lub typów na końcowej wersji</td></tr><tr><th scope="row">Zapisane i wysłane</th><td>polecenia commit albo push, które naprawdę się udało</td></tr></tbody></table>
+</div></section>
+<section class="band night" id="report"><div class="in two rev">
+<div class="doc"><h3>Audyt sesji, pierwsza działająca wersja</h3><p>Cztery z pięciu wymagań spełnione, jedno tylko częściowo.</p><div class="row"><b>Nie zmienia sesji, które czyta</b><span class="dim">Jedyny zapis w kodzie to plik z wynikiem, i to tylko na życzenie</span><span>Spełnione</span></div><div class="row"><b>Pokazuje, że kod zmienił się po ostatnim sprawdzeniu</b><span class="dim">Testy automatyczne przeszły, wszystkie 5 przypadków potwierdzone ręcznie</span><span>Spełnione</span></div><div class="row"><b>Najwyżej 5 fałszywych alarmów na 50 twierdzeń</b><span class="dim">0 na 48, ale na sesjach użytych do strojenia reguł</span><span><b class="hl">Częściowo</b></span></div>
+<div class="sign"><svg viewBox="0 0 260 46" aria-hidden="true"><path d="m6 14 18 20M24 14 6 34M0 42h260" fill="none" stroke="#141413" stroke-width="2.6"/></svg><p><b>Miejsce na podpis</b><br><span class="dim">Przyjęte, przyjęte z uwagami albo zwrócone.</span></p></div></div>
+<div><h2>Raport, który klient może podpisać</h2><p>Co było zamówione, co to potwierdza i czego nie sprawdzono. Napisany dla osoby, która odbiera pracę, a nie dla autora kodu.</p><div class="acts"><a class="btn" style="background:#fff;color:#141413" href="./sample-report.html">Otwórz cały wzór (po angielsku)</a></div><p class="small dim">Wzór opisuje prawdziwe zadanie: pierwszą wersję Acceptry.</p></div>
+</div></section>
+<section class="band"><div class="in">
+<h2>Najpierw sprawdziliśmy siebie</h2>
+<div class="cells" role="img" aria-label="48 kwadratów, po jednym na twierdzenie: 43 potwierdzone, 5 bez dowodu dla końcowego kodu"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i></div>
+<div class="nums"><div><b>43</b><p>twierdzenia z potwierdzeniem w zapisie</p></div><div><b class="hl">5</b><p>prawdziwych wcześniej, ale kod się potem zmienił</p></div><div><b>0</b><p>twierdzeń sprzecznych z zapisem</p></div></div>
+<div class="notes"><p>48 twierdzeń z 34 sesji w czterech naszych projektach. Reguły stroiliśmy na tych samych sesjach, więc to pierwsza próba, a nie test porównawczy.</p><p>Inni znaleźli więcej. W badaniu z 2026 roku 37% z 435 raportów napisanych przez agentów miało co najmniej jedno twierdzenie bez pokrycia w zapisie. <a href="https://arxiv.org/abs/2611.25760" rel="noopener noreferrer">Yang i in., arXiv 2611.25760</a></p></div>
+</div></section>
+<section class="band plane" id="companies"><div class="in">
+<h2>Dla software house’ów i agencji</h2><p style="margin-top:16px">Zespół pracuje z agentami AI, a klient pyta, skąd wiadomo, że to działa.</p>
+<div class="three"><div><h3>Audyt sesji</h3><p>Jedno polecenie na komputerze programisty. Wypisuje twierdzenia i zaznacza te bez dowodu.</p><p class="st">Działa już w naszych projektach. Po wydaniu będzie darmowy.</p></div><div><h3>Raport odbioru</h3><p>Dokument dla klienta: wymagania, dowody, otwarte sprawy i miejsce na podpis.</p><p class="st">Wzór jest gotowy. Pracujemy nad częścią, która go wypełnia, i ona będzie płatna.</p></div><div><h3>Wdrożenie w firmie</h3><p>Uruchamiamy narzędzie z Waszym zespołem, na Waszych projektach, i pokazujemy, jak czytać wyniki.</p><p class="st">Ustalamy indywidualnie.</p></div></div>
+</div></section>
+<section class="band"><div class="in two">
+<h2>Czego nie robi</h2><ul class="limits"><li>Nie ocenia testów. Udany test znaczy tyle, że polecenie się wykonało i przeszło.</li><li>Na razie czyta tylko sesje Claude Code. Inne agenty później.</li><li>Rozumie twierdzenia po angielsku i po polsku.</li><li>Jest sprawdzone na Windows 11. macOS i Linuksa jeszcze nie sprawdzaliśmy.</li><li>Niczego nie wysyła. Zapisy zostają na Twoim komputerze i nie są zmieniane.</li><li>Nie można go jeszcze pobrać. Przed wydaniem chcemy je wypróbować z pierwszymi firmami.</li></ul>
+</div></section>
+<section class="band end" id="contact" style="background:#ffe600;color:#141413"><div class="in">
+<h2>Szukamy pierwszych firm, które wypróbują to z nami</h2><p>Napisz, jak dziś odbieracie pracę zrobioną z agentami AI. Zrobimy razem audyt jednego z Waszych projektów, na Waszym komputerze.</p>
+<div class="acts"><a class="btn" style="background:#141413;color:#fff" href="https://gamestheory.org/about#ab-firms">Napisz do nas</a></div><p class="small">Przycisk otwiera kontakt na stronie Games Theory.</p>
+</div></section>
+</main>
+<footer><div class="in"><p>Acceptry tworzy <a href="https://gamestheory.org/">Games Theory</a>. © 2026 KWH</p><p>Niezależne od Anthropic. Claude Code to produkt firmy Anthropic.</p></div></footer>
+<script>
+{
+  const run = document.getElementById('run'), sw = document.getElementById('sw');
+  sw.hidden = false;
+  sw.addEventListener('click', () => sw.setAttribute('aria-pressed', run.classList.toggle('fixed')));
+}
+</script>
+</body>
+</html>
