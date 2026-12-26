@@ -31,7 +31,7 @@ a{color:inherit;text-underline-offset:4px}
 .in{max-width:1240px;margin:0 auto}
 .plane{background:var(--plane)}
 .night{background:#141413;color:#f2f2ee;--dim:#b9b9b1;--line:#4a4a46}
-h1,h2,h3,p,ul,dl,dd,blockquote,figure{margin:0;padding:0}
+h1,h2,h3,h4,p,ul,ol,dl,dd,pre,blockquote,figure{margin:0;padding:0}
 h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
 h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.022em;font-weight:600;max-width:20ch;text-wrap:balance}
 h3{font-size:20px;line-height:1.3;font-weight:600}
@@ -86,12 +86,6 @@ p{max-width:64ch;text-wrap:pretty}
 
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:32px clamp(32px,6vw,96px)}
 .two>div>p{margin-top:18px}
-.proof{width:100%;border-collapse:collapse;font-size:17px}
-.proof th{font-weight:600;text-align:start;vertical-align:top}
-.proof thead th{font-size:15px;color:var(--dim);font-weight:400;padding-bottom:10px}
-.proof td,.proof tbody th{border-top:1px solid var(--line);padding:16px 0;vertical-align:top}
-.proof tbody th{width:38%;padding-inline-end:24px;font-size:19px;line-height:1.35}
-.proof tr:last-child>*{border-bottom:1px solid var(--line)}
 
 .doc{background:#fff;color:#141413;padding:clamp(20px,3.4vw,48px);--line:#cfcfca;--dim:#55554f}
 .doc h3{font-size:clamp(21px,2.2vw,28px);letter-spacing:-.01em}
@@ -99,7 +93,6 @@ p{max-width:64ch;text-wrap:pretty}
 .doc .row:first-of-type{margin-top:22px}
 .doc .row b{font-weight:600}
 .sign{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:flex-end;margin-top:12px;padding-top:26px;border-top:1px solid var(--line)}
-.sign svg{width:min(100%,260px);height:auto}
 .sign p{font-size:16px}
 .two.rev{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
 
@@ -110,6 +103,49 @@ p{max-width:64ch;text-wrap:pretty}
 .nums b{display:block;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.03em;font-weight:600;margin-bottom:8px}
 .nums b.hl{display:inline-block;margin-inline-start:0;padding:0 .14em}
 .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(32px,6vw,96px);margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+
+.avail{margin-top:18px;font-size:16px!important;font-weight:600}
+.lead{align-items:start}
+.sub{font-size:clamp(21px,2.2vw,28px);letter-spacing:-.01em;margin-top:clamp(40px,5vw,72px)}
+.field{margin-top:clamp(28px,4vw,48px)}
+.dots{display:block;width:100%;height:auto}.dots.slim{display:none}
+.field figcaption{margin-top:16px;max-width:64ch}
+.scale{display:grid;grid-template-columns:1fr 1.35fr 1.1fr 1.1fr 1.1fr;gap:24px clamp(20px,3vw,44px);margin-top:clamp(28px,3.4vw,44px)}
+.scale div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.scale dd{font-size:clamp(32px,4vw,54px);line-height:1;letter-spacing:-.03em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scale dt{margin-top:10px;font-size:16px;line-height:1.4;color:var(--dim)}
+.night .cells i{background:#f2f2ee}.night .cells i.n{background:var(--mark);box-shadow:none}
+.night .cells{margin-top:22px}
+
+.flow{--g:clamp(28px,3vw,44px);position:relative;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"box box box box" "log said ask res" "log done ask res";gap:16px var(--g);margin-top:clamp(32px,4vw,56px);padding:0 clamp(16px,2vw,28px) clamp(20px,2.4vw,32px);border:2px dashed var(--ink)}
+.box{grid-area:box;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;max-width:none;margin:0 calc(-1*clamp(16px,2vw,28px)) 6px;padding:12px clamp(16px,2vw,28px);border-bottom:2px dashed var(--ink)}
+.flow>div{position:relative;display:flex;flex-direction:column;justify-content:center;padding:18px}
+.flow h3{font-size:18px}
+.f-log{grid-area:log;padding-inline:0!important}.f-log svg{width:100%;max-width:130px;margin-top:16px}.f-log p{font-size:15px;line-height:1.45;margin-top:6px;color:var(--dim)}
+.f-said{grid-area:said;background:var(--plane)}.f-done{grid-area:done;background:var(--plane)}
+.flow>.f-res{justify-content:flex-start}.f-ask{grid-area:ask;background:#141413;color:#f2f2ee}.f-res{grid-area:res;border:2px solid var(--ink)}
+.flow .q{font-weight:600;font-size:17px;line-height:1.4;margin:8px 0}
+.flow pre{font:14px/1.6 var(--mono);white-space:pre-wrap;margin:8px 0}
+.tagy,.tagb{align-self:flex-start;font-size:14px;font-weight:600;padding:2px 8px;margin-bottom:8px}.tagy{background:var(--mark)}.tagb{background:#141413;color:#fff}
+.f-ask dl{margin-top:14px}.f-ask dl div{padding:12px 0;border-top:1px solid #4a4a46}.f-ask dt{font-size:16px;line-height:1.4;color:#d8d8d4}.f-ask dd{display:table;font-weight:600;font-size:18px;margin-top:4px}.f-ask dd.hl{margin-inline-start:0}
+.f-res ul{list-style:none;margin-top:10px}.f-res li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35;color:var(--dim)}.f-res li:first-child{border:0}
+.f-res .hl{display:inline-block;margin:0;font-size:17px}
+.rep{max-width:none!important;margin:auto -18px -18px;padding:14px 18px;background:#141413;color:#fff;font-weight:600}
+.flow>div::before{content:"";position:absolute;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h18M13 5l7 7-7 7' fill='none' stroke='%23141413' stroke-width='2.6'/%3E%3C/svg%3E");width:24px;height:24px;top:calc(50% - 12px);left:calc(-1*var(--g)/2 - 12px)}
+.flow>.f-log::before{display:none}
+.tech{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px clamp(32px,5vw,72px);margin-top:clamp(32px,4vw,56px);align-items:start}
+.term{overflow-x:auto;background:#141413;color:#d8d8d4;padding:clamp(18px,2vw,28px);font:clamp(13px,1.15vw,15px)/1.65 var(--mono);white-space:pre}
+.term b{color:#fff}.term mark{background:var(--mark);color:#141413}
+.tech figcaption{margin-top:12px}
+.hard{list-style:none;margin:14px 0 18px}.hard li{padding:12px 0;border-top:1px solid var(--line);line-height:1.45}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px);margin-top:26px;position:relative}
+.steps li{position:relative;padding-top:34px}
+.steps li::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;background:var(--mark);box-shadow:inset 0 0 0 3px #141413}
+.steps li::after{content:"";position:absolute;left:18px;right:calc(-1*clamp(24px,4vw,56px));top:7.5px;height:3px;background:#141413}
+.steps li:last-child::after{display:none}
+h4{font-size:19px;line-height:1.3;font-weight:600}.steps p{margin-top:6px}
+.sign .line{width:min(100%,260px);height:auto}
+.pen{width:min(46%,250px);height:auto;margin-inline-start:auto;transform:rotate(-14deg);filter:none}
 
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,52px)}
 .three li,.three div{border-top:3px solid currentColor;padding-top:16px}
@@ -123,8 +159,17 @@ footer{padding:28px max(5vw,18px) 40px;border-top:1px solid var(--line)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px}
 footer p{font-size:15px;color:var(--dim)}
 
-@media(max-width:860px){.lead,.two,.two.rev{grid-template-columns:minmax(0,1fr)}.two.rev>:last-child{order:-1}.slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slip>:first-child{grid-column:1/-1}.three{grid-template-columns:minmax(0,1fr)}h2{max-width:26ch}}
+@media(max-width:1000px){.scale{grid-template-columns:repeat(3,minmax(0,1fr))}
+.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"box box" "log log" "said done" "ask ask" "res res";gap:34px 16px}
+.f-log{display:grid!important;grid-template-columns:minmax(0,1fr) 90px;gap:0 20px;padding-block:6px 0!important}.f-log svg{grid-area:1/2/3/3;margin:0}
+.flow>div::before{transform:rotate(90deg);top:-29px;left:calc(50% - 12px)}}
+@media(max-width:860px){.tech{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:22px}.steps li{padding:0 0 0 36px}.steps li::after{left:7.5px;right:auto;top:18px;bottom:-22px;width:3px;height:auto}
+.lead,.two,.two.rev{grid-template-columns:minmax(0,1fr)}.two.rev>:last-child{order:-1}.slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slip>:first-child{grid-column:1/-1}.three{grid-template-columns:minmax(0,1fr)}h2{max-width:26ch}}
 @media(max-width:600px){
+.dots.wide{display:none}.dots.slim{display:block}
+.scale{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.scale div:nth-child(2){grid-row:1;grid-column:1/-1}.scale div:nth-child(2) dd{font-size:56px}
+.flow{grid-template-columns:minmax(0,1fr);grid-template-areas:"box" "log" "said" "done" "ask" "res"}.f-done::before{display:none}.f-done{margin-top:-18px}
+.pen{width:70%;margin-top:14px}
 .top nav{order:3;width:100%;gap:0 20px}
 .pts{display:none}
 .bar{flex-direction:column;height:auto}
@@ -133,7 +178,6 @@ footer p{font-size:15px;color:var(--dim)}
 .bar .re{display:none}.run.fixed .bar .re{display:flex;min-height:60px}
 .bar .t{display:block!important}
 .slip{grid-template-columns:minmax(0,1fr)}
-.proof thead{display:none}.proof tr,.proof th,.proof td{display:block;width:auto!important}.proof tbody th{padding:16px 0 2px}.proof td{border:0!important;padding:0 0 16px}.proof tr:last-child{border-bottom:1px solid var(--line)}
 .doc .row{grid-template-columns:minmax(0,1fr)}
 .cells{grid-template-columns:repeat(12,minmax(0,1fr))}
 .nums,.notes,.limits{grid-template-columns:minmax(0,1fr)}
@@ -150,7 +194,7 @@ footer p{font-size:15px;color:var(--dim)}
 </div></header>
 <main id="main">
 <section class="band plane hero"><div class="in">
-<div class="lead"><h1>Dowód, że praca jest skończona.</h1><div><p>Agent AI kończy i pisze: gotowe, testy przechodzą. Acceptry porównuje to zdanie z zapisem sesji i pokazuje, co jest potwierdzone, co nie, a czego nikt nie sprawdził.</p><div class="acts"><a class="btn" href="./sample-report.html">Zobacz wzór raportu</a><a class="link" href="#contact">Porozmawiajmy</a></div></div></div>
+<div class="lead"><h1>Dowód, że praca jest skończona.</h1><div><p>Agent AI kończy i pisze: gotowe, testy przechodzą. Acceptry porównuje to zdanie z zapisem sesji i pokazuje, co jest potwierdzone, co nie, a czego nikt nie sprawdził.</p><div class="acts"><a class="btn" href="#contact">Umów pilotaż</a><a class="link" href="./sample-report.html">Zobacz wzór raportu</a></div><p class="avail">Gotowe do wdrożenia w firmie. Działa z Claude Code, na Waszych komputerach.</p></div></div>
 <figure class="run" id="run">
 <figcaption><b>Jeden wieczór w naszym projekcie, 7 listopada 2026</b><span class="small dim">Prawdziwa sesja, godziny w UTC. Wiadomość skrócona, nazwa pliku zmieniona.</span></figcaption>
 <div class="pts"><div><b>20:53</b><span>Testy: 216 i 90 przeszło</span></div><div><b>20:56</b><span>Agent zmienia content.js</span></div><div><b>21:03</b><span>Agent zdaje raport</span></div></div>
@@ -159,30 +203,53 @@ footer p{font-size:15px;color:var(--dim)}
 <div class="try"><button class="sw" id="sw" type="button" aria-pressed="false" hidden><span class="before">Dodaj testy o 21:02</span><span class="after">Wróć do tego, co było naprawdę</span></button><p><span class="before">To zdanie może być prawdziwe. Ale ostatnie testy są starsze niż ostatnia zmiana, więc nikt tego nie wie.</span><span class="after">Tych testów naprawdę nie było, pokazują tylko różnicę: jedno polecenie i to samo zdanie ma dowód.</span></p></div>
 </figure>
 </div></section>
-<section class="band" id="how"><div class="in two">
-<div><h2>Każde twierdzenie potrzebuje dowodu</h2><p>Acceptry znajduje twierdzenia w końcowej wiadomości agenta i szuka polecenia, które potwierdza każde z nich. Nie ocenia tego model AI, tylko stałe reguły, więc ten sam zapis zawsze daje ten sam wynik.</p></div>
-<table class="proof"><thead><tr><th scope="col">Gdy agent pisze</th><th scope="col">Acceptry szuka</th></tr></thead><tbody><tr><th scope="row">Testy przechodzą</th><td>testów, które przeszły po ostatniej zmianie w kodzie</td></tr><tr><th scope="row">Aplikacja się buduje</th><td>udanego budowania, po którym kod się nie zmienił</td></tr><tr><th scope="row">Kod jest czysty</th><td>udanej kontroli stylu lub typów na końcowej wersji</td></tr><tr><th scope="row">Zapisane i wysłane</th><td>polecenia commit albo push, które naprawdę się udało</td></tr></tbody></table>
-</div></section>
-<section class="band night" id="report"><div class="in two rev">
-<div class="doc"><h3>Audyt sesji, pierwsza działająca wersja</h3><p>Cztery z pięciu wymagań spełnione, jedno tylko częściowo.</p><div class="row"><b>Nie zmienia sesji, które czyta</b><span class="dim">Jedyny zapis w kodzie to plik z wynikiem, i to tylko na życzenie</span><span>Spełnione</span></div><div class="row"><b>Pokazuje, że kod zmienił się po ostatnim sprawdzeniu</b><span class="dim">Testy automatyczne przeszły, wszystkie 5 przypadków potwierdzone ręcznie</span><span>Spełnione</span></div><div class="row"><b>Najwyżej 5 fałszywych alarmów na 50 twierdzeń</b><span class="dim">0 na 48, ale na sesjach użytych do strojenia reguł</span><span><b class="hl">Częściowo</b></span></div>
-<div class="sign"><svg viewBox="0 0 260 46" aria-hidden="true"><path d="m6 14 18 20M24 14 6 34M0 42h260" fill="none" stroke="#141413" stroke-width="2.6"/></svg><p><b>Miejsce na podpis</b><br><span class="dim">Przyjęte, przyjęte z uwagami albo zwrócone.</span></p></div></div>
-<div><h2>Raport, który klient może podpisać</h2><p>Co było zamówione, co to potwierdza i czego nie sprawdzono. Napisany dla osoby, która odbiera pracę, a nie dla autora kodu.</p><div class="acts"><a class="btn" style="background:#fff;color:#141413" href="./sample-report.html">Otwórz cały wzór (po angielsku)</a></div><p class="small dim">Wzór opisuje prawdziwe zadanie: pierwszą wersję Acceptry.</p></div>
-</div></section>
-<section class="band"><div class="in">
-<h2>Najpierw sprawdziliśmy siebie</h2>
+<section class="band night" id="proof"><div class="in">
+<div class="lead top0"><h2>Najpierw sprawdziliśmy siebie</h2><p>Nikt nie przeczyta 13 264 kroków agenta. Acceptry czyta je w około 4 sekundy i szuka dowodu na to, co agent napisał na końcu.</p></div>
+<figure class="field"><svg class="dots wide" viewBox="0 0 208 64" aria-hidden="true"><defs><pattern id="gwide" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M.2 .2H.8V.8H.2Z" fill="#5b5b56"/></pattern><pattern id="wwide" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 0H1V1H0Z" fill="#141413"/><path d="M.1 .1H.9V.9H.1Z" fill="#fff"/></pattern></defs><path d="M0 0H208V63H0ZM0 63H160V64H0Z" fill="url(#gwide)"/><path d="M0 0H208V4H0ZM0 4H42V5H0Z" fill="url(#wwide)"/></svg><svg class="dots slim" viewBox="0 0 104 128" aria-hidden="true"><defs><pattern id="gslim" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M.2 .2H.8V.8H.2Z" fill="#5b5b56"/></pattern><pattern id="wslim" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 0H1V1H0Z" fill="#141413"/><path d="M.1 .1H.9V.9H.1Z" fill="#fff"/></pattern></defs><path d="M0 0H104V127H0ZM0 127H56V128H0Z" fill="url(#gslim)"/><path d="M0 0H104V8H0ZM0 8H42V9H0Z" fill="url(#wslim)"/></svg><figcaption class="small dim">Każdy punkt to jeden krok agenta w naszych projektach. Białe to 874 kroki, które mogą być dowodem, na przykład testy, budowanie albo commit.</figcaption></figure>
+<dl class="scale"><div><dt>zapisów sesji</dt><dd>1 GB</dd></div><div><dt>kroki agentów</dt><dd>13 264</dd></div><div><dt>poleceń</dt><dd>5 817</dd></div><div><dt>zmian w plikach</dt><dd>2 445</dd></div><div><dt>sprawdzeń: testy, budowanie, commity</dt><dd>996</dd></div></dl>
+<h3 class="sub">48 twierdzeń w końcowych wiadomościach</h3>
 <div class="cells" role="img" aria-label="48 kwadratów, po jednym na twierdzenie: 43 potwierdzone, 5 bez dowodu dla końcowego kodu"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i></div>
-<div class="nums"><div><b>43</b><p>twierdzenia z potwierdzeniem w zapisie</p></div><div><b class="hl">5</b><p>prawdziwych wcześniej, ale kod się potem zmienił</p></div><div><b>0</b><p>twierdzeń sprzecznych z zapisem</p></div></div>
-<div class="notes"><p>48 twierdzeń z 34 sesji w czterech naszych projektach. Reguły stroiliśmy na tych samych sesjach, więc to pierwsza próba, a nie test porównawczy.</p><p>Inni znaleźli więcej. W badaniu z 2026 roku 37% z 435 raportów napisanych przez agentów miało co najmniej jedno twierdzenie bez pokrycia w zapisie. <a href="https://arxiv.org/abs/2611.25760" rel="noopener noreferrer">Yang i in., arXiv 2611.25760</a></p></div>
+<div class="nums"><div><b>43</b><p>potwierdzone w zapisie</p></div><div><b class="hl">5</b><p>prawdziwych wcześniej, ale kod się potem zmienił</p></div><div><b>0</b><p>sprzecznych z zapisem</p></div></div>
+<div class="notes"><p>34 sesje w czterech naszych projektach, listopad i grudzień 2026. Wszystkie 5 przypadków sprawdziliśmy ręcznie w surowym zapisie. Reguły stroiliśmy na tych samych sesjach, więc to pierwsza próba, a nie test porównawczy.</p><p>Inni znaleźli więcej. W badaniu z 2026 roku 37% z 435 raportów napisanych przez agentów miało co najmniej jedno twierdzenie bez pokrycia w zapisie. <a href="https://arxiv.org/abs/2611.25760" rel="noopener noreferrer">Yang i in., arXiv 2611.25760</a></p></div>
 </div></section>
-<section class="band plane" id="companies"><div class="in">
-<h2>Dla software house’ów i agencji</h2><p style="margin-top:16px">Zespół pracuje z agentami AI, a klient pyta, skąd wiadomo, że to działa.</p>
-<div class="three"><div><h3>Audyt sesji</h3><p>Jedno polecenie na komputerze programisty. Wypisuje twierdzenia i zaznacza te bez dowodu.</p><p class="st">Działa już w naszych projektach. Po wydaniu będzie darmowy.</p></div><div><h3>Raport odbioru</h3><p>Dokument dla klienta: wymagania, dowody, otwarte sprawy i miejsce na podpis.</p><p class="st">Wzór jest gotowy. Pracujemy nad częścią, która go wypełnia, i ona będzie płatna.</p></div><div><h3>Wdrożenie w firmie</h3><p>Uruchamiamy narzędzie z Waszym zespołem, na Waszych projektach, i pokazujemy, jak czytać wyniki.</p><p class="st">Ustalamy indywidualnie.</p></div></div>
+<section class="band" id="how"><div class="in">
+<div class="lead top0"><h2>Jak to działa w środku</h2><p>W jednym zapisie są dwie różne rzeczy: to, co agent mówi o swojej pracy, i to, co naprawdę się stało. Acceptry je rozdziela i tylko drugą uznaje za dowód. Nie ocenia tego model AI, więc ten sam zapis zawsze daje ten sam wynik.</p></div>
+<div class="flow"><p class="box"><b>Twój komputer</b><span>Nic nie wychodzi poza tę ramkę</span></p>
+<div class="f-log"><h3>Zapis sesji</h3><p>Plik, który agent zostawia po każdej sesji</p><svg viewBox="0 0 120 74" aria-hidden="true"><path d="M2 2H86L118 24V72H2Z" fill="#141413"/><path d="M86 2V24H118Z" fill="#5b5b56"/><path d="M14 22H62M14 34H92M14 46H78M14 58H98" stroke="#8a8a83" stroke-width="4"/><path d="M14 46H78" stroke="#ffe600" stroke-width="4"/></svg></div>
+<div class="f-said"><p class="tagy">Do sprawdzenia</p><h3>Co agent mówi</h3><p class="q">„Testy przechodzą: 216 w Pythonie i 90 w JS”.</p><p class="small dim">Testy, budowanie, kontrola kodu, commit, push</p></div>
+<div class="f-done"><p class="tagb">Dowody</p><h3>Co zostało zapisane</h3><pre>20:53  testy: 216 i 90 przeszło
+20:56  zmiana w content.js</pre><p class="small dim">Polecenia, ich wyniki, zmiany w plikach</p></div>
+<div class="f-ask"><h3>Trzy pytania do każdego twierdzenia</h3><dl><div><dt>Czy jakieś polecenie to sprawdziło?</dt><dd>Tak</dd></div><div><dt>Czy się udało?</dt><dd>Tak</dd></div><div><dt>Czy kod zmienił się później?</dt><dd class="hl">Tak, po 3 minutach</dd></div></dl></div>
+<div class="f-res"><h3>Wynik</h3><ul><li>Potwierdzone</li><li><b class="hl">Brak dowodu dla końcowego kodu</b></li><li>Sprawdzenie się nie udało</li><li>Nikt nie sprawdził</li><li>Zapis tego nie pokazuje</li></ul><p class="rep">Raport odbioru</p></div>
+</div>
+<div class="tech"><figure><pre class="term" tabindex="0"><b>$ acceptry audit</b>
+Sessions: 34, claims in closing messages: 48
+Read: 1014 MB of logs in 3.9 s,
+      13264 agent steps, 996 checks
+
+   43  90%  backed by a recorded check
+<mark>    5  10%  check passed, code changed afterwards</mark>
+    0   0%  last recorded check failed
+    0   0%  no matching check in the session
+    0   0%  log does not show the result</pre><figcaption class="small dim">Prawdziwy wynik z naszej próby, skrócony</figcaption></figure>
+<div><h3>Trudne są szczegóły</h3><ul class="hard"><li>Sprawdzenia, które działają w tle i kończą się dużo później</li><li>Kilka poleceń w jednej linii, gdy widać wynik tylko ostatniego</li><li>Wynik ucięty albo zapisany do pliku</li><li>Pliki zmienione przez agenta pomocniczego albo po połączeniu gałęzi</li><li>Sesje skopiowane albo wznowione, żeby nic nie liczyć dwa razy</li></ul><p class="small dim">Dokładne reguły omawiamy przy wdrożeniu, na Waszych zapisach. Acceptry ufa zapisowi sesji: jeśli ktoś go ręcznie zmieni, narzędzie tego nie zauważy.</p></div></div>
 </div></section>
-<section class="band"><div class="in two">
-<h2>Czego nie robi</h2><ul class="limits"><li>Nie ocenia testów. Udany test znaczy tyle, że polecenie się wykonało i przeszło.</li><li>Na razie czyta tylko sesje Claude Code. Inne agenty później.</li><li>Rozumie twierdzenia po angielsku i po polsku.</li><li>Jest sprawdzone na Windows 11. macOS i Linuksa jeszcze nie sprawdzaliśmy.</li><li>Niczego nie wysyła. Zapisy zostają na Twoim komputerze i nie są zmieniane.</li><li>Nie można go jeszcze pobrać. Przed wydaniem chcemy je wypróbować z pierwszymi firmami.</li></ul>
+<section class="band plane" id="report"><div class="in two rev">
+<div class="doc"><h3>Audyt sesji, pierwsza działająca wersja</h3><p>Cztery z pięciu wymagań spełnione, jedno tylko częściowo.</p><div class="row"><b>Nie zmienia sesji, które czyta</b><span class="dim">Jedyny zapis w kodzie to plik z wynikiem, i to tylko na życzenie</span><span>Spełnione</span></div><div class="row"><b>Pokazuje, że kod zmienił się po ostatnim sprawdzeniu</b><span class="dim">Testy automatyczne przeszły, wszystkie 5 przypadków potwierdzone ręcznie</span><span>Spełnione</span></div><div class="row"><b>Najwyżej 5 fałszywych alarmów na 50 twierdzeń</b><span class="dim">0 na 48, ale na sesjach użytych do strojenia reguł</span><span><b class="hl">Częściowo</b></span></div>
+<div class="sign"><div><svg class="line" viewBox="0 0 260 46" aria-hidden="true"><path d="m6 14 18 20M24 14 6 34M0 42h260" fill="none" stroke="#141413" stroke-width="2.6"/></svg><p><b>Miejsce na podpis</b><br><span class="dim">Przyjęte, przyjęte z uwagami albo zwrócone.</span></p></div><svg class="pen" viewBox="-2 -14 100 28" aria-hidden="true"><path d="M0-3 9-6V6L2 5Z" fill="#cdb900"/><path d="M9-6 20-9V9L9 6Z" fill="#141413"/><path d="M20-9H84V9H20Z" fill="#ffe600"/><path d="M20 3H84V9H20Z" fill="#d6c100"/><path d="M20-7H84V-5H20Z" fill="#fff8b0"/><path d="M36-9H62V9H36Z" fill="#fff"/><path d="M36 3H62V9H36Z" fill="#deded9"/><path d="M41-2H57" stroke="#141413" stroke-width="2"/><path d="M84-9H92Q96-9 96-5V5Q96 9 92 9H84Z" fill="#141413"/></svg></div></div>
+<div><h2>Raport, który klient może podpisać</h2><p>Co było zamówione, co to potwierdza i czego nie sprawdzono. Napisany dla osoby, która odbiera pracę, a nie dla autora kodu.</p><div class="acts"><a class="btn" href="./sample-report.html">Otwórz cały wzór (po angielsku)</a></div><p class="small dim">Wzór opisuje prawdziwe zadanie: pierwszą wersję Acceptry.</p></div>
+</div></section>
+<section class="band" id="companies"><div class="in">
+<div class="lead top0"><h2>Dla software house’ów i agencji</h2><p>Zespół pracuje z agentami AI, a klient pyta, skąd wiadomo, że to działa.</p></div>
+<div class="three"><div><h3>Audyt sesji</h3><p>Jedno polecenie na komputerze programisty. Wypisuje twierdzenia i zaznacza te bez dowodu.</p><p class="st">Gotowe. Instalujemy je u Was.</p></div><div><h3>Raport odbioru</h3><p>Dokument dla klienta: wymagania, dowody, otwarte sprawy i miejsce na podpis.</p><p class="st">Wzór jest gotowy. Na razie wypełniamy go razem z Wami, a nie automatycznie.</p></div><div><h3>Wdrożenie i szkolenie</h3><p>Uruchamiamy narzędzie z Waszym zespołem, na Waszych projektach, i pokazujemy, jak czytać wyniki.</p><p class="st">Dostępne. Cenę ustalamy po pierwszej rozmowie.</p></div></div>
+<h3 class="sub">Jak wygląda wdrożenie</h3>
+<ol class="steps"><li><h4>Rozmawiamy</h4><p>Jak dziś odbieracie pracę zrobioną z AI i czego oczekuje Wasz klient.</p></li><li><h4>Sprawdzamy jeden projekt</h4><p>Na Waszym komputerze, na zapisach, które już macie. Wynik widać od razu.</p></li><li><h4>Dostajecie pierwszy raport</h4><p>Przygotowujemy go dla jednego prawdziwego zadania i pokazujemy zespołowi, jak robić to dalej.</p></li></ol>
+</div></section>
+<section class="band plane"><div class="in two">
+<h2>Czego nie robi</h2><ul class="limits"><li>Nie ocenia testów. Udany test znaczy tyle, że polecenie się wykonało i przeszło.</li><li>Na razie czyta tylko sesje Claude Code. Inne agenty później.</li><li>Rozumie twierdzenia po angielsku i po polsku.</li><li>Jest sprawdzone na Windows 11. macOS i Linuksa jeszcze nie sprawdzaliśmy.</li><li>Niczego nie wysyła. Zapisy zostają na Twoim komputerze i nie są zmieniane.</li><li>Nie ma jeszcze wersji do samodzielnego pobrania. Instalujemy ją razem z Wami.</li></ul>
 </div></section>
 <section class="band end" id="contact" style="background:#ffe600;color:#141413"><div class="in">
-<h2>Szukamy pierwszych firm, które wypróbują to z nami</h2><p>Napisz, jak dziś odbieracie pracę zrobioną z agentami AI. Zrobimy razem audyt jednego z Waszych projektów, na Waszym komputerze.</p>
+<h2>Zacznijmy od jednego Waszego projektu</h2><p>Napisz, jak dziś odbieracie pracę zrobioną z agentami AI. Zrobimy razem audyt, na Waszym komputerze.</p>
 <div class="acts"><a class="btn" style="background:#141413;color:#fff" href="https://gamestheory.org/about#ab-firms">Napisz do nas</a></div><p class="small">Przycisk otwiera kontakt na stronie Games Theory.</p>
 </div></section>
 </main>

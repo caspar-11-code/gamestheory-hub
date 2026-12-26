@@ -71,9 +71,9 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=25" />
   <script src="theme.js?v=2"></script>
-  <script src="hub.js?v=28" defer></script>
+  <script src="hub.js?v=29" defer></script>
 </head>
 <body id="top">
   <header class="top-bar"><div class="top">
@@ -234,26 +234,40 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
 
       <article class="poster poster--acc">
         <div class="poster__art" aria-hidden="true"><svg viewBox="0 0 240 150" focusable="false">
-            <!-- the evening as one bar: checked, then changed and not checked again -->
-            <rect x="8" y="16" width="224" height="26" fill="#ffe600" />
-            <rect x="8" y="16" width="73" height="26" fill="#141413" />
-            <rect class="ac-run" x="190" y="16" width="42" height="26" fill="#141413" />
-            <path d="M8 10 V42 M81 10 V42 M232 10 V42" stroke="#141413" stroke-width="2" />
+            <!-- the session log -->
+            <ellipse cx="92" cy="143" rx="86" ry="4" fill="#141413" opacity=".12" />
+            <rect x="6" y="10" width="156" height="104" rx="7" fill="#1d1d1b" />
+            <path d="M6 24 V17 A7 7 0 0 1 13 10 H155 A7 7 0 0 1 162 17 V24 Z" fill="#33332f" />
+            <g fill="#77776f"><circle cx="15" cy="17" r="2.3" /><circle cx="22.5" cy="17" r="2.3" /><circle cx="30" cy="17" r="2.3" /></g>
+            <g font-family="Consolas, monospace" font-size="7.4" fill="#d8d8d4">
+              <text x="15" y="39">20:53  tests</text><text x="15" y="53">20:56  content.js</text><text x="15" y="67">21:03  "Tests pass"</text>
+            </g>
+            <path d="M84 36.5 l2.2 2.2 4.2 -4.7" fill="none" stroke="#fff" stroke-width="1.8" />
+            <rect x="15" y="76" width="54" height="3.5" fill="#55554f" /><rect x="15" y="84" width="38" height="3.5" fill="#55554f" /><rect x="15" y="92" width="62" height="3.5" fill="#55554f" /><rect x="15" y="100" width="30" height="3.5" fill="#55554f" />
             <!-- the acceptance report -->
-            <path d="M58 50 H196 V150 H58 Z" fill="#141413" opacity=".16" />
-            <rect x="52" y="42" width="138" height="104" fill="#fff" />
-            <rect x="64" y="53" width="62" height="6" fill="#141413" />
-            <g fill="#b4b4ad"><rect x="64" y="69" width="70" height="4" /><rect x="64" y="82" width="56" height="4" /><rect x="64" y="95" width="64" height="4" /></g>
-            <g fill="none" stroke="#141413" stroke-width="2.6"><path d="M164 71 l3.4 3.4 6.6 -7.4" /><path d="M164 84 l3.4 3.4 6.6 -7.4" /></g>
-            <rect x="60" y="91" width="120" height="12" fill="#ffe600" />
-            <rect x="64" y="95" width="64" height="4" fill="#141413" />
-            <path class="ac-gap" d="M163 97 H175" stroke="#141413" stroke-width="2.6" />
-            <path class="ac-ok" d="M164 97 l3.4 3.4 6.6 -7.4" fill="none" stroke="#141413" stroke-width="2.6" />
-            <path d="M64 122 l9 11 M73 122 l-9 11 M62 137 H180" fill="none" stroke="#141413" stroke-width="2" />
-            <path class="ac-sign" d="M80 132 C86 114 92 116 90 128 C89 135 97 128 101 123 C105 118 107 122 105 128 C104 133 113 128 118 122 C123 116 125 127 131 127 C138 127 141 121 150 123" fill="none" stroke="#141413" stroke-width="2.2" stroke-linecap="round" pathLength="100" />
+            <g transform="rotate(4 160 92)">
+              <path d="M112 38 H214 V146 H112 Z" fill="#141413" opacity=".18" />
+              <path d="M107 32 H196 L209 45 V141 H107 Z" fill="#fff" />
+              <path d="M196 32 V45 H209 Z" fill="#c9c9c3" />
+              <rect x="118" y="44" width="50" height="6" fill="#141413" />
+              <g fill="#b4b4ad"><rect x="118" y="60" width="54" height="4" /><rect x="118" y="73" width="44" height="4" /></g>
+              <g fill="none" stroke="#141413" stroke-width="2.6"><path d="M180 61 l3.4 3.4 6.6 -7.4" /><path d="M176 74 l3.4 3.4 6.6 -7.4" /></g>
+              <rect class="ac-hl" x="114" y="82" width="70" height="13" fill="#ffe600" />
+              <rect x="118" y="86.5" width="58" height="4" fill="#141413" />
+              <path d="M118 112 l9 11 M127 112 l-9 11 M116 127 H198" fill="none" stroke="#141413" stroke-width="2" />
+              <path class="ac-sign" d="M134 122 C140 104 146 106 144 118 C143 125 151 118 155 113 C159 108 161 112 159 118 C158 123 167 118 172 112 C177 106 179 117 185 117 C190 117 192 112 197 113" fill="none" stroke="#141413" stroke-width="2.2" stroke-linecap="round" pathLength="100" />
+            </g>
+            <!-- the highlighter -->
+            <g class="ac-pen"><g transform="translate(181 93) rotate(-44) scale(.86)">
+              <path d="M4 9 L22 14 H98 V20 H22 Z" fill="#141413" opacity=".16" />
+              <path d="M0 -3 L9 -6 V6 L2 5 Z" fill="#cdb900" /><path d="M9 -6 L20 -9 V9 L9 6 Z" fill="#141413" />
+              <path d="M20 -9 H84 V9 H20 Z" fill="#ffe600" /><path d="M20 3 H84 V9 H20 Z" fill="#d6c100" /><path d="M20 -7 H84 V-5 H20 Z" fill="#fff8b0" />
+              <path d="M36 -9 H62 V9 H36 Z" fill="#fff" /><path d="M36 3 H62 V9 H36 Z" fill="#deded9" /><path d="M41 -2 H57" stroke="#141413" stroke-width="2" />
+              <path d="M84 -9 H92 Q96 -9 96 -5 V5 Q96 9 92 9 H84 Z" fill="#141413" />
+            </g></g>
           </svg></div>
         <div class="poster__body">
-          <span class="tags"><span class="tag" data-i18n="tag_cli">Command line</span><span class="tag" data-i18n="soon">Coming soon</span></span>
+          <span class="tags"><span class="tag" data-i18n="tag_cli">Command line</span><span class="tag" data-i18n="tag_ready">Ready to deploy</span></span>
           <h2>Acceptry</h2>
           <p class="poster__lead" data-i18n="acc_lead">Shows whether the AI agent really finished the job.</p>
           <ul class="poster__list"><li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.6l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span data-i18n="acc_1">Compares what the agent said with the session log</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.6l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span data-i18n="acc_2">A report your client can sign</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.6l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg><span data-i18n="acc_3">Runs on your computer, sends nothing out</span></li></ul>
