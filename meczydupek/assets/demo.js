@@ -99,7 +99,8 @@
     if (!badge || !data.status || !data.status[status]) { return; }
     badge.className = "ts ts-" + status;
     badge.textContent = data.status[status];
-    if (status === "done") {
+    document.querySelectorAll("[data-task-closed]").forEach(function (note) { note.hidden = true; }); // „już Gotowe” / „nieaktualne”
+    if (status === "done" || status === "obsolete") {
       badge.parentNode.querySelectorAll(".flag.overdue").forEach(function (flag) { flag.hidden = true; });
     }
   }
@@ -142,7 +143,7 @@
         var back = document.querySelector("main a.back");
         if (back) { back.focus(); }
       } else {
-        setStatus({ done: "done", in_progress: "in_progress", blocked: "blocked", unblock: "in_progress" }[action]);
+        setStatus({ done: "done", in_progress: "in_progress", blocked: "blocked", unblock: "in_progress", obsolete: "obsolete" }[action]);
       }
     });
   }
