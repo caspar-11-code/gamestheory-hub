@@ -12,11 +12,11 @@
 # no external origins). They need inline styles/scripts, so they get their own CSP.
 /shaffe/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-M3OL2lEPzcPwH5eeXlPY8KIFRwHnpIP+zTMal26wsGU=' 'sha256-MTgb9/6+ekOa3N4aBc/G4kQsl9Cw86o1IiOaLITSbBc=' 'sha256-Miq/PWMwVIgq02Bjx1YdS4kn3w8i3/u3S/eejYtu3bI='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-qyAo/DHtt02bLbRlpHnRUXKYKC08TUCYzLCyEa96904='; script-src 'self' 'sha256-M3OL2lEPzcPwH5eeXlPY8KIFRwHnpIP+zTMal26wsGU=' 'sha256-MTgb9/6+ekOa3N4aBc/G4kQsl9Cw86o1IiOaLITSbBc=' 'sha256-Miq/PWMwVIgq02Bjx1YdS4kn3w8i3/u3S/eejYtu3bI='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 /meczydupek/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-0hh2wThoZkjNaSJDBKisoVrDhU7/8vclHDqM3/un23M=' 'sha256-8PjGsYVdActplmhSnYAp5abmwrMIjolOrEUwo1bPQx0=' 'sha256-zFN+t4fHS0evffEg/F897F7JXWpHUbV0t4AR38yE4Xw='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-EdKr6UCS+TDQDeb0p58muX98tmmYLMyWyMXvM66YBic='; script-src 'self' 'sha256-0hh2wThoZkjNaSJDBKisoVrDhU7/8vclHDqM3/un23M=' 'sha256-8PjGsYVdActplmhSnYAp5abmwrMIjolOrEUwo1bPQx0=' 'sha256-zFN+t4fHS0evffEg/F897F7JXWpHUbV0t4AR38yE4Xw='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 # Clickable admin-panel demo: plain HTML with external CSS/JS only (no inline code, no requests),
 # so it gets a stricter policy than the landing page above, and stays out of search results.
