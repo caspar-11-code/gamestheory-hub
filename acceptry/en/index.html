@@ -96,10 +96,10 @@ p{max-width:64ch;text-wrap:pretty}
 .sign p{font-size:16px}
 .two.rev{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
 
-.cells{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:clamp(3px,.5vw,7px);margin:clamp(28px,4vw,48px) 0 26px}
+.cells{display:grid;grid-template-columns:repeat(39,minmax(0,1fr));gap:clamp(2px,.4vw,5px);margin:clamp(28px,4vw,48px) 0 26px}
 .cells i{aspect-ratio:1;background:var(--solid)}
 .cells i.n{background:var(--mark);box-shadow:inset 0 0 0 2px #141413}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,4vw,64px)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,48px)}
 .nums b{display:block;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.03em;font-weight:600;margin-bottom:8px}
 .nums b.hl{display:inline-block;margin-inline-start:0;padding:0 .14em}
 .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(32px,6vw,96px);margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
@@ -114,7 +114,7 @@ p{max-width:64ch;text-wrap:pretty}
 .scale div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .scale dd{font-size:clamp(32px,4vw,54px);line-height:1;letter-spacing:-.03em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scale dt{margin-top:10px;font-size:16px;line-height:1.4;color:var(--dim)}
-.night .cells i{background:#f2f2ee}.night .cells i.n{background:var(--mark);box-shadow:none}
+.night .cells i{background:#f2f2ee}.night .cells i.n{background:var(--mark);box-shadow:none}.night .cells i.u{background:none;box-shadow:inset 0 0 0 2px #b9b9b1}
 .night .cells{margin-top:22px}
 
 .flow{--g:clamp(28px,3vw,44px);position:relative;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"box box box box" "log said ask res" "log done ask res";gap:16px var(--g);margin-top:clamp(32px,4vw,56px);padding:0 clamp(16px,2vw,28px) clamp(20px,2.4vw,32px);border:2px dashed var(--ink)}
@@ -179,7 +179,7 @@ footer p{font-size:15px;color:var(--dim)}
 .bar .t{display:block!important}
 .slip{grid-template-columns:minmax(0,1fr)}
 .doc .row{grid-template-columns:minmax(0,1fr)}
-.cells{grid-template-columns:repeat(12,minmax(0,1fr))}
+.cells{grid-template-columns:repeat(26,minmax(0,1fr))}
 .nums,.notes,.limits{grid-template-columns:minmax(0,1fr)}
 .nums div{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center}.nums b,.nums b.hl{margin:0;justify-self:start}}
 .bar .t{display:none;font-weight:400;font-size:15px}
@@ -204,13 +204,13 @@ footer p{font-size:15px;color:var(--dim)}
 </figure>
 </div></section>
 <section class="band night" id="proof"><div class="in">
-<div class="lead top0"><h2>We tried it on ourselves first</h2><p>Nobody reads 13,264 steps of an agent. Acceptry reads them in about 4 seconds and looks for proof of what the agent wrote at the end.</p></div>
+<div class="lead top0"><h2>We tried it on ourselves first</h2><p>Nobody reads 13,264 steps of an agent. Acceptry reads them in about 4 seconds and looks for proof of what the agent wrote about its work.</p></div>
 <figure class="field"><svg class="dots wide" viewBox="0 0 208 64" aria-hidden="true"><defs><pattern id="gwide" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M.2 .2H.8V.8H.2Z" fill="#5b5b56"/></pattern><pattern id="wwide" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 0H1V1H0Z" fill="#141413"/><path d="M.1 .1H.9V.9H.1Z" fill="#fff"/></pattern></defs><path d="M0 0H208V63H0ZM0 63H160V64H0Z" fill="url(#gwide)"/><path d="M0 0H208V4H0ZM0 4H42V5H0Z" fill="url(#wwide)"/></svg><svg class="dots slim" viewBox="0 0 104 128" aria-hidden="true"><defs><pattern id="gslim" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M.2 .2H.8V.8H.2Z" fill="#5b5b56"/></pattern><pattern id="wslim" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 0H1V1H0Z" fill="#141413"/><path d="M.1 .1H.9V.9H.1Z" fill="#fff"/></pattern></defs><path d="M0 0H104V127H0ZM0 127H56V128H0Z" fill="url(#gslim)"/><path d="M0 0H104V8H0ZM0 8H42V9H0Z" fill="url(#wslim)"/></svg><figcaption class="small dim">Every dot is one step of an agent in our projects. White: the 874 steps that can count as proof, such as tests, builds and commits.</figcaption></figure>
 <dl class="scale"><div><dt>of session logs</dt><dd>1 GB</dd></div><div><dt>agent steps</dt><dd>13,264</dd></div><div><dt>commands</dt><dd>5,817</dd></div><div><dt>file changes</dt><dd>2,445</dd></div><div><dt>checks: tests, builds, commits</dt><dd>996</dd></div></dl>
-<h3 class="sub">48 claims in the closing messages</h3>
-<div class="cells" role="img" aria-label="48 squares, one per claim: 43 backed by a check, 5 not proven for the final code"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i></div>
-<div class="nums"><div><b>43</b><p>proven by a recorded check</p></div><div><b class="hl">5</b><p>true at the time, but the code changed afterwards</p></div><div><b>0</b><p>contradicted by the log</p></div></div>
-<div class="notes"><p>34 sessions in four of our own projects, November and December 2026. We checked all 5 cases by hand in the raw logs. The rules were tuned on the same sessions, so this is a first trial, not a benchmark.</p><p>Others found more. In a 2026 study of 435 work reports written by coding agents, 37% contained at least one claim that the records did not support. <a href="https://arxiv.org/abs/2611.25760" rel="noopener noreferrer">Yang et al., arXiv 2611.25760</a></p></div>
+<h3 class="sub">156 claims in the agents’ messages</h3>
+<div class="cells" role="img" aria-label="156 squares, one per claim: 137 proven, 9 where the code changed after the check, 10 for a person to look at"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i></div>
+<div class="nums"><div><b>137</b><p>proven by a recorded check</p></div><div><b class="hl">9</b><p>the code changed after the check</p></div><div><b>10</b><p>the log does not show the result, so a person has to look</p></div><div><b>0</b><p>contradicted by the log</p></div></div>
+<div class="notes"><p>34 sessions in four of our own projects, November and December 2026. We checked all 9 marked claims by hand in the raw logs: 7 were marked correctly, 2 were false alarms. The rules were tuned on the same sessions, so this is a first trial, not a benchmark.</p><p>Others found more. In a 2026 study of 435 work reports written by coding agents, 37% contained at least one claim that the records did not support. <a href="https://arxiv.org/abs/2611.25760" rel="noopener noreferrer">Yang et al., arXiv 2611.25760</a></p></div>
 </div></section>
 <section class="band" id="how"><div class="in">
 <div class="lead top0"><h2>How it works inside</h2><p>Two things sit in the same log: what the agent says about its work, and what really happened. Acceptry keeps them apart and lets only the second one count as proof. No AI model decides, so the same log always gives the same result.</p></div>
@@ -222,22 +222,22 @@ footer p{font-size:15px;color:var(--dim)}
 <div class="f-ask"><h3>Three questions for every claim</h3><dl><div><dt>Did a command check this?</dt><dd>Yes</dd></div><div><dt>Did it pass?</dt><dd>Yes</dd></div><div><dt>Did the code change later?</dt><dd class="hl">Yes, after 3 minutes</dd></div></dl></div>
 <div class="f-res"><h3>Result</h3><ul><li>Proven</li><li><b class="hl">Not proven for the final code</b></li><li>The check failed</li><li>Nobody checked</li><li>The log does not show it</li></ul><p class="rep">Acceptance report</p></div>
 </div>
-<div class="tech"><figure><pre class="term" tabindex="0"><b>$ acceptry audit</b>
-Sessions: 34, claims in closing messages: 48
-Read: 1014 MB of logs in 3.9 s,
+<div class="tech"><figure><pre class="term" tabindex="0"><b>$ acceptry audit --every-message</b>
+Sessions: 34, claims in all messages: 156
+Read: 1014 MB of logs in 3.7 s,
       13264 agent steps, 996 checks
 
-   43  90%  backed by a recorded check
-<mark>    5  10%  check passed, code changed afterwards</mark>
+  137  88%  backed by a recorded check
+<mark>    9   6%  check passed, code changed afterwards</mark>
     0   0%  last recorded check failed
     0   0%  no matching check in the session
-    0   0%  log does not show the result</pre><figcaption class="small dim">Real output from our trial, shortened</figcaption></figure>
+   10   6%  log does not show the result</pre><figcaption class="small dim">Real output from our trial, shortened</figcaption></figure>
 <div><h3>The difficult part is in the details</h3><ul class="hard"><li>Checks that run in the background and end much later</li><li>Many commands in one line, where only the last one shows its result</li><li>Output that was cut off or saved to a file</li><li>Files changed by a helper agent or by merging branches</li><li>Sessions that were copied or resumed, so that nothing counts twice</li></ul><p class="small dim">We go through the exact rules with you during the setup, on your own logs. Acceptry trusts the log: if someone edits it by hand, it will not notice.</p></div></div>
 </div></section>
 <section class="band plane" id="report"><div class="in two rev">
-<div class="doc"><h3>Session audit, first working version</h3><p>Four of five requirements met, one only partly.</p><div class="row"><b>Does not change the sessions it reads</b><span class="dim">The only write in the code is the result file, and only when asked for</span><span>Met</span></div><div class="row"><b>Shows when code changed after the last check</b><span class="dim">Automatic tests passed, all 5 cases confirmed by hand</span><span>Met</span></div><div class="row"><b>At most 5 false alarms in 50 claims</b><span class="dim">0 in 48, but on the sessions used to tune the rules</span><span><b class="hl">Partly met</b></span></div>
+<div class="doc"><h3>Discount codes in the checkout</h3><p>Ready to accept, with one open point.</p><div class="row"><b>An expired code is refused</b><span class="dim">6 new tests passed, message read by a person</span><span>Proven</span></div><div class="row"><b>Shopping without a code works as before</b><span class="dim">All 212 earlier tests passed</span><span>Proven</span></div><div class="row"><b>Codes work in the mobile app</b><span class="dim">No test and no check by a person</span><span><b class="hl">Not checked</b></span></div>
 <div class="sign"><div><svg class="line" viewBox="0 0 260 46" aria-hidden="true"><path d="m6 14 18 20M24 14 6 34M0 42h260" fill="none" stroke="#141413" stroke-width="2.6"/></svg><p><b>Sign here</b><br><span class="dim">Accepted, accepted with open points, or returned.</span></p></div><svg class="pen" viewBox="-2 -14 100 28" aria-hidden="true"><path d="M0-3 9-6V6L2 5Z" fill="#cdb900"/><path d="M9-6 20-9V9L9 6Z" fill="#141413"/><path d="M20-9H84V9H20Z" fill="#ffe600"/><path d="M20 3H84V9H20Z" fill="#d6c100"/><path d="M20-7H84V-5H20Z" fill="#fff8b0"/><path d="M36-9H62V9H36Z" fill="#fff"/><path d="M36 3H62V9H36Z" fill="#deded9"/><path d="M41-2H57" stroke="#141413" stroke-width="2"/><path d="M84-9H92Q96-9 96-5V5Q96 9 92 9H84Z" fill="#141413"/></svg></div></div>
-<div><h2>A report your client can sign</h2><p>What was ordered, what proves it, what was not checked. Written for the person who accepts the work, not for the person who wrote the code.</p><div class="acts"><a class="btn" href="../sample-report.html">Open the full sample</a></div><p class="small dim">The sample describes a real task: the first version of Acceptry.</p></div>
+<div><h2>A report your client can sign</h2><p>What was ordered, what proves it, what was not checked. Written for the person who accepts the work, not for the person who wrote the code.</p><div class="acts"><a class="btn" href="../sample-report.html">Open the full sample</a></div><p class="small dim">The companies and data in the sample are made up. It prints on one A4 page.</p></div>
 </div></section>
 <section class="band" id="companies"><div class="in">
 <div class="lead top0"><h2>For software houses and agencies</h2><p>Your team works with AI agents, and your client asks how you know that it works.</p></div>

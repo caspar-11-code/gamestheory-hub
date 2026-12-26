@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wzór raportu odbioru: kody rabatowe w koszyku</title>
+<meta name="description" content="Wzór. Firmy i wszystkie dane są zmyślone.">
+<style>:root{color-scheme:light;--ink:#141413;--dim:#55554f;--plane:#d8d8d4;--line:#c9c9c3;--mark:#ffe600;--ff:"Hanken Grotesk","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;--mono:"Cascadia Code",Consolas,ui-monospace,Menlo,monospace;--x:clamp(22px,6vw,64px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 var(--ff);-webkit-text-size-adjust:100%}
+h1,h2,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.bar{max-width:920px;margin:0 auto;padding:16px 18px;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center}
+.bar a{font-weight:600;display:inline-flex;min-height:44px;align-items:center}
+.hl{background:var(--mark);padding:2px 8px}
+main{max-width:920px;margin:0 auto 56px;background:#fff}
+section,.head{padding-inline:var(--x)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:34px}
+.who{display:flex;align-items:center;gap:14px;font-weight:600}
+.who span{display:grid;place-items:center;width:92px;height:46px;border:2px dashed #8a8a83;color:var(--dim);font-size:14px;font-weight:400}
+.kind{text-align:right;font-weight:600;line-height:1.35}.kind span{display:block;font-weight:400;color:var(--dim)}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.05;letter-spacing:-.03em;font-weight:600;text-wrap:balance;padding:clamp(30px,5vw,46px) var(--x) 0}
+.meta{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:12px 24px;padding:22px var(--x) 34px}
+dt{color:var(--dim);font-size:14px}dd{font-weight:600;line-height:1.35}
+.verdict{background:var(--ink);color:#f2f2ee;padding-block:30px 32px;display:grid;grid-template-columns:auto 1fr;gap:8px 48px;align-items:center}
+.of b{font-size:clamp(64px,10vw,96px);line-height:.85;letter-spacing:-.05em;font-weight:600}.of span{font-size:clamp(26px,3.6vw,34px);font-weight:600;letter-spacing:-.02em;margin-left:10px}.of p{margin-top:12px;color:#c9c9c3}
+.verdict h2{font-size:clamp(23px,3.2vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:600;text-wrap:balance}.verdict h2+p{margin-top:10px;max-width:46ch;color:#d8d8d4}
+.six{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:16px}.six i{height:12px;background:#f2f2ee}.six i:last-child{background:var(--mark)}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
+.time{padding-top:34px}.time>p{margin-top:6px;max-width:66ch}
+.pts,.run{display:grid;grid-template-columns:3fr 4fr 3fr auto}.pts{margin-top:20px;font-size:14px;line-height:1.35}
+.pts b{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}.pts li{padding-right:12px}.pts li:last-child{padding:0;text-align:right}
+.run{margin-top:10px;font-size:14px;font-weight:600;line-height:1.25;grid-template-columns:3fr 4fr 3fr}.run li{min-height:50px;padding:8px 12px;display:flex;align-items:flex-end;background:var(--ink);color:#fff}.run li:nth-child(2){background:var(--mark);color:var(--ink)}
+.pts{grid-template-columns:3fr 4fr 1.7fr 1.3fr}
+.tab{padding-top:36px}.tab ol{margin-top:12px;border-top:2px solid var(--ink)}
+.tab li{display:grid;grid-template-columns:26px 1.15fr 1fr 124px;gap:4px 16px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.tab svg{width:20px;height:20px;margin-top:1px}.tab b{font-weight:600}.tab .ev{color:var(--dim)}.tab .st{font-weight:600;text-align:right}
+.tab li.n{background:var(--mark);margin-inline:-14px;padding-inline:14px;border:0}.tab li.n .ev{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding-top:32px}.two h2{font-size:18px}.two p{margin-top:8px;font-size:15px}
+.dec{padding-top:32px}.dec ul{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:12px;font-weight:600}.dec li{display:flex;align-items:center;gap:10px}.dec li::before{content:"";width:18px;height:18px;border:2px solid var(--ink)}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:26px}
+.sig svg{display:block;width:100%;height:58px;border-bottom:2px solid var(--ink)}.sig p{margin-top:8px;font-size:14px;color:var(--dim)}.sig p b{display:block;color:var(--ink);font-size:16px}
+.sig div{position:relative}.flag{position:absolute;right:0;top:12px;background:var(--mark);font-weight:600;font-size:14px;padding:5px 12px 5px 22px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%)}
+footer{margin-top:36px;padding:18px var(--x) 26px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between}
+footer code{font:12.5px var(--mono);color:var(--ink);overflow-wrap:anywhere}footer p{max-width:62ch}
+@media(max-width:680px){.meta{grid-template-columns:1fr 1fr}.verdict{grid-template-columns:1fr;gap:20px}.two,.sig{grid-template-columns:1fr}
+.pts,.run{display:none}.steps{display:block!important}
+.tab li{grid-template-columns:24px 1fr}.tab .ev,.tab .st{grid-column:2;text-align:left}}
+.steps{display:none;margin-top:18px}.steps li{display:grid;grid-template-columns:62px 1fr;gap:0 14px;padding:10px 12px;background:var(--ink);color:#fff;border-bottom:3px solid #fff}.steps li:nth-child(2){background:var(--mark);color:var(--ink)}.steps b{font-variant-numeric:tabular-nums}
+@page{size:A4;margin:0}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}:root{--x:15mm}body{background:#fff;font-size:9.4pt;line-height:1.35}main{margin:0;max-width:none}
+.bar{max-width:none;padding:6mm 15mm 0;font-size:8.5pt}.bar a{display:none}.head{padding-top:3mm}.who span{width:24mm;height:11mm;font-size:8.5pt}
+h1{font-size:25pt;padding-top:4.5mm}h2{font-size:12.5pt}.meta{padding-block:3mm 5mm}dt{font-size:8.5pt}
+.verdict{padding-block:5mm}.of b{font-size:42pt}.of span{font-size:17pt}.of p{margin-top:2mm}.verdict h2{font-size:15.5pt}.verdict h2+p{margin-top:1mm;max-width:none}.six{margin-top:1.5mm}.six i{height:2.4mm}
+.time,.tab,.two,.dec{padding-top:5mm}.time>p{margin-top:1mm;max-width:none}.pts{margin-top:2.5mm;font-size:8.5pt}.pts b{font-size:11.5pt}.run{margin-top:1.5mm;font-size:8.5pt}.run li{min-height:7mm;padding:1.4mm 3mm}
+.tab ol{margin-top:2mm}.tab li{grid-template-columns:5mm 1.05fr 1.15fr 25mm;padding-block:1.5mm}.tab svg{width:4mm;height:4mm}
+.two h2{font-size:11pt}.two p{font-size:9pt;margin-top:1mm}.dec ul{margin-top:2mm}.dec li::before{width:4mm;height:4mm}.sig{margin-top:2mm}.sig svg{height:11mm}.sig p{margin-top:1.5mm;font-size:8.5pt}.sig p b{font-size:10pt}.flag{top:3mm;font-size:8.5pt}
+footer{margin-top:4mm;padding-block:0;font-size:7.6pt;border:0}footer code{font-size:7.4pt}section,li{break-inside:avoid}}</style>
+</head>
+<body>
+<div class="bar"><p><span class="hl">Wzór. Firmy i wszystkie dane są zmyślone.</span></p><a href="./">Acceptry</a></div>
+<main>
+<div class="head"><div class="who"><span>Wasze logo</span>Wasza agencja</div><p class="kind">Raport odbioru<span>Nr 2026-014</span></p></div>
+<h1>Kody rabatowe w koszyku</h1>
+<dl class="meta"><div><dt>Zamawiający</dt><dd>Sklep Przykładowy</dd></div><div><dt>Zamówiono</dt><dd>7 grudnia 2026</dd></div><div><dt>Oddano</dt><dd>15 grudnia 2026</dd></div><div><dt>Wykonanie</dt><dd>Claude Code, sprawdził człowiek</dd></div></dl>
+<section class="verdict"><div class="of"><b>5</b><span>z 6</span><p>wymagań potwierdzonych</p></div><div><h2>Gotowe do odbioru, z jedną otwartą sprawą</h2><p>Kody rabatowe działają w przeglądarce. W aplikacji mobilnej nikt ich jeszcze nie sprawdził.</p></div><div class="six" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+<section class="time"><h2>Końcowy kod został sprawdzony</h2><p>Agent zgłosił, że skończył, ale po ostatnich testach zmienił jeszcze kod. Zanim wysłaliśmy ten raport, uruchomiliśmy testy ponownie.</p>
+<ol class="pts"><li><b>13:20</b>Testy przeszły</li><li><b>13:41</b>Agent zmienia kod</li><li><b>14:05</b>Testy znów przeszły</li><li><b>14:20</b>Powstaje raport</li></ol>
+<ul class="run"><li>Sprawdzone</li><li>Zmienione, niesprawdzone</li><li>Końcowy kod, sprawdzony</li></ul>
+<ol class="steps"><li><b>13:20</b><span>Testy przeszły</span></li><li><b>13:41</b><span>Agent zmienia kod</span></li><li><b>14:05</b><span>Testy znów przeszły</span></li><li><b>14:20</b><span>Powstaje raport</span></li></ol></section>
+<section class="tab"><h2>Co było zamówione i co to potwierdza</h2><ol><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10.5 4.5 4.5L17 5" fill="none" stroke="#141413" stroke-width="2.8"/></svg><b>Klient może wpisać kod w koszyku</b><span class="ev">14 nowych testów przeszło</span><span class="st">Potwierdzone</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10.5 4.5 4.5L17 5" fill="none" stroke="#141413" stroke-width="2.8"/></svg><b>Kod po terminie jest odrzucany z jasnym komunikatem</b><span class="ev">6 nowych testów przeszło, komunikat przeczytał człowiek</span><span class="st">Potwierdzone</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10.5 4.5 4.5L17 5" fill="none" stroke="#141413" stroke-width="2.8"/></svg><b>Nie da się połączyć dwóch kodów</b><span class="ev">5 nowych testów przeszło</span><span class="st">Potwierdzone</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10.5 4.5 4.5L17 5" fill="none" stroke="#141413" stroke-width="2.8"/></svg><b>Rabat widać na fakturze</b><span class="ev">4 nowe testy przeszły, przykładowa faktura w załączniku</span><span class="st">Potwierdzone</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10.5 4.5 4.5L17 5" fill="none" stroke="#141413" stroke-width="2.8"/></svg><b>Zakupy bez kodu działają jak wcześniej</b><span class="ev">Przeszły wszystkie 212 wcześniejszych testów</span><span class="st">Potwierdzone</span></li><li class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10H16" stroke="#141413" stroke-width="2.8"/></svg><b>Kody działają w aplikacji mobilnej</b><span class="ev">Nie ma testu i nie sprawdził tego człowiek</span><span class="st">Niesprawdzone</span></li></ol></section>
+<section class="two"><div><h2>Otwarta sprawa: aplikacja mobilna</h2><p>Co to znaczy dla Was: klienci kupujący w aplikacji mogą nie móc użyć kodu.</p><p>Co dalej: sprawdzimy to do 22 grudnia 2026 i wyślemy nowy raport.</p></div><div><h2>Czego ten raport nie obejmuje</h2><p>Jak sklep działa przy bardzo wielu klientach naraz. Nie było to zamówione.</p><p>Jak dobre są testy. Udany test znaczy, że się wykonał i dał oczekiwany wynik.</p></div></section>
+<section class="dec"><h2>Wasza decyzja</h2><ul><li>Przyjęte</li><li>Przyjęte z otwartą sprawą</li><li>Zwrócone</li></ul>
+<div class="sig"><div><span class="flag">Tu podpis</span><svg viewBox="0 0 360 58" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="m6 24 18 20M24 24 6 44" fill="none" stroke="#141413" stroke-width="2.6"/></svg><p><b>Za Sklep Przykładowy</b>Imię i nazwisko, data, podpis</p></div>
+<div><svg viewBox="0 0 360 58" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="M8 44C22 14 36 6 32 26c-3 16-12 24-6 22 10-4 14-22 22-22 6 0-4 20 4 20s10-18 16-18 0 16 6 16 10-16 18-16-4 16 4 16c14 0 20-30 32-38-8 14-18 40-10 40 10 0 16-18 24-18 6 0-2 14 6 14s18-8 40-10" fill="none" stroke="#141413" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Za Waszą agencję</b>Kierownik projektu, 15 grudnia 2026</p></div></div></section>
+<footer><p>Wersja <code>4f2a91c</code>. Odcisk oddanych plików: <code>9c1e77b04d25</code>. Jeśli zmieni się choć jeden plik, zmieni się też odcisk i ten raport przestaje obowiązywać.</p><p>Przygotowano w Acceptry</p></footer>
+</main>
+</body>
+</html>
