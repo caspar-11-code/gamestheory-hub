@@ -17,8 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HEADERS = ROOT / "_headers"
 FOLDERS = ("shaffe", "meczydupek")
-SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.S | re.I)
-STYLE = re.compile(r"<style\b[^>]*>(.*?)</style\s*>", re.S | re.I)
+SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script\b[^>]*>", re.S | re.I)
+STYLE = re.compile(r"<style\b[^>]*>(.*?)</style\b[^>]*>", re.S | re.I)
 DATA = re.compile(r"""type\s*=\s*["']?application/(?:ld\+)?json""", re.I)  # data blocks never run, so they need no hash
 HANDLER = re.compile(r"""<[a-z][^>]*?\s(on[a-z]+)\s*=\s*["']|(?:href|src|action)\s*=\s*["']\s*(javascript:)""", re.I)
 LINE_LIMIT = 2000  # Cloudflare Pages: characters per line in _headers
