@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23ffe600%22%20d%3D%22M0%200h32v32H0z%22%2F%3E%3Cpath%20d%3D%22m9%207%2014%2014M23%207%209%2021M5%2027h22%22%20fill%3D%22none%22%20stroke%3D%22%23141413%22%20stroke-width%3D%223.4%22%2F%3E%3C%2Fsvg%3E">
-<style>:root{color-scheme:light;--bg:#fff;--ink:#141413;--dim:#55554f;--plane:#d8d8d4;--line:#bdbdb7;--solid:#141413;--on-solid:#fff;--mark:#ffe600;--paper:#fff;--paper-ink:#141413;--paper-dim:#55554f;--ff:"Hanken Grotesk","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;--mono:"Cascadia Code",Consolas,ui-monospace,Menlo,monospace}
+<style>:root{color-scheme:light;--bg:#fff;--ink:#141413;--dim:#55554f;--plane:#d8d8d4;--line:#bdbdb7;--solid:#141413;--on-solid:#fff;--mark:#ffe600;--paper:#fff;--paper-ink:#141413;--paper-dim:#55554f;--g:clamp(24px,4vw,56px);--ff:"Hanken Grotesk","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;--mono:"Cascadia Code",Consolas,ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--ff);overflow-x:clip}
@@ -53,7 +53,7 @@ p{max-width:64ch;text-wrap:pretty}
 .lang{font-weight:600}
 
 .hero{padding-top:clamp(28px,4vw,56px)}
-.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end}
+.lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--g);align-items:first baseline}
 .lead p{font-size:18px}
 .run{margin-top:clamp(36px,5vw,68px)}
 .run figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;margin-bottom:16px}
@@ -68,7 +68,8 @@ p{max-width:64ch;text-wrap:pretty}
 .bar .no{flex:1 1 auto;background:var(--mark)}
 .bar .re{flex:0 0 0;padding:0;background:#141413;color:#fff}
 .bar .re span{display:none}
-.slip{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:20px clamp(20px,3vw,48px);background:var(--paper);color:var(--paper-ink);padding:clamp(20px,2.6vw,34px) clamp(16px,2.6vw,34px)}
+.slip{display:grid;grid-template-columns:32.4% minmax(0,1.2fr) minmax(0,1fr);gap:20px 0;background:var(--paper);color:var(--paper-ink);padding-block:clamp(20px,2.6vw,34px)}
+.slip div{padding-inline:16px}
 .slip dt{font-size:15px;color:var(--paper-dim);margin-bottom:4px}
 .slip dd{font-size:clamp(18px,1.7vw,22px);line-height:1.35;font-weight:600}
 .hl{background:var(--mark);color:#141413;padding:.08em .3em;margin-inline-start:-.3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -84,33 +85,34 @@ p{max-width:64ch;text-wrap:pretty}
 .run.fixed .after{display:inline}
 .run.fixed .hl{background:#141413;color:#fff}
 
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:32px clamp(32px,6vw,96px)}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px var(--g);align-items:first baseline}.two>.w2{grid-column:span 2}
 .two>div>p{margin-top:18px}
 
 .doc{background:#fff;color:#141413;padding:clamp(20px,3.4vw,48px);--line:#cfcfca;--dim:#55554f}
 .doc h3{font-size:clamp(21px,2.2vw,28px);letter-spacing:-.01em}
-.doc .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(108px,auto);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.doc .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) 124px;gap:4px 24px;padding:14px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
 .doc .row:first-of-type{margin-top:22px}
 .doc .row b{font-weight:600}
 .sign{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:flex-end;margin-top:12px;padding-top:26px;border-top:1px solid var(--line)}
 .sign p{font-size:16px}
-.two.rev{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.two.rev{align-items:start}
 
 .cells{display:grid;grid-template-columns:repeat(39,minmax(0,1fr));gap:clamp(2px,.4vw,5px);margin:clamp(28px,4vw,48px) 0 26px}
 .cells i{aspect-ratio:1;background:var(--solid)}
 .cells i.n{background:var(--mark);box-shadow:inset 0 0 0 2px #141413}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,48px)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px var(--g)}
 .nums b{display:block;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.03em;font-weight:600;margin-bottom:8px}
 .nums b.hl{display:inline-block;margin-inline-start:0;padding:0 .14em}
-.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(32px,6vw,96px);margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px var(--g);margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
 
 .avail{margin-top:18px;font-size:16px!important;font-weight:600}
-.lead{align-items:start}
 .sub{font-size:clamp(21px,2.2vw,28px);letter-spacing:-.01em;margin-top:clamp(40px,5vw,72px)}
 .field{margin-top:clamp(28px,4vw,48px)}
-.dots{display:block;width:100%;height:auto}.dots.slim{display:none}
-.field figcaption{margin-top:16px;max-width:64ch}
-.scale{display:grid;grid-template-columns:1fr 1.35fr 1.1fr 1.1fr 1.1fr;gap:24px clamp(20px,3vw,44px);margin-top:clamp(28px,3.4vw,44px)}
+/* same gaps as .cells below, so two bars stand exactly over one square (three on a phone) */
+.strip{display:grid;grid-template-columns:repeat(78,minmax(0,1fr));align-items:end;gap:clamp(2px,.4vw,5px);height:clamp(80px,9vw,120px);border-bottom:2px solid var(--line)}
+.strip i{background:#f2f2ee}
+.field figcaption{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px var(--g);margin-top:16px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px clamp(16px,2vw,28px);margin-top:clamp(28px,3.4vw,44px)}
 .scale div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .scale dd{font-size:clamp(32px,4vw,54px);line-height:1;letter-spacing:-.03em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scale dt{margin-top:10px;font-size:16px;line-height:1.4;color:var(--dim)}
@@ -127,13 +129,13 @@ p{max-width:64ch;text-wrap:pretty}
 .flow .q{font-weight:600;font-size:17px;line-height:1.4;margin:8px 0}
 .flow pre{font:14px/1.6 var(--mono);white-space:pre-wrap;margin:8px 0}
 .tagy,.tagb{align-self:flex-start;font-size:14px;font-weight:600;padding:2px 8px;margin-bottom:8px}.tagy{background:var(--mark)}.tagb{background:#141413;color:#fff}
-.f-ask dl{margin-top:14px}.f-ask dl div{padding:12px 0;border-top:1px solid #4a4a46}.f-ask dt{font-size:16px;line-height:1.4;color:#d8d8d4}.f-ask dd{display:table;font-weight:600;font-size:18px;margin-top:4px}.f-ask dd.hl{margin-inline-start:0}
-.f-res ul{list-style:none;margin-top:10px}.f-res li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35;color:var(--dim)}.f-res li:first-child{border:0}
+.flow>.f-ask{justify-content:flex-start}.f-ask dl{flex:1;display:flex;flex-direction:column;margin-top:14px}.f-ask dl div{flex:1;padding:12px 0;border-top:1px solid #4a4a46}.f-ask dt{font-size:16px;line-height:1.4;color:#d8d8d4}.f-ask dd{display:table;font-weight:600;font-size:18px;margin-top:4px}.f-ask dd.hl{margin-inline-start:0}
+.f-res ul{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:space-between;margin:10px 0 14px}.f-res li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35;color:var(--dim)}.f-res li:first-child{border:0}
 .f-res .hl{display:inline-block;margin:0;font-size:17px}
 .rep{max-width:none!important;margin:auto -18px -18px;padding:14px 18px;background:#141413;color:#fff;font-weight:600}
 .flow>div::before{content:"";position:absolute;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h18M13 5l7 7-7 7' fill='none' stroke='%23141413' stroke-width='2.6'/%3E%3C/svg%3E");width:24px;height:24px;top:calc(50% - 12px);left:calc(-1*var(--g)/2 - 12px)}
 .flow>.f-log::before{display:none}
-.tech{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px clamp(32px,5vw,72px);margin-top:clamp(32px,4vw,56px);align-items:start}
+.tech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px var(--g);margin-top:clamp(32px,4vw,56px);align-items:start}
 .tech figure{container-type:inline-size}
 .term{--p:clamp(16px,5cqi,30px);background:#141413;color:#d8d8d4;padding:clamp(20px,5cqi,30px) var(--p);display:grid;justify-content:center}
 .term code{display:block;font:14px/1.45 var(--mono);font-size:clamp(13px,(100cqi - 2*var(--p))/28.6,18px)}
@@ -141,23 +143,33 @@ p{max-width:64ch;text-wrap:pretty}
 .term .rows{margin-top:1.3em}.term .r{display:grid;grid-template-columns:3ch 3ch minmax(0,1fr);column-gap:2ch;padding:.15em 1ch;margin-inline:-1ch;color:inherit}.term .r span:nth-child(-n+2){text-align:right}.term mark.r{background:var(--mark);color:#141413}
 .tech figcaption{margin-top:12px}
 .hard{list-style:none;margin:14px 0 18px}.hard li{padding:12px 0;border-top:1px solid var(--line);line-height:1.45}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px);margin-top:26px;position:relative}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px var(--g);margin-top:26px;position:relative}
 .steps li{position:relative;padding-top:34px}
 .steps li::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;background:var(--mark);box-shadow:inset 0 0 0 3px #141413}
-.steps li::after{content:"";position:absolute;left:18px;right:calc(-1*clamp(24px,4vw,56px));top:7.5px;height:3px;background:#141413}
+.steps li::after{content:"";position:absolute;left:18px;right:calc(-1*var(--g));top:7.5px;height:3px;background:#141413}
 .steps li:last-child::after{display:none}
 h4{font-size:19px;line-height:1.3;font-weight:600}.steps p{margin-top:6px}
 .sign .line{width:min(100%,260px);height:auto}
 .pen{width:min(46%,250px);height:auto;margin-inline-start:auto;transform:rotate(-14deg);filter:none}
 
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,52px)}
-.three li,.three div{border-top:3px solid currentColor;padding-top:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--g);margin-top:clamp(28px,4vw,52px)}
+.three div{display:grid;grid-row:span 3;grid-template-rows:subgrid;border-top:3px solid currentColor;padding-top:16px}
 .three p{margin-top:8px}
 .three .st{margin-top:14px;font-size:15px;color:var(--dim)}
-.limits{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,72px)}
+.limits{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--g)}
 .limits li{padding:16px 0;border-top:1px solid var(--line)}
-.end h2{max-width:24ch}
-.end p{margin-top:18px}
+.end{background:var(--mark);color:#141413;--line:#141413;--dim:#3d3d36}
+.end>.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.end>.two>div{display:flex;flex-direction:column}
+.end .hard{flex:1;display:flex;flex-direction:column;margin:32px 0 0}.end .hard li{flex:1;display:flex;align-items:center;font-size:19px;font-weight:600}.end .hard li:last-child{border-bottom:1px solid}
+.cf{display:grid;gap:20px;background:#fff;padding:clamp(20px,3vw,40px)}
+.cf .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px clamp(16px,2vw,28px)}
+.cf label{display:block;font-size:16px;font-weight:600}.cf label span{font-weight:400}
+.cf input,.cf select,.cf textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:2px solid #141413;border-radius:0;background:#fff;color:#141413;font:400 17px/1.45 var(--ff)}
+.cf select{padding-inline-start:8px}.cf textarea{min-height:136px;resize:vertical}.cf ::placeholder{color:#6b6b64;opacity:1}
+.cf .btn{justify-self:start}
+.cf .status{display:grid;gap:14px;padding:18px;background:var(--plane)}.cf .status[hidden]{display:none}
+.cf .mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}.cf .mail b{overflow-wrap:anywhere}
 footer{padding:28px max(5vw,18px) 40px;border-top:1px solid var(--line)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px}
 footer p{font-size:15px;color:var(--dim)}
@@ -167,9 +179,10 @@ footer p{font-size:15px;color:var(--dim)}
 .f-log{display:grid!important;grid-template-columns:minmax(0,1fr) 90px;gap:0 20px;padding-block:6px 0!important}.f-log svg{grid-area:1/2/3/3;margin:0}
 .flow>div::before{transform:rotate(90deg);top:-29px;left:calc(50% - 12px)}}
 @media(max-width:860px){.tech{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:22px}.steps li{padding:0 0 0 36px}.steps li::after{left:7.5px;right:auto;top:18px;bottom:-22px;width:3px;height:auto}
-.lead,.two,.two.rev{grid-template-columns:minmax(0,1fr)}.two.rev>:last-child{order:-1}.slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slip>:first-child{grid-column:1/-1}.three{grid-template-columns:minmax(0,1fr)}h2{max-width:26ch}}
+.lead,.two,.end>.two{grid-template-columns:minmax(0,1fr)}.two>.w2{grid-column:auto}.two.rev>:last-child{order:-1}.end .hard{margin-top:28px}.slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slip>:first-child{grid-column:1/-1}.three{grid-template-columns:minmax(0,1fr)}.three div+div{margin-top:28px}h2{max-width:26ch}}
+/* only the longer paragraphs get even edges on both sides, short ones would stretch */
+@media(min-width:1200px){.hero .lead>div>p:first-child,#how .lead>p,.notes p:first-child{text-align:justify;hyphens:auto}}
 @media(max-width:600px){
-.dots.wide{display:none}.dots.slim{display:block}
 .scale{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.scale div:nth-child(2){grid-row:1;grid-column:1/-1}.scale div:nth-child(2) dd{font-size:56px}
 .flow{grid-template-columns:minmax(0,1fr);grid-template-areas:"box" "log" "said" "done" "ask" "res"}.f-done::before{display:none}.f-done{margin-top:-18px}
 .pen{width:70%;margin-top:14px}
@@ -183,11 +196,11 @@ footer p{font-size:15px;color:var(--dim)}
 .slip{grid-template-columns:minmax(0,1fr)}
 .doc .row{grid-template-columns:minmax(0,1fr)}
 .cells{grid-template-columns:repeat(26,minmax(0,1fr))}
-.nums,.notes,.limits{grid-template-columns:minmax(0,1fr)}
+.nums,.notes,.limits,.field figcaption{grid-template-columns:minmax(0,1fr)}
 .nums div{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center}.nums b,.nums b.hl{margin:0;justify-self:start}}
 .bar .t{display:none;font-weight:400;font-size:15px}
 .bar span{display:block}
-.limits li,.hard li,.nums p,.steps p,.three p{text-wrap:balance}</style>
+.hard li,.nums p{text-wrap:balance}</style>
 </head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
@@ -208,8 +221,8 @@ footer p{font-size:15px;color:var(--dim)}
 </figure>
 </div></section>
 <section class="band night" id="proof"><div class="in">
-<div class="lead top0"><h2>Zaczęliśmy od własnych projektów</h2><p>Nikt nie przejrzy ręcznie 13 264 kroków agenta. Acceptry czyta je w około 4 sekundy i szuka dowodów na to, co agenci napisali o swojej pracy.</p></div>
-<figure class="field"><svg class="dots wide" viewBox="0 0 208 64" aria-hidden="true"><defs><pattern id="gwide" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M.2 .2H.8V.8H.2Z" fill="#5b5b56"/></pattern><pattern id="wwide" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 0H1V1H0Z" fill="#141413"/><path d="M.1 .1H.9V.9H.1Z" fill="#fff"/></pattern></defs><path d="M0 0H208V63H0ZM0 63H160V64H0Z" fill="url(#gwide)"/><path d="M0 0H208V4H0ZM0 4H42V5H0Z" fill="url(#wwide)"/></svg><svg class="dots slim" viewBox="0 0 104 128" aria-hidden="true"><defs><pattern id="gslim" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M.2 .2H.8V.8H.2Z" fill="#5b5b56"/></pattern><pattern id="wslim" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 0H1V1H0Z" fill="#141413"/><path d="M.1 .1H.9V.9H.1Z" fill="#fff"/></pattern></defs><path d="M0 0H104V127H0ZM0 127H56V128H0Z" fill="url(#gslim)"/><path d="M0 0H104V8H0ZM0 8H42V9H0Z" fill="url(#wslim)"/></svg><figcaption class="small dim">Każdy punkt to jeden krok agenta w naszych projektach. Białe to 874 kroki, które mogą być dowodem, na przykład testy, budowanie albo commit.</figcaption></figure>
+<div class="lead top0"><h2>Zaczęliśmy od własnych projektów</h2><p>Tylu zapisów nikt nie przejrzy ręcznie. Acceptry czyta je w około 4 sekundy i szuka dowodów na to, co agenci napisali o swojej pracy.</p></div>
+<figure class="field"><div class="strip" aria-hidden="true"><i style="height:10.0%"></i><i style="height:10.0%"></i><i style="height:15.0%"></i><i style="height:12.5%"></i><i style="height:30.0%"></i><i style="height:30.0%"></i><i style="height:35.0%"></i><i style="height:42.5%"></i><i style="height:17.5%"></i><i style="height:10.0%"></i><i style="height:37.5%"></i><i style="height:17.5%"></i><i style="height:15.0%"></i><i style="height:32.5%"></i><i style="height:22.5%"></i><i style="height:42.5%"></i><i style="height:30.0%"></i><i style="height:27.5%"></i><i style="height:45.0%"></i><i style="height:20.0%"></i><i style="height:47.5%"></i><i style="height:37.5%"></i><i style="height:85.0%"></i><i style="height:52.5%"></i><i style="height:60.0%"></i><i style="height:30.0%"></i><i style="height:60.0%"></i><i style="height:47.5%"></i><i style="height:0.0%"></i><i style="height:5.0%"></i><i style="height:2.5%"></i><i style="height:22.5%"></i><i style="height:10.0%"></i><i style="height:12.5%"></i><i style="height:5.0%"></i><i style="height:2.5%"></i><i style="height:12.5%"></i><i style="height:12.5%"></i><i style="height:15.0%"></i><i style="height:15.0%"></i><i style="height:15.0%"></i><i style="height:12.5%"></i><i style="height:20.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:25.0%"></i><i style="height:12.5%"></i><i style="height:7.5%"></i><i style="height:20.0%"></i><i style="height:25.0%"></i><i style="height:20.0%"></i><i style="height:17.5%"></i><i style="height:22.5%"></i><i style="height:30.0%"></i><i style="height:42.5%"></i><i style="height:40.0%"></i><i style="height:10.0%"></i><i style="height:30.0%"></i><i style="height:25.0%"></i><i style="height:27.5%"></i><i style="height:57.5%"></i><i style="height:22.5%"></i><i style="height:15.0%"></i><i style="height:17.5%"></i><i style="height:27.5%"></i><i style="height:7.5%"></i><i style="height:7.5%"></i><i style="height:32.5%"></i><i style="height:42.5%"></i><i style="height:72.5%"></i><i style="height:55.0%"></i><i style="height:50.0%"></i><i style="height:30.0%"></i><i style="height:60.0%"></i><i style="height:22.5%"></i><i style="height:32.5%"></i><i style="height:82.5%"></i><i style="height:100.0%"></i></div><figcaption class="small dim"><span>Praca agentów od pierwszego kroku do ostatniego, po 170 kroków w słupku.</span><span>Im wyższy słupek, tym więcej z nich to testy, budowanie i commity, najwięcej 40.</span></figcaption></figure>
 <dl class="scale"><div><dt>zapisów sesji</dt><dd>1 GB</dd></div><div><dt>kroki agentów</dt><dd>13 264</dd></div><div><dt>poleceń</dt><dd>5 817</dd></div><div><dt>zmian w plikach</dt><dd>2 445</dd></div><div><dt>sprawdzeń: testy, budowanie, commity</dt><dd>996</dd></div></dl>
 <h3 class="sub">156 twierdzeń w wiadomościach agentów</h3>
 <div class="cells" role="img" aria-label="156 kwadratów, po jednym na twierdzenie: 137 potwierdzonych, 9 ze zmianą kodu po sprawdzeniu, 10 do ręcznego sprawdzenia"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i></div>
@@ -230,7 +243,7 @@ footer p{font-size:15px;color:var(--dim)}
 <div><h3>Co Acceptry bierze pod uwagę</h3><ul class="hard"><li>Sprawdzenia, które działają w tle i kończą się dużo później</li><li>Kilka poleceń w jednej linii, gdy widać wynik tylko ostatniego</li><li>Wynik ucięty albo zapisany do pliku</li><li>Pliki zmienione przez agenta pomocniczego albo po połączeniu gałęzi</li><li>Sesje skopiowane albo wznowione, żeby nic nie liczyć dwa razy</li></ul><p class="small dim">Dokładne reguły omawiamy przy wdrożeniu, na Waszych zapisach. Acceptry opiera się na zapisie sesji i nie wykrywa ręcznych zmian w tym pliku.</p></div></div>
 </div></section>
 <section class="band plane" id="report"><div class="in two rev">
-<div class="doc"><h3>Kody rabatowe w koszyku</h3><p>Gotowe do odbioru, z jedną otwartą sprawą.</p><div class="row"><b>Kod po terminie jest odrzucany</b><span class="dim">6 nowych testów przeszło, komunikat sprawdzony ręcznie</span><span>Potwierdzone</span></div><div class="row"><b>Zakupy bez kodu działają jak wcześniej</b><span class="dim">Przeszły wszystkie 212 wcześniejszych testów</span><span>Potwierdzone</span></div><div class="row"><b>Kody działają w aplikacji mobilnej</b><span class="dim">Brak testu i ręcznego sprawdzenia</span><span><b class="hl">Niesprawdzone</b></span></div>
+<div class="doc w2"><h3>Kody rabatowe w koszyku</h3><p>Gotowe do odbioru, z jedną otwartą sprawą.</p><div class="row"><b>Kod po terminie jest odrzucany</b><span class="dim">6 nowych testów przeszło, komunikat sprawdzony ręcznie</span><span>Potwierdzone</span></div><div class="row"><b>Zakupy bez kodu działają jak wcześniej</b><span class="dim">Przeszły wszystkie 212 wcześniejszych testów</span><span>Potwierdzone</span></div><div class="row"><b>Kody działają w aplikacji mobilnej</b><span class="dim">Brak testu i ręcznego sprawdzenia</span><span><b class="hl">Niesprawdzone</b></span></div>
 <div class="sign"><div><svg class="line" viewBox="0 0 260 46" aria-hidden="true"><path d="m6 14 18 20M24 14 6 34M0 42h260" fill="none" stroke="#141413" stroke-width="2.6"/></svg><p><b>Miejsce na podpis</b><br><span class="dim">Przyjęte, przyjęte z uwagami albo zwrócone.</span></p></div><svg class="pen" viewBox="-2 -14 100 28" aria-hidden="true"><path d="M0-3 9-6V6L2 5Z" fill="#cdb900"/><path d="M9-6 20-9V9L9 6Z" fill="#141413"/><path d="M20-9H84V9H20Z" fill="#ffe600"/><path d="M20 3H84V9H20Z" fill="#d6c100"/><path d="M20-7H84V-5H20Z" fill="#fff8b0"/><path d="M36-9H62V9H36Z" fill="#fff"/><path d="M36 3H62V9H36Z" fill="#deded9"/><path d="M41-2H57" stroke="#141413" stroke-width="2"/><path d="M84-9H92Q96-9 96-5V5Q96 9 92 9H84Z" fill="#141413"/></svg></div></div>
 <div><h2>Raport, który klient może podpisać</h2><p>Co było zamówione, co to potwierdza i czego nie sprawdzono. Napisany dla osoby, która odbiera pracę, a nie dla autora kodu.</p><div class="acts"><a class="btn" href="./wzor-raportu.html">Otwórz cały wzór</a></div><p class="small dim">Firmy i dane są przykładowe. Strona 1 to podsumowanie, strony 2 i 3 to dowody.</p></div>
 </div></section>
@@ -241,11 +254,19 @@ footer p{font-size:15px;color:var(--dim)}
 <ol class="steps"><li><h4>Rozmowa</h4><p>Jak dziś odbieracie pracę zrobioną z AI i czego oczekuje Wasz klient.</p></li><li><h4>Audyt jednego projektu</h4><p>Na Waszych komputerach, na zapisach, które już macie. Wynik widać od razu.</p></li><li><h4>Pierwszy raport</h4><p>Przygotowujemy go dla jednego zakończonego zadania i pokazujemy zespołowi, jak robić to dalej.</p></li></ol>
 </div></section>
 <section class="band plane"><div class="in two">
-<h2>Zakres i ograniczenia</h2><ul class="limits"><li>Nie ocenia jakości testów. Udany test znaczy, że się wykonał i dał oczekiwany wynik.</li><li>Obecnie czyta zapisy z Claude Code, produktu firmy Anthropic, z którą nie jesteśmy powiązani. Kolejne agenty dodamy później.</li><li>Rozumie twierdzenia po angielsku i po polsku.</li><li>Jest sprawdzone na Windows 11. Testy na macOS i Linuksie są jeszcze przed nami.</li><li>Niczego nie wysyła. Zapisy zostają na Waszych komputerach i nie są zmieniane.</li><li>Nie ma jeszcze wersji do samodzielnego pobrania. Instalujemy ją razem z Wami.</li></ul>
+<h2>Zakres i ograniczenia</h2><ul class="limits w2"><li>Nie ocenia jakości testów. Udany test znaczy, że się wykonał i dał oczekiwany wynik.</li><li>Obecnie czyta zapisy z Claude Code, produktu firmy Anthropic, z którą nie jesteśmy powiązani. Kolejne agenty dodamy później.</li><li>Rozumie twierdzenia po angielsku i po polsku.</li><li>Jest sprawdzone na Windows 11. Testy na macOS i Linuksie są jeszcze przed nami.</li><li>Niczego nie wysyła. Zapisy zostają na Waszych komputerach i nie są zmieniane.</li><li>Nie ma jeszcze wersji do samodzielnego pobrania. Instalujemy ją razem z Wami.</li></ul>
 </div></section>
-<section class="band end" id="contact" style="background:#ffe600;color:#141413"><div class="in">
-<h2>Zacznijmy od jednego Waszego projektu</h2><p>Napisz, jak dziś odbieracie pracę zrobioną z agentami AI. Zrobimy razem audyt, na Waszych komputerach.</p>
-<div class="acts"><a class="btn" style="background:#141413;color:#fff" href="https://gamestheory.org/about#ab-firms">Napisz do nas</a></div><p class="small">Przycisk prowadzi do kontaktu na stronie Games Theory.</p>
+<section class="band end" id="contact"><div class="in two">
+<div><h2>Zacznijmy od jednego Waszego projektu</h2><p>Napisz, jak dziś odbieracie pracę zrobioną z agentami AI. Pierwszy audyt zrobimy razem.</p><ul class="hard"><li>Wystarczy jeden projekt, nad którym pracował agent AI.</li><li>Zapisy sesji zostają na Waszych komputerach.</li><li>Cenę ustalamy po pierwszej rozmowie.</li></ul></div>
+<form class="cf" id="cf" novalidate>
+<div class="pair"><label>Imię i nazwisko<input name="name" autocomplete="name" required maxlength="80"></label><label>Firma <span>(opcjonalnie)</span><input name="company" autocomplete="organization" maxlength="100"></label></div>
+<div class="pair"><label>Ilu macie programistów<select name="size"><option value="">Wybierz</option><option>do 5</option><option>6–20</option><option>21–50</option><option>ponad 50</option></select></label><label>Od czego zacząć<select name="topic"><option>Audyt jednego projektu</option><option>Raport odbioru dla klienta</option><option>Wdrożenie i szkolenie</option><option>Krótka rozmowa</option><option>Coś innego</option></select></label></div>
+<label>Wiadomość<textarea name="message" required maxlength="1200" placeholder="Skąd dziś wiecie, że zadanie zrobione z agentem AI jest skończone?"></textarea></label>
+<button class="btn" type="submit">Przygotuj e-mail</button>
+<p class="small">Formularz niczego nie zapisuje ani nie wysyła. Przycisk otwiera Twój program pocztowy z gotową wiadomością, a o wysłaniu decydujesz Ty.</p>
+<div class="status" id="cf-status" role="status" aria-live="polite" hidden><p>Teraz powinien otworzyć się Twój program pocztowy z gotową wiadomością. Jeśli nic się nie dzieje, <a id="cf-open" href="#contact">otwórz ją ponownie</a>. Możesz też napisać bezpośrednio na adres:</p><p class="mail"><b data-mail>k.holda [at] silsense.pl</b><button class="sw" type="button" id="cf-copy">Kopiuj adres</button></p></div>
+<noscript><p>Bez JavaScriptu napisz na adres: k.holda [at] silsense.pl</p></noscript>
+</form>
 </div></section>
 </main>
 <footer><div class="in"><p>Acceptry tworzy <a href="https://gamestheory.org/">Games Theory</a></p><p>© 2026 KWH</p></div></footer>
@@ -254,6 +275,31 @@ footer p{font-size:15px;color:var(--dim)}
   const run = document.getElementById('run'), sw = document.getElementById('sw');
   sw.hidden = false;
   sw.addEventListener('click', () => sw.setAttribute('aria-pressed', run.classList.toggle('fixed')));
+}
+{
+  // The form only prepares an e-mail in the visitor's own mail app. This page sends and stores nothing.
+  const T = {"hello":"Dzień dobry,","long":"Skróć trochę wiadomość. Dłuższa może się nie otworzyć w programie pocztowym.","copied":"Skopiowano","copy":"Kopiuj adres","name":"Imię i nazwisko","company":"Firma","size":"Ilu macie programistów","topic":"Od czego zacząć","from":"napisane na gamestheory.org/acceptry"};
+  const addr = ["k.holda","silsense.pl"].join('@'), form = document.getElementById('cf'), status = document.getElementById('cf-status'), message = form.elements.message, copy = document.getElementById('cf-copy');
+  document.querySelector('[data-mail]').textContent = addr;
+  message.addEventListener('input', () => message.setCustomValidity(''));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    status.hidden = true;
+    if (!form.reportValidity()) return;
+    const v = n => form.elements[n].value.trim(), more = ['name', 'company', 'size', 'topic'].filter(v).map(n => T[n] + ': ' + v(n));
+    const subject = 'Acceptry: ' + v('topic') + (v('company') ? ' (' + v('company') + ')' : '');
+    const url = 'mailto:' + addr + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent([T.hello, '', v('message'), '', ...more, '', '(' + T.from + ')'].join('\n'));
+    // some browsers on Windows silently ignore links longer than 2048 characters
+    if (url.length > 2000) { message.setCustomValidity(T.long); message.reportValidity(); return; }
+    document.getElementById('cf-open').href = url;
+    status.hidden = false;
+    // data-preview: page checks only, prepares the e-mail without opening the mail app
+    if (!form.hasAttribute('data-preview')) location.href = url;
+  });
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(addr); copy.textContent = T.copied; setTimeout(() => { copy.textContent = T.copy; }, 1600); }
+    catch { getSelection().selectAllChildren(document.querySelector('[data-mail]')); }
+  });
 }
 </script>
 </body>
