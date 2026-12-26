@@ -327,15 +327,14 @@ body {
 .mz-badge { transform-box: fill-box; transform-origin: center; }
 :is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .mz-badge { animation: mz-pop .8s ease-in-out infinite alternate; }
 @keyframes mz-pop { to { transform: scale(1.2); } }
-/* Acceptry (paper, black, highlighter yellow): the missing check runs, the report gets its tick and its signature */
-.ac-run { transform-box: fill-box; transform-origin: right; transform: scaleX(0); transition: transform .35s ease; }
-.ac-ok { opacity: 0; transition: opacity .2s ease .3s; }
-.ac-gap { transition: opacity .2s ease .3s; }
-.ac-sign { stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: stroke-dashoffset .8s ease .5s, opacity .05s linear .5s; }
-:is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .ac-run { transform: none; }
-:is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .ac-ok { opacity: 1; }
-:is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .ac-gap { opacity: 0; }
+/* Acceptry (paper, black, highlighter yellow): the highlighter marks the line without proof, then the report gets signed */
+.ac-hl { transform-box: fill-box; transform-origin: left; }
+:is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .ac-hl { animation: ac-hl .7s ease-out; }
+:is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .ac-pen { animation: ac-pen .7s ease-out; }
+.ac-sign { stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: stroke-dashoffset .8s ease .8s, opacity .05s linear .8s; }
 :is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .ac-sign { stroke-dashoffset: 0; opacity: 1; }
+@keyframes ac-hl { from { transform: scaleX(0); } }
+@keyframes ac-pen { from { transform: translate(-70px, -5px); } }
 
 /* ---------- About page (about.html) ---------- */
 .ab .hero p { max-width: 780px; }
