@@ -16,7 +16,7 @@
 
 /acceptry/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-B7mlwO11zv9pbfIFoRfzWTzsXBLCzcUNJ0FFYxnDmzM=' 'sha256-f4LOgKA5nk4bVeII/5OiuAiGa8IkOW1asnP/Q4feJVM='; script-src 'self' 'sha256-MOAePm1GBSqza1RJKx8kfMv17mgfKhkW+yngv6n0cks='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-3Cfg5zHpDTgWKh2a4tp4KOvZ83hGh3A8xXYOgs0G0ZQ=' 'sha256-gDTjldZZOJ7sGjS7rB044i1DmAC0aSC5Y+mC70UnHxg='; script-src 'self' 'sha256-MOAePm1GBSqza1RJKx8kfMv17mgfKhkW+yngv6n0cks='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 /meczydupek/*
   ! Content-Security-Policy
