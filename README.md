@@ -15,7 +15,7 @@ Apps (stages): **SHAFFÈ** (`/shaffe/`), **Męczydupek / AssPainer** (`/meczydup
 product pages copied here from their own projects.
 
 Small product (one tile lying under the games, `.extra`): **MioCanto** (`/miocanto/`, Polish in `/miocanto/pl/`), a Windows program for
-choir singers. Its page is built in its own project with `python site/build_site.py --hub <this folder>` and has no inline scripts or
+choir singers, beta (repo: caspar-11-code/miocanto, installer in its releases). Its page is built in its own project with `python site/build_site.py --hub <this folder>` and has no inline scripts or
 styles, so the strict policy for `/*` is enough and it is not in `tools/csp.py`.
 
 ## Stages, tiles and their little scenes
