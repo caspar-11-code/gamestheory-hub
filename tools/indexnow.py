@@ -19,7 +19,8 @@ HOST = "gamestheory.org"
 def main() -> None:
     key = next(p.stem for p in ROOT.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", p.stem))
     urls = [f"https://{HOST}{path}" for path in sys.argv[1:]] or re.findall(r"<loc>(.*?)</loc>", (ROOT / "sitemap.xml").read_text("utf-8"))
-    with urllib.request.urlopen(f"https://{HOST}/{key}.txt", timeout=20) as answer:
+    proof = urllib.request.Request(f"https://{HOST}/{key}.txt", headers={"User-Agent": "Mozilla/5.0 (gamestheory.org indexnow.py)"})
+    with urllib.request.urlopen(proof, timeout=20) as answer:  # Cloudflare refuses Python's own User-Agent
         if answer.read().decode().strip() != key:
             sys.exit("the key file is not on the site yet, deploy first")
     message = json.dumps({"host": HOST, "key": key, "keyLocation": f"https://{HOST}/{key}.txt", "urlList": urls}).encode()
