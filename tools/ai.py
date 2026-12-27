@@ -24,19 +24,19 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://gamestheory.org"
 DATA = ("<!-- structured data, tools/ai.py -->", "<!-- /structured data -->")
 MAP = ("  <!-- guides, tools/ai.py -->", "  <!-- /guides -->")
-CSS = "/guides/guides.css?v=1"
+CSS = "/guides/guides.css?v=2"
 MAKER = {"@type": "Organization", "name": "Games Theory", "url": SITE + "/"}
 UI = {
     "en": {"all": "Comparisons", "answer": "Short answer", "table": "Side by side", "faq": "Questions", "sources": "Sources",
            "other": "Polski", "home": "Games Theory", "more": "See {}",
            "note": "We make {}, so read this page with that in mind. What we say about other products comes from their own pages, checked on {}. "
                    "Prices and features change, so check them again before you decide.",
-           "index": "Comparisons and guides", "index_desc": "Short, honest answers to questions our apps deal with, also when another tool is the better choice."},
+           "index": "Comparisons and guides", "index_desc": "Short answers to questions our apps deal with: what each tool does, what it costs and when to choose ours."},
     "pl": {"all": "Porównania", "answer": "Krótka odpowiedź", "table": "Zestawienie", "faq": "Pytania", "sources": "Źródła",
            "other": "English", "home": "Games Theory", "more": "Zobacz {}",
            "note": "{} to nasz produkt, więc czytaj tę stronę z tą wiedzą. Informacje o innych produktach pochodzą z ich własnych stron, sprawdzone {}. "
                    "Ceny i funkcje się zmieniają, dlatego przed wyborem sprawdź je jeszcze raz.",
-           "index": "Porównania i poradniki", "index_desc": "Krótkie, uczciwe odpowiedzi na pytania, którymi zajmują się nasze aplikacje. Także wtedy, gdy lepiej wybrać inne narzędzie."},
+           "index": "Porównania i poradniki", "index_desc": "Krótkie odpowiedzi na pytania, którymi zajmują się nasze aplikacje: co robi każde narzędzie, ile kosztuje i kiedy wybrać nasze."},
 }
 
 
@@ -107,15 +107,18 @@ def guide_page(guide: dict, lang: str) -> str:
     g, ui, path = guide[lang], UI[lang], address(guide, lang)
     t = lambda value: text(value, lang)
     head = "".join(f'<th scope="col">{t(c)}</th>' for c in g["columns"])
-    rows = "\n".join("<tr>" + f'<th scope="row">{t(row[0])}</th>' + "".join(
-        f'<td data-label="{html.escape(label)}">{t(cell)}</td>' for label, cell in zip(g["columns"][1:], row[1:], strict=True)) + "</tr>" for row in g["rows"])
+    *others, ours = g["rows"]
+    rows = "\n".join(("<tr class=\"ours\">" if row is ours else "<tr>") + f'<th scope="row">{t(row[0])}</th>' + "".join(
+        f'<td data-label="{html.escape(label)}">{t(cell)}</td>' for label, cell in zip(g["columns"][1:], row[1:], strict=True)) + "</tr>" for row in [ours, *others])
     lists = "\n".join(f"<h2>{t(name)}</h2>\n<ul>\n" + "\n".join(f"<li>{t(item)}</li>" for item in items) + "\n</ul>" for name, items in g["sections"])
     faq = "\n".join(f"<h3>{t(q)}</h3>\n<p>{t(a)}</p>" for q, a in g["faq"])
     sources = "\n".join(f'<li><a href="{url}">{t(name)}</a></li>' for name, url in g["sources"])
+    button = f'<a class="button" href="{g["url"]}">{ui["more"].format(g.get("ours_to", g["ours"]))}</a>'
     body = f"""<h1>{t(g["title"])}</h1>
 <section class="answer">
 <h2>{ui["answer"]}</h2>
 {"".join(f"<p>{t(p)}</p>" for p in g["answer"])}
+<p>{button}</p>
 </section>
 <h2>{ui["table"]}</h2>
 <table>
@@ -125,7 +128,7 @@ def guide_page(guide: dict, lang: str) -> str:
 </tbody>
 </table>
 {lists}
-<p><a class="button" href="{g["url"]}">{ui["more"].format(g["ours"])}</a></p>
+<p>{button}</p>
 <h2>{ui["faq"]}</h2>
 {faq}
 <h2>{ui["sources"]}</h2>

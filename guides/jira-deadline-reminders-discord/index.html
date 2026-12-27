@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jira deadline reminders on Discord: five ways compared</title>
-<meta name="description" content="Jira automation with a webhook, Chatline, Discord for Jira &amp; JSM, MyJiraBot or the self-hosted AssPainer: what each one does, where it runs, what it costs and when to choose it.">
+<meta name="description" content="Which tool reminds people about Jira deadlines on Discord? AssPainer, Chatline, Discord for Jira &amp; JSM, MyJiraBot and Jira automation compared: features, hosting, price.">
 <link rel="canonical" href="https://gamestheory.org/guides/jira-deadline-reminders-discord/">
 <link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/jira-deadline-reminders-discord/">
 <link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/przypomnienia-o-terminach-jira-discord/">
 <link rel="alternate" hreflang="x-default" href="https://gamestheory.org/guides/jira-deadline-reminders-discord/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Jira deadline reminders on Discord: five ways compared">
-<meta property="og:description" content="Jira automation with a webhook, Chatline, Discord for Jira &amp; JSM, MyJiraBot or the self-hosted AssPainer: what each one does, where it runs, what it costs and when to choose it.">
+<meta property="og:description" content="Which tool reminds people about Jira deadlines on Discord? AssPainer, Chatline, Discord for Jira &amp; JSM, MyJiraBot and Jira automation compared: features, hosting, price.">
 <meta property="og:url" content="https://gamestheory.org/guides/jira-deadline-reminders-discord/">
 <meta property="og:image" content="https://gamestheory.org/og-image.jpg">
 <meta name="theme-color" content="#121929">
@@ -23,7 +23,7 @@
   {
    "@type": "Article",
    "headline": "Jira deadline reminders on Discord: five ways compared",
-   "description": "Jira automation with a webhook, Chatline, Discord for Jira & JSM, MyJiraBot or the self-hosted AssPainer: what each one does, where it runs, what it costs and when to choose it.",
+   "description": "Which tool reminds people about Jira deadlines on Discord? AssPainer, Chatline, Discord for Jira & JSM, MyJiraBot and Jira automation compared: features, hosting, price.",
    "inLanguage": "en",
    "datePublished": "2026-12-27",
    "dateModified": "2026-12-27",
@@ -86,7 +86,7 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="/guides/guides.css?v=1">
+<link rel="stylesheet" href="/guides/guides.css?v=2">
 <script src="/theme.js?v=2"></script>
 </head>
 <body>
@@ -95,25 +95,27 @@
 <h1>Jira deadline reminders on Discord: five ways compared</h1>
 <section class="answer">
 <h2>Short answer</h2>
-<p>If you need one or two simple reminders, a scheduled Jira automation that posts to a Discord webhook is enough and needs no new tool.</p><p>If a morning list of overdue and soon due work on a channel will do, take Chatline from the Atlassian Marketplace. To work with tickets inside Discord, take Discord for Jira &amp; JSM.</p><p>If deadlines keep slipping and you want each person reminded in advance, overdue work passed on and a brief before every meeting, on your own server, that is what we built AssPainer for.</p>
+<p>If deadlines keep slipping, choose AssPainer. Of the ready-made tools compared here, it is the only one that describes reminders to the person responsible before the due date, counted in working days. It also passes overdue work on, posts a brief before every meeting and changes Jira straight from Discord.</p><p>It runs on your own server, works with the free Jira plan and costs nothing for noncommercial use.</p><p>If one list a day on a channel is enough, Chatline or a scheduled Jira automation will do. For customer support on Discord, take Discord for Jira &amp; JSM.</p>
+<p><a class="button" href="/meczydupek/en/">See AssPainer</a></p>
 </section>
 <h2>Side by side</h2>
 <table>
 <thead><tr><th scope="col"></th><th scope="col">Runs on</th><th scope="col">Good at</th><th scope="col">Keep in mind</th><th scope="col">Price</th></tr></thead>
 <tbody>
+<tr class="ours"><th scope="row"><a href="/meczydupek/en/">AssPainer</a> (ours)</th><td data-label="Runs on">Your own server, in Docker</td><td data-label="Good at">Reminders before the start and the due date in working days, escalation of overdue work, a brief before each meeting, a Friday summary, Jira commands and optional local AI.</td><td data-label="Keep in mind">For Jira Cloud. You run it yourself, in Docker. One language per installation, English or Polish.</td><td data-label="Price">Free for noncommercial use, companies buy a licence</td></tr>
 <tr><th scope="row">Jira automation + Discord webhook</th><td data-label="Runs on">Jira Cloud</td><td data-label="Good at">A rule on a schedule finds issues with a JQL query and sends a message to a channel.</td><td data-label="Keep in mind">You build and maintain every rule and message. The Free plan has 100 rule runs a month for the whole site, Standard has 1,700.</td><td data-label="Price">Part of Jira</td></tr>
 <tr><th scope="row"><a href="https://marketplace.atlassian.com/apps/3038000897/chatline-discord-notifications-for-jira">Chatline</a> (YTI Digital)</th><td data-label="Runs on">Atlassian’s cloud (Forge)</td><td data-label="Good at">A daily digest on a channel: what changed, what is overdue, what is due soon. A filter for each channel. No bot to invite, only a webhook.</td><td data-label="Keep in mind">Writes to channels, not to people. It only reads Jira, so nobody updates tasks from Discord.</td><td data-label="Price">Free for up to 10 users</td></tr>
 <tr><th scope="row"><a href="https://marketplace.atlassian.com/apps/1229335/discord-for-jira">Discord for Jira &amp; JSM</a> (Firnity)</th><td data-label="Runs on">The vendor’s cloud</td><td data-label="Good at">Alerts you can act on in Discord, support tickets in private threads, scheduled summaries, direct messages about issues you watch.</td><td data-label="Keep in mind">Reminders to a person before a due date are not mentioned in its listing.</td><td data-label="Price">$5 a month for up to 10 users, with a free trial</td></tr>
 <tr><th scope="row"><a href="https://marketplace.atlassian.com/apps/1232519/discord-integration-for-jira-by-redwerk">MyJiraBot</a> (Redwerk)</th><td data-label="Runs on">The vendor’s cloud</td><td data-label="Good at">Notifications per channel, looking up issues, reports once a day, week or month. Works with Jira Cloud, Server and Data Center.</td><td data-label="Keep in mind">Reminders before a due date are not mentioned in its listing.</td><td data-label="Price">Free</td></tr>
-<tr><th scope="row"><a href="/meczydupek/en/">AssPainer</a> (ours)</th><td data-label="Runs on">Your own server, in Docker</td><td data-label="Good at">Reminders before the start and the due date in working days, escalation of overdue work, a brief before each meeting, a Friday summary, Jira commands and optional local AI.</td><td data-label="Keep in mind">Jira Cloud only. Someone has to run a container. One language per installation, English or Polish.</td><td data-label="Price">Free for noncommercial use, companies buy a licence</td></tr>
 </tbody>
 </table>
-<h2>When another tool is the better choice</h2>
+<h2>When to choose AssPainer</h2>
 <ul>
-<li>You use Jira Server or Data Center: MyJiraBot supports them, AssPainer does not.</li>
-<li>You run customer support on Discord: Discord for Jira &amp; JSM opens tickets and private threads, AssPainer does not.</li>
-<li>Nobody on the team wants to look after a server: take one of the cloud apps or the automation.</li>
-<li>You are a small team and one list a day is enough: Chatline is free for up to 10 users and takes a few minutes to set up.</li>
+<li>Nobody reads e-mail from Jira: the bot writes where the team already talks, to the person whose task it is.</li>
+<li>Meetings start with a round of status updates: the brief is on the channel an hour earlier, so you can start with decisions.</li>
+<li>Overdue tasks sit there for weeks: after the number of days you set, they go to the person who leads that area.</li>
+<li>You want answers about the project without an outside AI service: the optional model runs on your server.</li>
+<li>You want a tool that is in daily use: we run it ourselves, in a team of 12 people.</li>
 </ul>
 <h2>What AssPainer does about deadlines</h2>
 <ul>
@@ -129,6 +131,12 @@
 <li>Docker on Linux, or Windows with WSL2, and a Jira Cloud site. The Free plan is enough: the bot uses a service account, which takes no user seat.</li>
 <li>A Discord bot token. The bot only makes outgoing connections, so there are no ports to open.</li>
 <li>A graphics card only if you want the AI part to answer quickly. Reminders work without any model.</li>
+</ul>
+<h2>When another tool is the better choice</h2>
+<ul>
+<li>You use Jira Server or Data Center: MyJiraBot supports them, AssPainer does not.</li>
+<li>You run customer support on Discord: Discord for Jira &amp; JSM opens tickets and private threads.</li>
+<li>Nobody wants to look after a server, or one list a day is enough: Chatline is free for up to 10 users.</li>
 </ul>
 <p><a class="button" href="/meczydupek/en/">See AssPainer</a></p>
 <h2>Questions</h2>

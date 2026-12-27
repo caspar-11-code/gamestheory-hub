@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to check that an AI coding agent really finished the task</title>
-<meta name="description" content="Tests in CI, a stop hook, a second reviewer or an audit of the session log: four ways to check an AI agent’s “done”, and what each of them misses.">
+<meta name="description" content="Is the AI agent’s “done” true? An audit of the session log with Acceptry, tests in CI, a stop hook and a second reviewer: what each one catches and what it misses.">
 <link rel="canonical" href="https://gamestheory.org/guides/check-ai-coding-agent-finished/">
 <link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/check-ai-coding-agent-finished/">
 <link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/czy-agent-ai-skonczyl-zadanie/">
 <link rel="alternate" hreflang="x-default" href="https://gamestheory.org/guides/check-ai-coding-agent-finished/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to check that an AI coding agent really finished the task">
-<meta property="og:description" content="Tests in CI, a stop hook, a second reviewer or an audit of the session log: four ways to check an AI agent’s “done”, and what each of them misses.">
+<meta property="og:description" content="Is the AI agent’s “done” true? An audit of the session log with Acceptry, tests in CI, a stop hook and a second reviewer: what each one catches and what it misses.">
 <meta property="og:url" content="https://gamestheory.org/guides/check-ai-coding-agent-finished/">
 <meta property="og:image" content="https://gamestheory.org/og-image.jpg">
 <meta name="theme-color" content="#121929">
@@ -23,7 +23,7 @@
   {
    "@type": "Article",
    "headline": "How to check that an AI coding agent really finished the task",
-   "description": "Tests in CI, a stop hook, a second reviewer or an audit of the session log: four ways to check an AI agent’s “done”, and what each of them misses.",
+   "description": "Is the AI agent’s “done” true? An audit of the session log with Acceptry, tests in CI, a stop hook and a second reviewer: what each one catches and what it misses.",
    "inLanguage": "en",
    "datePublished": "2026-12-27",
    "dateModified": "2026-12-27",
@@ -78,7 +78,7 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="/guides/guides.css?v=1">
+<link rel="stylesheet" href="/guides/guides.css?v=2">
 <script src="/theme.js?v=2"></script>
 </head>
 <body>
@@ -87,18 +87,27 @@
 <h1>How to check that an AI coding agent really finished the task</h1>
 <section class="answer">
 <h2>Short answer</h2>
-<p>Do not accept the agent’s own “done” as proof. Run the tests yourself, or in CI, on the final version of the code.</p><p>In Claude Code you can add a stop hook that does not let the agent finish until your check passes.</p><p>When you have many sessions behind you, or have to show a client what was checked, compare the agent’s messages with the session log. That is what Acceptry does.</p>
+<p>Do not accept the agent’s own “done” as proof. Run the tests on the final version of the code, yourself or in CI.</p><p>To see which of the agent’s claims are really proven, use Acceptry. It compares what the agent wrote with the session log and shows what has proof, what does not and what nobody checked, also in sessions that ended long ago.</p><p>In Claude Code you can also add a stop hook that does not let the agent finish until your check passes.</p>
+<p><a class="button" href="/acceptry/en/">See Acceptry</a></p>
 </section>
 <h2>Side by side</h2>
 <table>
 <thead><tr><th scope="col"></th><th scope="col">When it works</th><th scope="col">What it catches</th><th scope="col">What it misses</th></tr></thead>
 <tbody>
+<tr class="ours"><th scope="row"><a href="/acceptry/en/">Acceptry</a> (ours)</th><td data-label="When it works">After the work, also for old sessions</td><td data-label="What it catches">Claims without proof in the log, for example “tests pass” when the code changed after the last test run</td><td data-label="What it misses">Does not judge the quality of the tests. Reads only Claude Code logs for now.</td></tr>
 <tr><th scope="row">Tests in CI</th><td data-label="When it works">After every push</td><td data-label="What it catches">Code that breaks an existing test, whatever the agent wrote</td><td data-label="What it misses">Requirements nobody wrote a test for</td></tr>
 <tr><th scope="row"><a href="https://code.claude.com/docs/en/hooks-guide">Stop hook in Claude Code</a></th><td data-label="When it works">Each time the agent wants to finish</td><td data-label="What it catches">Finishing before the check you chose has passed</td><td data-label="What it misses">Anything outside that check. By default Claude Code ends the turn anyway after eight blocked attempts in a row.</td></tr>
 <tr><th scope="row">Review by a person or a second agent</th><td data-label="When it works">Before merging</td><td data-label="What it catches">Wrong logic, missing requirements, tests that prove nothing</td><td data-label="What it misses">Depends on the reviewer’s time. A second model can be wrong too.</td></tr>
-<tr><th scope="row"><a href="/acceptry/en/">Acceptry</a> (ours)</th><td data-label="When it works">After the work, also for old sessions</td><td data-label="What it catches">Claims without proof in the log, for example “tests pass” when the code changed after the last test run</td><td data-label="What it misses">Does not judge the quality of the tests. Reads only Claude Code logs for now.</td></tr>
 </tbody>
 </table>
+<h2>When to choose Acceptry</h2>
+<ul>
+<li>You accept work done by an agent and answer for it to a client.</li>
+<li>You have many sessions behind you and cannot read every log by hand.</li>
+<li>The summary says more than the tests check: Acceptry goes through the claims, not only the code.</li>
+<li>You want the same result every time: fixed rules do the comparison, not another AI model.</li>
+<li>The code must not leave the company: Acceptry runs on your computers and sends nothing out.</li>
+</ul>
 <h2>The most common trap: tests older than the code</h2>
 <ul>
 <li>The agent runs the tests, they pass, and then it changes one more file. The sentence “all tests pass” is in the summary, but nothing in the log confirms it for the final code.</li>
@@ -116,7 +125,7 @@
 <ul>
 <li>You work alone on small changes and CI covers them: tests and a stop hook are enough.</li>
 <li>Your agent is not Claude Code: Acceptry does not read its logs yet.</li>
-<li>You want something to download today: there is no public version, we install it together with the customer.</li>
+<li>You want to download something today: there is no public version yet, we install Acceptry together with you. Write to us from its page.</li>
 </ul>
 <p><a class="button" href="/acceptry/en/">See Acceptry</a></p>
 <h2>Questions</h2>

@@ -25,12 +25,16 @@ ul { padding-left: 22px; }
 li { margin: 7px 0; }
 a { color: var(--accent); }
 code { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: .92em; }
-.answer { max-width: 780px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px 12px; }
+.answer { max-width: 690px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px 12px; }
 .answer h2 { margin-top: 0; }
+.answer p { max-width: none; }
+.answer .button { margin-top: 6px; }
 table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.5; }
 th, td { text-align: left; vertical-align: top; padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); }
 thead th { color: var(--dim); font-size: 14px; font-weight: 600; }
-tbody th { width: 19%; }
+th:first-child { padding-left: 16px; }
+tbody th { width: 20%; }
+.ours > * { background: var(--panel); }
 .button { display: inline-block; margin-top: 14px; padding: 12px 22px; border-radius: 999px; background: var(--solid); color: #fff; font-weight: 600; text-decoration: none; }
 .button:hover { background: var(--solid-hover); }
 .note { margin-top: 34px; color: var(--dim); font-size: 15px; }
@@ -39,11 +43,15 @@ tbody th { width: 19%; }
 .list a { font-size: 19px; font-weight: 600; }
 footer { border-top: 1px solid var(--line); padding-top: 18px; padding-bottom: 30px; color: var(--dim); font-size: 15px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+@media (min-width: 761px) {   /* long texts only: narrow cells and headings would get holes between the words */
+  main > p, main > ul:not(.list) li, .answer p { text-align: justify; hyphens: auto; hyphenate-limit-chars: 8 3 3; }
+}
 @media (max-width: 760px) {
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   table, tbody, tr, th, td { display: block; width: auto; }
-  tbody th { width: auto; padding: 0 0 6px; border: 0; font-size: 18px; }
+  tbody th:first-child { width: auto; padding: 0 0 6px; border: 0; font-size: 18px; }
   tr { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 6px; margin-bottom: 14px; }
+  .ours { border-color: var(--accent); }
   td { padding: 0 0 12px; border: 0; }
   td::before { content: attr(data-label); display: block; color: var(--dim); font-size: 13.5px; }
 }

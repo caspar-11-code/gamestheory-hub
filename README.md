@@ -70,7 +70,7 @@ The same goes for changes: a new name, a new address, or a product that is out a
 ## For search engines and AI assistants
 
 Files that help people find the products through Google, Bing, ChatGPT, Claude, Gemini or Perplexity. They do not change what
-people see on the home page and the product pages. `python tools/ai.py` writes them, `--check` only compares:
+people see on the home page and the product pages. One small link in the footer (Comparisons) leads to the guides. `python tools/ai.py` writes them, `--check` only compares:
 
 - `llms.txt`: every product in plain text. No proof that assistants read it, but it costs nothing.
 - `guides/`: comparison pages, one per real question, in both languages. Texts and rules for them: `tools/guides.py`. Facts about

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Przypomnienia o terminach z Jiry na Discordzie: porównanie pięciu sposobów</title>
-<meta name="description" content="Automatyzacja Jiry z webhookiem, Chatline, Discord for Jira &amp; JSM, MyJiraBot albo Męczydupek na własnym serwerze: co robi każde rozwiązanie, gdzie działa, ile kosztuje i kiedy je wybrać.">
+<meta name="description" content="Co przypomni zespołowi na Discordzie o terminach z Jiry? Porównanie: Męczydupek, Chatline, Discord for Jira &amp; JSM, MyJiraBot i automatyzacja Jiry. Funkcje, hosting, ceny.">
 <link rel="canonical" href="https://gamestheory.org/guides/pl/przypomnienia-o-terminach-jira-discord/">
 <link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/jira-deadline-reminders-discord/">
 <link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/przypomnienia-o-terminach-jira-discord/">
 <link rel="alternate" hreflang="x-default" href="https://gamestheory.org/guides/jira-deadline-reminders-discord/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Przypomnienia o terminach z Jiry na Discordzie: porównanie pięciu sposobów">
-<meta property="og:description" content="Automatyzacja Jiry z webhookiem, Chatline, Discord for Jira &amp; JSM, MyJiraBot albo Męczydupek na własnym serwerze: co robi każde rozwiązanie, gdzie działa, ile kosztuje i kiedy je wybrać.">
+<meta property="og:description" content="Co przypomni zespołowi na Discordzie o terminach z Jiry? Porównanie: Męczydupek, Chatline, Discord for Jira &amp; JSM, MyJiraBot i automatyzacja Jiry. Funkcje, hosting, ceny.">
 <meta property="og:url" content="https://gamestheory.org/guides/pl/przypomnienia-o-terminach-jira-discord/">
 <meta property="og:image" content="https://gamestheory.org/og-image.jpg">
 <meta name="theme-color" content="#121929">
@@ -23,7 +23,7 @@
   {
    "@type": "Article",
    "headline": "Przypomnienia o terminach z Jiry na Discordzie: porównanie pięciu sposobów",
-   "description": "Automatyzacja Jiry z webhookiem, Chatline, Discord for Jira & JSM, MyJiraBot albo Męczydupek na własnym serwerze: co robi każde rozwiązanie, gdzie działa, ile kosztuje i kiedy je wybrać.",
+   "description": "Co przypomni zespołowi na Discordzie o terminach z Jiry? Porównanie: Męczydupek, Chatline, Discord for Jira & JSM, MyJiraBot i automatyzacja Jiry. Funkcje, hosting, ceny.",
    "inLanguage": "pl",
    "datePublished": "2026-12-27",
    "dateModified": "2026-12-27",
@@ -86,7 +86,7 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="/guides/guides.css?v=1">
+<link rel="stylesheet" href="/guides/guides.css?v=2">
 <script src="/theme.js?v=2"></script>
 </head>
 <body>
@@ -95,25 +95,27 @@
 <h1>Przypomnienia o terminach z Jiry na Discordzie: porównanie pięciu sposobów</h1>
 <section class="answer">
 <h2>Krótka odpowiedź</h2>
-<p>Jeśli wystarczą jedno lub dwa proste przypomnienia, ustaw w Jirze automatyzację, która według harmonogramu wysyła wiadomość na webhook Discorda. Nie potrzebujesz nowego narzędzia.</p><p>Jeśli wystarczy poranna lista zadań po terminie i z bliskim terminem na kanale, weź Chatline z Atlassian Marketplace. Do obsługi zgłoszeń na Discordzie wybierz Discord for Jira &amp; JSM.</p><p>Jeśli terminy uciekają, a każda osoba ma dostawać przypomnienia z wyprzedzeniem, zespół brief przed spotkaniem, i to wszystko z własnego serwera, właśnie do tego zrobiliśmy Męczydupka.</p>
+<p>Jeśli terminy uciekają, wybierz Męczydupka. Z porównanych tu gotowych narzędzi tylko on ma w opisie przypomnienia dla konkretnej osoby przed terminem, liczone w dniach roboczych. Do tego przekazuje zaległości dalej, robi brief przed każdym spotkaniem i zmienia Jirę prosto z Discorda.</p><p>Działa na Twoim serwerze, wystarczy mu darmowa Jira, a do użytku niekomercyjnego nic nie kosztuje.</p><p>Jeśli wystarczy jedna lista dziennie na kanale, poradzi sobie Chatline albo automatyzacja w Jirze. Do obsługi klientów na Discordzie weź Discord for Jira &amp; JSM.</p>
+<p><a class="button" href="/meczydupek/">Zobacz Męczydupka</a></p>
 </section>
 <h2>Zestawienie</h2>
 <table>
 <thead><tr><th scope="col"></th><th scope="col">Gdzie działa</th><th scope="col">W czym jest dobre</th><th scope="col">O czym pamiętać</th><th scope="col">Cena</th></tr></thead>
 <tbody>
+<tr class="ours"><th scope="row"><a href="/meczydupek/">Męczydupek</a> (nasz)</th><td data-label="Gdzie działa">Twój serwer, w Dockerze</td><td data-label="W czym jest dobre">Przypomnienia przed startem i przed terminem liczone w dniach roboczych, przekazywanie zaległości dalej, brief przed spotkaniem, piątkowe podsumowanie, komendy do Jiry i opcjonalne lokalne AI.</td><td data-label="O czym pamiętać">Dla Jira Cloud. Uruchamiasz go u siebie, w Dockerze. Jeden język na instalację: polski albo angielski.</td><td data-label="Cena">Niekomercyjnie za darmo, firmy kupują licencję</td></tr>
 <tr><th scope="row">Automatyzacja Jiry + webhook Discorda</th><td data-label="Gdzie działa">Jira Cloud</td><td data-label="W czym jest dobre">Reguła z harmonogramem wyszukuje zadania zapytaniem JQL i wysyła wiadomość na kanał.</td><td data-label="O czym pamiętać">Każdą regułę i treść wiadomości tworzysz i utrzymujesz samodzielnie. Plan Free ma 100 uruchomień reguł miesięcznie na całą witrynę, Standard 1700.</td><td data-label="Cena">W cenie Jiry</td></tr>
 <tr><th scope="row"><a href="https://marketplace.atlassian.com/apps/3038000897/chatline-discord-notifications-for-jira">Chatline</a> (YTI Digital)</th><td data-label="Gdzie działa">Chmura Atlassiana (Forge)</td><td data-label="W czym jest dobre">Codzienne zestawienie na kanale: co się zmieniło, co jest po terminie, a co ma bliski termin. Osobny filtr dla każdego kanału. Bez zapraszania bota, wystarczy webhook.</td><td data-label="O czym pamiętać">Pisze na kanały, a nie do osób. Jirę tylko odczytuje, więc zadań nie zmienia się z Discorda.</td><td data-label="Cena">Do 10 użytkowników za darmo</td></tr>
 <tr><th scope="row"><a href="https://marketplace.atlassian.com/apps/1229335/discord-for-jira">Discord for Jira &amp; JSM</a> (Firnity)</th><td data-label="Gdzie działa">Chmura producenta</td><td data-label="W czym jest dobre">Powiadomienia, na które można zareagować na Discordzie, zgłoszenia w prywatnych wątkach, zaplanowane podsumowania, wiadomości prywatne o obserwowanych zadaniach.</td><td data-label="O czym pamiętać">Opis aplikacji nie wspomina o przypominaniu konkretnym osobom przed terminem.</td><td data-label="Cena">5 USD miesięcznie do 10 użytkowników, z okresem próbnym</td></tr>
 <tr><th scope="row"><a href="https://marketplace.atlassian.com/apps/1232519/discord-integration-for-jira-by-redwerk">MyJiraBot</a> (Redwerk)</th><td data-label="Gdzie działa">Chmura producenta</td><td data-label="W czym jest dobre">Powiadomienia ustawiane osobno dla kanałów, wyszukiwanie zadań, raporty raz dziennie, raz w tygodniu lub raz w miesiącu. Działa z Jira Cloud, Server i Data Center.</td><td data-label="O czym pamiętać">Opis aplikacji nie wspomina o przypomnieniach przed terminem.</td><td data-label="Cena">Darmowa</td></tr>
-<tr><th scope="row"><a href="/meczydupek/">Męczydupek</a> (nasz)</th><td data-label="Gdzie działa">Twój serwer, w Dockerze</td><td data-label="W czym jest dobre">Przypomnienia przed startem i przed terminem liczone w dniach roboczych, przekazywanie zaległości dalej, brief przed spotkaniem, piątkowe podsumowanie, komendy do Jiry i opcjonalne lokalne AI.</td><td data-label="O czym pamiętać">Tylko Jira Cloud. Ktoś musi uruchomić kontener. Jeden język na instalację: polski albo angielski.</td><td data-label="Cena">Niekomercyjnie za darmo, firmy kupują licencję</td></tr>
 </tbody>
 </table>
-<h2>Kiedy lepiej wybrać coś innego</h2>
+<h2>Kiedy wybrać Męczydupka</h2>
 <ul>
-<li>Macie Jira Server albo Data Center: MyJiraBot je obsługuje, Męczydupek nie.</li>
-<li>Prowadzicie na Discordzie obsługę klientów: Discord for Jira &amp; JSM zakłada zgłoszenia i prywatne wątki, Męczydupek nie.</li>
-<li>Nikt w zespole nie chce opiekować się serwerem: weźcie jedną z aplikacji w chmurze albo automatyzację.</li>
-<li>Jesteście małym zespołem i wystarczy jedna lista dziennie: Chatline jest darmowy do 10 użytkowników i ustawia się go w kilka minut.</li>
+<li>Nikt nie czyta maili z Jiry: bot pisze tam, gdzie zespół i tak rozmawia, do osoby, która ma dane zadanie.</li>
+<li>Spotkania zaczynają się od statusów: brief jest na kanale godzinę wcześniej, więc można od razu przejść do decyzji.</li>
+<li>Zaległe zadania leżą tygodniami: po ustalonej liczbie dni trafiają do osoby, która prowadzi dany obszar.</li>
+<li>Chcecie pytać o projekt bez zewnętrznej usługi AI: opcjonalny model działa na Waszym serwerze.</li>
+<li>Chcecie narzędzia sprawdzonego na co dzień: sami go używamy, w zespole 12 osób.</li>
 </ul>
 <h2>Jak Męczydupek pilnuje terminów</h2>
 <ul>
@@ -130,7 +132,13 @@
 <li>Token bota na Discordzie. Bot sam nawiązuje wszystkie połączenia, więc nie trzeba otwierać portów.</li>
 <li>Karta graficzna tylko wtedy, gdy AI ma odpowiadać szybko. Przypomnienia działają bez żadnego modelu.</li>
 </ul>
-<p><a class="button" href="/meczydupek/">Zobacz Męczydupek</a></p>
+<h2>Kiedy lepiej wybrać coś innego</h2>
+<ul>
+<li>Macie Jira Server albo Data Center: MyJiraBot je obsługuje, Męczydupek nie.</li>
+<li>Prowadzicie na Discordzie obsługę klientów: Discord for Jira &amp; JSM zakłada zgłoszenia i prywatne wątki.</li>
+<li>Nikt nie chce opiekować się serwerem albo wystarczy jedna lista dziennie: Chatline jest darmowy do 10 użytkowników.</li>
+</ul>
+<p><a class="button" href="/meczydupek/">Zobacz Męczydupka</a></p>
 <h2>Pytania</h2>
 <h3>Czy Jira sama wyśle na Discorda przypomnienie o terminie?</h3>
 <p>Tak, przez automatyzację z harmonogramem, która wysyła żądanie na webhook Discorda. Zapytanie i treść wiadomości piszesz samodzielnie, a każde uruchomienie, które coś zrobiło, liczy się do miesięcznego limitu planu.</p>
