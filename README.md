@@ -14,6 +14,10 @@ Games (tiles):
 Apps (stages): **SHAFFÈ** (`/shaffe/`), **Męczydupek / AssPainer** (`/meczydupek/`) and **Acceptry** (`/acceptry/`), self-contained
 product pages copied here from their own projects.
 
+Small product (one tile lying under the games, `.extra`): **MioCanto** (`/miocanto/`, Polish in `/miocanto/pl/`), a Windows program for
+choir singers. Its page is built in its own project with `python site/build_site.py --hub <this folder>` and has no inline scripts or
+styles, so the strict policy for `/*` is enough and it is not in `tools/csp.py`.
+
 ## Stages, tiles and their little scenes
 
 A stage is an `<article class="poster poster--name">`: artwork, tags, name, one sentence, three points, one button and

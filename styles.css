@@ -216,6 +216,15 @@ body {
   .card p { font-size: .84rem; line-height: 1.4; }
 }
 
+/* One small product after the games: the same tile, lying down */
+.extra { margin: 36px auto 0; max-width: 560px; }
+.extra .card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: 1fr auto auto 1fr; gap: 4px 16px; padding: 12px; }
+.extra .card__art { grid-area: 1 / 1 / 5 / 2; align-self: center; }
+.extra .card > :not(.card__art) { grid-column: 2; margin: 0 4px 0 0; }
+.extra .card h3 { grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; }
+.extra .card h3 .tag { display: inline; font-size: .64rem; padding: 2px 8px; }
+.extra .card p { grid-row: 3; }
+
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
 .tag { font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; color: var(--dim); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 9px; }
 
@@ -335,6 +344,15 @@ body {
 :is(.card:hover, .card:focus-visible, .poster:hover, .poster:focus-within, .live) .ac-sign { stroke-dashoffset: 0; opacity: 1; }
 @keyframes ac-hl { from { transform: scaleX(0); } }
 @keyframes ac-pen { from { transform: translate(-70px, -5px); } }
+
+/* MioCanto (wine and amber in both themes): your part is sung note by note, the recording moves on */
+.mc-n { transform-box: fill-box; transform-origin: center; }
+.mc-2 { --d: .4s; } .mc-3 { --d: .8s; } .mc-4 { --d: 1.2s; } .mc-5 { --d: 1.6s; } .mc-6 { --d: 2s; }
+:is(.card:hover, .card:focus-visible, .live) .mc-n { animation: mc-sing 2.4s ease-in-out var(--d, 0s) infinite; }
+@keyframes mc-sing { 0%, 22%, 100% { transform: none; filter: none; } 8% { transform: translateY(-3px) scale(1.18); filter: brightness(1.25); } }
+.mc-bar { transform-box: fill-box; transform-origin: left; }
+:is(.card:hover, .card:focus-visible, .live) .mc-bar { animation: mc-bar 2.4s linear infinite; }
+@keyframes mc-bar { from { transform: scaleX(.05); } to { transform: scaleX(3); } }
 
 /* ---------- About page (about.html): one grid, heading on the left, text on the right, thin lines, one accent colour ---------- */
 .ab h1, .ab h2 { margin: 0; font-family: var(--ff-display); font-weight: 700; text-wrap: balance; }

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MioCanto – your part, at your pace</title>
+<meta name="theme-color" content="#4d0d2c">
+<meta name="description" content="MioCanto reads choir sheet music from a photo or PDF, finds your voice and makes practice recordings and a clean score of your part. Runs on your own Windows computer, free for noncommercial use. Try the step-by-step demo.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://gamestheory.org/miocanto/">
+<link rel="alternate" hreflang="en" href="https://gamestheory.org/miocanto/">
+<link rel="alternate" hreflang="pl" href="https://gamestheory.org/miocanto/pl/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Games Theory">
+<meta property="og:title" content="MioCanto – your part, at your pace">
+<meta property="og:description" content="MioCanto reads choir sheet music from a photo or PDF, finds your voice and makes practice recordings and a clean score of your part. Runs on your own Windows computer, free for noncommercial use. Try the step-by-step demo.">
+<meta property="og:url" content="https://gamestheory.org/miocanto/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:image" content="https://gamestheory.org/miocanto/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demo</a>
+<header class="band">
+  <a class="logo" href="#top"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M5 33a18 18 0 0 1 36 0h-5a13 15 0 0 0-26 0z"/><circle cx="23" cy="32" r="4.6"/></svg>MioCanto</a>
+  <nav aria-label="Main"><a href="#demo">Demo</a><a href="#features">What it does</a><a href="#limits">What it can’t do</a><a href="#download">Download</a><a href="#contact">Contact</a></nav>
+  <a class="lang" href="pl/" lang="pl" hreflang="pl">Polski</a>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="say">
+    <h1>Your part, at your pace</h1>
+    <p class="lead">You sing in a choir after work and sheet music isn’t always easy? Take a photo of it. MioCanto picks out your voice and plays it as many times as you need, as slowly as you like.</p>
+    <p class="go"><a class="btn" href="#demo">Try it with a carol</a><a class="btn line" href="#download">Get it for Windows</a></p>
+    <p class="calm">It all happens on your computer. No account, no subscription, and your sheet music is not sent anywhere.</p>
+  </div>
+  <figure class="desk">
+    <div class="sheet" id="hero-sheet" data-v="A"></div>
+    <figcaption>
+      <span id="hero-label">Pick a voice:</span>
+      <span class="voices" id="hero-voices" role="group" aria-labelledby="hero-label"></span>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="band" id="demo">
+  <h2>One carol, start to finish</h2>
+  <p class="intro">The program read this page and made the recordings and scores on our computer. This website only plays them back, so you don’t have to install anything.</p>
+  <ol class="steps" id="steps">
+    <li><button type="button" data-step="0">Add a photo</button></li>
+    <li><button type="button" data-step="1">Reading</button></li>
+    <li><button type="button" data-step="2">Your voice</button></li>
+    <li><button type="button" data-step="3">Check</button></li>
+    <li><button type="button" data-step="4">Listen</button></li>
+  </ol>
+
+  <div class="stage" data-panel="0">
+    <div class="tell">
+      <h3>Start with a photo</h3>
+      <p>Your phone is enough. Photograph every page of the piece, or add a PDF.</p>
+      <p class="note">This page is our own arrangement of Silent Night, typeset and made to look like a phone photo. We don’t publish other people’s sheet music.</p>
+      <button type="button" class="btn" data-go="1">Read the music</button>
+    </div>
+    <div class="show"><img id="photo" src="demo/en/photo.jpg" width="1400" height="1276" alt="Photo of a page with Silent Night for four voices lying on a wooden table"></div>
+  </div>
+
+  <div class="stage" data-panel="1" hidden>
+    <div class="tell">
+      <h3>The program finds every measure</h3>
+      <p>It straightens the page, evens out the light and reads the notes, rests, slurs and repeats.</p>
+      <dl class="facts">
+        <div><dt>measures</dt><dd>12</dd></div>
+        <div><dt>voices</dt><dd>4</dd></div>
+        <div><dt>reading time</dt><dd>10 s</dd></div>
+      </dl>
+      <p>We compared the result with the original: the notes are right in all 12 measures of all four voices.</p>
+      <p class="note">Measured on a computer with an NVIDIA graphics card. Without one, a page took us 17 seconds. Real photos are harder than this page: see <a href="#limits">what it can’t do</a>.</p>
+      <button type="button" class="btn" data-go="2">Choose a voice</button>
+    </div>
+    <div class="show"><div class="page" id="page"><img src="demo/en/page.jpg" width="1400" height="1263" loading="lazy" alt="The straightened page with a numbered frame around each measure"></div></div>
+  </div>
+
+  <div class="stage" data-panel="2" hidden>
+    <div class="tell">
+      <h3>Which line do you sing?</h3>
+      <p>Clefs and stem directions tell the program which notes belong to which voice.</p>
+      <div class="voices big" id="voices" role="group" aria-label="Which line do you sing?"></div>
+      <p class="note">Is there a solo line or an organ part in the way? In the program you can point to the right line yourself, for the whole piece or for a few measures.</p>
+      <button type="button" class="btn" data-go="3">Check the notes</button>
+    </div>
+    <div class="show"><div class="sheet" id="voice-sheet" data-v="A"></div></div>
+  </div>
+
+  <div class="stage" data-panel="3" hidden>
+    <div class="tell">
+      <h3>Doubtful measures are marked</h3>
+      <p>This page was read without mistakes, so we broke measure 9 on purpose: the first note is an eighth instead of a quarter. Set it right. We typed the lyrics in, because the program doesn’t read them from a photo.</p>
+      <p class="flag" id="flag" role="status"></p>
+      <p id="fix-label"><strong>How long is the first note?</strong></p>
+      <div class="picks" id="fixes" role="group" aria-labelledby="fix-label">
+        <button type="button" data-dur="8" aria-pressed="true">Eighth</button>
+        <button type="button" data-dur="4" aria-pressed="false">Quarter</button>
+        <button type="button" data-dur="4." aria-pressed="false">Dotted quarter</button>
+      </div>
+      <button type="button" class="btn" data-go="4" id="to-listen">Listen to the result</button>
+    </div>
+    <div class="show compare">
+      <figure><figcaption>On the page (all voices)</figcaption><div class="crop" id="crop" role="img" aria-label="Measure 9 cut out of the page"></div></figure>
+      <figure><figcaption>What the program has</figcaption><div class="sheet small" id="fix-sheet"></div></figure>
+    </div>
+  </div>
+
+  <div class="stage listen" data-panel="4" hidden>
+    <div class="tell">
+      <h3 id="listen-h"></h3>
+      <p>First a count-in, then only your part. Click a note to start from it.</p>
+      <div class="player">
+        <button type="button" class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4v16l13-8z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <div class="picks" id="speed" role="group" aria-label="Tempo">
+          <button type="button" data-speed="tempo" aria-pressed="true">Full tempo</button>
+          <button type="button" data-speed="wolno" aria-pressed="false">Slow, 70%</button>
+        </div>
+        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in the recording">
+      </div>
+      <p class="note" id="audio-msg">You set the slow tempo yourself in the program.</p>
+    </div>
+    <div class="show"><div class="sheet part" id="part-sheet"></div></div>
+    <div class="more">
+      <h4 id="sounds-h">Prefer another instrument?</h4>
+      <div class="picks" id="sounds" role="group" aria-labelledby="sounds-h"></div>
+      <h4>Files you get</h4>
+      <ul class="files" id="files"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band plane" id="phone">
+  <div class="two">
+    <div>
+      <h2>Practise on your phone</h2>
+      <p class="intro">The program also makes a video: your notes and the recording in one file. The score moves along by itself, and the note you hear is highlighted.</p>
+      <ul class="points"><li><b>Send it to yourself</b>On Telegram, WhatsApp or any other messenger. One minute of music takes about 2 MB.</li><li><b>Play it right in the chat</b>On the bus, on a walk, before rehearsal. No extra app needed.</li><li><b>Two videos</b>One at full tempo and one slow, just like the recordings.</li></ul>
+      <p id="phone-label"><strong>Whose part?</strong></p>
+      <div class="voices" id="phone-voices" role="group" aria-labelledby="phone-label"></div>
+      <p class="get-film"><a id="film-get" href="#phone">Download this video</a></p>
+    </div>
+    <div class="handset"><video id="film" controls playsinline preload="none" width="1080" height="1920" aria-label="Video with the score of one voice and the note being sung highlighted"></video></div>
+  </div>
+</section>
+
+<section class="band dark" id="features">
+  <h2>Made for people who sing</h2>
+  <figure class="window"><img src="demo/en/window.jpg" width="1700" height="1063" loading="lazy" alt="The program window with a photo of the sheet music on the left and the alto part on the right"><figcaption>The program: the photo on the left, your voice on the right. Click a measure and you see it in both places.</figcaption></figure>
+  <div class="who">
+    <article><h3>Choir singers</h3><ul><li><b>Only your part</b>Soprano, alto, tenor or bass, taken out of the full score.</li><li><b>Two recordings</b>Full tempo and slow, both with a count-in.</li><li><b>Your own score</b>Only your line, in large notes, ready to print. Paste the lyrics once and they appear under the notes.</li><li><b>Practice in the program</b>Loop a measure, change the tempo, start anywhere.</li></ul></article>
+    <article><h3>Conductors and choirs</h3><ul><li><b>Recordings for each voice</b>Change the voice and make them again. The page is read only once.</li><li><b>Several pieces at once</b>Put them on a list and come back when they are ready.</li><li><b>Repeats and endings</b>Repeat signs, first and second endings, D.C. and D.S. are played in the right order.</li><li><b>It remembers your corrections</b>Click a wrong note and correct it with the buttons below the music. The program finds measures with the same mistake, and when you add the piece again, your corrections come back.</li></ul></article>
+    <article><h3>Musicians and hobbyists</h3><ul><li><b>Seven sounds</b>Piano, grand piano, organ, flute, violin and two choir sounds.</li><li><b>Fits your other programs</b>Opens and saves files for MuseScore, Sibelius or Finale (MusicXML, MIDI).</li><li><b>Two notes at once</b>When a voice divides, keep the upper or the lower note.</li><li><b>Works offline</b>Once the photo reading add-on is downloaded, the program needs no internet.</li></ul></article>
+  </div>
+</section>
+
+<section class="band" id="assistant">
+  <h2>Hard to read? Ask your AI assistant</h2>
+  <div class="two">
+    <div>
+      <p class="intro">This is an extra. The program works without it: nothing to connect, no account and no key. But if you already use Claude, ChatGPT, Gemini or another chat, it can help with handwriting and poor photos.</p>
+      <ol class="points count"><li><b>The program prepares the instructions and pictures</b>Pages are straightened and cut to a size your chat accepts. All you do is copy them.</li><li><b>You paste them into your own chat</b>A normal conversation, in whichever assistant you use, as long as it accepts pictures.</li><li><b>You paste the answer back</b>The program checks that the rhythm adds up in every measure, then makes the recordings and the score on your computer.</li></ol>
+      <p class="note">Assistants make mistakes too, so compare this result with the page as well. The pictures then go to the company that runs your chat.</p>
+    </div>
+    <figure class="chat">
+      <figcaption>The real instructions and picture for our carol:</figcaption>
+      <div class="said"><img src="demo/en/assistant.jpg" width="1100" height="1005" loading="lazy" alt="Page of Silent Night with measure numbers added in red"><p class="cut">You are an expert in reading choral sheet music. The pictures show the piece &quot;Silent Night&quot; (pages: 1; measure numbers added in red).
+Task: read ONLY the ALTO part (lower notes / stems down on the treble-clef staff, below the soprano; if the alto has its own staff – the staff marked A / Alto) in every measure, plus the lyrics under this part.
+Rules:
+- Key, time signature, tempo markings, repeats, endings, segno, Fine, D.S./D.C. – put them in the &quot;form&quot; and &quot;measures&quot; fields.</p></div>
+    </figure>
+  </div>
+</section>
+
+<section class="band plane" id="limits">
+  <h2>What it can’t do</h2>
+  <div class="two">
+    <div><article><h3>It makes mistakes.</h3><p>Reading music from a photo is never certain. The program marks what looks wrong, but some errors slip through, so compare the notes with the page before you learn them.</p></article><article><h3>Clear pages read best.</h3><p>In four real choir pieces it read all 102 alto measures correctly. In a fifth, an old and very dense print, about three quarters. We tuned the program on these pieces, so expect a little less on yours.</p></article><article><h3>It doesn’t read or sing lyrics.</h3><p>From a photo it reads only the music. You can paste a verse yourself and it goes under the notes. The recording is played by an instrument or an “aah” choir sound.</p></article><article><h3>Four voices for now.</h3><p>Mezzo-soprano and baritone are planned.</p></article><article><h3>Windows only for now.</h3><p>The program runs on a computer. The finished videos, recordings and scores open on your phone.</p></article></div>
+    <div class="privacy"><h3>Your music stays with you</h3><p>Photos are read on your own computer and are not sent anywhere. The one exception is the optional help from an AI assistant, and you start that yourself every time.</p></div>
+  </div>
+</section>
+
+<section class="band get" id="download">
+  <div class="two">
+    <div>
+      <h2>Get it for Windows</h2>
+      <p class="lead">One installer, no administrator rights needed. The program speaks English and Polish.</p>
+      <p class="go"><span class="soon">The first public version is being prepared. The download link will appear here.</span></p>
+    </div>
+    <dl class="spec"><div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div><div><dt>Space</dt><dd>About 1.3 GB, including the photo reading add-on that the program downloads on first use (about 300 MB)</dd></div><div><dt>Graphics card</dt><dd>Not needed. An NVIDIA card makes reading faster</dd></div><div><dt>Price</dt><dd>Free for noncommercial use: for yourself, in an amateur choir, at school. Companies and paid work need a licence, <a href="#contact">write to us</a></dd></div><div><dt>First start</dt><dd>Windows may show a warning, because the installer isn’t digitally signed yet</dd></div></dl>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="two">
+    <div>
+      <h2>Write to us</h2>
+      <p class="intro">A question about the program, a badly read page, an idea, or a licence for a company? Write, and we will answer by e-mail.</p>
+      <p class="note">Reporting a mistake? Click “Report a problem” in the program and attach the file it makes to your message.</p>
+    </div>
+    <form id="mail-form" novalidate data-user="miocanto" data-host="gamestheory.org">
+      <label>Your name <span>(optional)</span><input name="name" autocomplete="name" maxlength="80"></label>
+      <label>What is it about?<select name="topic"><option>A question about the program</option><option>A mistake or an idea</option><option>A licence for a company or paid work</option><option>Something else</option></select></label>
+      <label>Message<textarea name="message" required maxlength="1200" rows="6"></textarea></label>
+      <button class="btn" type="submit">Prepare the e-mail</button>
+      <p class="note">The form does not save or send anything. The button opens your mail app with the message ready, and you decide whether to send it.</p>
+      <div class="sent" id="mail-status" role="status" hidden>
+        <p>Your mail app should now open with the message ready. If nothing happens, <a id="mail-open" href="#contact">open it again</a> or copy the message and send it from your mailbox to:</p>
+        <p class="address" data-mail></p>
+        <p class="picks"><button type="button" id="copy-mail">Copy the address</button><button type="button" id="copy-text">Copy the message</button></p>
+      </div>
+      <noscript><p>Without JavaScript, write to: miocanto [at] gamestheory.org</p></noscript>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <p class="by">MioCanto is made by <a href="https://gamestheory.org/">Games Theory</a> · © 2026 KWH · <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" rel="license noopener">Licence: PolyForm Noncommercial 1.0.0</a></p>
+  <p>Silent Night: melody by F. X. Gruber (1818), words by J. F. Young (1859), our own arrangement.</p>
+  <p>MioCanto uses LilyPond, FluidSynth, FFmpeg and the MuseScore_General sound bank, and reads music with homr. Each of them keeps its own licence.</p>
+  <p>This page uses no cookies and loads nothing from other websites.</p>
+</footer>
+<script src="demo/en/demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
