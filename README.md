@@ -62,9 +62,24 @@ Both the home page and the About page list every product, so a new one always go
 4. **Address.** A folder of this site: its pages in `sitemap.xml` and the folder in `FOLDERS` in `tools/csp.py`. A new subdomain:
    one more `Canonical` line in `/.well-known/security.txt`, here and in every game.
 5. The list at the top of this file and the `?v=` numbers of the changed files.
-6. `python tools/products.py` tells what is still missing. Then commit and push, Cloudflare Pages deploys automatically.
+6. **For search engines and AI assistants:** a few facts in `PRODUCTS` in `tools/guides.py`, then `python tools/ai.py` (next chapter).
+7. `python tools/products.py` tells what is still missing. Then commit and push, Cloudflare Pages deploys automatically.
 
 The same goes for changes: a new name, a new address, or a product that is out and loses its "Coming soon" tag.
+
+## For search engines and AI assistants
+
+Files that help people find the products through Google, Bing, ChatGPT, Claude, Gemini or Perplexity. They do not change what
+people see on the home page and the product pages. `python tools/ai.py` writes them, `--check` only compares:
+
+- `llms.txt`: every product in plain text. No proof that assistants read it, but it costs nothing.
+- `guides/`: comparison pages, one per real question, in both languages. Texts and rules for them: `tools/guides.py`. Facts about
+  other products come from their own pages and carry a date (`CHECKED`); each page says when another tool is the better choice.
+- Structured data in the `<head>` of product pages that come without it. `tools/csp.py` puts it back after a product is copied here.
+- `robots.txt`: assistants may search and quote, copying texts for training is refused. In Cloudflare the same choice is
+  Security → Settings → AI Crawler and Agent access policies: Search allowed, Training disallowed.
+
+After a deploy `python tools/indexnow.py` tells Bing and others which addresses changed (the 32-character `.txt` file is its public key).
 
 ## License
 

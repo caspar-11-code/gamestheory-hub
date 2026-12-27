@@ -1,4 +1,8 @@
+# Search engines and AI assistants are welcome to find these pages, quote them and link to them.
+# Copying the texts to train AI models is not allowed. Cloudflare blocks the known training crawlers.
+# What we make, in plain text: https://gamestheory.org/llms.txt
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /api/
 

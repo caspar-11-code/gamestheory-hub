@@ -2,7 +2,7 @@
 
 The home page is the source: game tiles (<a class="card">) and app stages (<article class="poster">). Every product also
 needs a row on the About page with the same "Coming soon" tag, an entry in the structured data of the home page, a mention
-in README.md and, when it lives in a folder of this site, a page in sitemap.xml.
+in README.md and in llms.txt (tools/ai.py) and, when it lives in a folder of this site, a page in sitemap.xml.
 
     python tools/products.py       exit code 1 when something is missing or left over
 """
@@ -26,7 +26,7 @@ def products(html: str, block: str, title: str) -> dict[str, tuple[str, bool]]:
 
 def main() -> int:
     sys.stdout.reconfigure(errors="replace")  # "SHAFFÈ" does not fit into every Windows console
-    index, about, sitemap, readme = ((ROOT / f).read_text("utf-8") for f in ("index.html", "about.html", "sitemap.xml", "README.md"))
+    index, about, sitemap, readme, llms = ((ROOT / f).read_text("utf-8") for f in ("index.html", "about.html", "sitemap.xml", "README.md", "llms.txt"))
     home = products(index, r'<a class="card".*?</a>|<article class="poster.*?</article>', "h[23]")
     rows = products(about, r'<a class="row".*?</a>', "b")
     if not home or not rows:
@@ -45,6 +45,8 @@ def main() -> int:
             problems.append(f"{name}: missing in sitemap.xml")
         if name not in readme:
             problems.append(f"{name}: missing in the list in README.md")
+        if name not in llms:
+            problems.append(f"{name}: missing in llms.txt (PRODUCTS in tools/guides.py, then tools/ai.py)")
     print("\n".join(problems) or f"OK, {len(home)} products: " + ", ".join(name for name, _ in home.values()))
     return 1 if problems else 0
 

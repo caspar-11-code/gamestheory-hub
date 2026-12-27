@@ -14,6 +14,8 @@ import re
 import sys
 from pathlib import Path
 
+import ai
+
 ROOT = Path(__file__).resolve().parent.parent
 HEADERS = ROOT / "_headers"
 FOLDERS = ("shaffe", "meczydupek", "acceptry")
@@ -48,6 +50,10 @@ def hashes(folder: str) -> dict[str, list[str]]:
 
 
 def main() -> None:
+    if missing := ai.write(ai.product_data(), check="--check" in sys.argv[1:]):  # data blocks for search engines, see ai.py
+        print("structured data " + ("missing, run python tools/ai.py: " if "--check" in sys.argv[1:] else "added: ") + ", ".join(missing))
+        if "--check" in sys.argv[1:]:
+            sys.exit(1)
     old = HEADERS.read_bytes().decode("utf-8")
     text = old
     for folder in FOLDERS:

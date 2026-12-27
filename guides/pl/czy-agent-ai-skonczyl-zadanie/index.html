@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak sprawdzić, czy agent AI naprawdę skończył zadanie</title>
+<meta name="description" content="Testy w CI, blokada zakończenia, druga osoba albo porównanie z zapisem sesji: cztery sposoby na sprawdzenie, czy „gotowe” agenta AI jest prawdą, i co każdy z nich pomija.">
+<link rel="canonical" href="https://gamestheory.org/guides/pl/czy-agent-ai-skonczyl-zadanie/">
+<link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/check-ai-coding-agent-finished/">
+<link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/czy-agent-ai-skonczyl-zadanie/">
+<link rel="alternate" hreflang="x-default" href="https://gamestheory.org/guides/check-ai-coding-agent-finished/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jak sprawdzić, czy agent AI naprawdę skończył zadanie">
+<meta property="og:description" content="Testy w CI, blokada zakończenia, druga osoba albo porównanie z zapisem sesji: cztery sposoby na sprawdzenie, czy „gotowe” agenta AI jest prawdą, i co każdy z nich pomija.">
+<meta property="og:url" content="https://gamestheory.org/guides/pl/czy-agent-ai-skonczyl-zadanie/">
+<meta property="og:image" content="https://gamestheory.org/og-image.jpg">
+<meta name="theme-color" content="#121929">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Jak sprawdzić, czy agent AI naprawdę skończył zadanie",
+   "description": "Testy w CI, blokada zakończenia, druga osoba albo porównanie z zapisem sesji: cztery sposoby na sprawdzenie, czy „gotowe” agenta AI jest prawdą, i co każdy z nich pomija.",
+   "inLanguage": "pl",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27",
+   "mainEntityOfPage": "https://gamestheory.org/guides/pl/czy-agent-ai-skonczyl-zadanie/",
+   "image": "https://gamestheory.org/og-image.jpg",
+   "author": {
+    "@type": "Organization",
+    "name": "Games Theory",
+    "url": "https://gamestheory.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Games Theory",
+    "url": "https://gamestheory.org/"
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Acceptry",
+    "url": "https://gamestheory.org/acceptry/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "pl",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Dlaczego agent AI pisze, że skończył, choć tak nie jest?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Podsumowanie pisze z tego, co pamięta z sesji, a ostatnie testy mogą być starsze niż ostatnia zmiana. Dlatego dowód musi pochodzić spoza podsumowania."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy Acceptry ocenia agenta za pomocą AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nie. Stałe zasady porównują wiadomości z zapisanymi poleceniami i zmianami, więc ten sam zapis zawsze daje ten sam wynik."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy kod wychodzi poza firmę?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nie. Acceptry czyta zapisy na Waszych komputerach i niczego nie wysyła."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/guides/guides.css?v=1">
+<script src="/theme.js?v=2"></script>
+</head>
+<body>
+<header><nav><a href="/">Games Theory</a><a href="/guides/pl/">Porównania</a><a class="lang" href="/guides/check-ai-coding-agent-finished/" hreflang="en">English</a></nav></header>
+<main>
+<h1>Jak sprawdzić, czy agent AI naprawdę skończył zadanie</h1>
+<section class="answer">
+<h2>Krótka odpowiedź</h2>
+<p>Nie traktuj samego „gotowe” jako dowodu. Uruchom testy samodzielnie albo w CI, na ostatniej wersji kodu.</p><p>W Claude Code można dodać hook „Stop”, który nie pozwoli agentowi skończyć, dopóki Twój test nie przejdzie.</p><p>Gdy masz za sobą wiele sesji albo musisz pokazać klientowi, co zostało sprawdzone, porównaj wiadomości agenta z zapisem sesji. To robi Acceptry.</p>
+</section>
+<h2>Zestawienie</h2>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Kiedy działa</th><th scope="col">Co wyłapuje</th><th scope="col">Co pomija</th></tr></thead>
+<tbody>
+<tr><th scope="row">Testy w CI</th><td data-label="Kiedy działa">Po każdym wypchnięciu zmian</td><td data-label="Co wyłapuje">Kod, który psuje istniejący test, niezależnie od tego, co napisał agent</td><td data-label="Co pomija">Wymagania, do których nikt nie napisał testu</td></tr>
+<tr><th scope="row"><a href="https://code.claude.com/docs/en/hooks-guide">Hook „Stop” w Claude Code</a></th><td data-label="Kiedy działa">Za każdym razem, gdy agent chce skończyć</td><td data-label="Co wyłapuje">Kończenie, zanim przejdzie wybrany przez Ciebie test</td><td data-label="Co pomija">Wszystko poza tym testem. Domyślnie po ośmiu zablokowanych próbach z rzędu Claude Code i tak kończy.</td></tr>
+<tr><th scope="row">Przegląd przez człowieka lub drugiego agenta</th><td data-label="Kiedy działa">Przed scaleniem zmian</td><td data-label="Co wyłapuje">Błędną logikę, brakujące wymagania, testy, które niczego nie dowodzą</td><td data-label="Co pomija">Zależy od czasu tej osoby. Drugi model też może się mylić.</td></tr>
+<tr><th scope="row"><a href="/acceptry/">Acceptry</a> (nasze)</th><td data-label="Kiedy działa">Po pracy, także dla starych sesji</td><td data-label="Co wyłapuje">Twierdzenia bez dowodu w zapisie, na przykład „testy przechodzą”, choć kod zmienił się po ostatnich testach</td><td data-label="Co pomija">Nie ocenia jakości testów. Na razie czyta tylko zapisy z Claude Code.</td></tr>
+</tbody>
+</table>
+<h2>Najczęstsza pułapka: testy starsze niż kod</h2>
+<ul>
+<li>Agent uruchamia testy, przechodzą, a potem zmienia jeszcze jeden plik. W podsumowaniu jest zdanie „wszystkie testy przechodzą”, ale nic w zapisie nie potwierdza go dla ostatniej wersji kodu.</li>
+<li>W naszej próbie na 34 sesjach Acceptry znalazło 156 twierdzeń. Dla 137 było zapisane sprawdzenie, a przy 9 kod zmienił się już po sprawdzeniu. Te 9 przejrzeliśmy ręcznie: 7 oznaczono słusznie, 2 to fałszywe alarmy. Zasady dopracowaliśmy na tych samych sesjach, więc to pierwsza próba, a nie niezależny test.</li>
+<li><a href="https://arxiv.org/abs/2611.25760">Badanie z 2026 roku</a> objęło 435 raportów z pracy agentów programujących. W 37% było co najmniej jedno twierdzenie bez pokrycia w zapisach.</li>
+</ul>
+<h2>Krótka lista, z której skorzystasz dziś bez żadnego narzędzia</h2>
+<ul>
+<li>Proś o dokładne polecenie i jego wynik, a nie o podsumowanie.</li>
+<li>Porównaj godzinę ostatnich testów z godziną ostatniej zmiany w kodzie.</li>
+<li>Uruchom to samo polecenie jeszcze raz na czystej kopii repozytorium.</li>
+<li>Przejdź po kolei przez wymagania i przy każdym zapisz, co jest dowodem. „Niesprawdzone” to też dobra odpowiedź.</li>
+</ul>
+<h2>Kiedy Acceptry nie jest potrzebne</h2>
+<ul>
+<li>Pracujesz w pojedynkę nad małymi zmianami, a CI je obejmuje: wystarczą testy i hook.</li>
+<li>Używasz innego agenta niż Claude Code: Acceptry nie czyta jeszcze jego zapisów.</li>
+<li>Chcesz coś pobrać od razu: nie ma publicznej wersji, instalujemy je razem z klientem.</li>
+</ul>
+<p><a class="button" href="/acceptry/">Zobacz Acceptry</a></p>
+<h2>Pytania</h2>
+<h3>Dlaczego agent AI pisze, że skończył, choć tak nie jest?</h3>
+<p>Podsumowanie pisze z tego, co pamięta z sesji, a ostatnie testy mogą być starsze niż ostatnia zmiana. Dlatego dowód musi pochodzić spoza podsumowania.</p>
+<h3>Czy Acceptry ocenia agenta za pomocą AI?</h3>
+<p>Nie. Stałe zasady porównują wiadomości z zapisanymi poleceniami i zmianami, więc ten sam zapis zawsze daje ten sam wynik.</p>
+<h3>Czy kod wychodzi poza firmę?</h3>
+<p>Nie. Acceptry czyta zapisy na Waszych komputerach i niczego nie wysyła.</p>
+<h2>Źródła</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/hooks-guide">Claude Code: hooki</a></li>
+<li><a href="https://arxiv.org/abs/2611.25760">Yang i in.: raporty agentów programujących bez pokrycia (2026)</a></li>
+<li><a href="https://gamestheory.org/acceptry/">Acceptry</a></li>
+</ul>
+<p class="note">Acceptry to nasz produkt, więc czytaj tę stronę z tą wiedzą. Informacje o innych produktach pochodzą z ich własnych stron, sprawdzone 27 grudnia 2026. Ceny i funkcje się zmieniają, dlatego przed wyborem sprawdź je jeszcze raz.</p>
+</main>
+<footer><p>© 2026 KWH · <a href="/">gamestheory.org</a></p></footer>
+</body>
+</html>

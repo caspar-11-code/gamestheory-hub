@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jira deadline reminders on Discord: five ways compared</title>
+<meta name="description" content="Jira automation with a webhook, Chatline, Discord for Jira &amp; JSM, MyJiraBot or the self-hosted AssPainer: what each one does, where it runs, what it costs and when to choose it.">
+<link rel="canonical" href="https://gamestheory.org/guides/jira-deadline-reminders-discord/">
+<link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/jira-deadline-reminders-discord/">
+<link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/przypomnienia-o-terminach-jira-discord/">
+<link rel="alternate" hreflang="x-default" href="https://gamestheory.org/guides/jira-deadline-reminders-discord/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jira deadline reminders on Discord: five ways compared">
+<meta property="og:description" content="Jira automation with a webhook, Chatline, Discord for Jira &amp; JSM, MyJiraBot or the self-hosted AssPainer: what each one does, where it runs, what it costs and when to choose it.">
+<meta property="og:url" content="https://gamestheory.org/guides/jira-deadline-reminders-discord/">
+<meta property="og:image" content="https://gamestheory.org/og-image.jpg">
+<meta name="theme-color" content="#121929">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Jira deadline reminders on Discord: five ways compared",
+   "description": "Jira automation with a webhook, Chatline, Discord for Jira & JSM, MyJiraBot or the self-hosted AssPainer: what each one does, where it runs, what it costs and when to choose it.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27",
+   "mainEntityOfPage": "https://gamestheory.org/guides/jira-deadline-reminders-discord/",
+   "image": "https://gamestheory.org/og-image.jpg",
+   "author": {
+    "@type": "Organization",
+    "name": "Games Theory",
+    "url": "https://gamestheory.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Games Theory",
+    "url": "https://gamestheory.org/"
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "AssPainer",
+    "url": "https://gamestheory.org/meczydupek/en/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can Jira send due date reminders to Discord on its own?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, with a scheduled automation rule that sends a web request to a Discord webhook. You write the query and the message yourself, and each run that does something counts towards the monthly limit of your plan."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a self-hosted Jira bot for Discord?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "AssPainer is one: the code is public and it runs in Docker on your own server. There are also smaller open source bots on GitHub, most of them not changed for years. Check the date of their last change before you rely on one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with the free Jira Cloud plan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. We run it on Jira Cloud Free ourselves, for a team of 12 people."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can it write to Slack or Microsoft Teams?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Discord is ready today. Slack, Microsoft Teams and other company chats are connected as an individual deployment."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/guides/guides.css?v=1">
+<script src="/theme.js?v=2"></script>
+</head>
+<body>
+<header><nav><a href="/">Games Theory</a><a href="/guides/">Comparisons</a><a class="lang" href="/guides/pl/przypomnienia-o-terminach-jira-discord/" hreflang="pl">Polski</a></nav></header>
+<main>
+<h1>Jira deadline reminders on Discord: five ways compared</h1>
+<section class="answer">
+<h2>Short answer</h2>
+<p>If you need one or two simple reminders, a scheduled Jira automation that posts to a Discord webhook is enough and needs no new tool.</p><p>If a morning list of overdue and soon due work on a channel will do, take Chatline from the Atlassian Marketplace. To work with tickets inside Discord, take Discord for Jira &amp; JSM.</p><p>If deadlines keep slipping and you want each person reminded in advance, overdue work passed on and a brief before every meeting, on your own server, that is what we built AssPainer for.</p>
+</section>
+<h2>Side by side</h2>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Runs on</th><th scope="col">Good at</th><th scope="col">Keep in mind</th><th scope="col">Price</th></tr></thead>
+<tbody>
+<tr><th scope="row">Jira automation + Discord webhook</th><td data-label="Runs on">Jira Cloud</td><td data-label="Good at">A rule on a schedule finds issues with a JQL query and sends a message to a channel.</td><td data-label="Keep in mind">You build and maintain every rule and message. The Free plan has 100 rule runs a month for the whole site, Standard has 1,700.</td><td data-label="Price">Part of Jira</td></tr>
+<tr><th scope="row"><a href="https://marketplace.atlassian.com/apps/3038000897/chatline-discord-notifications-for-jira">Chatline</a> (YTI Digital)</th><td data-label="Runs on">Atlassian’s cloud (Forge)</td><td data-label="Good at">A daily digest on a channel: what changed, what is overdue, what is due soon. A filter for each channel. No bot to invite, only a webhook.</td><td data-label="Keep in mind">Writes to channels, not to people. It only reads Jira, so nobody updates tasks from Discord.</td><td data-label="Price">Free for up to 10 users</td></tr>
+<tr><th scope="row"><a href="https://marketplace.atlassian.com/apps/1229335/discord-for-jira">Discord for Jira &amp; JSM</a> (Firnity)</th><td data-label="Runs on">The vendor’s cloud</td><td data-label="Good at">Alerts you can act on in Discord, support tickets in private threads, scheduled summaries, direct messages about issues you watch.</td><td data-label="Keep in mind">Reminders to a person before a due date are not mentioned in its listing.</td><td data-label="Price">$5 a month for up to 10 users, with a free trial</td></tr>
+<tr><th scope="row"><a href="https://marketplace.atlassian.com/apps/1232519/discord-integration-for-jira-by-redwerk">MyJiraBot</a> (Redwerk)</th><td data-label="Runs on">The vendor’s cloud</td><td data-label="Good at">Notifications per channel, looking up issues, reports once a day, week or month. Works with Jira Cloud, Server and Data Center.</td><td data-label="Keep in mind">Reminders before a due date are not mentioned in its listing.</td><td data-label="Price">Free</td></tr>
+<tr><th scope="row"><a href="/meczydupek/en/">AssPainer</a> (ours)</th><td data-label="Runs on">Your own server, in Docker</td><td data-label="Good at">Reminders before the start and the due date in working days, escalation of overdue work, a brief before each meeting, a Friday summary, Jira commands and optional local AI.</td><td data-label="Keep in mind">Jira Cloud only. Someone has to run a container. One language per installation, English or Polish.</td><td data-label="Price">Free for noncommercial use, companies buy a licence</td></tr>
+</tbody>
+</table>
+<h2>When another tool is the better choice</h2>
+<ul>
+<li>You use Jira Server or Data Center: MyJiraBot supports them, AssPainer does not.</li>
+<li>You run customer support on Discord: Discord for Jira &amp; JSM opens tickets and private threads, AssPainer does not.</li>
+<li>Nobody on the team wants to look after a server: take one of the cloud apps or the automation.</li>
+<li>You are a small team and one list a day is enough: Chatline is free for up to 10 users and takes a few minutes to set up.</li>
+</ul>
+<h2>What AssPainer does about deadlines</h2>
+<ul>
+<li>By default it writes a week before the due date, two working days before and on the day. Every interval can be changed.</li>
+<li>It knows weekends and public holidays, and writes only within working hours.</li>
+<li>Work overdue for a set number of days goes to the person who leads that area.</li>
+<li>An hour before the team meeting it posts what is in progress, done, overdue, blocked and waiting for a decision.</li>
+<li>People answer from Discord: <code>/done</code>, <code>/blocked</code>, <code>/reschedule</code>, <code>/my-tasks</code>. Moving a deadline stays with people.</li>
+<li>It starts in shadow mode, where only the coordinator sees the messages, so you can check it before the team does.</li>
+</ul>
+<h2>What you need to run it</h2>
+<ul>
+<li>Docker on Linux, or Windows with WSL2, and a Jira Cloud site. The Free plan is enough: the bot uses a service account, which takes no user seat.</li>
+<li>A Discord bot token. The bot only makes outgoing connections, so there are no ports to open.</li>
+<li>A graphics card only if you want the AI part to answer quickly. Reminders work without any model.</li>
+</ul>
+<p><a class="button" href="/meczydupek/en/">See AssPainer</a></p>
+<h2>Questions</h2>
+<h3>Can Jira send due date reminders to Discord on its own?</h3>
+<p>Yes, with a scheduled automation rule that sends a web request to a Discord webhook. You write the query and the message yourself, and each run that does something counts towards the monthly limit of your plan.</p>
+<h3>Is there a self-hosted Jira bot for Discord?</h3>
+<p>AssPainer is one: the code is public and it runs in Docker on your own server. There are also smaller open source bots on GitHub, most of them not changed for years. Check the date of their last change before you rely on one.</p>
+<h3>Does it work with the free Jira Cloud plan?</h3>
+<p>Yes. We run it on Jira Cloud Free ourselves, for a team of 12 people.</p>
+<h3>Can it write to Slack or Microsoft Teams?</h3>
+<p>Discord is ready today. Slack, Microsoft Teams and other company chats are connected as an individual deployment.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://support.atlassian.com/cloud-automation/docs/jira-automation-triggers/">Atlassian: automation triggers</a></li>
+<li><a href="https://www.atlassian.com/software/jira/guides/more/jira-editions">Atlassian: Jira plans</a></li>
+<li><a href="https://docs.discord.com/developers/resources/webhook">Discord: webhooks</a></li>
+<li><a href="https://myjirabot.com/faq">MyJiraBot: questions and answers</a></li>
+<li><a href="https://github.com/caspar-11-code/meczydupek">AssPainer: source code</a></li>
+</ul>
+<p class="note">We make AssPainer, so read this page with that in mind. What we say about other products comes from their own pages, checked on 27 December 2026. Prices and features change, so check them again before you decide.</p>
+</main>
+<footer><p>© 2026 KWH · <a href="/">gamestheory.org</a></p></footer>
+</body>
+</html>

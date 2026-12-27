@@ -76,4 +76,78 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <!-- guides, tools/ai.py -->
+  <url>
+    <loc>https://gamestheory.org/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/" />
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://gamestheory.org/guides/pl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/" />
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://gamestheory.org/guides/jira-deadline-reminders-discord/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/jira-deadline-reminders-discord/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/przypomnienia-o-terminach-jira-discord/" />
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://gamestheory.org/guides/pl/przypomnienia-o-terminach-jira-discord/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/jira-deadline-reminders-discord/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/przypomnienia-o-terminach-jira-discord/" />
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://gamestheory.org/guides/ask-jira-local-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/ask-jira-local-ai/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/pytania-do-jiry-lokalne-ai/" />
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://gamestheory.org/guides/pl/pytania-do-jiry-lokalne-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/ask-jira-local-ai/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/pytania-do-jiry-lokalne-ai/" />
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://gamestheory.org/guides/learn-choir-part-from-sheet-music-photo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/learn-choir-part-from-sheet-music-photo/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/nauka-partii-choralnej-ze-zdjecia-nut/" />
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://gamestheory.org/guides/pl/nauka-partii-choralnej-ze-zdjecia-nut/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/learn-choir-part-from-sheet-music-photo/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/nauka-partii-choralnej-ze-zdjecia-nut/" />
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://gamestheory.org/guides/check-ai-coding-agent-finished/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/check-ai-coding-agent-finished/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/czy-agent-ai-skonczyl-zadanie/" />
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://gamestheory.org/guides/pl/czy-agent-ai-skonczyl-zadanie/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/check-ai-coding-agent-finished/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/czy-agent-ai-skonczyl-zadanie/" />
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://gamestheory.org/guides/wardrobe-apps-outfits-from-your-own-clothes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/wardrobe-apps-outfits-from-your-own-clothes/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/aplikacje-szafa-stylizacje-z-wlasnych-ubran/" />
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://gamestheory.org/guides/pl/aplikacje-szafa-stylizacje-z-wlasnych-ubran/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/wardrobe-apps-outfits-from-your-own-clothes/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/aplikacje-szafa-stylizacje-z-wlasnych-ubran/" />
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <!-- /guides -->
 </urlset>

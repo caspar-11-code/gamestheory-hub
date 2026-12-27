@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak pytać AI o projekt w Jirze: w chmurze czy na własnym serwerze</title>
+<meta name="description" content="Porównanie Atlassian Rovo, Onyx i Męczydupka: dokąd trafiają dane, co każde narzędzie czyta, czego potrzebuje i dla jakiego zespołu się nadaje.">
+<link rel="canonical" href="https://gamestheory.org/guides/pl/pytania-do-jiry-lokalne-ai/">
+<link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/ask-jira-local-ai/">
+<link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/pytania-do-jiry-lokalne-ai/">
+<link rel="alternate" hreflang="x-default" href="https://gamestheory.org/guides/ask-jira-local-ai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jak pytać AI o projekt w Jirze: w chmurze czy na własnym serwerze">
+<meta property="og:description" content="Porównanie Atlassian Rovo, Onyx i Męczydupka: dokąd trafiają dane, co każde narzędzie czyta, czego potrzebuje i dla jakiego zespołu się nadaje.">
+<meta property="og:url" content="https://gamestheory.org/guides/pl/pytania-do-jiry-lokalne-ai/">
+<meta property="og:image" content="https://gamestheory.org/og-image.jpg">
+<meta name="theme-color" content="#121929">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Jak pytać AI o projekt w Jirze: w chmurze czy na własnym serwerze",
+   "description": "Porównanie Atlassian Rovo, Onyx i Męczydupka: dokąd trafiają dane, co każde narzędzie czyta, czego potrzebuje i dla jakiego zespołu się nadaje.",
+   "inLanguage": "pl",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27",
+   "mainEntityOfPage": "https://gamestheory.org/guides/pl/pytania-do-jiry-lokalne-ai/",
+   "image": "https://gamestheory.org/og-image.jpg",
+   "author": {
+    "@type": "Organization",
+    "name": "Games Theory",
+    "url": "https://gamestheory.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Games Theory",
+    "url": "https://gamestheory.org/"
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Męczydupek",
+    "url": "https://gamestheory.org/meczydupek/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "pl",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Czy można używać AI na danych z Jiry bez wysyłania ich do OpenAI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tak. Onyx i Męczydupek działają z modelami na własnym serwerze. Przy Męczydupku jedyne usługi z zewnątrz to Jira i Discord."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy Rovo działa w darmowym planie Jiry?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Według Atlassiana Rovo jest dla klientów planów Cloud Standard, Premium i Enterprise. Męczydupek działa z Jira Cloud Free."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy karta graficzna jest konieczna?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nie. Ollama działa też na procesorze, tylko wolniej. Reszta Męczydupka w ogóle nie używa modelu."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/guides/guides.css?v=1">
+<script src="/theme.js?v=2"></script>
+</head>
+<body>
+<header><nav><a href="/">Games Theory</a><a href="/guides/pl/">Porównania</a><a class="lang" href="/guides/ask-jira-local-ai/" hreflang="en">English</a></nav></header>
+<main>
+<h1>Jak pytać AI o projekt w Jirze: w chmurze czy na własnym serwerze</h1>
+<section class="answer">
+<h2>Krótka odpowiedź</h2>
+<p>Jeśli firma płaci już za Jirę Standard lub wyższą, a dane mogą być w chmurze Atlassiana, zacznij od Rovo: niczego nie trzeba instalować.</p><p>Jeśli chcesz jednej wyszukiwarki po wielu firmowych narzędziach na własnych serwerach, sprawdź Onyx, który łączy się z ponad 50 aplikacjami.</p><p>Jeśli wystarczy mały bot, który odpowiada na Discordzie na podstawie Jiry i jednego folderu dokumentów, a model ma działać tylko na Twoim serwerze, sprawdź Męczydupka.</p>
+</section>
+<h2>Zestawienie</h2>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Dokąd trafiają dane</th><th scope="col">Co czyta</th><th scope="col">Gdzie się pyta</th><th scope="col">Co jest potrzebne</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.atlassian.com/software/rovo">Atlassian Rovo</a></th><td data-label="Dokąd trafiają dane">Chmura Atlassiana</td><td data-label="Co czyta">Jira, Confluence i podłączone aplikacje</td><td data-label="Gdzie się pyta">W aplikacjach Atlassiana, na komputerze, w telefonie, w przeglądarce</td><td data-label="Co jest potrzebne">Plan Cloud Standard, Premium lub Enterprise. Od 3 grudnia 2026 użycie ponad pakiet w planie jest płatne.</td></tr>
+<tr><th scope="row"><a href="https://github.com/onyx-dot-app/onyx">Onyx</a></th><td data-label="Dokąd trafiają dane">Własne serwery albo Onyx Cloud</td><td data-label="Co czyta">Ponad 50 aplikacji, w tym Jira i Confluence</td><td data-label="Gdzie się pyta">Aplikacja w przeglądarce i na komputer, bot na Slacku i Discordzie</td><td data-label="Co jest potrzebne">Serwer na jego usługi i model: własny, na przykład przez Ollamę, albo zewnętrzny</td></tr>
+<tr><th scope="row"><a href="/meczydupek/">Męczydupek</a> (nasz)</th><td data-label="Dokąd trafiają dane">Własny serwer</td><td data-label="Co czyta">Zadania i decyzje z Jiry oraz jeden folder dokumentów zatwierdzonych przez administratora</td><td data-label="Gdzie się pyta">Na Discordzie, komendą</td><td data-label="Co jest potrzebne">Docker i Ollama. Z kartą graficzną odpowiada szybciej.</td></tr>
+</tbody>
+</table>
+<h2>Kiedy lepiej wybrać coś innego</h2>
+<ul>
+<li>Macie Jirę Standard lub wyższą i chcecie AI w samej Jirze: Rovo.</li>
+<li>Wiedza jest rozrzucona po Dysku Google, Confluence, GitHubie i poczcie: Onyx ma do nich połączenia, Męczydupek czyta tylko Jirę i pliki.</li>
+<li>Potrzebujecie samej wyszukiwarki, bez przypomnień i briefów: Męczydupek będzie na wyrost.</li>
+</ul>
+<h2>Jak odpowiada Męczydupek</h2>
+<ul>
+<li>Co noc indeksuje z Jiry zadania, decyzje z wynikami i pomysły, a do tego dokumenty zatwierdzone przez administratora.</li>
+<li>Odpowiada tylko na podstawie znalezionych fragmentów i podaje klucz z Jiry albo nazwę pliku. Gdy nic nie znajdzie, mówi o tym wprost.</li>
+<li>Domyślnym modelem jest polski Bielik 11B, a wyszukuje bge-m3. Można ustawić każdy inny model, który działa w Ollamie.</li>
+<li>Model wczytuje się przy pierwszym pytaniu i zwalnia kartę po 20 minutach ciszy, więc jest ona wolna do innej pracy.</li>
+<li>AI nie ma żadnych narzędzi: niczego nie zmieni w Jirze.</li>
+</ul>
+<p><a class="button" href="/meczydupek/">Zobacz Męczydupek</a></p>
+<h2>Pytania</h2>
+<h3>Czy można używać AI na danych z Jiry bez wysyłania ich do OpenAI?</h3>
+<p>Tak. Onyx i Męczydupek działają z modelami na własnym serwerze. Przy Męczydupku jedyne usługi z zewnątrz to Jira i Discord.</p>
+<h3>Czy Rovo działa w darmowym planie Jiry?</h3>
+<p>Według Atlassiana Rovo jest dla klientów planów Cloud Standard, Premium i Enterprise. Męczydupek działa z Jira Cloud Free.</p>
+<h3>Czy karta graficzna jest konieczna?</h3>
+<p>Nie. Ollama działa też na procesorze, tylko wolniej. Reszta Męczydupka w ogóle nie używa modelu.</p>
+<h2>Źródła</h2>
+<ul>
+<li><a href="https://www.atlassian.com/software/rovo">Atlassian: Rovo</a></li>
+<li><a href="https://docs.onyx.app/admins/connectors/official/jira">Onyx: połączenia</a></li>
+<li><a href="https://github.com/onyx-dot-app/onyx">Onyx: kod źródłowy</a></li>
+<li><a href="https://github.com/caspar-11-code/meczydupek">Męczydupek: kod źródłowy</a></li>
+</ul>
+<p class="note">Męczydupek to nasz produkt, więc czytaj tę stronę z tą wiedzą. Informacje o innych produktach pochodzą z ich własnych stron, sprawdzone 27 grudnia 2026. Ceny i funkcje się zmieniają, dlatego przed wyborem sprawdź je jeszcze raz.</p>
+</main>
+<footer><p>© 2026 KWH · <a href="/">gamestheory.org</a></p></footer>
+</body>
+</html>

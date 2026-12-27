@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask questions about your Jira project with AI: cloud or your own server</title>
+<meta name="description" content="Atlassian Rovo, Onyx and AssPainer compared: where the data goes, what each one can read, what you need to run it and which team it suits.">
+<link rel="canonical" href="https://gamestheory.org/guides/ask-jira-local-ai/">
+<link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/ask-jira-local-ai/">
+<link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/pytania-do-jiry-lokalne-ai/">
+<link rel="alternate" hreflang="x-default" href="https://gamestheory.org/guides/ask-jira-local-ai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ask questions about your Jira project with AI: cloud or your own server">
+<meta property="og:description" content="Atlassian Rovo, Onyx and AssPainer compared: where the data goes, what each one can read, what you need to run it and which team it suits.">
+<meta property="og:url" content="https://gamestheory.org/guides/ask-jira-local-ai/">
+<meta property="og:image" content="https://gamestheory.org/og-image.jpg">
+<meta name="theme-color" content="#121929">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Ask questions about your Jira project with AI: cloud or your own server",
+   "description": "Atlassian Rovo, Onyx and AssPainer compared: where the data goes, what each one can read, what you need to run it and which team it suits.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27",
+   "mainEntityOfPage": "https://gamestheory.org/guides/ask-jira-local-ai/",
+   "image": "https://gamestheory.org/og-image.jpg",
+   "author": {
+    "@type": "Organization",
+    "name": "Games Theory",
+    "url": "https://gamestheory.org/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Games Theory",
+    "url": "https://gamestheory.org/"
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "AssPainer",
+    "url": "https://gamestheory.org/meczydupek/en/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I use AI on Jira data without sending it to OpenAI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Onyx and AssPainer both work with models you host yourself. With AssPainer the only outside services are Jira and Discord."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Rovo work on the free Jira plan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "According to Atlassian, Rovo is for customers on Standard, Premium and Enterprise Cloud plans. AssPainer works with Jira Cloud Free."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a graphics card required?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Ollama can run on a processor, only slower. The rest of AssPainer uses no model at all."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/guides/guides.css?v=1">
+<script src="/theme.js?v=2"></script>
+</head>
+<body>
+<header><nav><a href="/">Games Theory</a><a href="/guides/">Comparisons</a><a class="lang" href="/guides/pl/pytania-do-jiry-lokalne-ai/" hreflang="pl">Polski</a></nav></header>
+<main>
+<h1>Ask questions about your Jira project with AI: cloud or your own server</h1>
+<section class="answer">
+<h2>Short answer</h2>
+<p>If your company already pays for Jira Standard or higher and Atlassian’s cloud is fine for your data, start with Rovo: there is nothing to install.</p><p>If you want one search over many company tools on your own servers, look at Onyx, which connects to more than 50 applications.</p><p>If you want a small bot that answers on Discord from Jira and one folder of documents, with a model that never leaves your server, look at AssPainer.</p>
+</section>
+<h2>Side by side</h2>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Where the data goes</th><th scope="col">What it reads</th><th scope="col">Where you ask</th><th scope="col">What you need</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.atlassian.com/software/rovo">Atlassian Rovo</a></th><td data-label="Where the data goes">Atlassian’s cloud</td><td data-label="What it reads">Jira, Confluence and connected apps</td><td data-label="Where you ask">In Atlassian apps, on the desktop, on the phone, in the browser</td><td data-label="What you need">A Standard, Premium or Enterprise Cloud plan. Billing by usage above the included allowance since 3 December 2026.</td></tr>
+<tr><th scope="row"><a href="https://github.com/onyx-dot-app/onyx">Onyx</a></th><td data-label="Where the data goes">Your own servers or Onyx Cloud</td><td data-label="What it reads">More than 50 applications, Jira and Confluence among them</td><td data-label="Where you ask">Web and desktop app, Slack and Discord bot</td><td data-label="What you need">A server for its services and a model: a self-hosted one such as Ollama, or an outside provider</td></tr>
+<tr><th scope="row"><a href="/meczydupek/en/">AssPainer</a> (ours)</th><td data-label="Where the data goes">Your own server</td><td data-label="What it reads">Jira tasks and decisions, and one folder of documents approved by an admin</td><td data-label="Where you ask">On Discord, with <code>/ask</code></td><td data-label="What you need">Docker and Ollama. A graphics card makes the answers faster.</td></tr>
+</tbody>
+</table>
+<h2>When another tool is the better choice</h2>
+<ul>
+<li>You are on Jira Standard or higher and want AI inside Jira itself: Rovo.</li>
+<li>Knowledge is spread over Google Drive, Confluence, GitHub and e-mail: Onyx has the connectors, AssPainer reads only Jira and files.</li>
+<li>You do not need reminders and meeting briefs, only search: AssPainer would be more than you want.</li>
+</ul>
+<h2>How AssPainer answers</h2>
+<ul>
+<li>Every night it indexes tasks, decisions with their outcomes and ideas from Jira, plus the documents an admin approved.</li>
+<li>The answer comes only from the fragments it found, with the Jira key or the file name. If nothing is there, it says so.</li>
+<li>The default model is Bielik 11B, made for Polish, with bge-m3 for search. You can set any other model that Ollama runs.</li>
+<li>The model is loaded on the first question and released after 20 minutes of quiet, so the graphics card is free for other work.</li>
+<li>The AI has no tools: it cannot change anything in Jira.</li>
+</ul>
+<p><a class="button" href="/meczydupek/en/">See AssPainer</a></p>
+<h2>Questions</h2>
+<h3>Can I use AI on Jira data without sending it to OpenAI?</h3>
+<p>Yes. Onyx and AssPainer both work with models you host yourself. With AssPainer the only outside services are Jira and Discord.</p>
+<h3>Does Rovo work on the free Jira plan?</h3>
+<p>According to Atlassian, Rovo is for customers on Standard, Premium and Enterprise Cloud plans. AssPainer works with Jira Cloud Free.</p>
+<h3>Is a graphics card required?</h3>
+<p>No. Ollama can run on a processor, only slower. The rest of AssPainer uses no model at all.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.atlassian.com/software/rovo">Atlassian: Rovo</a></li>
+<li><a href="https://docs.onyx.app/admins/connectors/official/jira">Onyx: connectors</a></li>
+<li><a href="https://github.com/onyx-dot-app/onyx">Onyx: source code</a></li>
+<li><a href="https://github.com/caspar-11-code/meczydupek">AssPainer: source code</a></li>
+</ul>
+<p class="note">We make AssPainer, so read this page with that in mind. What we say about other products comes from their own pages, checked on 27 December 2026. Prices and features change, so check them again before you decide.</p>
+</main>
+<footer><p>© 2026 KWH · <a href="/">gamestheory.org</a></p></footer>
+</body>
+</html>
