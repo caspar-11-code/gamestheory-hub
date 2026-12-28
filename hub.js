@@ -375,8 +375,13 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
       document.querySelectorAll(".card__art, .poster__art").forEach((el) => io.observe(el));
     }
 
-    // Coming back with the browser's Back button: the page still thinks the mouse is over the stage that was clicked.
-    // It rests until the mouse really moves.
+    // Coming back with the browser's Back button: the page still has the clicked link in focus and still thinks the mouse
+    // is over that stage. A link clicked with the mouse loses focus on the way out (a keyboard user keeps the place),
+    // and the stage rests until the mouse really moves.
+    addEventListener("pagehide", () => {
+      const a = document.activeElement;
+      if (a && a.closest(".poster, .card") && !a.matches(":focus-visible")) a.blur();
+    });
     addEventListener("pageshow", (e) => {
       if (!e.persisted) return;
       document.querySelectorAll(".poster:hover, .card:hover").forEach((el) => el.classList.add("rest"));
