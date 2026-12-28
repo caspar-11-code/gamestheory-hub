@@ -231,7 +231,7 @@ body {
   transition: transform .22s ease;
 }
 .poster--mdk {
-  --p1: #5a4be0; --p2: #3427a4; --pt: #fff; --pd: #e9e6ff; --pb: #fff; --pbh: #ece9ff; --pbt: #2f2496; --pl: rgba(255, 255, 255, .16); --ptag: rgba(255, 255, 255, .42);
+  --p1: #544a94; --p2: #352d66; --pt: #fff; --pd: #dcd8f0; --pb: #fff; --pbh: #ebe8f8; --pbt: #2f2760; --pl: rgba(255, 255, 255, .16); --ptag: rgba(255, 255, 255, .42);
   --a-mz: transparent; --a-msg-1: #fff; --a-msg-2: #f6f4ff; --a-msg-line: #fff; --a-msg-t: #2a2450; --a-msg-g: #8e92b6; --a-chip: #ecebfd; --a-chip-t: #3a34a8; --a-face: #fff; --a-hand: #b8700f; --a-red-t2: #b42318; --a-green-t: #0f6d3a; --a-amber: #e39b34; --a-amber-t: #8a5300;
 }
 .poster--acc {
