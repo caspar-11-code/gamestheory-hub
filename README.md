@@ -1,6 +1,6 @@
 # gamestheory.org: hub
 
-Landing page for **gamestheory.org**: the apps first, each on its own wide stage, then a tile per game.
+Landing page for **gamestheory.org**: the apps first, each on its own wide stage (work, then personal), then a tile per game.
 Bilingual (EN/PL, auto-detected, switchable), pure static HTML/CSS/JS with no dependencies,
 no tracking and a strict Content-Security-Policy.
 
@@ -11,12 +11,15 @@ Games (tiles):
 - **Wind Tunnel** → https://tunnel.gamestheory.org
 - **Morse Trainer** → https://morse.gamestheory.org (repo: caspar-11-code/morse-trainer, Android APK in its releases)
 
-Apps (stages): **SHAFFÈ** (`/shaffe/`), **Męczydupek / AssPainer** (`/meczydupek/`) and **Acceptry** (`/acceptry/`), self-contained
-product pages copied here from their own projects.
+Apps (stages), in two groups:
 
-Small product (one tile lying under the games, `.extra`): **MioCanto** (`/miocanto/`, Polish in `/miocanto/pl/`), a Windows program for
-choir singers, beta (repo: caspar-11-code/miocanto, installer in its releases). Its page is built in its own project with `python site/build_site.py --hub <this folder>` and has no inline scripts or
-styles, so the strict policy for `/*` is enough and it is not in `tools/csp.py`.
+- **Work:** **Męczydupek / AssPainer** (`/meczydupek/`) and **Acceptry** (`/acceptry/`)
+- **Personal:** **SHAFFÈ** (`/shaffe/`) and **MioCanto** (`/miocanto/`, Polish in `/miocanto/pl/`), a Windows program for choir singers,
+  beta (repo: caspar-11-code/miocanto, installer in its releases)
+
+Their pages are copied here from their own projects. The first three are self-contained files. The MioCanto page is built with
+`python site/build_site.py --hub <this folder>` and has no inline scripts or styles, so the strict policy for `/*` is enough and it is not
+in `tools/csp.py`.
 
 ## Stages, tiles and their little scenes
 
@@ -52,9 +55,10 @@ Security contact: `/.well-known/security.txt`, the same file on every subdomain;
 
 Both the home page and the About page list every product, so a new one always goes into both:
 
-1. **Home page** (`index.html`). A game is a copy of one `<a class="card">…</a>` tile, an app is a stage (see above). Point it
+1. **Home page** (`index.html`). A game is a copy of one `<a class="card">…</a>` tile, an app is a stage (see above) in the group
+   it belongs to, Work or Personal. Point it
    at the new subdomain or folder and name it in the structured data, in the meta description and in the last paragraph.
-2. **About page** (`about.html`). One `<a class="row">` under Apps or Games, with the same description key as on the home page.
+2. **About page** (`about.html`). One `<a class="row">` under Work, Personal or Games, with the same description key as on the home page.
    The story on top gives examples, not a list: change it only when the new product tells it better. The page speaks as a small
    team ("we"), not as one person. It is the only About page: games and products do not get their own.
 3. **Texts** (EN + PL) go to `STR` in `hub.js`, referenced with `data-i18n`. The long paragraphs of the About page
