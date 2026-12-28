@@ -562,7 +562,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
 @media (max-width:460px){
   .wrap{width:calc(100% - 32px)}
   .endbox{margin-inline:-8px;border-radius:30px;padding:30px 14px 14px}.cf{border-radius:22px;padding:20px 16px}.cf .two{grid-template-columns:minmax(0,1fr)}
-  .logo{font-size:1.32rem;gap:8px}.logo svg{width:32px;height:32px}.nav{gap:10px}.right{gap:7px}.lang{width:40px}.right .btn{padding:0 12px;font-size:.84rem}
+  .logo{font-size:1.32rem;gap:8px}.logo svg{width:32px;height:32px}.nav{gap:8px}.right{gap:6px}.lang{width:38px}.right .btn{padding:0 12px;font-size:.84rem}.btn .lng{display:none}.btn .sho{display:inline}
   .cta .btn{width:100%}.hero .btn-g{display:none}.hero{padding-top:87px}.eyebrow{margin-bottom:16px}.lead{margin-top:16px}.cta{margin-top:24px}.facts{margin-top:20px;gap:6px 16px;font-size:.88rem}
   .scene{--pw:262px;height:600px}.hang{width:128px}.h1{left:-9%}.h2{left:3%;width:120px}.h3{right:3%;width:122px}.h4{right:-9%;width:126px}
   .f1{width:104px;left:-3%}.f2{width:92px;right:-3%}
@@ -579,7 +579,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media (max-width:350px){
-  .btn .lng{display:none}.btn .sho{display:inline}
   .trio{padding:14px 8px 0;gap:6px}.trio figcaption{font-size:.72rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -631,6 +630,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
 <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 4 20 20M8.6 13.4A5.4 5.4 0 0 1 11 12M5 9.6A11 11 0 0 1 8 7.8M12.6 7A11 11 0 0 1 19 9.6M15.4 13.4A5.4 5.4 0 0 0 14 12.4M12 17.4H12.1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
 <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.4A4.4 4.4 0 0 1 6.6 9.6 5.8 5.8 0 0 1 17.8 10.6 3.9 3.9 0 0 1 17.4 18.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 11.4 12 4.5l8.2 6.9"/><path d="M6.2 9.6V19h11.6V9.6"/><path d="M10 19v-5.2h4V19"/></g></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6V4.8M12 19.2V21.4M2.6 12H4.8M19.2 12H21.4M5.4 5.4 6.9 6.9M17.1 17.1 18.6 18.6M18.6 5.4 17.1 6.9M6.9 17.1 5.4 18.6"/></g></symbol>
 <symbol id="i-meet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.4" r="3.8"/><path d="M3 20.2C3.4 15.8 6.2 13.8 10 13.8 11.2 13.8 12.2 14 13.2 14.4M14.6 18.2 16.8 20.4 21.2 15.6"/></g></symbol>
 <symbol id="i-party" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 20.6 8 8.4 15.6 16ZM13.6 9.4C14.8 8.2 14.6 6.4 13.4 5.4M15.4 11.4C16.8 10 19 10.2 20.4 11.6M17.8 3.4V6M16.5 4.7H19.1M20.4 16.4V18.4"/></g></symbol>
@@ -652,6 +652,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
       <a href="#pytania">Pytania</a>
     </nav>
     <div class="right">
+      <a class="lang" href="https://gamestheory.org/?lang=pl" aria-label="Games Theory: wszystkie gry i aplikacje" title="Games Theory: wszystkie gry i aplikacje"><svg width="20" height="20" aria-hidden="true"><use href="#i-home"/></svg></a>
       <a class="lang" href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a>
       <button class="lang theme" type="button" id="theme" aria-pressed="false" aria-label="Ciemny motyw" title="Jasny lub ciemny motyw"><svg class="moony" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sunny" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <a class="btn btn-g btn-s" href="#kontakt"><span class="lng">Chcę testować</span><span class="sho">Testuję</span></a>

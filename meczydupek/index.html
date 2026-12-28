@@ -115,13 +115,16 @@
   .lang { font-size: .85rem; font-weight: 700; letter-spacing: .06em; color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line-2); }
   .lang:hover { color: var(--strong); border-color: var(--violet); }
   .nav-right .lang { display: inline-grid; place-items: center; min-width: 40px; height: 38px; padding: 0 10px; border-radius: 10px; }
+  .nav-right .home { padding: 0; }
+  .home svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .theme { display: none; padding: 0; background: none; font: inherit; cursor: pointer; }
   .js .nav-right .theme { display: inline-grid; padding: 0; }
   .theme svg { width: 19px; height: 19px; display: block; }
   .theme .moon, :root[data-theme="light"] .theme .sun { display: none; }
   :root[data-theme="light"] .theme .moon { display: block; }
-  @media (max-width: 1120px) { .nav-links { display: none; } }
+  @media (max-width: 1190px) { .nav-links { display: none; } }
   @media (max-width: 640px) { .nav { gap: 10px; } .nav-right { gap: 8px; } .nav-right .btn-ghost, .logo small { display: none; } }
+  @media (max-width: 480px) { .nav-right { gap: 6px; } .nav-right .lang { min-width: 36px; height: 36px; padding: 0; } .nav-right .btn { padding: 8px 11px; font-size: .86rem; } .logo { gap: 7px; font-size: 1.05rem; } .logo-mark { width: 28px; height: 28px; } }
   @media (max-width: 389px) { .nav-right .btn { display: none; } }
 
   .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 1rem; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s, border-color .15s; font-family: var(--sans); }
@@ -501,6 +504,7 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-right">
+      <a class="lang home" href="https://gamestheory.org/?lang=pl" aria-label="Games Theory: wszystkie gry i aplikacje" title="Games Theory: wszystkie gry i aplikacje"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.8 11.4 12 4.5l8.2 6.9"/><path d="M6.2 9.6V19h11.6V9.6"/><path d="M10 19v-5.2h4V19"/></svg></a>
       <button class="lang theme" id="theme" type="button" aria-pressed="false" aria-label="Jasny motyw" title="Jasny lub ciemny motyw"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M2.5 12h2.2M19.3 12h2.2M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13.4A8.6 8.6 0 1 1 10.6 3.5a6.8 6.8 0 0 0 9.9 9.9Z"/></svg></button>
       <a class="lang" href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a>
       <a class="btn btn-ghost btn-sm" href="#contact">Kontakt</a>

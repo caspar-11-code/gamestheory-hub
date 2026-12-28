@@ -12,15 +12,15 @@
 # no external origins). They need inline styles/scripts, so they get their own CSP.
 /shaffe/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-qyAo/DHtt02bLbRlpHnRUXKYKC08TUCYzLCyEa96904='; script-src 'self' 'sha256-M3OL2lEPzcPwH5eeXlPY8KIFRwHnpIP+zTMal26wsGU=' 'sha256-MTgb9/6+ekOa3N4aBc/G4kQsl9Cw86o1IiOaLITSbBc=' 'sha256-Miq/PWMwVIgq02Bjx1YdS4kn3w8i3/u3S/eejYtu3bI='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-TJ981rq11oEuxEjMTsZzCyuEyfDv/svo9zST4DErgx0='; script-src 'self' 'sha256-M3OL2lEPzcPwH5eeXlPY8KIFRwHnpIP+zTMal26wsGU=' 'sha256-MTgb9/6+ekOa3N4aBc/G4kQsl9Cw86o1IiOaLITSbBc=' 'sha256-Miq/PWMwVIgq02Bjx1YdS4kn3w8i3/u3S/eejYtu3bI='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 /acceptry/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-3Cfg5zHpDTgWKh2a4tp4KOvZ83hGh3A8xXYOgs0G0ZQ=' 'sha256-pZ9yAYMau5EyNvZiBWMmZnO2BDdRrbrHZPgPnQcke6c='; script-src 'self' 'sha256-W3k+ZXXzKVZg4fPtj8TpNqtcD+2VoPJ8Fy9nrx3AB7A=' 'sha256-zYVwcCISjZphLLne3GmUcmMLR57drizPGD/ZaaSn878='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-3Cfg5zHpDTgWKh2a4tp4KOvZ83hGh3A8xXYOgs0G0ZQ=' 'sha256-yVs6McJUpvY0UYv0yiss6uqVMG9kzUFAGo/RFtVVK6A='; script-src 'self' 'sha256-W3k+ZXXzKVZg4fPtj8TpNqtcD+2VoPJ8Fy9nrx3AB7A=' 'sha256-zYVwcCISjZphLLne3GmUcmMLR57drizPGD/ZaaSn878='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 /meczydupek/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-FJzFLMQns8ziscVil66elpCedtxgScnC+77aiE9oji0='; script-src 'self' 'sha256-0hh2wThoZkjNaSJDBKisoVrDhU7/8vclHDqM3/un23M=' 'sha256-8PjGsYVdActplmhSnYAp5abmwrMIjolOrEUwo1bPQx0=' 'sha256-zFN+t4fHS0evffEg/F897F7JXWpHUbV0t4AR38yE4Xw='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-PXwjqawb1ZXejoDt/9NwvtoajesxXC1E2r6BvI+EZYQ='; script-src 'self' 'sha256-0hh2wThoZkjNaSJDBKisoVrDhU7/8vclHDqM3/un23M=' 'sha256-8PjGsYVdActplmhSnYAp5abmwrMIjolOrEUwo1bPQx0=' 'sha256-zFN+t4fHS0evffEg/F897F7JXWpHUbV0t4AR38yE4Xw='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 # Clickable admin-panel demo: plain HTML with external CSS/JS only (no inline code, no requests),
 # so it gets a stricter policy than the landing page above, and stays out of search results.

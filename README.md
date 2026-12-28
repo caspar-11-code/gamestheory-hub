@@ -62,8 +62,10 @@ Both the home page and the About page list every product, so a new one always go
 4. **Address.** A folder of this site: its pages in `sitemap.xml` and the folder in `FOLDERS` in `tools/csp.py`. A new subdomain:
    one more `Canonical` line in `/.well-known/security.txt`, here and in every game.
 5. The list at the top of this file and the `?v=` numbers of the changed files.
-6. **For search engines and AI assistants:** a few facts in `PRODUCTS` in `tools/guides.py`, then `python tools/ai.py` (next chapter).
-7. `python tools/products.py` tells what is still missing. Then commit and push, Cloudflare Pages deploys automatically.
+6. **The way back.** Every game and product page has a home tile in its top bar (the house icon, next to theme and language) that
+   leads to `https://gamestheory.org/?lang=` with the language of the page, labelled as the link to all games and apps.
+7. **For search engines and AI assistants:** a few facts in `PRODUCTS` in `tools/guides.py`, then `python tools/ai.py` (next chapter).
+8. `python tools/products.py` tells what is still missing. Then commit and push, Cloudflare Pages deploys automatically.
 
 The same goes for changes: a new name, a new address, or a product that is out and loses its "Coming soon" tag.
 

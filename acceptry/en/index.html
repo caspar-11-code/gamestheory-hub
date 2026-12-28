@@ -51,6 +51,7 @@ p{max-width:64ch;text-wrap:pretty}
 .top nav a,.lang{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px}
 .top nav a:hover,.lang:hover{text-decoration:underline}
 .lang{font-weight:600}
+.home{min-width:44px;justify-content:center;margin:0 -20px 0 -10px}.home svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 .hero{padding-top:clamp(28px,4vw,56px)}
 .lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--g);align-items:first baseline}
@@ -229,6 +230,7 @@ footer p{font-size:15px;color:var(--dim)}
 <header class="top plane"><div class="in">
 <a class="logo" href="https://gamestheory.org/acceptry/en/"><svg viewBox="0 0 150 34" role="img" aria-label="Acceptry"><path d="M4 11 16 25M16 11 4 25M0 31H148" fill="none" stroke="currentColor" stroke-width="2.6"/><text x="25" y="25" font-size="26" font-weight="600" letter-spacing="-.6" fill="currentColor" textLength="112">Acceptry</text></svg></a>
 <nav aria-label="Acceptry"><a href="#how">How it works</a><a href="#report">The report</a><a href="#companies">For companies</a></nav>
+<a class="lang home" href="https://gamestheory.org/?lang=en" aria-label="Games Theory: all games and apps" title="Games Theory: all games and apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 11.4 12 4.5l8.2 6.9"/><path d="M6.2 9.6V19h11.6V9.6"/><path d="M10 19v-5.2h4V19"/></svg></a>
 <a class="lang" href="../" hreflang="pl" lang="pl" aria-label="Wersja polska">PL</a>
 </div></header>
 <main id="main">
@@ -291,7 +293,7 @@ footer p{font-size:15px;color:var(--dim)}
 </form>
 </div></section>
 </main>
-<footer><div class="in"><p>Acceptry is made by <a href="https://gamestheory.org/">Games Theory</a></p><p>© 2026 KWH</p></div></footer>
+<footer><div class="in"><p>Acceptry is made by <a href="https://gamestheory.org/">Games Theory</a></p><p><a href="https://gamestheory.org/?lang=en">← See our other games and apps</a></p><p>© 2026 KWH</p></div></footer>
 <script>
 {
   const run = document.getElementById('run'), sw = document.getElementById('sw');
