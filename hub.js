@@ -375,6 +375,14 @@ License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/gamesth
       document.querySelectorAll(".card__art, .poster__art").forEach((el) => io.observe(el));
     }
 
+    // Coming back with the browser's Back button: the page still thinks the mouse is over the stage that was clicked.
+    // It rests until the mouse really moves.
+    addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      document.querySelectorAll(".poster:hover, .card:hover").forEach((el) => el.classList.add("rest"));
+      addEventListener("pointermove", () => document.querySelectorAll(".rest").forEach((el) => el.classList.remove("rest")), { once: true });
+    });
+
     // privacy & legal notice (informational: functional storage needs no consent)
     const pm = document.getElementById("modal-privacy");
     const openPrivacy = () => { if (pm && typeof pm.showModal === "function") pm.showModal(); };
