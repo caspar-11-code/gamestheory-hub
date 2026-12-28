@@ -29,7 +29,7 @@ Stages stand side by side with their artwork from 640 px up; below that the artw
 the whole stage, the second link stays clickable above it.
 
 Every artwork plays a short scene on hover and on keyboard focus (`:focus-visible`). After the browser's Back button
-the stage that was clicked rests until the mouse moves (`pagehide` and `.rest` in `hub.js`). A touch screen has no hover, so there `hub.js` adds
+the stages rest until the mouse moves or a key is pressed (`pagehide` and `.rest` in `hub.js`). A touch screen has no hover, so there `hub.js` adds
 `.live` to the stage or tile whose artwork is in the middle of the screen. Nothing moves with reduced motion.
 
 ## Themes
