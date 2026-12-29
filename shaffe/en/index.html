@@ -21,6 +21,27 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF7F0">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SHAFFÈ",
+  "alternateName": "SHAFFE",
+  "description": "Capsule wardrobe app: describe the occasion and it picks an outfit from the clothes you already own, for the weather, the dress code and your colouring. Open beta, in Polish for now. No account, photos stay on the phone.",
+  "url": "https://gamestheory.org/shaffe/en/",
+  "image": "https://gamestheory.org/shaffe/og-shaffe-en.jpg",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Android 8.0+",
+  "softwareVersion": "0.5.0",
+  "fileSize": "16 MB",
+  "downloadUrl": "https://github.com/caspar-11-code/shaffe/releases/latest/download/SHAFFE.apk",
+  "releaseNotes": "https://github.com/caspar-11-code/shaffe/releases",
+  "inLanguage": "pl",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "publisher": { "@type": "Organization", "name": "Games Theory", "url": "https://gamestheory.org/" }
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233F5B42'/%3E%3Cg fill='none' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M29.5 28V25.5C29.5 23 33.7 22 33.7 18.4A4.2 4.2 0 0 0 25.3 18.4M29.5 28 45.5 37.5H13.5Z' stroke='%23FAF7F0'/%3E%3Cpath d='M13.5 37.5V39.5A11.5 11.5 0 0 0 25 51H34A11.5 11.5 0 0 0 45.5 39.5V37.5M45.5 40.5H47A4.25 4.25 0 0 1 47 49H43.7' stroke='%23F2DEC8'/%3E%3C/g%3E%3C/svg%3E">
 <script>(function (d) { d.classList.add('js'); try { if (localStorage.getItem('shaffe-theme') === 'dark') { d.dataset.theme = 'dark'; document.querySelector('meta[name=theme-color]').content = '#161511'; } } catch (e) {} })(document.documentElement)</script>
 <style>
@@ -293,6 +314,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 @keyframes drop{from{opacity:0;transform:translateY(-16px) scale(.92)}}
 .cap{position:absolute;transform:translateX(-50%);font-size:.8rem;line-height:1.2;color:var(--cap);text-align:center;pointer-events:none;white-space:nowrap}
 .cap b{display:block;color:var(--cap-b);font-size:.84rem}
+.cap i{font-style:normal}
 @container (max-width:560px){.cap{font-size:.74rem}.cap b{font-size:.8rem}}
 .ghost{position:absolute;left:4%;top:16%;width:24%;border:1.6px dashed var(--dash);border-radius:18px;padding:22px 10px;text-align:center;font-size:.88rem;color:var(--cap);line-height:1.35}
 .tip{display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;padding:10px 18px 18px;font-size:.97rem;line-height:1.45;color:var(--cap);text-align:center}
@@ -306,9 +328,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .step{display:flex;flex-direction:column;justify-content:center;min-height:min(76vh,640px);padding:30px 0}
 .step h3{font-size:clamp(1.65rem,2.8vw,2.3rem);line-height:1.14}
 .step>p{margin-top:16px;font-size:1.1rem;color:var(--taupe);max-width:31em;text-wrap:pretty}
-.step ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:11px;max-width:32em}
-.step li{display:flex;gap:11px;font-size:1rem;color:var(--ink)}
-.step li svg{width:21px;height:21px;color:var(--sage);flex:none;margin-top:3px}
+.step>ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:11px;max-width:32em}
+.step>ul li{display:flex;gap:11px;font-size:1rem;color:var(--ink)}
+.step>ul li svg{width:21px;height:21px;color:var(--sage);flex:none;margin-top:3px}
 .dock{position:sticky;top:96px;height:max-content;display:grid;place-items:center;--pw:314px;background:radial-gradient(closest-side,rgb(var(--dock)),rgba(var(--dock),0));padding:14px 0}
 .shot{--pw:300px;display:grid;justify-content:center;margin-top:28px}
 .dock .shot{--pw:314px;grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateY(16px) scale(.985);transition:opacity .45s,transform .45s,visibility 0s .45s}
@@ -457,6 +479,7 @@ button.big{cursor:pointer}button.big[aria-disabled=true]{background:var(--track)
 .checks svg{width:28px;height:28px;padding:6px;border-radius:50%;background:var(--mint);color:var(--sage-d)}
 .checks b{color:var(--ink)}
 .flow{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--sh)}
+.flow .fine{text-align:left}
 .dev{border:2px solid var(--sage);border-radius:22px;padding:20px;background:var(--dev)}
 .dev h3,.net h3{font-size:1.16rem;display:flex;align-items:center;gap:10px}
 .dev h3 svg,.net h3 svg{width:24px;height:24px;color:var(--sage)}
@@ -466,6 +489,25 @@ button.big{cursor:pointer}button.big[aria-disabled=true]{background:var(--track)
 .wire svg{width:44px;height:64px;color:var(--brown)}
 .net{border:1.6px dashed var(--dash);border-radius:22px;padding:18px 20px}
 .net .pills span{border-color:var(--line);color:var(--off);text-decoration:line-through;text-decoration-color:var(--bad);font-weight:500}
+
+/* otwarta beta: pobieranie i instalacja */
+.beta .wrap{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(30px,5vw,72px);align-items:start}
+.beta .tag{display:inline-block;margin-bottom:18px;padding:6px 14px;border-radius:999px;background:var(--olive);color:var(--badge);font-size:.88rem;font-weight:700}
+.beta .say>p{margin-top:18px;font-size:1.13rem;color:var(--taupe);text-wrap:pretty}
+.beta .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:14px 20px;margin-top:28px}
+.beta .meta{margin-top:16px;font-size:.93rem;color:var(--fine)}
+.beta .meta a{color:var(--sage-d)}
+.beta .steps{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,34px);box-shadow:var(--sh-s)}
+.beta .steps ol{list-style:none;counter-reset:k;margin:20px 0 0;padding:0;display:grid;gap:18px}
+.beta .steps li{counter-increment:k;display:grid;grid-template-columns:34px 1fr;gap:14px;color:var(--taupe)}
+.beta .steps li::before{content:counter(k);width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--sage-d);font-weight:700;display:grid;place-items:center}
+.beta .steps b{color:var(--ink)}
+.beta .steps .stay{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:.95rem;color:var(--taupe)}
+.beta .has{grid-column:1/-1;padding-top:clamp(26px,3.4vw,40px);border-top:1px solid var(--line)}
+.beta .has .checks{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(22px,3vw,40px);margin-top:22px}
+@media (max-width:1040px){.beta .has .checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.beta .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.beta .has .checks{grid-template-columns:minmax(0,1fr);gap:17px}}
 
 /* pytania */
 .faq{display:grid;gap:12px;max-width:860px;margin-inline:auto}
@@ -524,6 +566,7 @@ button.big{cursor:pointer}button.big[aria-disabled=true]{background:var(--track)
 footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:var(--taupe)}
 .foot{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
 
+html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu byłaby pustym polem */
 .js .rv{transform:translateY(26px);transition:transform .7s cubic-bezier(.2,.8,.3,1)}
 .js .rv.in{transform:none}
 
@@ -570,7 +613,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   .quiz{min-height:508px}
   .qz-a.four{grid-template-columns:1fr 1fr}.four button{grid-template-columns:46px minmax(0,1fr);align-content:center;align-items:center;justify-items:start;gap:8px;padding:8px 8px 8px 9px;text-align:left}.qz-a.four svg{width:46px}
   .qz-q.solo{min-height:72px}
-  .tell{padding:22px 16px 18px}.tell-ex{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}.tell-in{min-height:78px;padding:0 6px 0 15px;gap:10px;border-radius:17px}.tell-in textarea{padding:12px 0}.tell-ex button{font-size:.9rem;padding:7px 13px}.ctrl{padding:18px 16px 22px}.whybox{padding:22px 18px 26px}.pane{gap:20px}.occ{gap:8px}.occ button{min-height:66px;font-size:.9rem}.w-sum{gap:10px;padding:12px 12px 12px 15px;margin-inline:-4px}.w-sum b{font-size:1.12rem}.w-sum span{font-size:.84rem}.qz-a button{padding:10px 8px 12px;gap:4px}.qz-a svg{width:64px}.tabs button{font-size:.83rem;padding:14px 5px}.cap{font-size:0}.cap b{font-size:.7rem}.ghost{font-size:.74rem;padding:14px 6px}
+  .tell{padding:22px 16px 18px}.tell-ex{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}.tell-in{min-height:78px;padding:0 6px 0 15px;gap:10px;border-radius:17px}.tell-in textarea{padding:12px 0}.tell-ex button{font-size:.9rem;padding:7px 13px}.ctrl{padding:18px 16px 22px}.whybox{padding:22px 18px 26px}.pane{gap:20px}.occ{gap:8px}.occ button{min-height:66px;font-size:.9rem}.w-sum{gap:10px;padding:12px 12px 12px 15px;margin-inline:-4px}.w-sum b{font-size:1.12rem}.w-sum span{font-size:.84rem}.qz-a button{padding:10px 8px 12px;gap:4px}.qz-a svg{width:64px}.tabs button{font-size:.83rem;padding:14px 5px}.cap{font-size:0}.cap b{font-size:.7rem}.cap i{display:block;font-size:.68rem}.ghost{font-size:.74rem;padding:14px 6px}
   .side header{padding:14px 16px}.mk{width:27px;height:27px;font-size:.85rem}
   .hist{padding:0 14px}.cats{flex-wrap:wrap;gap:12px}.cats svg:nth-child(n){flex:0 0 68px;padding:9px;transform:none}.bento .b7:first-child .art{height:196px}
 }
@@ -583,28 +626,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<!-- structured data, tools/ai.py -->
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "MobileApplication",
- "name": "SHAFFÈ",
- "applicationCategory": "LifestyleApplication",
- "operatingSystem": "Android",
- "description": "Capsule wardrobe app: describe the occasion and it picks outfits from the clothes you already own, for the weather, the dress code and your colouring. No account, photos stay on the phone. In testing before the first public version.",
- "url": "https://gamestheory.org/shaffe/en/",
- "inLanguage": [
-  "en",
-  "pl"
- ],
- "publisher": {
-  "@type": "Organization",
-  "name": "Games Theory",
-  "url": "https://gamestheory.org/"
- }
-}
-</script>
-<!-- /structured data -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -629,6 +650,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
 <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.4H13"/></g></symbol>
 <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 4 20 20M8.6 13.4A5.4 5.4 0 0 1 11 12M5 9.6A11 11 0 0 1 8 7.8M12.6 7A11 11 0 0 1 19 9.6M15.4 13.4A5.4 5.4 0 0 0 14 12.4M12 17.4H12.1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
 <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.4A4.4 4.4 0 0 1 6.6 9.6 5.8 5.8 0 0 1 17.8 10.6 3.9 3.9 0 0 1 17.4 18.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-get" viewBox="0 0 24 24"><path d="M12 3.5V15M6.8 10.2 12 15.4 17.2 10.2M4.5 20H19.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 11.4 12 4.5l8.2 6.9"/><path d="M6.2 9.6V19h11.6V9.6"/><path d="M10 19v-5.2h4V19"/></g></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6V4.8M12 19.2V21.4M2.6 12H4.8M19.2 12H21.4M5.4 5.4 6.9 6.9M17.1 17.1 18.6 18.6M18.6 5.4 17.1 6.9M6.9 17.1 5.4 18.6"/></g></symbol>
@@ -655,7 +677,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
       <a class="lang" href="https://gamestheory.org/?lang=en" aria-label="Games Theory: all games and apps" title="Games Theory: all games and apps"><svg width="20" height="20" aria-hidden="true"><use href="#i-home"/></svg></a>
       <a class="lang" href="../index.html" hreflang="pl" lang="pl" aria-label="Wersja polska">PL</a>
       <button class="lang theme" type="button" id="theme" aria-pressed="false" aria-label="Dark theme" title="Light or dark theme"><svg class="moony" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sunny" aria-hidden="true"><use href="#i-sun"/></svg></button>
-      <a class="btn btn-g btn-s" href="#kontakt"><span class="lng">Early access</span><span class="sho">Join</span></a>
+      <a class="btn btn-g btn-s" href="#beta"><span class="lng">Get the beta</span><span class="sho">Get it</span></a>
     </div>
   </div>
 </header>
@@ -669,10 +691,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
       <p class="lead">You don’t need a fuller wardrobe, just a capsule one. SHAFFÈ builds it from what you already own: describe the occasion and it picks an outfit for the weather, the dress code and your colouring.</p>
       <div class="cta">
         <a class="btn btn-p" href="#wyprobuj">Try it now <svg width="19" height="19" aria-hidden="true"><use href="#i-back" transform="rotate(270 9.5 9.5)"/></svg></a>
-        <a class="btn btn-g" href="#jak">See the app</a>
+        <a class="btn btn-g" href="#beta"><svg width="20" height="20" aria-hidden="true"><use href="#i-get"/></svg>Get it for Android</a>
       </div>
       <ul class="facts">
-        <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Coming to Android (8.0+)</li>
+        <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Open beta for Android</li>
         <li><svg aria-hidden="true"><use href="#i-off"/></svg>Works offline</li>
         <li><svg aria-hidden="true"><use href="#i-lock"/></svg>No account, no ads</li>
       </ul>
@@ -710,7 +732,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
 
 <section class="sec try" id="wyprobuj" aria-labelledby="t-try"><div class="wrap">
   <div class="head c rv"><h2 id="t-try">Say where you’re going. SHAFFÈ does the rest.</h2>
-    <p>Describe the occasion in a plain sentence and get three outfits, each with a short “why”. Don’t like one item? Tap it and the rest will follow. You can also tick what’s in your wardrobe and see how many occasions it covers.</p></div>
+    <p>Describe the occasion in a plain sentence and get three outfits, each with a short “why”. Don’t like one item? Tap it and the rest will follow. You can also tick what’s in your wardrobe and see how many occasions it covers.</p>
+    <noscript><p class="fine">This trial needs JavaScript. You can read how the app works below without it.</p></noscript></div>
   <div class="play rv">
     <div class="tell" id="tell">
       <label class="lbl" for="tell-in">Describe the occasion</label>
@@ -721,6 +744,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
         <button type="button" data-t="18">Saturday at 4 pm, outdoor wedding, black tie</button>
         <button type="button" data-t="4">Client meeting in Krakow tomorrow morning</button>
         <button type="button" data-t="11">Dinner on Friday at 7 in the evening</button>
+        <button type="button" data-t="8">Bowling with friends on Friday at 6 pm</button>
         <button type="button" data-t="12">Hiking trail on Sunday morning</button>
         <button type="button" data-t="14">Thursday, flight at 6:40</button>
         <button type="button" data-t="9">Gym after work</button>
@@ -772,7 +796,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     </div></div>
     <div class="whybox" aria-live="polite"><div class="why-h"><h3>Why this one?</h3><span class="sure"><svg aria-hidden="true"><use href="#i-seal"/></svg><b id="p-sure"></b></span></div><ul id="p-why"></ul></div>
   </div>
-  <p class="fine">A simplified trial with drawn clothes. The app works with your own wardrobe and the full set of rules, and its test version reads descriptions in Polish.</p>
+  <p class="fine">A simplified trial with drawn clothes. The app works with your own wardrobe and the full set of rules. For now it reads descriptions in Polish.</p>
 </div></section>
 
 <section class="sec" id="jak" aria-labelledby="t-how"><div class="wrap">
@@ -780,8 +804,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     <p>You start with what you have. Nothing to buy, and no need to photograph everything at once.</p></div>
   <div class="story" id="story"><div class="steps">
     <article class="step"><h3>Add your clothes. With photos or without.</h3>
-      <p>Photograph your favourites and go through the rest step by step: type, fabric, colour, done.</p>
+      <p>Photograph a favourite and the app reads its colours. Go through the rest step by step: type, fabric, colour, done.</p>
       <ul><li><svg aria-hidden="true"><use href="#i-ck"/></svg>Tick several colours at once. Each is added as a separate item.</li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg>You can also say or type what an item is like. SHAFFÈ fills in its details.</li>
         <li><svg aria-hidden="true"><use href="#i-ck"/></svg>From hats to shoes, watches and everyday carry.</li></ul>
       <div class="shot"><div class="phone"><div class="scr"><div class="sb" aria-hidden="true"><i></i><u></u></div>
         <div class="bar"><svg aria-hidden="true"><use href="#i-back"/></svg>Basics</div>
@@ -798,18 +823,19 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
       <p>A short survey about your eyes, hair and complexion. You can also tap points on your own photo: the app reads the colours and asks you to confirm.</p>
       <ul><li><svg aria-hidden="true"><use href="#i-ck"/></svg>Colours near your face count more than the colour of your shoes.</li>
         <li><svg aria-hidden="true"><use href="#i-ck"/></svg>No face recognition. You have the final say.</li></ul>
+      <!-- Osoba jest zmyślona: cechy z SampleProfile.kt, a kolory policzone dla niej silnikiem aplikacji (landing/WWW.md). -->
       <div class="shot" aria-hidden="true"><div class="phone"><div class="scr"><div class="sb"><i></i><u></u></div>
         <div class="bar nb">Profile</div>
         <div class="pad even"><div class="sect">Your features</div>
-          <div class="lst"><div><i style="--c:#A8672A"></i><span><b>Eyes</b><small>Amber · your answer</small></span></div><div><i style="--c:#33231A"></i><span><b>Hair</b><small>Dark brown · estimated from a photo</small></span><i class="dot"></i></div><div><i style="--c:#E9C7A6"></i><span><b>Complexion</b><small>Fair · your answer</small></span></div><div><i style="--c:linear-gradient(90deg,#33231A 50%,#E9C7A6 50%)"></i><span><b>Contrast</b><small>High</small></span></div></div>
+          <div class="lst"><div><i style="--c:#7E6A3A"></i><span><b>Eyes</b><small>Hazel · your answer</small></span></div><div><i style="--c:#6B4A32"></i><span><b>Hair</b><small>Medium brown · estimated from a photo</small></span><i class="dot"></i></div><div><i style="--c:#F0D8C2"></i><span><b>Complexion</b><small>Very fair · your answer</small></span></div><div><i style="--c:linear-gradient(90deg,#6B4A32 50%,#F0D8C2 50%)"></i><span><b>Contrast</b><small>High</small></span></div></div>
           <div class="sect">Good near your face</div>
-          <div class="pal"><span style="--c:#24453A"><i></i>Bottle green</span><span style="--c:#7A2E35"><i></i>Burgundy</span><span style="--c:#DCCFB8"><i></i>Cream</span><span style="--c:#2B3650"><i></i>Navy</span></div>
+          <div class="pal"><span style="--c:#6D4C33"><i></i>Brown</span><span style="--c:#5F6446"><i></i>Olive</span><span style="--c:#24453A"><i></i>Bottle green</span><span style="--c:#44464A"><i></i>Charcoal</span></div>
           <div class="sect">Better away from your face</div>
-          <div class="pal"><span class="no" style="--c:#C9CC7A"><i></i>Lime</span><span class="no" style="--c:#B9B6B0"><i></i>Ash grey</span><span class="no" style="--c:#E6B7C4"><i></i>Powder pink</span><span class="no" style="--c:#D9D3C2"><i></i>Ecru</span></div></div>
+          <div class="pal"><span class="no" style="--c:#C99A2E"><i></i>Mustard</span><span class="no" style="--c:#EBCB4B"><i></i>Yellow</span><span class="no" style="--c:#2F62B5"><i></i>Blue</span><span class="no" style="--c:#6C4591"><i></i>Purple</span></div></div>
         <div style="height:1.4em"></div></div></div></div>
     </article>
     <article class="step"><h3>Describe the occasion in one sentence.</h3>
-      <p>Type or dictate “outdoor wedding tomorrow at 4 pm”. The app picks the kind of occasion, the dress code, the day and the time, and the forecast loads for your area or any city you choose.</p>
+      <p>Type or dictate “outdoor wedding tomorrow at 4 pm”. The app picks the kind of occasion, the dress code, the day and the time, and the forecast loads for the place you choose.</p>
       <ul><li><svg aria-hidden="true"><use href="#i-ck"/></svg>Understands “black tie”, “casual”, “7 in the evening” and “with the dog”.</li>
         <li><svg aria-hidden="true"><use href="#i-ck"/></svg>Your phone analyses the text by itself. You can correct any field by hand.</li></ul>
       <div class="shot" aria-hidden="true"><div class="phone"><div class="scr"><div class="sb"><i></i><u></u></div>
@@ -844,7 +870,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
 </div></section>
 
 <section class="sec duel" aria-labelledby="t-duel"><div class="wrap">
-  <div class="head c rv"><h2 id="t-duel">The <em>belt</em> makes the difference.</h2>
+  <div class="head c rv"><h2 id="t-duel"><em>Accessories</em> make the difference.</h2>
     <p>The blazer, shirt and trousers are identical on both sides. Only three small things changed, and SHAFFÈ checks them for you.</p></div>
   <div class="pair rv">
     <div class="side no"><header><svg aria-hidden="true"><use href="#i-no"/></svg>Almost right</header><div class="mini" role="img" aria-label="Black belt with brown shoes, sports socks, pocket square in the same pattern as the tie">
@@ -882,8 +908,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     <article class="b lrn rv">
       <div class="txt"><h3>You learn from each other</h3>
         <p>Under every outfit there is a short “Why this one?”. After a few mornings the rules become a habit and getting dressed takes less and less time. See how many you already know: there are 36 questions in the pool, five per round.</p>
-        <div class="back"><div><b>SHAFFÈ learns about you</b><span class="soon">planned</span></div><span class="stars" aria-hidden="true">★★★★☆</span>
-          <p>Today you rate outfits with stars and return to your favourites. Later the ratings will tell the app what you like.</p></div></div>
+        <div class="back"><div><b>SHAFFÈ learns about you</b></div><span class="stars" aria-hidden="true">★★★★☆</span>
+          <p>You rate outfits and turn down the wrong ones with one tap, saying why. The next suggestions get closer to what you like, but nothing disappears from your wardrobe.</p></div></div>
       <div class="quiz" id="quiz" role="group" aria-label="A short quiz about the rules"></div>
     </article>
   </div>
@@ -893,34 +919,67 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   <div class="rv"><h2 id="t-priv">Your wardrobe never leaves your phone.</h2>
     <ul class="checks">
       <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>No account, no server.</b> Outfits and colour analysis are computed on your device.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>No face recognition.</b> From a photo the app only reads colours at the points you tap.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Backups on your terms.</b> Save your wardrobe to a file whenever and wherever you like.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>No face recognition.</b> From a photo the app only reads colours: of the item in the frame or at the points you tap.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Backups on your terms.</b> Copies on the phone are made automatically. Save your wardrobe to a file whenever and wherever you like.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Delete it whenever you want.</b> The wardrobe, the history, the appearance profile, or everything at once.</span></li>
     </ul></div>
   <div class="flow rv">
     <div class="dev"><h3><svg aria-hidden="true"><use href="#i-lock"/></svg>Stays on your phone</h3><div class="pills"><span>Photos</span><span>Wardrobe</span><span>Appearance profile</span><span>History</span><span>Ratings</span></div></div>
-    <div class="wire"><svg viewBox="0 0 44 64" aria-hidden="true"><path d="M22 4V54M13 46 22 56 31 46" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/></svg><span>Only the forecast request: a location rounded to about 1&nbsp;km, or a city name.</span></div>
+    <div class="wire"><svg viewBox="0 0 44 64" aria-hidden="true"><path d="M22 4V54M13 46 22 56 31 46" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/></svg><span>Only the weather request: the place name you type and its position rounded to about 1&nbsp;km.</span></div>
     <div class="net"><h3><svg aria-hidden="true"><use href="#i-cloud"/></svg>Internet</h3><div class="pills"><span>Photos</span><span>Account</span><span>Ads</span><span>Tracking</span></div></div>
+    <p class="fine">Dictation is handled by your phone’s own speech service. The app only receives the text.</p>
   </div>
+</div></section>
+
+<section class="sec beta" id="beta" aria-labelledby="t-beta"><div class="wrap">
+  <div class="say rv"><span class="tag">Open beta</span>
+    <h2 id="t-beta">Freshly brewed. Have a taste.</h2>
+    <p>SHAFFÈ works and has been tested on a real wardrobe. Before we call it finished we want to see how it handles others. Download it for free, add a few clothes and tell us what went wrong.</p>
+    <div class="cta"><a class="btn btn-p" href="https://github.com/caspar-11-code/shaffe/releases/latest/download/SHAFFE.apk" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#i-get"/></svg>Download the APK</a>
+      <a href="https://github.com/caspar-11-code/shaffe/releases" target="_blank" rel="noopener noreferrer">All versions and changes</a></div>
+    <p class="meta">Version 0.5.0, 16&nbsp;MB, Android 8.0 or newer. Hosted on GitHub. <b>The app itself is in Polish for now</b>, an English version is next.</p>
+    <ul class="checks">
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>There is a sample wardrobe.</b> You can try the suggestions before adding anything of your own.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Expect a few bugs.</b> Write to us from the app: Settings, “Wyślij uwagi” (send feedback).</span></li>
+    </ul></div>
+  <div class="steps rv"><h3>Installed in two minutes</h3>
+    <ol>
+      <li><span><b>Open the downloaded file</b> SHAFFE.apk from the notification or your Downloads folder.</span></li>
+      <li><span><b>Allow the installation.</b> Android asks about “Install unknown apps” for your browser or file manager, because the file does not come from Google Play.</span></li>
+      <li><span><b>Samsung blocks it?</b> Turn off Auto Blocker for a moment (Settings, Security and privacy) and turn it back on once SHAFFÈ is installed.</span></li>
+      <li><span><b>Google Play Protect warns you?</b> It doesn’t know this app yet. Choose “More details”, then “Install anyway”.</span></li>
+    </ol>
+    <p class="stay">Install a new version over the old one without uninstalling: your wardrobe stays where it is.</p></div>
+  <div class="has rv"><h3>What version 0.5.0 already does</h3>
+    <ul class="checks">
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Understands a description.</b> Say or type what an item is like, in Polish for now, check what was recognised and save it.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Adds an item from a photo.</b> It reads the colours from the frame and you confirm them.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Remembers how dressy.</b> Everyday outfits are casual. You can set your own level for every occasion.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Shares an outfit as an image.</b> Just the photos, or a card with a list of items. No dates, places or ratings.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Makes its own copies.</b> After changes, at most once a day, in the phone’s storage.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Deletes data on request.</b> You choose what, see a summary and only then confirm.</span></li>
+    </ul></div>
 </div></section>
 
 <section class="sec" id="pytania" aria-labelledby="t-faq"><div class="wrap">
   <div class="head c rv"><h2 id="t-faq">Straight answers, no froth.</h2></div>
   <div class="faq rv">
     <details><summary>Do I have to photograph my whole wardrobe?</summary><p>No. Start with a few photos or none at all. In step-by-step mode you pick the type, fabric and colours, and SHAFFÈ uses them right away.</p></details>
-    <details><summary>Does it work offline?</summary><p>Yes. The internet is only used to fetch the forecast. Without it you type in the temperature and everything else works the same.</p></details>
+    <details><summary>Does it work offline?</summary><p>Yes. The internet is only used for the forecast and for finding a place. Without it the app uses the last saved forecast or goes by the season, and you can type in the temperature yourself. Everything else works the same. Dictation is handled by your phone’s own speech service, so it depends on that service whether it needs a connection.</p></details>
     <details><summary>What if I don’t like a suggestion?</summary><p>Swap a single item, lock the ones you want to keep, or switch to a more daring mode. Every suggestion comes with a reason, so you know where it came from.</p></details>
     <details><summary>Who is SHAFFÈ for?</summary><p>Menswear first, because the engine knows the rules of classic menswear: from a tie that suits the collar to a belt that matches the shoes.</p></details>
-    <details><summary>When can I download it?</summary><p>It is being tested on a real wardrobe right now. The first public Android version will appear on this page. The test version speaks Polish; the screens shown here are translated for you. Want to try it sooner? <a href="#kontakt">Write to us</a>.</p></details>
+    <details><summary>What does “open beta” mean?</summary><p>Anyone can download the app, for free. The main features work, but there will be bugs and some things will still change. The beta speaks Polish; the screens shown here are translated for you. <a href="#beta">Get the beta</a> and send us your thoughts from the app or <a href="#kontakt">from this page</a>.</p></details>
+    <details><summary>Will an update delete my wardrobe?</summary><p>Not if you install the new version over the old one. Uninstalling removes the data from your phone, including the automatic copies, so save a backup to a file first.</p></details>
   </div>
 </div></section>
 
 <section class="end" id="kontakt" aria-labelledby="t-end"><div class="wrap"><div class="endbox rv">
   <div class="say"><svg class="mark" viewBox="0 0 220 210" aria-hidden="true"><g class="steam" fill="none" stroke="#D5E3CC" stroke-width="4" stroke-linecap="round" opacity=".75"><path d="M54 74Q46 62 54 50T54 26"/><path d="M168 74Q160 62 168 50T168 26"/><path d="M190 88Q184 78 190 68T190 50"/></g><g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M106 84V74C106 65 121 62 121 49A14.6 14.6 0 0 0 92 49M106 84 163 118H49Z" stroke="#FAF7F0"/><path d="M49 118V125A41 41 0 0 0 90 166H122A41 41 0 0 0 163 125V118M163 129H168A15 15 0 0 1 168 159H157" stroke="#F2DEC8"/><path d="M46 190H166" stroke="#F2DEC8" opacity=".7"/></g></svg>
-    <h2 id="t-end">SHAFFÈ is brewing.</h2>
-    <p>Want a taste before launch? Write to us and we’ll get back to you when the app is ready for its first users.</p>
+    <h2 id="t-end">How does it taste?</h2>
+    <p>Something broken, something missing, or a suggestion that made you laugh? Tell us. That is what a beta is for.</p>
     <ul class="checks">
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span>SHAFFÈ on your phone before launch</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span>Your feedback goes straight to the maker</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span>We read every message ourselves</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span>Your feedback comes straight to us</span></li>
       <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span>We only write back about this, no newsletter</span></li>
     </ul>
     <div class="cta"><button class="btn btn-g" type="button" id="share">Send it to a friend</button></div></div>
@@ -929,7 +988,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
       <label>Your name<input name="name" autocomplete="name" required maxlength="80" aria-describedby="cf-err"><span class="err" id="cf-err">Add your name so we know who to reply to.</span></label>
       <label>Phone <span>(optional)</span><input name="phone" autocomplete="off" maxlength="60" placeholder="e.g. Samsung Galaxy S24"></label>
       <label>Whose wardrobe?<select name="who"><option value="">Choose…</option><option>Menswear</option><option>Womenswear</option><option>Both</option></select></label>
-      <label>You’re interested in<select name="topic"><option>Early access</option><option>News about the launch</option><option>Working together</option><option>Something else</option></select></label>
+      <label>You’re interested in<select name="topic"><option>Beta feedback</option><option>News about new versions</option><option>Working together</option><option>Something else</option></select></label>
     </div>
     <label>Message <span>(optional)</span><textarea name="message" maxlength="600" aria-describedby="cf-long" placeholder="What’s the hardest part of getting dressed in the morning?"></textarea><span class="err" id="cf-long">Please shorten the message a little. E-mail apps can’t open one this long.</span></label>
     <button class="btn btn-p" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.5 13.5M21.5 2.5 14.6 21.5 10.5 13.5 2.5 9.4Z"/></svg>Write the e-mail</button>
@@ -995,7 +1054,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     easy: 'teWhite teGreen teOch poNavy swGrey hoNavy hoGrey jeDenim caOlive joGrey soBeige soNavy snWhite hiBrown ruGreen jkBlack puOlive raOch'
   };
 
-  // Okazja: f = dress code, t = przykładowa pogoda (przy zmianie okazji), rain, out = długo na zewnątrz; need: 2 = marynarka konieczna, 1 = mile widziana.
+  // Okazja: f = poziom domyślny z aplikacji (OccasionDefaultsTable; na luzie bez marynarki, smart casual: choć jeden pomysł bez niej),
+  // t = przykładowa pogoda (przy zmianie okazji), rain, out = długo na zewnątrz; need: 2 = marynarka konieczna, 1 = mile widziana;
+  // gym = trening na sali, run = ruch na zewnątrz, eve = strój wieczorowy (czarne buty, bez paska).
   // Dalej listy rzeczy, które do niej pasują (od najlepszych), i trzy pomysły (sets): ich listy mają pierwszeństwo, a „c” opisuje kolory pierwszego wyboru.
   var O = {
     work: { f: 'BC', t: 4, need: 1, mid: 'bzNavy bzGrey bzBrown bzOlive bzGreen', top: 'shWhite shBlue shPink tuCream tuBlack swGrey poNavy tuBurg', bottom: 'trGrey trChar trBeige trNavy trCream trBlack jeDenim', shoes: 'deBrown deBlack chBrown chBlack snWhite', sets: [
@@ -1008,13 +1069,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
       { mid: 'bzNavy', top: 'shPink', neck: 'tiNavy tiBurg', bottom: 'trGrey', shoes: 'deBrown', extra: 'sqCream sqBlue', cold: 'coCamel', c: 'pale pink next to navy: a touch of courage, still serious.' } ] },
     dine: { f: 'SC', t: 11, mid: 'bzNavy bzGrey bzOlive bzBrown bzGreen bzBurg', top: 'tuCream shWhite tuBlack shBlue shPink swGrey tuBurg poNavy shSand', bottom: 'trChar trGrey trCream trBeige trNavy trBlack jeDenim', shoes: 'chBrown chBlack deBrown deBlack snWhite', sets: [
       { mid: 'bzNavy bzGrey', top: 'tuCream', bottom: 'trChar trGrey', shoes: 'chBrown chBlack', cold: 'coCamel', c: 'the cream turtleneck brightens your face against a dark blazer.' },
-      { mid: 'bzOlive bzBrown', top: 'shWhite shPink', bottom: 'trCream trBeige', shoes: 'chBrown deBrown', extra: 'sqBurg sqCream', cold: 'coNavy', c: 'earthy tones with one stronger accent in the pocket square.' },
+      { top: 'tuBurg shPink', bottom: 'trGrey trChar', shoes: 'chBrown deBrown', cold: 'coNavy', c: 'a burgundy turtleneck and grey trousers: smart even without a blazer.' },
       { mid: 'bzBurg bzGreen', top: 'tuBlack', bottom: 'trBlack trChar', shoes: 'deBlack chBlack', cold: 'coChar', c: 'black is the backdrop, velvet makes the entrance.' } ] },
     party: { f: 'SC', t: 12, mid: 'bzNavy bzGreen bzBrown bzOlive bzGrey bzBurg', top: 'teWhite tuBlack shWhite tuBurg poNavy shBlue swGrey teOch shSand tuCream', bottom: 'jeDenim trBlack trChar trBeige trNavy trCream trGrey', shoes: 'snWhite chBrown chBlack deBrown deBlack', cold: 'jkBlack coCamel', warm: 'jkBlack coTrench', sets: [
       { mid: 'bzNavy', top: 'teWhite', bottom: 'jeDenim', shoes: 'snWhite chBrown', warm: 'coTrench', c: 'a blazer over a white tee: smart on top, comfortable below.' },
       { top: 'tuBurg teOch', bottom: 'jeDenim trChar', shoes: 'chBrown chBlack', c: 'burgundy makes an impression, denim keeps it in check.' },
       { mid: 'bzGreen bzBurg', top: 'tuBlack teWhite', bottom: 'trCream trBlack', shoes: 'snWhite chBlack', warm: 'coTrench', c: 'a green blazer and white sneakers: elegance that can dance.' } ] },
-    wed: { f: 'FE', t: 18, need: 2, mid: 'suNavy suChar suGreen bzBurg bzNavy bzGreen bzGrey', top: 'shCov shWhite', ties: 'tiNavy tiBurg', bottom: 'trBlack trChar trGrey trNavy', shoes: 'deBlack chBlack deBrown', sets: [
+    wed: { f: 'BF', eve: 1, t: 18, need: 2, mid: 'suNavy suChar suGreen bzBurg bzNavy bzGreen bzGrey', top: 'shCov shWhite', ties: 'tiNavy tiBurg', bottom: 'trBlack trChar trGrey trNavy', shoes: 'deBlack chBlack deBrown', sets: [
       { mid: 'suNavy suChar', top: 'shCov', bows: 'boBurg boNavy boBlack', shoes: 'deBlack', extra: 'sqCream sqBlue', cold: 'coChar', c: 'a matching suit, and a covered placket calls for a bow tie.' },
       { mid: 'suGreen', top: 'shCov', bows: 'boBlack boBurg', shoes: 'deBlack', extra: 'liNavy liBlack', cold: 'coChar', c: 'black and white settle the green suit.' },
       { mid: 'bzBurg', top: 'shCov', bows: 'boBlack', bottom: 'trBlack', shoes: 'deBlack', extra: 'liBlack liNavy', cold: 'coChar', c: 'velvet stays the only decoration.' } ] },
@@ -1023,13 +1084,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
       { mid: 'suNavy', top: 'shWhite', shoes: 'deBlack', c: 'muted colours, a black tie.' },
       { mid: 'bzGrey suChar', top: 'tuBlack', bottom: 'trBlack', shoes: 'chBlack', c: 'a black turtleneck instead of a shirt, still quiet.' } ] },
     xmas: { f: 'SC', t: -3, mid: 'bzNavy bzGreen bzBurg bzBrown bzGrey bzOlive', top: 'tuBurg shWhite tuCream shBlue swGrey tuBlack', ties: 'tiBurg tiNavy tiGreen', bottom: 'trGrey trChar trBeige trNavy trBlack jeDenim', shoes: 'deBrown chBrown chBlack deBlack snWhite', sets: [
-      { mid: 'bzNavy', top: 'tuBurg', bottom: 'trGrey', shoes: 'deBrown chBrown', socks: 'skBurg', cold: 'coCamel', c: 'a burgundy turtleneck is festive, no reindeer needed.' },
+      { top: 'tuBurg', bottom: 'trGrey', shoes: 'deBrown chBrown', socks: 'skBurg', cold: 'coCamel', c: 'a burgundy turtleneck is festive, no reindeer needed.' },
       { mid: 'bzGreen bzBrown', top: 'shWhite shBlue', neck: 'tiBurg tiNavy', bottom: 'trGrey trBeige', shoes: 'chBrown deBrown', extra: 'sqCream sqBurg', socks: 'skBurg', cold: 'coNavy', c: 'green and burgundy: festive, within reason.' },
       { mid: 'bzBurg', top: 'tuCream', bottom: 'trChar trBlack', shoes: 'chBlack deBlack', extra: 'sqCream sqBurg', socks: 'skBurg', cold: 'coChar', c: 'once a year velvet goes first.' } ] },
-    city: { f: 'SC', t: 15, mid: 'bzBrown bzNavy bzOlive bzGrey', top: 'swGrey poNavy shBlue shWhite tuCream teWhite shSand tuBurg tuBlack teOch teGreen hoGrey hoNavy', bottom: 'jeDenim trBeige trNavy trChar trCream caOlive soBeige trGrey', shoes: 'snWhite chBrown deBrown chBlack esSand', cold: 'coCamel coNavy puOlive', warm: 'coTrench jkBlack raOch', sets: [
+    city: { f: 'C', t: 15, top: 'swGrey poNavy shBlue shWhite tuCream teWhite shSand tuBurg tuBlack teOch teGreen hoGrey hoNavy', bottom: 'jeDenim trBeige trNavy trChar trCream caOlive soBeige trGrey', shoes: 'snWhite chBrown deBrown chBlack esSand', cold: 'coCamel coNavy puOlive', warm: 'coTrench jkBlack raOch', sets: [
       { top: 'swGrey poNavy', bottom: 'jeDenim trBeige', shoes: 'snWhite', c: 'a grey sweater, denim and white: an outfit that needs no explaining.' },
       { top: 'teOch tuBurg', bottom: 'trNavy jeDenim', shoes: 'snWhite chBrown', warm: 'jkBlack', c: 'the honey tee glows like a shop window, navy calms it down.' },
-      { mid: 'bzBrown bzOlive', top: 'tuBlack', bottom: 'jeDenim', shoes: 'chBrown', c: 'a black turtleneck under a brown blazer. The barista will remember.' } ] },
+      { top: 'tuCream tuBlack', bottom: 'jeDenim trNavy', shoes: 'chBrown', c: 'a cream turtleneck, denim and suede boots. Nothing much, yet the barista will remember.' } ] },
     walk: { f: 'C', t: 5, open: 1, top: 'hoNavy hoGrey swGrey tuBurg teGreen teOch teWhite poNavy shSand', bottom: 'jeDenim caOlive trBeige joGrey trChar soBeige trNavy', shoes: 'snWhite hiBrown ruGreen ruNavy chBrown', cold: 'puOlive raOch coCamel', warm: 'raOch puOlive coTrench', sets: [
       { top: 'hoNavy hoGrey', bottom: 'trBeige', shoes: 'snWhite ruGreen', c: 'a plain top and beige trousers always get along.' },
       { top: 'tuBurg teOch', bottom: 'caOlive jeDenim', shoes: 'hiBrown', cold: 'puOlive', c: 'burgundy on top, the rest in forest colours.' },
@@ -1042,15 +1103,22 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
       { top: 'hoGrey', hot: 'teGreen', bottom: 'caOlive', shoes: 'hiBrown', c: 'forest colours and a jacket you can spot from afar.' },
       { top: 'hoNavy', hot: 'teOch', bottom: 'joGrey', shoes: 'hiBrown', c: 'navy and grey: the mud hardly shows.' },
       { top: 'swGrey', hot: 'teWhite', bottom: 'caOlive', shoes: 'hiBrown', cold: 'puOlive', c: 'a wool sweater on the trail is old school: it keeps you warm even when damp.' } ] },
-    trip: { f: 'SC', t: 14, rain: 1, mid: 'bzNavy bzGrey bzBrown bzOlive', top: 'swGrey poNavy tuBlack teWhite shBlue tuCream hoGrey shWhite shSand hoNavy', bottom: 'jeDenim trBeige trNavy caOlive trChar joGrey trGrey', shoes: 'snWhite chBlack chBrown deBrown', cold: 'coNavy coCamel puOlive', warm: 'coTrench raOch jkBlack', bag: 'bgTote', sets: [
+    trip: { f: 'C', t: 14, rain: 1, top: 'swGrey poNavy tuBlack teWhite shBlue tuCream hoGrey shWhite shSand hoNavy', bottom: 'jeDenim trBeige trNavy caOlive trChar joGrey trGrey', shoes: 'snWhite chBlack chBrown deBrown', cold: 'coNavy coCamel puOlive', warm: 'coTrench raOch jkBlack', bag: 'bgTote', sets: [
       { top: 'swGrey', bottom: 'jeDenim trNavy', shoes: 'snWhite', c: 'a soft sweater, comfortable shoes and a trench for different weather at the other end.' },
-      { mid: 'bzNavy bzGrey', top: 'teWhite poNavy', bottom: 'trBeige', shoes: 'snWhite', c: 'a blazer won’t crease in the suitcase if you are wearing it.' },
+      { top: 'poNavy teWhite', bottom: 'trBeige', shoes: 'snWhite', c: 'a navy polo and beige trousers: comfortable in the seat, tidy when you land.' },
       { top: 'tuBlack', bottom: 'caOlive', shoes: 'chBlack', warm: 'jkBlack', c: 'black handles in-flight coffee better than cream.' } ] },
     beach: { f: 'C', t: 27, open: 1, top: 'teWhite shSand poNavy teGreen teOch hoNavy hoGrey swGrey', bottom: 'soBeige soNavy trBeige jeDenim caOlive trNavy', shoes: 'esSand snWhite ruGreen ruNavy', cold: 'puOlive raOch coCamel', warm: 'raOch coTrench', sun: 1, sets: [
       { top: 'teWhite shSand', bottom: 'soBeige', shoes: 'esSand', c: 'white, beige and sand. The calmest outfit of the summer.' },
       { top: 'poNavy', bottom: 'soBeige', shoes: 'snWhite', c: 'the navy polo will also do for dinner after the beach.' },
-      { top: 'teOch', bottom: 'soNavy', shoes: 'esSand', c: 'honey and navy, like a sunset over the water.' } ] }
+      { top: 'teOch', bottom: 'soNavy', shoes: 'esSand', c: 'honey and navy, like a sunset over the water.' } ] },
+    run: { f: 'C', t: 9, run: 1, open: 1, top: 'teOch teWhite teGreen', bottom: 'soNavy joGrey', shoes: 'ruNavy ruGreen', cold: 'hoGrey hoNavy raOch', warm: 'hoGrey hoNavy raOch', sets: [
+      { top: 'teOch', bottom: 'soNavy', shoes: 'ruNavy', c: 'a honey tee is easy to spot, even at dawn.' },
+      { top: 'teWhite', bottom: 'joGrey', shoes: 'ruGreen', c: 'white and grey, with green only on the shoes.' },
+      { top: 'teGreen', bottom: 'soNavy', shoes: 'ruNavy', warm: 'hoNavy', cold: 'hoNavy', c: 'green and navy: almost camouflage in the park.' } ] }
   };
+  // Wigilia jest o poziom wyżej niż reszta świąt, więc każdy pomysł ma marynarkę.
+  O.wig = Object.assign({}, O.xmas, { f: 'BC', need: 1, sets: [ Object.assign({ mid: 'bzNavy' }, O.xmas.sets[0]) ].concat(O.xmas.sets.slice(1)) });
+  var QUIET = { fune: 1, run: 1, wig: 1 };  // tylko z opisu: bez przycisku i bez liczenia w „na ile okazji starczy”
   var COLD = 'coCamel coChar coNavy puOlive raOch', WARM = 'coTrench raOch coNavy coChar coCamel';
 
   /* ---- dobieranie: skrót reguł z aplikacji, liczy tylko z rzeczy zaznaczonych w szafie ---- */
@@ -1058,6 +1126,11 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   var kin = function (id) { return id ? id.slice(0, 2) : ''; }, hue = function (id) { return !id ? '' : id === 'shCov' ? 'White' : id.slice(2); }, words = function (s) { return s ? s.split(' ') : []; };
   // ten sam albo prawie ten sam odcień
   function near(a, b) { return a === b || ' Grey Char|Char Grey|Olive Green|Green Olive|Beige Cream|Cream Beige|Beige Sand|Sand Beige|Cream Sand|Sand Cream|Black Char|Char Black|'.indexOf(a + ' ' + b + '|') >= 0; }
+
+  // Temperatura ubioru: długo na zewnątrz to 5 °C mniej, od 15 °C coraz słabiej, od 20 °C bez zmian (jak w aplikacji).
+  function feel(t, out) { return out ? t - 5 * Math.min(1, Math.max(0, (20 - t) / 5)) : t; }
+  // Szorty dopiero od 17 °C, w biegu od 8 °C, na salę zawsze (jak w aplikacji). W chłodzie nie ma ich ani w stroju, ani w zamiennikach.
+  function bare(id, o, T) { return kin(id) === 'so' && !o.gym && T < (o.run ? 8 : 17); }
 
   // Kara za zestawienie marynarki, góry, spodni i butów (99 = nie łączymy).
   function clash(m, t, b, s, o) {
@@ -1075,9 +1148,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
       if (kb === 'ca' && ks === 'de') x += 3;
       if (S1 === 'Black' && (B === 'Beige' || B === 'Cream' || M === 'Brown')) x += 2;
       if (S1 === 'Brown' && B === 'Black') x += 2.5;
-      if (S1 === 'Brown' && o.f === 'FE') x += 4;
+      if (S1 === 'Brown' && o.eve) x += 4;
     }
-    if (ks === 'sn' && m) x += o.f === 'BF' || o.f === 'FE' ? 99 : .6;
+    if (ks === 'sn' && m) x += o.f === 'BF' ? 99 : .6;
     if (ks === 'ru' && kb !== 'so' && kb !== 'jo') x += 3;
     if (ks === 'hi' && kb === 'tr') x += 5;
     if (ks === 'es' && kb !== 'so') x += kb === 'tr' ? 1 : 3;
@@ -1088,10 +1161,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     if (o.gym) return 0;
     var x = 0, kt = kin(t), T = c.t, wool = kt === 'sw' || kt === 'tu' || kt === 'ho', thin = kt === 'te' || kt === 'po' || t === 'shSand';
     if (wool) x += T > 21 ? 9 : T > 17 ? 3 : 0;
-    if (thin) x += m ? (T < 5 ? 2 : 0) : T < 10 ? 6 : T < 14 ? .8 : 0;
+    if (thin && !o.run) x += m ? (T < 5 ? 2 : 0) : T < 10 ? 6 : T < 14 ? .8 : 0;
     if (kt === 'sh' && !m && T < 8) x += 1;
     if (m && T > 24 && o.need !== 2) x += 5;
-    if (kin(b) === 'so' && T < 19) x += 40;
     if (s === 'esSand' && (T < 18 || c.rain)) x += 40;
     if (c.rain) x += (s === 'chBrown' ? 5 : 0) + (b === 'trCream' ? 3 : b === 'trBeige' || b === 'soBeige' ? .5 : 0);
     return x;
@@ -1099,7 +1171,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   // Lista kandydatów do jednego miejsca: najpierw z pomysłu, potem z całej okazji. Tylko to, co jest w szafie.
   function list(o, set, s, c) {
     var out = [], seen = {}, lead = words(s === 'top' && set.hot && c.t > 18 ? set.hot : set[s]);
-    function add(id, x) { if (own[id] && !seen[id]) { seen[id] = 1; out.push([id, x]); } }
+    function add(id, x) { if (own[id] && !seen[id] && !bare(id, o, c.t)) { seen[id] = 1; out.push([id, x]); } }
     lead.forEach(function (id, i) { add(id, i * .9); });
     if (s !== 'mid' || set.mid) words(o[s]).forEach(function (id, i) { add(id, 2 + i * .45); });
     return out;
@@ -1108,7 +1180,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   function main(k, p, c, taken) {
     var o = O[k], set = o.sets[p], best = null, L = ['mid', 'top', 'bottom', 'shoes'].map(function (s) {
       var a = list(o, set, s, c), f = c.fix && c.fix[s];
-      if (f && own[f]) return [ [f, 0] ];
+      if (f && own[f] && !bare(f, o, c.t)) return [ [f, 0] ];
       if (s === 'mid') a.push(['', !set.mid ? 0 : o.need === 2 ? 60 : o.need ? 9 : 5]); else if (!a.length) a.push(['', 60]);
       return a;
     });
@@ -1127,6 +1199,12 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   }
   // Na marynarkę tylko płaszcz (krótsza kurtka jej nie zakryje), na mróz tylko coś ocieplanego.
   function over(id, mid, T) { var x = kin(id), light = x === 'jk' || x === 'ra'; return !(mid && (light || x === 'pu')) && !(T <= 2 && (light || id === 'coTrench')); }
+  // Rzecz, której brakuje: pierwsza z pomysłu na tę okazję, która nadaje się na tę pogodę.
+  function idea(k, p, s, mid, T) {
+    var o = O[k], set = o.sets[p], ids = s === 'outer' ? words(((set.cold || '') + ' ' + (o.cold || '') + ' ' + COLD).trim()) : words(set[s]).concat(words(o[s]));
+    if (s === 'bottom' && kin(mid) === 'su') return 'st' + hue(mid);
+    return ids.filter(function (id) { return id && !bare(id, o, T) && (s !== 'outer' || over(id, mid, T)); })[0];
+  }
   function dress(k, p, c) {
     var o = O[k], set = o.sets[p], taken = [], i, r = {}, n = {}, miss = [], T = c.t;
     for (i = 0; i < p; i++) taken.push(main(k, i, { t: T, rain: c.rain }, taken));
@@ -1141,37 +1219,40 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     function put(s, ids) { ids = ids.filter(Boolean); if (ids.length) { r[s] = ids[ (alt[s] || 0) % ids.length ]; n[s] = ids; } }
     var plain = b.top === 'shWhite' || b.top === 'shBlue' || b.top === 'shPink', leather = ks === 'de' || ks === 'ch' ? hue(b.shoes).toLowerCase() : ks === 'sn' && kin(b.bottom) !== 'jo' && kin(b.bottom) !== 'so' ? 'brown' : '';
     if (b.mid && b.top === 'shCov') put('neck', words(set.bows || 'boBurg boBlack boNavy'));
-    else if (b.mid && plain && (set.neck || o.ties && (o.f === 'BF' || o.f === 'FE'))) put('neck', words(set.neck || o.ties));
+    else if (b.mid && plain && (set.neck || o.ties && o.f === 'BF')) put('neck', words(set.neck || o.ties));
     if (b.mid && set.extra && (set.extra.indexOf('li') || b.top === 'shCov')) put('extra', words(set.extra));
-    if (leather && !o.open) { if (o.f !== 'FE') put('belt', ['be_' + leather]); put('watch', ['wa_' + leather]); }
+    if (leather && !o.open) { if (!o.eve) put('belt', ['be_' + leather]); put('watch', ['wa_' + leather]); }
     var B = hue(b.bottom), sk = B === 'Navy' || B === 'Denim' ? 'skNavy' : B === 'Black' || B === 'Green' ? 'skBlack' : B === 'Beige' || B === 'Cream' ? 'skNavy' : 'skChar';
-    if (ks === 'de' || ks === 'ch') put('socks', [set.socks || sk].concat(o.f === 'FE' || k === 'fune' ? [sk, 'skBlack'] : [sk, 'skNavy', 'skChar', 'skBurg']).filter(function (x, i, a) { return a.indexOf(x) === i; }));
+    if (ks === 'de' || ks === 'ch') put('socks', [set.socks || sk].concat(o.eve || k === 'fune' ? [sk, 'skBlack'] : [sk, 'skNavy', 'skChar', 'skBurg']).filter(function (x, i, a) { return a.indexOf(x) === i; }));
     else if (ks === 'sn' || ks === 'ru' || ks === 'hi') put('socks', ['skWhite']);
     // okrycie: kurtka krótsza od marynarki odpada
-    var cold = T <= (o.gym ? 6 : 8), cool = T <= (o.gym ? 16 : 15) || c.rain && T <= 19 && !o.gym;
+    var cold = T <= (o.gym ? 6 : 8), cool = T <= (o.gym ? 16 : o.run ? 12 : 15) || c.rain && T <= 19 && !o.gym;
     if (cold || cool) {
-      var out = words(c.rain && o.open ? 'raOch' : '').concat(words((cold ? set.cold : set.warm) || ''), words(cold ? o.cold || COLD : o.warm || WARM), o.gym && !cold ? [] : words(COLD + ' coTrench jkBlack'));
+      var out = words(c.rain && o.open ? 'raOch' : '').concat(words((cold ? set.cold : set.warm) || ''), words(cold ? o.cold || COLD : o.warm || WARM), o.gym && !cold || o.run ? [] : words(COLD + ' coTrench jkBlack'));
       out = out.filter(function (id, i, a) { return a.indexOf(id) === i && own[id] && over(id, b.mid, 9) && id !== b.top; });
       var warmer = out.filter(function (id) { return over(id, b.mid, T); }); if (warmer.length) out = warmer;
       if (out.length) put('outer', out.slice(0, 4)); else if (cold) miss.push('outer');
     }
-    if (!o.gym && T <= 5) put('scarf', k === 'fune' ? ['scGrey'] : p === 1 ? ['scGrey', 'scBurg'] : ['scBurg', 'scGrey']);
-    if (!o.gym && T <= 3) put('hat', ['haGrey', 'haBurg']);
-    if (T <= 2) put('glo', [leather === 'black' || o.gym ? 'glBlack' : 'glBrown']);
+    // Progi z aplikacji: szalik do 5 °C, czapka do 3 °C (w opadzie do 5 °C), rękawiczki do 0 °C; na salę nic z tego.
+    var hat = c.rain ? 5 : 3;
+    if (!o.gym && !o.run && T <= 5) put('scarf', k === 'fune' ? ['scGrey'] : p === 1 ? ['scGrey', 'scBurg'] : ['scBurg', 'scGrey']);
+    if (!o.gym && T <= hat) put('hat', ['haGrey', 'haBurg']);
+    if (!o.gym && T <= 0) put('glo', [leather === 'black' || o.run ? 'glBlack' : 'glBrown']);
     if (c.rain && !o.out) put('umb', ['umGreen']);
     if (o.bag) put('bag', [o.bag]);
     if (!c.rain && T >= 20 && (o.sun || k === 'trail' || k === 'walk')) { put('sun', ['sgBrown']); put('cap', ['cpGreen']); }
-    return { r: r, n: n, miss: miss, lead: b.lead, x: b.y, same: taken.some(function (q) { return q.mid === b.mid && q.top === b.top && q.bottom === b.bottom && q.shoes === b.shoes; }) };
+    // opt: czapka w ostatnich dwóch stopniach pod progiem jest opcjonalna
+    return { r: r, n: n, miss: miss, opt: !!r.hat && T > hat - 2, lead: b.lead, x: b.y, same: taken.some(function (q) { return q.mid === b.mid && q.top === b.top && q.bottom === b.bottom && q.shoes === b.shoes; }) };
   }
   // Ile różnych zestawów (marynarka, góra, spodnie, buty) przechodzi te reguły i na ile okazji starczy szafy.
   function yields() {
     var seen = {}, sum = 0, ok = {};
     Object.keys(O).forEach(function (k) {
-      if (k === 'fune') return;
+      if (QUIET[k]) return;
       var o = O[k], all = function (s) { var a = {}; o.sets.forEach(function (x) { words(x[s]).concat(words(x.hot && s === 'top' ? x.hot : '')).forEach(function (id) { a[id] = 1; }); }); words(o[s]).forEach(function (id) { a[id] = 1; }); return Object.keys(a).filter(function (id) { return own[id]; }); };
       var ms = all('mid'), ts = all('top'), bs = all('bottom'), ss = all('shoes'); if (o.need !== 2) ms.push('');
       ms.forEach(function (m) { var low = kin(m) === 'su' ? ['st' + hue(m)] : bs; ts.forEach(function (t) { low.forEach(function (b) { ss.forEach(function (s) { if (clash(m, t, b, s, o) < 2.5) { var q = m + t + b + s; if (!seen[q]) { seen[q] = 1; sum++; } } }); }); }); });
-      ok[k] = !dress(k, 0, { t: o.t - (o.out ? 5 : 0), rain: !!o.rain }).miss.length;
+      ok[k] = !dress(k, 0, { t: feel(o.t, o.out), rain: !!o.rain }).miss.length;
     });
     return { sum: sum, ok: ok };
   }
@@ -1195,7 +1276,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   var POS = { outer: [0, 7, 34, 16.4, 42], scarf: [2, 48, 17, 10.5, 65.6], hat: [18, 50, 14, 25, 64], top: [29.5, 5, 41], neck: [40.4, 9.6, 19.2], bow: [44, 7.4, 12], mid: [27.5, 3, 45], bottom: [32, 39.5, 36], shoes: [38, 73.4, 24, 50, 95.8], boots: [38, 71.6, 24, 50, 95.8],
     watch: [74, 4, 18, 83, 22.6], belt: [74, 28.6, 18.4, 83, 47.6], extra: [75.6, 53, 14.6, 83, 68.4], socks: [74, 74.4, 16, 83, 90.4], umb: [2.6, 73.6, 16, 10.6, 90.4], glo: [18.6, 74.4, 14, 25.6, 90.4], gtop: [28, 6, 44], gbot: [31, 41, 38],
     cap: [5, 8.4, 19, 14.5, 26.8], sun: [5, 27.8, 19, 14.5, 42.4], bag: [5.5, 48.4, 18, 14.5, 66], bag2: [18.4, 73.4, 15.6, 26.2, 90.4] };
-  function pick() { return dress(S.occ, S.p, { t: S.t - (S.out ? 5 : 0), rain: S.rain, fix: S.fix, alt: S.alt }); }
+  function pick() { return dress(S.occ, S.p, { t: feel(S.t, S.out), rain: S.rain, fix: S.fix, alt: S.alt }); }
 
   // Kolory zestawu jednym zdaniem, gdy strój odszedł od gotowego opisu.
   var TONE = { Navy: 'navy', White: 'white', Blue: 'light blue', Pink: 'pale pink', Grey: 'grey', Char: 'charcoal', Black: 'black', Brown: 'brown', Olive: 'olive', Green: 'green', Burg: 'burgundy',
@@ -1207,20 +1288,18 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     return a.length > 1 ? and(a) + ', a calm base without risk.' : a[0] + ' from head to toe, plain and simple.';
   }
   function coat(id) { return id === 'coTrench' ? 'a trench coat' : { co: 'a coat', jk: 'a leather jacket', pu: 'a puffer jacket', ra: 'a rain jacket', ho: 'a hoodie', sw: 'a sweater' }[ kin(id) ]; }
-  // rzecz, której brakuje: pierwsza z pomysłu na tę okazję
   function wish(s) {
-    var o = O[S.occ], set = o.sets[S.p], mid = cur.r.mid || (cur.miss.indexOf('mid') >= 0 ? words(set.mid || o.mid)[0] : '');
-    if (s === 'outer') return words((set.cold || '') + ' ' + (o.cold || '') + ' ' + COLD).filter(function (id) { return id && over(id, mid, S.t - (S.out ? 5 : 0)); })[0];
-    return s === 'bottom' && kin(mid) === 'su' ? 'st' + hue(mid) : words(set[s] || o[s])[0];
+    var T = feel(S.t, S.out), mid = cur.r.mid || (cur.miss.indexOf('mid') >= 0 ? idea(S.occ, S.p, 'mid', '', T) : '');
+    return idea(S.occ, S.p, s, mid, T);
   }
   function need(s) {
     var o = O[S.occ];
-    return s === 'mid' ? (o.f === 'BC' ? 'a blazer' : 'a suit') : s === 'top' ? (o.gym ? 'a T-shirt' : o.need ? 'a shirt' : 'a top') : s === 'bottom' ? (o.gym ? 'shorts' : 'trousers') : s === 'shoes' ? 'shoes' : 'a coat';
+    return s === 'mid' ? (o.f === 'BC' ? 'a blazer' : 'a suit') : s === 'top' ? (o.gym || o.run ? 'a T-shirt' : o.need ? 'a shirt' : 'a top') : s === 'bottom' ? (kin(wish('bottom')) === 'so' ? 'shorts' : 'trousers') : s === 'shoes' ? 'shoes' : 'a coat';
   }
 
   // „Warto wiedzieć”: jedna zasada, która w tym stroju zadziałała.
   function fact(d) {
-    var r = d.r, a = [], ks = kin(r.shoes), km = kin(r.mid), kt = kin(r.top), dressy = ks === 'de' || ks === 'ch', add = function (c, s) { if (c) a.push(s); };
+    var r = d.r, a = [], o = O[S.occ], sport = o.gym || o.run, ks = kin(r.shoes), km = kin(r.mid), kt = kin(r.top), dressy = ks === 'de' || ks === 'ch', add = function (c, s) { if (c) a.push(s); };
     add(S.rain && own.chBrown && dressy && r.shoes !== 'chBrown', 'suede hates rain, so the suede boots stay at home.');
     add(kin(r.neck) === 'bo', 'a covered placket hides the buttons, so it calls for a bow tie, not a tie.');
     add(km === 'su', 'a suit is a set. This jacket never goes with jeans.');
@@ -1230,22 +1309,22 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     add(r.belt && dressy, hue(r.shoes) === 'Black' ? 'black shoes, so the belt and watch strap are black too.' : 'brown shoes, so the belt and watch strap are brown too.');
     add(km && kin(r.outer) === 'co', 'a coat goes over a blazer, because a short jacket won’t cover it.');
     add(ks === 'es', 'espadrilles are worn without socks.');
-    add(O[S.occ].gym, 'sports socks belong here, never with dress shoes.');
+    add(sport, 'sports socks belong here, never with dress shoes.');
     add(kt === 'ho', 'a hoodie never goes under a blazer, but it is perfect under a jacket.');
     add(ks === 'hi', 'hiking boots are great in mud, but not with a blazer.');
-    add(O[S.occ].f === 'FE' && hue(r.shoes) === 'Black', 'formal evenings call for black shoes, brown ones are for daytime.');
+    add(o.eve && hue(r.shoes) === 'Black', 'formal evenings call for black shoes, brown ones are for daytime.');
     add(kin(r.extra) === 'li', 'a formal occasion and French cuffs: this is where you don’t skip cufflinks.');
-    add(O[S.occ].gym, 'training clothes stay for training. Anywhere else they look like a mistake.');
-    add(O[S.occ].gym || O[S.occ].out, 'a dress watch stays home, a sports one is better for activity.');
+    add(sport, 'training clothes stay for training. Anywhere else they look like a mistake.');
+    add(sport || o.out, 'a dress watch stays home, a sports one is better for activity.');
     add(r.top === 'shSand', 'linen is for warm days and doesn’t get along with winter knits.');
     add(ks === 'sn' && !km, 'plain leather sneakers even work with dress trousers, as long as the occasion is relaxed.');
     return a.length ? a[ (S.p + Object.keys(O).indexOf(S.occ)) % a.length ] : '';
   }
 
   function why(d) {
-    var o = O[S.occ], r = d.r, t = S.t - (S.out ? 5 : 0), code = ' (' + (S.f || F[o.f]) + ')', core = d.miss.filter(function (s) { return s !== 'outer' && !(s === 'bottom' && kin(wish(s)) === 'st'); }), buy = function (a) { return ' Worth buying: ' + and(a.map(function (s) { return low(G[ wish(s) ][3]); })) + '.'; }, w, li = [];
+    var o = O[S.occ], r = d.r, t = feel(S.t, S.out), code = ' (' + (S.f || F[o.f]) + ')', core = d.miss.filter(function (s) { return s !== 'outer' && !(s === 'bottom' && kin(wish(s)) === 'st'); }), buy = function (a) { return ' Worth buying: ' + and(a.map(function (s) { return low(G[ wish(s) ][3]); })) + '.'; }, w, li = [];
     li.push('<b>Formality:</b> ' + (core.length ? 'missing ' + and(core.map(need)) + ' for this occasion' + code + '.' + buy(core)
-      : o.gym ? 'training kit, no shirt or chinos.'
+      : o.gym || o.run ? 'training kit, no shirt or chinos.'
       : o.need === 1 && !r.mid ? 'a blazer would help' + code + '.'
       : d.x > 12 ? 'a close call' + code + '. It is the best this wardrobe can do.'
       : 'right for the occasion' + code + '.'));
@@ -1253,7 +1332,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
       var hand = Object.keys(S.fix).length + Object.keys(S.alt).length;
       li.push('<b>Colours:</b> ' + (d.lead && !S.other && !hand && !core.length ? o.sets[S.p].c : tones(r)) + (hand && r.watch ? r.belt ? ' Belt and watch follow the shoes.' : ' The watch strap follows the shoes.' : ''));
     }
-    var on = [r.outer && coat(r.outer), r.scarf && 'a scarf', r.hat && 'a beanie'].filter(Boolean);
+    var on = [r.outer && coat(r.outer), r.scarf && 'a scarf', r.hat && (d.opt ? 'a beanie (optional)' : 'a beanie')].filter(Boolean);
     if (d.miss.indexOf('outer') >= 0) w = (t <= 3 ? 'no outerwear for the frost.' : 'no outerwear for chilly weather.') + buy(['outer']);
     else if (o.gym) w = r.outer ? low(G[r.outer][3]) + (t <= 6 ? ' for the way there, it stays in the changing room.' : ' for the way there, not for the workout.') : t > 16 ? 'warm enough to skip the extra layer.' : 'a hoodie for the way there would help.';
     else if (t <= 5) w = (t <= 0 ? 'freezing.' : t <= 3 ? 'cold.' : 'chilly.') + ' For the way: ' + and(on) + (r.glo ? ', with gloves in your pocket' : '') + '.';
@@ -1263,7 +1342,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     if (r.umb) w += ' Take an umbrella.';
     if (S.rain && o.out && !own.raOch && d.miss.indexOf('outer') < 0) w += r.outer ? ' A rain jacket would work better.' : ' A rain jacket would help.';
     if (r.sun) w += ' Take sunglasses.';
-    if (S.out) w += ' Long time outdoors, so we dress for ' + deg(t) + '.';
+    if (t !== S.t) w += ' Long time outdoors, so we dress for ' + deg(t) + '.';
     li.push('<b>Weather:</b> ' + w);
     if (!core.length && (w = fact(d))) li.push('<b>Good to know:</b> ' + w);
     return li;
@@ -1278,14 +1357,14 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     if (slot === 'bottom' && g[0] === 'shorts') key = 'gbot';
     if (slot === 'shoes' && (kin(id) === 'ch' || kin(id) === 'hi')) key = 'boots';
     if (slot === 'bag' && r.scarf) key = 'bag2';
-    var p = POS[key], core = slot === 'mid' || slot === 'top' || slot === 'bottom' || slot === 'shoes' || slot === 'outer', name = core ? g[3] : kind + ': ' + low(lab(kind, g[3]));
+    var p = POS[key], core = slot === 'mid' || slot === 'top' || slot === 'bottom' || slot === 'shoes' || slot === 'outer', opt = slot === 'hat' && cur.opt, name = core ? g[3] : kind + ': ' + low(lab(kind, g[3])) + (opt ? ' (optional)' : '');
     b.type = 'button'; b.className = 'it' + (gap ? ' gap' : '') + (slot === 'top' && r.mid ? ' under' : core || slot === 'neck' ? '' : ' side-it') + (last[slot] !== id && !calm ? ' in' : ''); b.dataset.slot = slot;
     if (gap) b.dataset.add = id;
     b.style.cssText = 'left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%';
     b.setAttribute('aria-label', gap ? 'Missing: ' + low(g[3]) + '. Add to the wardrobe' : name + '. Swap');
     b.innerHTML = art(id, slot === 'mid' ? 'blazero' : '') + (gap ? '<span class="plus" aria-hidden="true">+</span>' : '');
     stage.appendChild(b);
-    if (p[3]) { var c = document.createElement('span'); c.className = 'cap'; c.style.cssText = 'left:' + p[3] + '%;top:' + p[4] + '%'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<b>' + (gap ? 'Missing' : kind) + '</b>' + lab(kind, g[3]); stage.appendChild(c); }
+    if (p[3]) { var c = document.createElement('span'); c.className = 'cap'; c.style.cssText = 'left:' + p[3] + '%;top:' + p[4] + '%'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<b>' + (gap ? 'Missing' : kind) + '</b>' + (opt ? '<i>optional</i>' : lab(kind, g[3])); stage.appendChild(c); }
   }
 
   function draw(msg, focus) {
@@ -1311,7 +1390,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     if (focus) { var f = $('[data-slot="' + focus + '"]', stage); if (f) f.focus({ preventScroll: true }); }
   }
   // czy pomysł p daje w tej szafie inny strój niż poprzednie
-  function dressed(p) { var c = { t: S.t - (S.out ? 5 : 0), rain: S.rain }, d = dress(S.occ, p, c); return !d.same; }
+  function dressed(p) { var c = { t: feel(S.t, S.out), rain: S.rain }, d = dress(S.occ, p, c); return !d.same; }
 
   stage.addEventListener('click', function (e) {
     var b = e.target.closest('.it'); if (!b) return;
@@ -1338,7 +1417,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   function occ(k) {
     S.occ = k; S.fix = {}; S.alt = {}; S.out = !!O[k].out;
     if (!S.mine) { S.t = O[k].t; S.rain = !!O[k].rain; }
-    sync(); $$('.occ button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.occ === k)); });
+    sync(); $$('.occ button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.occ === (k === 'wig' ? 'xmas' : k))); });
   }
   $$('.occ button').forEach(function (b) { b.addEventListener('click', function () { hush(); forget(); S.f = ''; S.other = false; occ(b.dataset.occ); draw(); }); });
   var tabs = $$('.tabs button');
@@ -1398,7 +1477,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
   $('#w-see').addEventListener('click', function () { $('.tabs').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); });
   wear(READY.all); ticks();
 
-  /* ---- „Opisz okazję”: skrócony odpowiednik rozpoznawania z aplikacji (OccasionParser), kolejność reguł ta sama ---- */
+  /* ---- „Opisz okazję”: skrócony odpowiednik rozpoznawania z aplikacji (OccasionParser, OccasionActivities, OccasionDefaultsTable) ----
+     Kolejność reguł, słowa i poziomy te same co w Kotlinie. Po zmianie tu albo tam: python -X utf8 tools/sprawdz_probe_landingu.py */
   // nazwa, formalność domyślna, zawsze długo na zewnątrz, strój w próbie (~ = w aplikacji to osobny rodzaj), słowa
   var R = [
     ['Ceremony', 'BF', 0, 'fune', /\bfuneral/],
@@ -1407,42 +1487,85 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     ['Audit / business trip', 'BC', 0, '~work', /\b(?:audit|pentest|business trip)/],
     ['Conference', 'BC', 0, '~work', /\b(?:conference|trade fair|lecture|workshop|meetup)/],
     ['Meeting', 'BF', 0, 'meet', /\b(?:job interview|interview)\b/],
-    ['Meeting', 'BC', 0, 'work', /\b(?:meeting|client|negotiat|presentation|board meeting)/],
+    ['Meeting', 'BC', 0, 'work', /\b(?:client|negotiat|presentation|board meeting)/],
     ['Track day / driving', 'C', 1, '~walk', /\b(?:race track|racetrack|track|trackday|track day)\b|\b(?:karting|go kart)/],
     ['Gym', 'C', 0, 'gym', /\b(?:gym\b|workout|training\b|crossfit|fitness)/],
-    ['Running', 'C', 0, '~gym', /\b(?:running|marathon|jogging|parkrun)|\b(?:run)\b/],
+    ['Running', 'C', 0, 'run', /\b(?:running|marathon|jogging|parkrun)|\b(?:run)\b/],
     ['Trail', 'C', 1, 'trail', /\b(?:trail|hike|hiking|mountain|trek)|\b(?:hills)\b/],
     ['Dog walk', 'C', 0, 'walk', /\b(?:dog|dogs)\b/],
-    ['Doctor / waiting room', 'SC', 0, '~city', /\b(?:doctor|dentist|hospital|clinic|waiting room|appointment)/],
-    ['Travel', 'SC', 0, 'trip', /\b(?:travel|airport|journey|plane\b)|\b(?:flight|train|trip)\b/],
+    ['Doctor / waiting room', 'C', 0, '~city', /\b(?:doctor|dentist|hospital|clinic|waiting room|appointment)/],
+    ['Travel', 'C', 0, 'trip', /\b(?:travel|airport|journey|plane\b)|\b(?:flight|train|trip)\b/],
     ['Holiday season', 'BC', 0, 'xmas', /\b(?:christmas eve)/],
     ['Holiday season', 'SC', 0, 'xmas', /\b(?:christmas|new year|easter)/],
     ['Dinner / evening', 'SC', 0, 'dine', /\b(?:dinner|restaurant|theatre|theater|date\b)/],
     ['Party / club', 'SC', 0, 'party', /\b(?:party|birthday|housewarming|club)/],
     ['Beach / holiday', 'C', 0, 'beach', /\b(?:beach|pool\b|holiday|vacation)/],
     ['Work', 'BC', 0, 'work', /\b(?:office|work\b)/],
-    ['Out in town', 'SC', 0, 'city', /\b(?:city|town|shopping|walk\b)|\b(?:coffee)\b/]
+    ['Out in town', 'C', 0, 'city', /\b(?:city|town|shopping|walk\b)|\b(?:coffee)\b/],
+    // słowa słabe: ustępują konkretnym zajęciom i „ze znajomymi”
+    ['Meeting', 'BC', 0, 'work', /\b(?:meeting)/],
+    ['Doctor / waiting room', 'C', 0, '~city', /\bcheck up/],
+    ['Work', 'BC', 0, 'work', /\bafter work\b/]
   ];
+  var SERIOUS = 7, WEAK = R.length - 3, BACK = /^(?:Work|Travel|Out in town)$/;
+  // Zajęcia spoza listy rodzajów (w aplikacji: OccasionActivities.kt). Szóste pole: 1 = mówi tylko, z kim albo co jemy; siódme: wskazówka;
+  // ósme: słowa, przy których to nie to zajęcie („urlop, hotel z basenem”).
+  var A = [
+    ['thesis defence', 'BF', 0, 'meet', /\b(?:thesis defen|viva\b)/],
+    ['exam', 'BC', 0, 'work', /\b(?:exam)/],
+    ['prom', 'BF', 0, 'meet', /\b(?:prom\b)/],
+    ['court or office visit', 'BC', 0, 'work', /\b(?:notar|(?:court|town hall)\b)/],
+    ['church', 'SC', 0, 'city', /\b(?:church|mass\b)/],
+    ['bowling', 'C', 0, 'city', /\b(?:bowling alley|bowling)/, 0, 'You change shoes for bowling, so your socks will show.'],
+    ['pool or darts', 'C', 0, 'city', /\b(?:billiard|play pool|playing pool|snooker|dart)/],
+    ['escape room', 'C', 0, 'city', /\b(?:escape room|puzzle room)/],
+    ['board games', 'C', 0, 'city', /\b(?:board game|chess|card game|lan party)/],
+    ['trampolines', 'C', 0, 'city', /\b(?:trampolin)/],
+    ['laser tag or paintball', 'C', 0, 'walk', /\b(?:paintball|airsoft|laser tag)/],
+    ['cinema', 'C', 0, 'city', /\b(?:cinema|movies?|film)\b/],
+    ['concert or festival', 'C', 0, 'party', /\b(?:concert|festival|gig\b)/],
+    ['stand-up comedy', 'C', 0, 'city', /\b(?:stand ?up|comedy)/],
+    ['museum or exhibition', 'C', 0, 'city', /\b(?:museum|exhibition|gallery opening)/],
+    ['match', 'C', 0, 'city', /\b(?:stadi[ou]|(?:match|football game)\b)/],
+    ['climbing wall', 'C', 0, 'gym', /\b(?:climbing|boulder)/],
+    ['indoor sport', 'C', 0, 'gym', /\b(?:squash|badminton|padel|pilates|ping pong|volleyball|basketball|yoga|calisthenics|play(?:ing)? football|tennis\b)/],
+    ['swimming pool', 'C', 0, 'city', /\b(?:aquapark|saun|swimming|pool\b)/, 0, 'In the bag: trunks, flip-flops and a towel.', /\b(?:beach|holiday|vacation|hotel)/],
+    ['ice skating', 'C', 0, 'walk', /\b(?:ice skat|ice rink)/],
+    ['skiing or sledging', 'C', 1, 'trail', /\b(?:snowboard|ski\b|skiing|sledg)/],
+    ['cycling', 'C', 0, 'walk', /\b(?:bike|cycling|scooter)/],
+    ['mushrooms or fishing', 'C', 1, 'trail', /\b(?:mushroom|fishing)/],
+    ['bonfire or barbecue', 'C', 1, 'party', /\b(?:bonfire|barbecue|bbq|picnic)/, 0, 'Smoke stays in wool: better something easy to wash.'],
+    ['work around the house', 'C', 0, 'walk', /\b(?:renovat|moving house|gardening|mowing)/],
+    ['stag party', 'SC', 0, 'party', /\b(?:stag (?:do|night|party)|bachelor)/],
+    ['company party', 'SC', 0, 'party', /\b(?:company party|office party|team building)/],
+    ['family visit', 'C', 0, 'city', /\b(?:parents|grandma|grandpa|grandparents|family|in laws)/, 1],
+    ['beer or a pub', 'C', 0, 'party', /\b(?:beers?|pub|bar|drinks?|brewery)\b/],
+    ['out with friends', 'C', 0, 'city', /\b(?:friend|mates\b|buddies)/, 1],
+    ['a meal together', 'C', 0, 'city', /\b(?:lunch|brunch|breakfast|pizza|sushi|burger|kebab)/, 1]
+  ];
+  // Dress code powiedziany wprost wygrywa z poziomem okazji i wydarzenia („wesele, na luzie”).
   var D = [
     ['BC', /\bsemi formal/],
-    ['FE', /\b(?:black tie|white tie|tuxedo|evening dress)/],
+    ['FE', /\b(?:black tie|white tie|tuxedo|evening dress|very formal)/],
     ['BF', /\b(?:business formal|cocktail|suit\b|elegant|formal)/],
     ['BC', /\b(?:business casual|businesslike)/],
     ['SC', /\b(?:smart casual|informal|neat)/],
     ['C', /\b(?:casual|relaxed|comfortabl|laid back)/]
   ];
-  var DAYS = [ ['in two days', /\b(?:day after tomorrow|in two days)\b/], ['today', /\b(?:today|tonight)\b/], ['tomorrow', /\b(?:tomorrow)\b/],
+  var DAYS = [ ['in two days', /\b(?:day after tomorrow|in two days)\b/], ['today', /\b(?:today|tonight)\b/], ['tomorrow', /\b(?:tomorrow)\b/], ['in a week', /\bin a week\b/],
     ['Monday', /\bmondays?\b/], ['Tuesday', /\btuesdays?\b/], ['Wednesday', /\bwednesdays?\b/], ['Thursday', /\bthursdays?\b/],
-    ['Friday', /\bfridays?\b/], ['Saturday', /\bsaturdays?\b/], ['Sunday', /\bsundays?\b/] ];
+    ['Friday', /\bfridays?\b/], ['Saturday', /\b(?:saturdays?|weekend)\b/], ['Sunday', /\bsundays?\b/] ];
   var TOWNS = [ ['Krakow', /\b(?:krakow|cracow)/], ['Warsaw', /\b(?:warszaw|warsaw)/], ['Gdansk', /\bgdansk/], ['Wroclaw', /\bwroclaw/], ['Poznan', /\bpoznan(?:iu|ia|iem)?\b/],
-    ['Katowice', /\bkatowic/], ['Gliwice', /\bgliwic/], ['Zakopane', /\bzakopan/], ['London', /\blondon/], ['Berlin', /\bberlin/], ['Prague', /\bprague/], ['Sopot', /\bsopo[tc]/] ];
+    ['Katowice', /\bkatowic/], ['Lodz', /\blodz/], ['Zakopane', /\bzakopan/], ['London', /\blondon/], ['Berlin', /\bberlin/], ['Prague', /\bprague/], ['Sopot', /\bsopo[tc]/] ];
   var EVE = /\b(?:evening|tonight)\b/, NIGHT = /\b(?:night)\b/, PM = /\b(?:afternoon|pm)\b/;
 
   function plain(s) {
     return s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]+/g, '').replace(/[^a-z0-9:.]+/g, ' ').replace(/(^|[^0-9])[.:]+|[.:]+(?![0-9])/g, '$1 ').replace(/ +/g, ' ').trim();
   }
   function hour(n) {
-    var m = /\b(\d{1,2}):(\d{2})\b/.exec(n) || /\bat (\d{1,2})(?:[:.](\d{2}))?\b/.exec(n) || /\b(\d{1,2})(?:[:.](\d{2}))? ?[ap]m\b/.exec(n), h, q;
+    // „od 18 do 21:30”: liczy się początek, a „od 5 do 10 osób” to nie godziny
+    var m = /\b(?:from )(\d{1,2})(?:[:.](\d{2}))? to \d{1,2}(?:[:.]\d{2})?\b(?! (?:people|km|min|degrees|days))/.exec(n)
+      || /\b(\d{1,2}):(\d{2})\b/.exec(n) || /\bat (\d{1,2})(?:[:.](\d{2}))?\b/.exec(n) || /\b(\d{1,2})(?:[:.](\d{2}))? ?[ap]m\b/.exec(n), h, q;
     if (m && +m[1] < 24 && +(m[2] || 0) < 60) {
       h = +m[1]; q = m[2] || '00';
       if (h === 12 && (NIGHT.test(n) || /\bam\b|\d ?am\b/.test(n))) h = 0;
@@ -1451,14 +1574,26 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     }
     return /\b(?:morning)\b/.test(n) ? '8:00' : /\bbefore noon\b/.test(n) ? '10:00' : PM.test(n) ? '15:00' : /\b(?:noon|midday)\b/.test(n) ? '12:00' : EVE.test(n) ? '18:00' : NIGHT.test(n) ? '21:00' : '';
   }
-  var KEEP = { C: 'walk trail gym beach', SC: 'dine party xmas city trip', BC: 'work xmas', BF: 'meet wed fune', FE: 'wed' };
+  var KEEP = { C: 'walk trail gym run beach city trip', SC: 'dine party xmas', BC: 'work wig', BF: 'meet wed fune', FE: 'wed' };
   function read(text) {
-    var n = plain(text), hit = function (list, i) { return list.filter(function (x) { return x[i].test(n); })[0]; }, rule = hit(R, 4), dress = hit(D, 1), day = hit(DAYS, 1), town = hit(TOWNS, 1), f = dress ? dress[0] : rule ? rule[1] : '';
+    var n = plain(text), hit = function (list, i) { return list.filter(function (x) { return x[i].test(n); })[0]; };
+    // Kolejność jak w aplikacji: sprawy poważne, potem zajęcie albo rodzaj (co padło wcześniej), „ze znajomymi”, na końcu słowa słabe.
+    var cut = n.replace(/\b(?:after work)\b/g, function (m) { return m.replace(/./g, ' '); });
+    var act = hit(A.filter(function (x) { return !x[7] || !x[7].test(n); }), 4), rule = hit(R.slice(0, SERIOUS), 4), tip = '';
+    if (rule) act = null; else {
+      rule = R.slice(SERIOUS, WEAK).filter(function (x) { return x[4].test(cut); })[0];
+      if (act) tip = act[6] || '';
+      if (act && (act[5] ? !rule || rule[0] === 'Out in town' : !rule || BACK.test(rule[0]) || n.search(act[4]) <= cut.search(rule[4]))) rule = act; else act = null;
+      rule = rule || hit(R.slice(WEAK), 4);
+    }
+    var dress = hit(D, 1), day = hit(DAYS, 1), town = hit(TOWNS, 1), f = dress ? dress[0] : rule ? rule[1] : '';
     var home = rule ? rule[3].replace('~', '') : '';
+    if (home === 'xmas' && f === 'BC') home = 'wig';
     // Strój okazji zostaje, jeśli zgadza się z formalnością z opisu („wesele na luzie” to już nie mucha).
-    var fit = !rule ? '' : home === 'gym' || words(KEEP[f]).indexOf(home) >= 0 ? home : { C: 'city', SC: 'dine', BC: 'work', BF: 'meet', FE: 'wed' }[f];
-    return { name: rule ? rule[0] : '', f: f, fit: fit, near: !!rule && rule[3].charAt(0) === '~' && fit === home, other: fit !== home, out: !!(rule && rule[2]) || /\b(?:outdoor|outside|open air|garden|bonfire|barbecue|bbq|picnic)/.test(n), day: day ? day[0] : '', time: hour(n), town: town ? town[0] : '', any: n.length > 0 };
+    var fit = !rule ? '' : home === 'gym' || home === 'run' || words(KEEP[f]).indexOf(home) >= 0 ? home : { C: 'city', SC: 'dine', BC: 'work', BF: 'meet', FE: 'wed' }[f];
+    return { name: rule ? rule[0] : '', f: f, fit: fit, near: !!rule && rule[3].charAt(0) === '~' && fit === home, other: fit !== home, out: !!(rule && rule[2]) || /\b(?:outdoor|outside|open air|garden|bonfire|barbecue|bbq|picnic)/.test(n), day: day ? day[0] : '', time: hour(n), tip: tip, act: !!act, town: town ? town[0] : '', any: n.length > 0 };
   }
+  /* ---- koniec czytania ---- */
 
   var box = $('#tell-in'), chips = $('#tell-out'), note = $('#tell-note'), was = '', timer = 0, played = false;
   var HINT = 'Write what’s coming up. Whatever we recognise will appear here.';
@@ -1475,8 +1610,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
     if (!r.any) { forget(); return; }
     chips.innerHTML = list.length ? '<b>Recognised:</b>' + list.map(function (x) { return '<span' + (old.indexOf(x) < 0 ? '' : ' style="animation:none"') + '><svg aria-hidden="true"><use href="#i-ck"/></svg>' + x + '</span>'; }).join('') : HINT;
     var when = [r.day, r.time].filter(Boolean).join(', ');
-    note.innerHTML = r.near ? 'Here we dress for it like for the closest occasion on the list. In the app it is a kind of its own, one of 17.'
-      : !r.name && list.length ? 'Now add what it is, for example “dinner”, “meeting” or “gym”.'
+    note.innerHTML = r.tip ? r.tip : r.near ? 'Here we dress for it like for the closest occasion on the list. In the app it is a kind of its own, one of 17.'
+      : !r.name && list.length ? 'Now add what it is, for example “bowling”, “meeting” or “gym”.'
       : sample && when ? 'Sample forecast (' + when + '): ' + deg(S.t) + '. The app loads the real one by itself.'
       : r.name ? 'In the app the day, time and your saved places set the forecast too.' : '';
     if (r.fit) { if (S.occ !== r.fit) occ(r.fit); S.f = r.f ? F[r.f] : ''; S.other = r.other; }
@@ -1507,8 +1642,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.93rem;color:va
 
   /* ---- telefon w hero: trzy okazje na zmianę ---- */
   var H = [
-    { s: 'Work · Business casual · today 8:00<br>feels like −2 °C, wind 24 km/h', n: 'Safe choice', w: ['Formality:|right for the occasion.', 'Weather:|coat and scarf for the way.'],
-      r: 'Belt matches the shoes|brown with brown', g: [ ['mid', 'bzNavy', 50, 12.2, 1], ['top', 'shWhite', 50, 35.4, 1], ['bottom', 'trGrey', 50, 58.6, 0], ['shoes', 'deBrown', 50, 78.8, 0], ['outer', 'coCamel', 13, 18, 0], ['belt', 'be_brown', 13, 52, 0], ['neck', 'tiBurg', 87, 10, 0], ['scarf', 'scBurg', 87, 36, 0], ['watch', 'wa_brown', 87, 62, 0] ] },
+    { s: 'Work · Business casual · today 8:00<br>feels like −2 °C, wind 24 km/h', n: 'Safe choice', w: ['Formality:|right for the occasion.', 'Weather:|coat, scarf and beanie for the way.'],
+      r: 'Belt matches the shoes|brown with brown', g: [ ['mid', 'bzNavy', 50, 12.2, 1], ['top', 'shWhite', 50, 35.4, 1], ['bottom', 'trGrey', 50, 58.6, 0], ['shoes', 'deBrown', 50, 78.8, 0], ['outer', 'coCamel', 13, 10, 0], ['hat', 'haGrey', 13, 36, 0], ['belt', 'be_brown', 13, 62, 0], ['neck', 'tiBurg', 87, 10, 0], ['scarf', 'scBurg', 87, 36, 0], ['watch', 'wa_brown', 87, 62, 0] ] },
     { s: 'Dinner · Smart casual · today 19:00<br>feels like 11 °C, no rain', n: 'With a strong accent', w: ['Colours:|work well together.', 'Weather:|a light trench is enough.'],
       r: 'Cream near the face|brightens dark hair', g: [ ['mid', 'bzOlive', 50, 12.2, 1], ['top', 'tuCream', 50, 35.4, 1], ['bottom', 'trChar', 50, 58.6, 0], ['shoes', 'chBrown', 50, 78.8, 0], ['outer', 'coTrench', 13, 18, 0], ['belt', 'be_brown', 13, 52, 0], ['extra', 'sqBurg', 87, 20, 0], ['watch', 'wa_brown', 87, 52, 0] ] },
     { s: 'Ceremony · Formal / evening · Sat 16:00<br>feels like 18 °C, 13 °C in the evening', n: 'Safe choice', w: ['Formality:|a matching suit.', 'Colours:|the burgundy bow tie is the only accent.'],
