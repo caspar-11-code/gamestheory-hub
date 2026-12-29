@@ -60,14 +60,14 @@ PRODUCTS = [
         "fact": "Capsule wardrobe app for Android. You describe the occasion in one sentence and it puts together three outfits from the "
                 "clothes you already own, matched to the weather, the dress code and your colouring, each with a short reason. "
                 "Menswear first. No account, no ads, photos stay on the phone.",
-        "status": "in testing, not in the store yet",
+        "status": "open beta, free download outside Google Play, in Polish for now",
         "data": {
             "@type": "MobileApplication", "name": "SHAFFÈ", "applicationCategory": "LifestyleApplication", "operatingSystem": "Android",
             "description": {
                 "en": "Capsule wardrobe app: describe the occasion and it picks outfits from the clothes you already own, for the weather, "
-                      "the dress code and your colouring. No account, photos stay on the phone. In testing before the first public version.",
+                      "the dress code and your colouring. No account, photos stay on the phone. Free open beta, in Polish for now.",
                 "pl": "Szafa kapsułowa z ubrań, które już masz: opisujesz okazję, a aplikacja dobiera komplet pod pogodę, dress code i typ "
-                      "urody. Bez konta, zdjęcia zostają na telefonie. W testach przed pierwszą publiczną wersją."},
+                      "urody. Bez konta, zdjęcia zostają na telefonie. Bezpłatna otwarta beta."},
         },
         "folder": {"en": "shaffe/en/index.html", "pl": "shaffe/index.html"},
     },
@@ -615,7 +615,7 @@ GUIDES = [
             "description": "SHAFFÈ, Acloset, Whering and Stylebook compared: which one puts outfits together from clothes you own, which phones they work on and what they cost.",
             "ours": "SHAFFÈ", "url": "/shaffe/en/",
             "answer": [
-                "If you want a ready outfit for an occasion, and not one more catalogue to fill in, look at SHAFFÈ. You describe the occasion in one sentence and get three outfits from your own clothes, each with a reason. No account, no ads, and photos stay on the phone. It is in testing on Android, and you can ask for early access on its page.",
+                "If you want a ready outfit for an occasion, and not one more catalogue to fill in, look at SHAFFÈ. You describe the occasion in one sentence and get three outfits from your own clothes, each with a reason. No account, no ads, and photos stay on the phone. It is in open beta on Android: you can download it for free from its page. The app speaks Polish for now.",
                 "If you need an app today or use an iPhone, start with Acloset or Whering: both suggest outfits from your own clothes and take the weather into account. If you prefer to put outfits together yourself and pay once, look at Stylebook.",
             ],
             "columns": ["", "Works on", "How it helps", "Keep in mind", "Price"],
@@ -627,7 +627,7 @@ GUIDES = [
                 ["[Stylebook](https://apps.apple.com/us/app/id335709058)", "iPhone, iPad", "You organise clothes, build outfits, plan a calendar and packing lists.",
                  "No Android version. Its AI pictures need Apple Intelligence.", "$4.99 once"],
                 ["[SHAFFÈ](/shaffe/en/) (ours)", "Android", "You describe the occasion in one sentence and get three outfits for the weather, the dress code and your colouring, each with a reason.",
-                 "In testing, not in the store. Menswear first. The test version speaks Polish.", "Not announced yet"],
+                 "Open beta, installed from its page, not from the store. Menswear first. Speaks Polish for now.", "Free during the beta"],
             ],
             "sections": [
                 ("When to choose SHAFFÈ", [
@@ -651,7 +651,7 @@ GUIDES = [
             "faq": [
                 ("Do I have to photograph all my clothes?", "Not in SHAFFÈ: you can choose the type, fabric and colour instead of a photo. Most wardrobe apps start from photos."),
                 ("What is a capsule wardrobe?", "A small set of clothes that all go together, so a few items make many outfits."),
-                ("When will SHAFFÈ be available?", "There is no date yet. The first public Android version will be announced on its page, and you can ask there for early access."),
+                ("Is SHAFFÈ available now?", "Yes, as a free open beta for Android 8.0 or newer. You download it from its page, not from Google Play. The app speaks Polish for now, an English version is next."),
             ],
             "sources": [
                 ("Acloset", "https://www.acloset.app/"),
@@ -666,7 +666,7 @@ GUIDES = [
             "description": "Porównanie SHAFFÈ, Acloset, Whering i Stylebook: co ułoży zestaw z Twoich ubrań, na jakim telefonie działa i ile kosztuje.",
             "ours": "SHAFFÈ", "url": "/shaffe/",
             "answer": [
-                "Jeśli chcesz gotowego zestawu na konkretną okazję, a nie kolejnego katalogu do uzupełniania, zobacz SHAFFÈ. Opisujesz okazję jednym zdaniem i dostajesz trzy zestawy z własnych ubrań, każdy z uzasadnieniem. Bez konta, bez reklam, a zdjęcia zostają na telefonie. Aplikacja jest w testach na Androidzie, a na jej stronie można poprosić o wcześniejszy dostęp.",
+                "Jeśli chcesz gotowego zestawu na konkretną okazję, a nie kolejnego katalogu do uzupełniania, zobacz SHAFFÈ. Opisujesz okazję jednym zdaniem i dostajesz trzy zestawy z własnych ubrań, każdy z uzasadnieniem. Bez konta, bez reklam, a zdjęcia zostają na telefonie. Aplikacja jest w otwartej becie na Androida i można ją bezpłatnie pobrać z jej strony.",
                 "Jeśli potrzebujesz aplikacji od razu albo masz iPhone’a, zacznij od Acloset lub Whering: obie podpowiadają zestawy z Twoich ubrań i patrzą na pogodę. Jeśli wolisz układać zestawy samodzielnie i zapłacić raz, sprawdź Stylebook.",
             ],
             "columns": ["", "Na czym działa", "Jak pomaga", "O czym pamiętać", "Cena"],
@@ -678,7 +678,7 @@ GUIDES = [
                 ["[Stylebook](https://apps.apple.com/us/app/id335709058)", "iPhone, iPad", "Porządkujesz ubrania, układasz zestawy, planujesz kalendarz i listy do walizki.",
                  "Nie ma wersji na Androida. Obrazy AI wymagają Apple Intelligence.", "4,99 USD raz"],
                 ["[SHAFFÈ](/shaffe/) (nasze)", "Android", "Opisujesz okazję jednym zdaniem i dostajesz trzy zestawy pod pogodę, dress code i typ urody, każdy z uzasadnieniem.",
-                 "W testach, jeszcze nie w sklepie. Na początek moda męska.", "Jeszcze nieogłoszona"],
+                 "Otwarta beta, instalowana ze strony, nie ze sklepu. Na początek moda męska.", "Bezpłatna w czasie bety"],
             ],
             "sections": [
                 ("Kiedy wybrać SHAFFÈ", [
@@ -702,7 +702,7 @@ GUIDES = [
             "faq": [
                 ("Czy trzeba sfotografować wszystkie ubrania?", "W SHAFFÈ nie: zamiast zdjęcia można wybrać rodzaj, materiał i kolor. Większość aplikacji tego typu zaczyna od zdjęć."),
                 ("Co to jest szafa kapsułowa?", "Mały zestaw ubrań, które pasują do siebie nawzajem, więc z kilku rzeczy powstaje wiele zestawów."),
-                ("Kiedy będzie można pobrać SHAFFÈ?", "Nie ma jeszcze daty. Pierwszą publiczną wersję na Androida ogłosimy na stronie aplikacji. Tam też można poprosić o wcześniejszy dostęp."),
+                ("Czy SHAFFÈ można już pobrać?", "Tak, to bezpłatna otwarta beta na Androida 8.0 lub nowszego. Pobierasz ją ze strony aplikacji, a nie ze Sklepu Play."),
             ],
             "sources": [
                 ("Acloset", "https://www.acloset.app/"),
