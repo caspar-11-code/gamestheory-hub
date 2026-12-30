@@ -16,7 +16,7 @@
     <loc>https://gamestheory.org/shaffe/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/shaffe/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/shaffe/en/" />
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -24,7 +24,7 @@
     <loc>https://gamestheory.org/shaffe/en/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/shaffe/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/shaffe/en/" />
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -141,13 +141,13 @@
     <loc>https://gamestheory.org/guides/wardrobe-apps-outfits-from-your-own-clothes/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/wardrobe-apps-outfits-from-your-own-clothes/" />
     <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/aplikacje-szafa-stylizacje-z-wlasnych-ubran/" />
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://gamestheory.org/guides/pl/aplikacje-szafa-stylizacje-z-wlasnych-ubran/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gamestheory.org/guides/wardrobe-apps-outfits-from-your-own-clothes/" />
     <xhtml:link rel="alternate" hreflang="pl" href="https://gamestheory.org/guides/pl/aplikacje-szafa-stylizacje-z-wlasnych-ubran/" />
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <!-- /guides -->
 </urlset>
