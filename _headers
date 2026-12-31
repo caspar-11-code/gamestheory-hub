@@ -12,7 +12,7 @@
 # no external origins). They need inline styles/scripts, so they get their own CSP.
 /shaffe/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-uMFXj4AGuobVo/25xRLScMZPeJBC82TNfWxjAYvj1cc='; script-src 'self' 'sha256-+Jvra5xIj2iHa5Lk8N+O1pLV+vDfuEczWXw0TB9m7l4=' 'sha256-78OiGDZUo5PDf1q58NhGJ4OTY73MXzJya3ndMcwzjDI=' 'sha256-MTgb9/6+ekOa3N4aBc/G4kQsl9Cw86o1IiOaLITSbBc='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-zMdym4/rPUM9TZy9xpr0S4PDEM+ortLU3LHD/vzegZE='; script-src 'self' 'sha256-+Jvra5xIj2iHa5Lk8N+O1pLV+vDfuEczWXw0TB9m7l4=' 'sha256-78OiGDZUo5PDf1q58NhGJ4OTY73MXzJya3ndMcwzjDI=' 'sha256-MTgb9/6+ekOa3N4aBc/G4kQsl9Cw86o1IiOaLITSbBc='; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 /acceptry/*
   ! Content-Security-Policy

@@ -32,7 +32,7 @@
   "image": "https://gamestheory.org/shaffe/og-shaffe-pl.jpg",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Android 8.0+",
-  "softwareVersion": "0.7.0",
+  "softwareVersion": "0.8.1",
   "fileSize": "15 MB",
   "downloadUrl": "https://github.com/caspar-11-code/shaffe/releases/latest/download/SHAFFE.apk",
   "releaseNotes": "https://github.com/caspar-11-code/shaffe/releases",
@@ -41,7 +41,7 @@
     "Trzy stroje na okazję opisaną jednym zdaniem, każdy z uzasadnieniem",
     "Czego brakuje: jaki jeden zakup da nowe zestawy z rzeczami z szafy, bez sklepów, cen i linków",
     "Na co są zestawy: co dzień, wyjście, praca i uroczystość, osobno na ciepło, chłód i zimno",
-    "Dodatki i sprzęt z własnym warunkiem: okazja, temperatura, deszcz, śnieg",
+    "Dodatki i sprzęt ze zdjęciem i własnym warunkiem: okazja, temperatura, deszcz, śnieg",
     "Dodawanie ubrań ze zdjęcia, z opisu albo po kolei bez zdjęć",
     "Dobór pod pogodę, dress code i typ urody",
     "Działa bez internetu, bez konta i reklam"
@@ -406,9 +406,9 @@ button.big{cursor:pointer}button.big[aria-disabled=true]{background:var(--track)
 .cov caption{text-align:left;font-weight:650;padding-bottom:6px}
 .cov th{font-weight:400;color:var(--taupe);text-align:left}.cov thead th,.cov td{text-align:center}.cov thead th{font-size:.84rem;padding-bottom:5px}
 .cov tbody :is(th,td){border-top:1px solid var(--line);padding:7px 0}
-.cov td{font-weight:650;color:var(--ok)}.cov td.few{color:var(--star)}.cov td.non{color:var(--bad)}
+.cov td{font-weight:650;color:var(--ok)}.cov td:is(.few,.some){color:var(--star)}.cov td.non{color:var(--bad)}
 .cov i{display:flex;justify-content:center;gap:3px;margin-bottom:3px}.cov i::before,.cov i::after,.cov i u{content:"";box-sizing:border-box;width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;background:currentColor}
-.cov .few i u,.cov .few i::after,.cov .non i u,.cov .non i::before,.cov .non i::after{background:none}
+.cov .few i u,.cov :is(.few,.some) i::after,.cov .non i u,.cov .non i::before,.cov .non i::after{background:none}
 .buy{position:relative;display:grid;place-items:center;margin-top:16px;padding:45px 10px 12px;border:2px dashed var(--sage);border-radius:20px;background:var(--photo)}
 .buy svg{width:min(100%,158px);filter:drop-shadow(0 9px 8px rgba(58,39,24,.24))}
 .buy .badge{top:11px;padding:4px 13px;font-size:.84rem}
@@ -597,6 +597,19 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
 .js .rv{transform:translateY(26px);transition:transform .7s cubic-bezier(.2,.8,.3,1)}
 .js .rv.in{transform:none}
 
+/* prawdziwe zrzuty (landing/ekrany, robi je tools/zrzuty_landing.py) */
+.reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,30px)}
+.reel figure{margin:0}
+.frame{border-radius:30px;padding:7px;background:linear-gradient(140deg,#4a3524,#1f140b 40%,#3a2718);box-shadow:0 34px 54px -30px rgba(43,29,18,.6)}
+.frame img{display:block;width:100%;height:auto;border-radius:24px;background:#FAF7F0}
+.reel figcaption{margin-top:18px;font-size:.98rem;line-height:1.45;color:var(--taupe);text-align:center;text-wrap:pretty}
+.reel figcaption b{display:block;color:var(--ink);font:500 1.16rem/1.3 var(--serif)}
+.real .fine.c{max-width:44em;margin:30px auto 0;text-align:center}
+@media (max-width:900px){
+  .reel{grid-template-columns:repeat(4,min(66vw,270px));overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin-inline:-16px;padding:4px 16px 40px;scrollbar-width:thin}
+  .reel figure{scroll-snap-align:start}
+}
+
 @media (max-width:1200px){.links{gap:0}.links a{padding-inline:9px;font-size:.92rem}}
 @media (max-width:1280px){
   .scene{margin-bottom:34px}
@@ -653,6 +666,7 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
   .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media (max-width:350px){
+  .right .lang:first-child{display:none}  /* cztery przyciski się nie mieszczą; ten sam link do Games Theory jest w stopce */
   .trio{padding:14px 8px 0;gap:6px}.trio figcaption{font-size:.72rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -842,12 +856,12 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
         <tbody>
           <tr><th scope="row">Na co dzień</th><td><i aria-hidden="true"><u></u></i>dużo</td><td><i aria-hidden="true"><u></u></i>dużo</td><td class="non"><i aria-hidden="true"><u></u></i>brak</td></tr>
           <tr><th scope="row">Wyjście</th><td><i aria-hidden="true"><u></u></i>dużo</td><td><i aria-hidden="true"><u></u></i>dużo</td><td class="non"><i aria-hidden="true"><u></u></i>brak</td></tr>
-          <tr><th scope="row">Praca</th><td class="few"><i aria-hidden="true"><u></u></i>mało</td><td class="few"><i aria-hidden="true"><u></u></i>mało</td><td class="non"><i aria-hidden="true"><u></u></i>brak</td></tr>
+          <tr><th scope="row">Praca</th><td class="some"><i aria-hidden="true"><u></u></i>średnio</td><td class="some"><i aria-hidden="true"><u></u></i>średnio</td><td class="non"><i aria-hidden="true"><u></u></i>brak</td></tr>
           <tr><th scope="row">Uroczystość</th><td><i aria-hidden="true"><u></u></i>dużo</td><td><i aria-hidden="true"><u></u></i>dużo</td><td class="non"><i aria-hidden="true"><u></u></i>brak</td></tr></tbody></table></div>
     <div class="e2"><h3><b>+&nbsp;1</b> zakup</h3>
       <div class="in"><div class="buy"><span class="badge">Do kupienia</span><svg viewBox="0 0 100 100" style="--c:#2A3757" aria-hidden="true"><use href="#u-coat"/></svg></div>
       <div><h4>Granatowy płaszcz z&nbsp;wełny</h4>
-        <div class="shop"><b>Co powiedzieć w&nbsp;sklepie</b><ul><li>Przewaga wełny w&nbsp;składzie, z&nbsp;podszewką</li><li>Długość do połowy uda albo do kolan, żeby zakrył marynarkę</li></ul></div></div></div></div>
+        <div class="shop"><b>Ściąga do sklepu</b><ul><li>Gruba, gęsta wełna, miękka w&nbsp;dotyku.</li><li>Co najmniej 70% wełny (wool). Do 20% poliamidu wzmacnia tkaninę, przewaga poliestru słabo grzeje.</li></ul></div></div></div></div>
     <div class="e3"><h3><b>=&nbsp;21</b> nowych zestawów na zimę</h3>
       <div class="fits">
         <div class="fit"><b>Wyjście</b><div class="five" role="img" aria-label="Płaszcz do kupienia, granatowa marynarka, błękitna koszula, beżowe chinosy, białe sneakersy"><svg class="new" viewBox="0 0 100 100" style="--c:#2a3757"><use href="#u-coat"/></svg><svg viewBox="0 0 100 100" style="--c:#2b3650"><use href="#u-blazer"/></svg><svg viewBox="0 0 100 100" style="--c:#bcd0e4"><use href="#u-shirt"/></svg><svg viewBox="0 0 100 100" style="--c:#c9b590"><use href="#u-trousers"/></svg><svg viewBox="0 0 100 100" style="--c:#f3f0e9"><use href="#u-sneak"/></svg></div></div>
@@ -870,7 +884,7 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
       <p>Zrób zdjęcie ulubionej rzeczy, a&nbsp;aplikacja odczyta jej kolory. Resztę przejdź „po kolei”: rodzaj, materiał, kolor i&nbsp;gotowe.</p>
       <ul><li><svg aria-hidden="true"><use href="#i-ck"/></svg>Zaznacz kilka kolorów naraz. Każdy doda się jako osobna rzecz.</li>
         <li><svg aria-hidden="true"><use href="#i-ck"/></svg>Możesz też powiedzieć albo napisać, co to za rzecz. SHAFFÈ uzupełni jej kartę.</li>
-        <li><svg aria-hidden="true"><use href="#i-ck"/></svg>Od czapek po buty i&nbsp;zegarki. Raczki na lód czy powerbank też dodasz, pod własną nazwą.</li></ul>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg>Od czapek po buty i&nbsp;zegarki. Raczki na lód czy powerbank też dodasz, ze zdjęciem i&nbsp;pod własną nazwą.</li></ul>
       <div class="shot"><div class="phone"><div class="scr"><div class="sb" aria-hidden="true"><i></i><u></u></div>
         <div class="bar"><svg aria-hidden="true"><use href="#i-back"/></svg>Rzeczy podstawowe</div>
         <div class="pad"><div class="seg" aria-hidden="true"><span>Dowolnie</span><span class="on">✓ Po kolei</span></div>
@@ -957,7 +971,7 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
       <figure><figcaption>Odważniej, ale na temat</figcaption><div class="lay"><svg viewBox="0 0 100 100" style="--c:#3C3D41"><use href="#u-trousers"/></svg><svg viewBox="0 0 100 100" style="--c:#DCCFB8"><use href="#u-turtle"/></svg><svg viewBox="0 0 100 100" style="--c:#24453A"><use href="#u-blazero"/></svg></div></figure></div></div>
       <div class="txt"><h3>Trzy propozycje, trzy charaktery</h3><p>Nie wiesz, którą wziąć? „Pomóż mi zdecydować” stawia je obok siebie i&nbsp;pokazuje mocne strony każdej.</p></div></article>
     <article class="b b5 rv"><div class="art"><div class="hist" aria-hidden="true"><div><svg viewBox="0 0 100 100" style="--c:#C2542D"><use href="#u-spikes"/></svg><span><b>Raczki na lód</b><small>Przy śniegu i&nbsp;lodzie</small></span><svg class="ok"><use href="#i-ck"/></svg></div><div><svg viewBox="0 0 100 100" style="--c:#3A3D42"><use href="#u-bank"/></svg><span><b>Powerbank</b><small>Na wyjazd</small></span><svg class="ok"><use href="#i-ck"/></svg></div><div><svg viewBox="0 0 100 100" style="--c:#3F5B42"><use href="#u-umbrella"/></svg><span><b>Parasol</b><small>Ma padać</small></span><svg class="ok"><use href="#i-ck"/></svg></div></div></div>
-      <div class="txt"><h3>Raczki na lód przypomną się same</h3><p>Dodaj, co chcesz, i&nbsp;zaznacz, kiedy to zabierać: okazja, temperatura, deszcz albo śnieg. Przed wyjściem masz jedną krótką listę, razem z&nbsp;parasolem i&nbsp;rękawiczkami.</p></div></article>
+      <div class="txt"><h3>Raczki na lód przypomną się same</h3><p>Dodaj dowolną rzecz, ze zdjęciem albo bez, i&nbsp;zaznacz, kiedy ją zabierać: okazja, temperatura, deszcz albo śnieg. Przed wyjściem masz jedną krótką listę, razem z&nbsp;parasolem i&nbsp;rękawiczkami.</p></div></article>
     <article class="b rv"><div class="art"><svg class="g" aria-hidden="true" viewBox="0 0 100 100" style="--c:#BCD0E4;width:200px;opacity:.5"><use href="#u-shirt"/></svg><span class="badge">W&nbsp;praniu</span></div>
       <div class="txt"><h3>W&nbsp;praniu znaczy w&nbsp;praniu</h3><p>Niedostępne rzeczy nie trafiają do propozycji. Także te u&nbsp;krawca i&nbsp;pożyczone.</p></div></article>
     <article class="b rv"><div class="art"><svg class="dial" viewBox="0 0 330 172" aria-hidden="true"><path d="M30 150A130 130 0 0 1 290 150" fill="none" style="stroke:var(--dial)" stroke-width="16" stroke-linecap="round"/><path d="M30 150A130 130 0 0 1 95 37.4" fill="none" style="stroke:var(--sage)" stroke-width="16" stroke-linecap="round"/><g style="fill:var(--card);stroke:var(--brown)" stroke-width="3"><circle cx="30" cy="150" r="7"/><circle cx="95" cy="37.4" r="7"/><circle cx="225" cy="37.4" r="7"/><circle cx="290" cy="150" r="7"/></g><path d="M160 150 103.6 52.4" style="stroke:var(--cap-h)" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="150" r="13" style="fill:var(--cap-h)"/><g font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="600" style="fill:var(--cap)"><text x="50" y="142">Klasyczny</text><text x="104" y="21" text-anchor="end" style="fill:var(--cap-b)">Z&nbsp;charakterem</text><text x="216" y="21">Eksperymentalny</text><text x="270" y="142" text-anchor="end">Tryb Błazna</text></g></svg></div>
@@ -990,13 +1004,29 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
   </div>
 </div></section>
 
+<section class="sec real" id="ekrany" aria-labelledby="t-real"><div class="wrap">
+  <div class="head c rv"><h2 id="t-real">Prosto z&nbsp;aplikacji.</h2>
+    <p>Prawdziwe zrzuty z&nbsp;telefonu, na przykładowej szafie. Dostajesz ją razem z&nbsp;aplikacją, więc możesz od razu zajrzeć w&nbsp;te same miejsca.</p></div>
+  <div class="reel" role="group" aria-label="Zrzuty ekranu aplikacji" tabindex="0">
+    <figure><div class="frame"><img src="ekrany/pl-propozycje.webp" width="540" height="1106" loading="lazy" decoding="async" alt="Ekran „Propozycje”: zarys sylwetki z&nbsp;marynarką, koszulą, krawatem, paskiem i&nbsp;zegarkiem"></div>
+      <figcaption><b>Strój na rozmowę o&nbsp;pracę.</b> Każda rzecz stoi tam, gdzie ją założysz.</figcaption></figure>
+    <figure><div class="frame"><img src="ekrany/pl-dlaczego.webp" width="540" height="1106" loading="lazy" decoding="async" alt="Szczegóły stroju: krótkie uzasadnienie i&nbsp;lista rzeczy z&nbsp;przyciskami „Zostaw” i&nbsp;„Wymień”"></div>
+      <figcaption><b>Wiesz, dlaczego ten.</b> Jedną rzecz możesz zostawić, a&nbsp;inną wymienić.</figcaption></figure>
+    <figure><div class="frame"><img src="ekrany/pl-brakuje.webp" width="540" height="1106" loading="lazy" decoding="async" alt="Ekran „Czego brakuje” z&nbsp;listą rzeczy, które warto dokupić"></div>
+      <figcaption><b>Czego brakuje.</b> Pomysły od tego, który da najwięcej nowych zestawów.</figcaption></figure>
+    <figure><div class="frame"><img src="ekrany/pl-sciaga.webp" width="540" height="1106" loading="lazy" decoding="async" alt="Szczegóły pomysłu: materiał, co ma być na metce, krój i&nbsp;kolor swetra"></div>
+      <figcaption><b>Ściąga do sklepu.</b> Materiał, metka, krój i&nbsp;kolor, zanim wydasz pieniądze.</figcaption></figure>
+  </div>
+  <p class="fine c">Kolorowe kółko to rzecz dodana bez zdjęcia. Gdy ją sfotografujesz, w&nbsp;tym miejscu zobaczysz swoje ubranie.</p>
+</div></section>
+
 <section class="sec beta" id="beta" aria-labelledby="t-beta"><div class="wrap">
   <div class="say rv"><span class="tag">Otwarta beta</span>
     <h2 id="t-beta">Zaparzone. Można próbować.</h2>
     <p>SHAFFÈ działa, sprawdzamy ją na prawdziwej szafie. Zanim nazwiemy ją gotową, chcemy zobaczyć, jak radzi sobie z&nbsp;innymi. Pobierz ją za darmo, dodaj kilka rzeczy i&nbsp;napisz, co poszło nie tak.</p>
     <div class="cta"><a class="btn btn-p" href="https://github.com/caspar-11-code/shaffe/releases/latest/download/SHAFFE.apk" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#i-get"/></svg>Pobierz APK (beta)</a>
       <a href="https://github.com/caspar-11-code/shaffe/releases" target="_blank" rel="noopener noreferrer">Wszystkie wersje i&nbsp;zmiany</a></div>
-    <p class="meta">Wersja 0.7.0, 15&nbsp;MB, Android 8.0 lub nowszy. Plik jest na GitHubie. <b>Aplikacja mówi po polsku i&nbsp;po angielsku</b>, zależnie od języka telefonu, a&nbsp;w&nbsp;Ustawieniach można to zmienić.</p>
+    <p class="meta">Wersja 0.8.1, 15&nbsp;MB, Android 8.0 lub nowszy. Plik jest na GitHubie. <b>Aplikacja mówi po polsku i&nbsp;po angielsku</b>, zależnie od języka telefonu, a&nbsp;w&nbsp;Ustawieniach można to zmienić.</p>
     <ul class="checks">
       <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Masz przykładową szafę.</b> Możesz sprawdzić dobór strojów, zanim dodasz cokolwiek swojego.</span></li>
       <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Mogą trafić się błędy.</b> Napisz do nas z&nbsp;aplikacji: Ustawienia, „Wyślij uwagi”.</span></li>
@@ -1008,16 +1038,16 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
       <li><span><b>Samsung blokuje?</b> Wyłącz na chwilę Auto Blocker (Ustawienia, Zabezpieczenia i&nbsp;prywatność), a&nbsp;po instalacji włącz go z&nbsp;powrotem.</span></li>
       <li><span><b>Google Play Protect ostrzega?</b> Nie zna jeszcze tej aplikacji. Wybierz „Więcej szczegółów”, potem „Zainstaluj mimo to”.</span></li>
     </ol></div>
-  <div class="has rv" id="nowe"><h3>Co nowego w&nbsp;0.7</h3>
+  <div class="has rv" id="nowe"><h3>Co nowego w&nbsp;0.8</h3>
     <ul class="checks">
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Czego brakuje.</b> Jaki jeden zakup najwięcej zmieni, na co masz zestawy i&nbsp;co dawno czeka w&nbsp;szafie.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Dodatki i&nbsp;sprzęt.</b> Raczki na lód, powerbank czy kamera przypomną się same, gdy pasuje okazja, temperatura albo pogoda.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Dwa języki.</b> Po polsku i&nbsp;po angielsku, tak jak masz ustawiony telefon. Także uzasadnienia i&nbsp;opis okazji.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Kolory poprawisz ręcznie.</b> Gdy zdjęcie nie wystarczy, wybierz kolor oczu, włosów i&nbsp;karnacji z&nbsp;listy.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Lepsze zdjęcia.</b> Obrócisz je przy kadrowaniu, a&nbsp;w&nbsp;wysyłanym stroju nie ma już zdjęć ze sklepów.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Ściąga do sklepu.</b> Przy każdym pomyśle na zakup: najlepszy materiał, co ma być na metce, krój, kolor i&nbsp;na co uważać przy przymierzaniu.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Stuknij ocenę szafy.</b> Zobaczysz, które zestawy się liczą, czego brakuje do „dużo” i&nbsp;co jeszcze by tu pasowało.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Pewniejszy dobór na niepogodę.</b> W&nbsp;deszcz pełne buty zamiast sandałów, w&nbsp;chłód najpierw stroje z&nbsp;okryciem, a&nbsp;w&nbsp;mróz ciepła kurtka zamiast cienkiej.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Profil, który się tłumaczy.</b> Przy sezonie, kontraście i&nbsp;podtonie jest krótka podpowiedź, jak wybrać. Możesz też zostawić „Nie wiem”.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Ulubione zostają.</b> Możesz usunąć historię, a&nbsp;stroje z&nbsp;gwiazdką nie znikną.</span></li>
       <li><svg aria-hidden="true"><use href="#i-get"/></svg><span><b>Masz starszą wersję?</b> Zainstaluj nową na niej, bez odinstalowywania. Szafa zostaje na miejscu.</span></li>
     </ul>
-    <p class="still">Reszta działa jak dotąd: opis rzeczy głosem, własny poziom elegancji dla każdej okazji i&nbsp;strój wysyłany jako obraz, bez dat i&nbsp;miejsc.</p></div>
+    <p class="still">Reszta działa jak dotąd: opis rzeczy głosem, dodatki i&nbsp;sprzęt z&nbsp;przypomnieniem, kiedy je zabrać, i&nbsp;strój wysyłany jako obraz, bez dat i&nbsp;miejsc.</p></div>
 </div></section>
 
 <section class="sec" id="pytania" aria-labelledby="t-faq"><div class="wrap">
