@@ -131,7 +131,7 @@ nav a:hover,.lang:hover{text-decoration:underline;text-underline-offset:5px}
 .beta{display:inline-block;vertical-align:middle;padding:.22em .6em .28em;border-radius:30px;background:var(--amber);color:var(--ink);font:700 14px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.02em}
 h2 .beta{font-size:.42em;margin-left:.2em}
 .take{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;align-items:center;justify-items:start;margin:0 0 34px;padding:clamp(18px,2.2vw,28px);border:2px solid var(--amber);border-radius:18px;background:var(--night)}
-.take p{margin:0}.take .btn.line{grid-column:1/-1}
+.take p{margin:0}.take .btn.line,.take .new{grid-column:1/-1}
 .take svg{width:22px;height:22px;margin-right:10px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.take .gh{fill:currentColor;stroke:none}
 .how h3{color:var(--amber);margin-bottom:14px}.how .points{margin:0}.how li{border-color:#96566f}.how .count li::before{color:var(--amber)}
 .spec{margin:0}.spec div{padding:12px 0;border-top:1px solid #96566f}.spec dt{font-weight:700}.spec dd{margin:2px 0 0}
