@@ -32,7 +32,7 @@
   "image": "https://gamestheory.org/shaffe/og-shaffe-en.jpg",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Android 8.0+",
-  "softwareVersion": "0.9.1",
+  "softwareVersion": "0.10.0",
   "fileSize": "15 MB",
   "downloadUrl": "https://github.com/caspar-11-code/shaffe/releases/latest/download/SHAFFE.apk",
   "releaseNotes": "https://github.com/caspar-11-code/shaffe/releases",
@@ -41,6 +41,7 @@
     "Three outfits for an occasion described in one sentence, each with a reason",
     "What’s missing: which single purchase adds new outfits with the clothes you own, with no shops, prices or links",
     "What you have outfits for: everyday, going out, work and ceremonies, in warm, cool and cold weather",
+    "Trips of a few days: an outfit for every day, for the forecast, and a packing list",
     "Extras and gear with a photo and your own condition: occasion, temperature, rain, snow",
     "Adding clothes from a photo, from a description or step by step without photos",
     "Matching for the weather, the dress code and your colouring",
@@ -531,10 +532,29 @@ button.big{cursor:pointer}button.big[aria-disabled=true]{background:var(--track)
 .beta .steps b{color:var(--ink)}
 .beta .has{grid-column:1/-1;padding-top:clamp(26px,3.4vw,40px);border-top:1px solid var(--line)}
 .beta .has .checks{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(22px,3vw,40px);margin-top:22px}
-.beta .has .still{margin-top:26px;font-size:.98rem;color:var(--taupe)}
+.beta .has .still{margin-top:26px;font-size:.98rem;color:var(--taupe)}.beta .has .still.top{margin-top:12px;font-size:1.06rem}.beta .has .still b{color:var(--ink)}.beta .has .still a{color:var(--sage-d)}
+/* historia wersji: wszystkie są w treści strony, strzałki przełączają widoczną; w jednej komórce siatki, więc strona nie skacze */
+.ver-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.ver-nav h3{font-variant-numeric:lining-nums tabular-nums}
+.ver-ar,.ver-all{display:none}
+.js .ver-ar{display:grid}.js .ver-all{display:flex}
+.js .ver-nav h3{min-width:10.6em;text-align:center}
+.ver-ar{place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--sage-d);cursor:pointer;transition:border-color .2s,background-color .2s,transform .2s}
+.ver-ar svg{width:20px;height:20px}.ver-ar.next svg{transform:rotate(180deg)}
+.ver-ar:hover{border-color:var(--sage);background:var(--mint)}.ver-ar:active{transform:scale(.94)}
+.ver-ar:disabled{opacity:.38;cursor:default;background:none;border-color:var(--line);transform:none}
+.ver-all{flex-wrap:wrap;gap:6px;margin-left:auto}
+.ver-all button{min-width:44px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--taupe);font:inherit;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.ver-all button:hover{border-color:var(--sage);color:var(--ink)}
+.ver-all button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:var(--on)}
+.vers{display:grid;gap:44px}
+.js .vers{gap:0;overflow:hidden}
+.js .ver{grid-area:1/1;visibility:hidden;opacity:0;transform:translateX(var(--from,26px));transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.3,1),visibility 0s .28s}
+.js .ver.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.js .ver{transition:none;transform:none}}
 @media (max-width:1040px){.beta .has .checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.beta .wrap{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:620px){.beta .has .checks{grid-template-columns:minmax(0,1fr);gap:17px}}
+@media (max-width:620px){.beta .has .checks{grid-template-columns:minmax(0,1fr);gap:17px}.js .ver-nav h3{flex:1;min-width:0}.js .ver-all{width:100%;margin:0;justify-content:center;gap:5px}.ver-all button{min-width:0;padding:0 clamp(6px,2.3vw,12px);font-size:.84rem}}
 
 /* pytania */
 .faq{display:grid;gap:12px;max-width:860px;margin-inline:auto}
@@ -609,6 +629,14 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
   .reel{grid-template-columns:repeat(4,min(66vw,270px));overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin-inline:-16px;padding:4px 16px 40px;scrollbar-width:thin}
   .reel figure{scroll-snap-align:start}
 }
+
+/* wyjazd: tekst i dwa prawdziwe zrzuty, drugi trochę niżej */
+.togo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(34px,6vw,84px);align-items:center}
+.togo .say>p{margin-top:18px;font-size:1.13rem;color:var(--taupe);text-wrap:pretty}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2.2vw,28px);max-width:600px;margin-inline:auto}
+.duo figure{margin:0}.duo figure:first-child{margin-bottom:54px}.duo figure:last-child{margin-top:54px}
+@media (max-width:900px){.togo .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.duo .frame{border-radius:22px;padding:5px}.duo .frame img{border-radius:18px}.duo figure:first-child{margin-bottom:30px}.duo figure:last-child{margin-top:30px}}
 
 @media (max-width:1200px){.links{gap:0}.links a{padding-inline:9px;font-size:.92rem}}
 @media (max-width:1280px){
@@ -988,6 +1016,21 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
   </div>
 </div></section>
 
+<section class="sec togo" id="wynos" aria-labelledby="t-togo"><div class="wrap">
+  <div class="say rv"><h2 id="t-togo">SHAFFÈ to go.</h2>
+    <p>Going away for a few days? Enter the place, the dates and your plans. SHAFFÈ puts together an outfit for every day from as few clothes as it can, and hands you the packing list.</p>
+    <ul class="checks">
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Fewer clothes, more outfits.</b> The same items come back in the next outfits, so your bag stays light.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>For the forecast where you’re going.</b> The weather changed? One tap and the outfits are worked out again.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>A list you tick off.</b> Clothes, socks counted to the pair, the charger and anything you add yourself.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Changed your mind?</b> Pick another outfit for one day and see what it would add to your bag.</span></li>
+    </ul></div>
+  <div class="duo rv">
+    <figure><div class="frame"><img src="../ekrany/en-wyjazd.webp" width="540" height="1106" loading="lazy" decoding="async" alt="The trip screen: three days in Gdańsk with an outfit and the weather for each day"></div></figure>
+    <figure><div class="frame"><img src="../ekrany/en-pakowanie.webp" width="540" height="1106" loading="lazy" decoding="async" alt="The packing list with a few items ticked off"></div></figure>
+  </div>
+</div></section>
+
 <section class="sec priv" id="prywatnosc" aria-labelledby="t-priv"><div class="wrap">
   <div class="rv"><h2 id="t-priv">Your wardrobe never leaves your phone.</h2>
     <ul class="checks">
@@ -1026,7 +1069,7 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
     <p>SHAFFÈ works and has been tested on a real wardrobe. Before we call it finished we want to see how it handles others. Download it for free, add a few clothes and tell us what went wrong.</p>
     <div class="cta"><a class="btn btn-p" href="https://github.com/caspar-11-code/shaffe/releases/latest/download/SHAFFE.apk" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#i-get"/></svg>Download the APK (beta)</a>
       <a href="https://github.com/caspar-11-code/shaffe/releases" target="_blank" rel="noopener noreferrer">All versions and changes</a></div>
-    <p class="meta">Version 0.9.1, 15&nbsp;MB, Android 8.0 or newer. Hosted on GitHub. <b>The app speaks English and Polish</b>: it follows your phone, and you can change it in Settings.</p>
+    <p class="meta">Version 0.10.0, 15&nbsp;MB, Android 8.0 or newer. Hosted on GitHub. <b>The app speaks English and Polish</b>: it follows your phone, and you can change it in Settings.</p>
     <ul class="checks">
       <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>There is a sample wardrobe.</b> You can try the suggestions before adding anything of your own.</span></li>
       <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Expect a few bugs.</b> Write to us from the app: Settings, “Send feedback”.</span></li>
@@ -1038,17 +1081,87 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
       <li><span><b>Samsung blocks it?</b> Turn off Auto Blocker for a moment (Settings, Security and privacy) and turn it back on once SHAFFÈ is installed.</span></li>
       <li><span><b>Google Play Protect warns you?</b> It doesn’t know this app yet. Choose “More details”, then “Install anyway”.</span></li>
     </ol></div>
-  <div class="has rv" id="nowe"><h3>What’s new in 0.9</h3>
-    <ul class="checks">
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Weather where you are.</b> Tap the location icon or set your places in Settings. An approximate position is enough, and the app never asks unless you tap.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Fewer layers in light frost.</b> At −1&nbsp;°C you will not get a turtleneck, a fleece and a winter jacket all at once. The extra layer comes back when you choose “Long time outdoors” or it gets really cold.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Your month.</b> What you wear most, which colours lead and what has been waiting for a while. Your phone does the counting.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Better combinations.</b> Dress shoes match the colour of the trousers, and evening wear gets a watch on a strap, not a bracelet. A black shirt for the evening is fine too.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Ready for the wind.</b> In a strong wind the outfit comes with a light layer, and the hat stays at home.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Notes for the shop.</b> For every purchase idea: the best fabric, what the label should say, the cut and the colour.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-get"/></svg><span><b>Already have an older version?</b> Install the new one over it, without uninstalling. Your wardrobe stays where it is.</span></li>
-    </ul>
-    <p class="still">Everything else works as before: describing an item by voice, extras and gear with a reminder of when to take them, and outfits shared as an image, without dates or places.</p></div>
+  <div class="has rv" id="nowe">
+    <div class="ver-nav" role="group" aria-label="Version history">
+      <button class="ver-ar" type="button" id="ver-old" aria-label="Older version" title="Older version"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h3>What’s new in <span id="ver-no">0.10</span></h3>
+      <button class="ver-ar next" type="button" id="ver-new" aria-label="Newer version" title="Newer version"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <div class="ver-all"><button type="button" data-go="6" aria-pressed="false" aria-label="Version 0.1–0.4">0.1–0.4</button><button type="button" data-go="5" aria-pressed="false" aria-label="Version 0.5">0.5</button><button type="button" data-go="4" aria-pressed="false" aria-label="Version 0.6">0.6</button><button type="button" data-go="3" aria-pressed="false" aria-label="Version 0.7">0.7</button><button type="button" data-go="2" aria-pressed="false" aria-label="Version 0.8">0.8</button><button type="button" data-go="1" aria-pressed="false" aria-label="Version 0.9">0.9</button><button type="button" data-go="0" aria-pressed="true" aria-label="Version 0.10">0.10</button></div>
+    </div>
+    <p class="vh" id="ver-say" role="status"></p>
+    <div class="vers" id="vers">
+      <div class="ver on" data-ver="0.10">
+        <p class="still top"><b>SHAFFÈ 0.10</b> · 1 January 2027<br>The big one is <a href="#wynos">trips of a few days</a>, and everyday dressing got better too.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Two plans, one outfit.</b> “Work, then dinner at 7&nbsp;pm”. SHAFFÈ first looks for an outfit that suits both, and if there isn’t one, it tells you what to change on the way.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Forgotten clothes come back.</b> The longer something hangs untouched, the more often it is suggested, as long as it suits the occasion and the weather.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>You see what it has learned.</b> What you often choose, what you rarely do and the colours you reach for, with a reason for every item.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>A star within reach.</b> Add any of the three outfits to favourites with one tap, right on its card.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Out of the wardrobe, not out of mind.</b> At the tailor’s or lent to a friend: one list with the place and the date, and a gentle reminder after three weeks.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Your season.</b> How much of your wardrobe you really wear this winter, and what changed since autumn. Your phone does the counting.</span></li>
+        </ul></div>
+      <div class="ver" data-ver="0.9">
+        <p class="still top"><b>SHAFFÈ 0.9</b> · 31 December 2026<br>This one went outdoors and came back wiser.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Weather where you are.</b> Tap the location icon or set your places in Settings. An approximate position is enough, and the app never asks unless you tap.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>A fresh forecast to start with.</b> The app checks the weather when you open it. The icon, the feels-like temperature and the wind are there at a glance.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Fewer layers in light frost.</b> At −1&nbsp;°C you will not get a turtleneck, a fleece and a winter jacket all at once. The extra layer comes back when you choose “Long time outdoors” or it gets really cold.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Ready for the wind.</b> In a strong wind the outfit comes with a light layer, and the hat stays at home.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Better combinations.</b> Dress shoes match the colour of the trousers, and evening wear gets a watch on a strap, not a bracelet.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Your month.</b> What you wear most, which colours lead and what has been waiting for a while.</span></li>
+        </ul></div>
+      <div class="ver" data-ver="0.8">
+        <p class="still top"><b>SHAFFÈ 0.8</b> · 31 December 2026<br>Surer in the rain and in the fitting room.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Notes for the shop.</b> For every purchase idea: the best fabric, what the label should say, the cut, the colour and what to check when you try it on.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Tap a wardrobe rating.</b> See which outfits count, what it takes to reach “plenty” and what else would fit in.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Better picks for bad weather.</b> Closed shoes instead of sandals in the rain, outfits with a coat first when it is cold, and a warm jacket instead of a thin one in frost.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>A profile that explains itself.</b> Season, contrast and undertone come with a short note on how to choose. “I don’t know” is fine too.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>A shirt with no secrets.</b> Its card shows the collar, the cuffs and the closure, and you can correct any of them.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Favourites stay.</b> You can delete your history and keep the outfits you starred.</span></li>
+        </ul></div>
+      <div class="ver" data-ver="0.7">
+        <p class="still top"><b>SHAFFÈ 0.7</b> · 30 December 2026<br>It started telling you what is worth buying and what you have enough of.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>What’s missing.</b> Which single purchase changes the most, and how many new outfits it makes with the clothes you own.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>What you have outfits for.</b> Everyday, going out, work and ceremonies, in warm, cool and cold weather.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>How you use your wardrobe.</b> What you wear most, what you haven’t worn for a while and what you already have plenty of.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Extras and gear.</b> Ice grips, a power bank, a camera: add anything under your own name, with or without a photo.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>It knows when to take them.</b> An item reminds you itself when the occasion, the temperature or the weather is right.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Say it in your own words.</b> “Ice grips, below zero”, and the condition is set.</span></li>
+        </ul></div>
+      <div class="ver" data-ver="0.6">
+        <p class="still top"><b>SHAFFÈ 0.6</b> · 29 December 2026<br>It learned English. You could download it together with 0.7.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Two languages.</b> English and Polish, following your phone. That includes the reasons and the sentences it understands.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Colours you can correct.</b> When the photo isn’t enough, choose your eye, hair and skin colour from a list.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Photos you can rotate.</b> Right while you crop, without going back to the gallery.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Only your own photos.</b> Outfits you share no longer contain shop photos. An item without your photo is drawn instead.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>An evening without fuss.</b> Clubs and parties start out casual. If you like to dress up, the app remembers.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>A hat is up to you.</b> When it is merely chilly, the hat is marked as optional.</span></li>
+        </ul></div>
+      <div class="ver" data-ver="0.5">
+        <p class="still top"><b>SHAFFÈ 0.5</b> · 29 December 2026<br>The first open beta, and the first cup we served.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Three ways to begin.</b> Add your own clothes, look around the sample wardrobe or restore a backup.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Clothes straight from a photo.</b> The camera, or up to 20 gallery photos at once. Your phone reads the colours.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Describe it aloud.</b> “Navy, cotton, for work, for summer” turns into details on the card.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>How formal?</b> Choose the level for each occasion, and the app remembers your setting.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>There is always a way out.</b> When nothing fits, you see why, and one button that changes it.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Share an outfit, keep the wardrobe.</b> Send an outfit as an image. Backups on the phone make themselves, and you delete data whenever you like.</span></li>
+        </ul></div>
+      <div class="ver" data-ver="0.1–0.4">
+        <p class="still top"><b>SHAFFÈ 0.1–0.4</b> · 22–28 December 2026<br>The first brew. We drank these versions ourselves.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>A wardrobe in your phone.</b> 0.1: clothes on cards, outfits for the occasion and the weather. No account and no photos sent anywhere.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>SHAFFÈ, as in caffè.</b> 0.2: a new name, and outfits shown on a body outline with everything in its place.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>The gym is not the office.</b> 0.2: sports clothes for the gym and for running, not a shirt and chinos.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>It explains instead of guessing.</b> 0.2: “Why this one?” in a few clear points.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Colours from one photo.</b> 0.3: point at your skin, hair and eyes, and the app reads their shades.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>It learns from your choices.</b> 0.4: “Not for me” with a reason. The next suggestions get closer to what you like.</span></li>
+        </ul></div>
+    </div>
+    <p class="still"><b>Already have an older version?</b> Install the new one over it, without uninstalling. Your wardrobe stays where it is.</p></div>
 </div></section>
 
 <section class="sec" id="pytania" aria-labelledby="t-faq"><div class="wrap">
@@ -1922,6 +2035,23 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
   }
   theme(root.dataset.theme === 'dark');
   tb.addEventListener('click', function () { theme(root.dataset.theme !== 'dark', true); });
+
+  /* ---- historia wersji: strzałki, skróty i klawisze; w lewo starsze, w prawo nowsze ---- */
+  var vers = $$('#vers .ver'), vgo = $$('.ver-all button'), vi = 0;
+  function ver(n, say) {
+    if (n < 0 || n >= vers.length) return;
+    var box = $('#vers'); box.style.setProperty('--from', (n > vi ? -26 : 26) + 'px'); void box.offsetWidth; vi = n;
+    vers.forEach(function (x, i) { x.classList.toggle('on', i === n); });
+    vgo.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.go === n)); });
+    $('#ver-no').textContent = vers[n].dataset.ver;
+    $('#ver-old').disabled = n === vers.length - 1; $('#ver-new').disabled = n === 0;
+    if (say) $('#ver-say').textContent = 'Version ' + vers[n].dataset.ver;
+  }
+  ver(0);
+  $('#ver-old').addEventListener('click', function () { ver(vi + 1, true); if (this.disabled) $('#ver-new').focus({ preventScroll: true }); });
+  $('#ver-new').addEventListener('click', function () { ver(vi - 1, true); if (this.disabled) $('#ver-old').focus({ preventScroll: true }); });
+  vgo.forEach(function (b) { b.addEventListener('click', function () { ver(+b.dataset.go, true); }); });
+  $('.ver-nav').addEventListener('keydown', function (e) { var d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); ver(vi + d, true); } });
 
   /* ---- drobiazgi ---- */
   var rv = $$('.rv');

@@ -32,7 +32,7 @@
   "image": "https://gamestheory.org/shaffe/og-shaffe-pl.jpg",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Android 8.0+",
-  "softwareVersion": "0.9.1",
+  "softwareVersion": "0.10.0",
   "fileSize": "15 MB",
   "downloadUrl": "https://github.com/caspar-11-code/shaffe/releases/latest/download/SHAFFE.apk",
   "releaseNotes": "https://github.com/caspar-11-code/shaffe/releases",
@@ -41,6 +41,7 @@
     "Trzy stroje na okazję opisaną jednym zdaniem, każdy z uzasadnieniem",
     "Czego brakuje: jaki jeden zakup da nowe zestawy z rzeczami z szafy, bez sklepów, cen i linków",
     "Na co są zestawy: co dzień, wyjście, praca i uroczystość, osobno na ciepło, chłód i zimno",
+    "Wyjazd na kilka dni: stroje na każdy dzień pod prognozę i lista do spakowania",
     "Dodatki i sprzęt ze zdjęciem i własnym warunkiem: okazja, temperatura, deszcz, śnieg",
     "Dodawanie ubrań ze zdjęcia, z opisu albo po kolei bez zdjęć",
     "Dobór pod pogodę, dress code i typ urody",
@@ -531,10 +532,29 @@ button.big{cursor:pointer}button.big[aria-disabled=true]{background:var(--track)
 .beta .steps b{color:var(--ink)}
 .beta .has{grid-column:1/-1;padding-top:clamp(26px,3.4vw,40px);border-top:1px solid var(--line)}
 .beta .has .checks{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(22px,3vw,40px);margin-top:22px}
-.beta .has .still{margin-top:26px;font-size:.98rem;color:var(--taupe)}
+.beta .has .still{margin-top:26px;font-size:.98rem;color:var(--taupe)}.beta .has .still.top{margin-top:12px;font-size:1.06rem}.beta .has .still b{color:var(--ink)}.beta .has .still a{color:var(--sage-d)}
+/* historia wersji: wszystkie są w treści strony, strzałki przełączają widoczną; w jednej komórce siatki, więc strona nie skacze */
+.ver-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.ver-nav h3{font-variant-numeric:lining-nums tabular-nums}
+.ver-ar,.ver-all{display:none}
+.js .ver-ar{display:grid}.js .ver-all{display:flex}
+.js .ver-nav h3{min-width:10.6em;text-align:center}
+.ver-ar{place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--sage-d);cursor:pointer;transition:border-color .2s,background-color .2s,transform .2s}
+.ver-ar svg{width:20px;height:20px}.ver-ar.next svg{transform:rotate(180deg)}
+.ver-ar:hover{border-color:var(--sage);background:var(--mint)}.ver-ar:active{transform:scale(.94)}
+.ver-ar:disabled{opacity:.38;cursor:default;background:none;border-color:var(--line);transform:none}
+.ver-all{flex-wrap:wrap;gap:6px;margin-left:auto}
+.ver-all button{min-width:44px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--taupe);font:inherit;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.ver-all button:hover{border-color:var(--sage);color:var(--ink)}
+.ver-all button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:var(--on)}
+.vers{display:grid;gap:44px}
+.js .vers{gap:0;overflow:hidden}
+.js .ver{grid-area:1/1;visibility:hidden;opacity:0;transform:translateX(var(--from,26px));transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.3,1),visibility 0s .28s}
+.js .ver.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.js .ver{transition:none;transform:none}}
 @media (max-width:1040px){.beta .has .checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.beta .wrap{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:620px){.beta .has .checks{grid-template-columns:minmax(0,1fr);gap:17px}}
+@media (max-width:620px){.beta .has .checks{grid-template-columns:minmax(0,1fr);gap:17px}.js .ver-nav h3{flex:1;min-width:0}.js .ver-all{width:100%;margin:0;justify-content:center;gap:5px}.ver-all button{min-width:0;padding:0 clamp(6px,2.3vw,12px);font-size:.84rem}}
 
 /* pytania */
 .faq{display:grid;gap:12px;max-width:860px;margin-inline:auto}
@@ -609,6 +629,14 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
   .reel{grid-template-columns:repeat(4,min(66vw,270px));overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin-inline:-16px;padding:4px 16px 40px;scrollbar-width:thin}
   .reel figure{scroll-snap-align:start}
 }
+
+/* wyjazd: tekst i dwa prawdziwe zrzuty, drugi trochę niżej */
+.togo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(34px,6vw,84px);align-items:center}
+.togo .say>p{margin-top:18px;font-size:1.13rem;color:var(--taupe);text-wrap:pretty}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2.2vw,28px);max-width:600px;margin-inline:auto}
+.duo figure{margin:0}.duo figure:first-child{margin-bottom:54px}.duo figure:last-child{margin-top:54px}
+@media (max-width:900px){.togo .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.duo .frame{border-radius:22px;padding:5px}.duo .frame img{border-radius:18px}.duo figure:first-child{margin-bottom:30px}.duo figure:last-child{margin-top:30px}}
 
 @media (max-width:1200px){.links{gap:0}.links a{padding-inline:9px;font-size:.92rem}}
 @media (max-width:1280px){
@@ -988,6 +1016,21 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
   </div>
 </div></section>
 
+<section class="sec togo" id="wynos" aria-labelledby="t-togo"><div class="wrap">
+  <div class="say rv"><h2 id="t-togo">SHAFFÈ na wynos.</h2>
+    <p>Wyjazd na kilka dni? Podaj miejsce, daty i&nbsp;plany. SHAFFÈ ułoży stroje na każdy dzień z&nbsp;jak najmniejszej liczby rzeczy i&nbsp;poda gotową listę do spakowania.</p>
+    <ul class="checks">
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Mniej rzeczy, więcej strojów.</b> Te same rzeczy wracają w&nbsp;kolejnych strojach, więc walizka zostaje lekka.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Pod prognozę tam, dokąd jedziesz.</b> Pogoda się zmieniła? Jedno stuknięcie i&nbsp;stroje są policzone od nowa.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Lista, którą odhaczasz.</b> Ubrania, skarpety policzone na parę, ładowarka i&nbsp;Twoje własne dopiski.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Zmieniasz zdanie?</b> Wybierz inny strój na jeden dzień, a&nbsp;zobaczysz, co trzeba dołożyć do walizki.</span></li>
+    </ul></div>
+  <div class="duo rv">
+    <figure><div class="frame"><img src="ekrany/pl-wyjazd.webp" width="540" height="1106" loading="lazy" decoding="async" alt="Ekran wyjazdu: trzy dni w&nbsp;Gdańsku ze strojem na każdy dzień i&nbsp;pogodą"></div></figure>
+    <figure><div class="frame"><img src="ekrany/pl-pakowanie.webp" width="540" height="1106" loading="lazy" decoding="async" alt="Lista do spakowania z&nbsp;kilkoma odhaczonymi rzeczami"></div></figure>
+  </div>
+</div></section>
+
 <section class="sec priv" id="prywatnosc" aria-labelledby="t-priv"><div class="wrap">
   <div class="rv"><h2 id="t-priv">Twoja szafa nie wychodzi z&nbsp;telefonu.</h2>
     <ul class="checks">
@@ -1026,7 +1069,7 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
     <p>SHAFFÈ działa, sprawdzamy ją na prawdziwej szafie. Zanim nazwiemy ją gotową, chcemy zobaczyć, jak radzi sobie z&nbsp;innymi. Pobierz ją za darmo, dodaj kilka rzeczy i&nbsp;napisz, co poszło nie tak.</p>
     <div class="cta"><a class="btn btn-p" href="https://github.com/caspar-11-code/shaffe/releases/latest/download/SHAFFE.apk" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#i-get"/></svg>Pobierz APK (beta)</a>
       <a href="https://github.com/caspar-11-code/shaffe/releases" target="_blank" rel="noopener noreferrer">Wszystkie wersje i&nbsp;zmiany</a></div>
-    <p class="meta">Wersja 0.9.1, 15&nbsp;MB, Android 8.0 lub nowszy. Plik jest na GitHubie. <b>Aplikacja mówi po polsku i&nbsp;po angielsku</b>, zależnie od języka telefonu, a&nbsp;w&nbsp;Ustawieniach można to zmienić.</p>
+    <p class="meta">Wersja 0.10.0, 15&nbsp;MB, Android 8.0 lub nowszy. Plik jest na GitHubie. <b>Aplikacja mówi po polsku i&nbsp;po angielsku</b>, zależnie od języka telefonu, a&nbsp;w&nbsp;Ustawieniach można to zmienić.</p>
     <ul class="checks">
       <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Masz przykładową szafę.</b> Możesz sprawdzić dobór strojów, zanim dodasz cokolwiek swojego.</span></li>
       <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Mogą trafić się błędy.</b> Napisz do nas z&nbsp;aplikacji: Ustawienia, „Wyślij uwagi”.</span></li>
@@ -1038,17 +1081,87 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
       <li><span><b>Samsung blokuje?</b> Wyłącz na chwilę Auto Blocker (Ustawienia, Zabezpieczenia i&nbsp;prywatność), a&nbsp;po instalacji włącz go z&nbsp;powrotem.</span></li>
       <li><span><b>Google Play Protect ostrzega?</b> Nie zna jeszcze tej aplikacji. Wybierz „Więcej szczegółów”, potem „Zainstaluj mimo to”.</span></li>
     </ol></div>
-  <div class="has rv" id="nowe"><h3>Co nowego w&nbsp;0.9</h3>
-    <ul class="checks">
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Pogoda tam, gdzie jesteś.</b> Stuknij ikonę lokalizacji albo ustaw swoje miejsca w&nbsp;Ustawieniach. Wystarcza położenie przybliżone, a&nbsp;bez stuknięcia aplikacja o&nbsp;nic nie pyta.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Mniej warstw w&nbsp;lekki mróz.</b> Przy −1&nbsp;°C nie dostaniesz naraz golfu, polaru i&nbsp;zimowej kurtki. Dodatkowa warstwa wraca, gdy zaznaczysz „Długo na zewnątrz” albo robi się naprawdę zimno.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Twój miesiąc.</b> Co nosisz najczęściej, jakie kolory przeważają i&nbsp;czego dawno nie było. Liczy to telefon.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Lepsze połączenia.</b> Kolor eleganckich butów pasuje do spodni, a&nbsp;na wieczór zegarek ma pasek zamiast bransolety. Czarna koszula na wieczór też jest w&nbsp;porządku.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Dobór na wiatr.</b> W&nbsp;silny wiatr strój ma lekkie okrycie, a&nbsp;kapelusz zostaje w&nbsp;domu.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Ściąga do sklepu.</b> Przy każdym pomyśle na zakup: najlepszy materiał, co ma być na metce, krój i&nbsp;kolor.</span></li>
-      <li><svg aria-hidden="true"><use href="#i-get"/></svg><span><b>Masz starszą wersję?</b> Zainstaluj nową na niej, bez odinstalowywania. Szafa zostaje na miejscu.</span></li>
-    </ul>
-    <p class="still">Reszta działa jak dotąd: opis rzeczy głosem, dodatki i&nbsp;sprzęt z&nbsp;przypomnieniem, kiedy je zabrać, i&nbsp;strój wysyłany jako obraz, bez dat i&nbsp;miejsc.</p></div>
+  <div class="has rv" id="nowe">
+    <div class="ver-nav" role="group" aria-label="Historia wersji">
+      <button class="ver-ar" type="button" id="ver-old" aria-label="Starsza wersja" title="Starsza wersja"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h3>Co nowego w&nbsp;<span id="ver-no">0.10</span></h3>
+      <button class="ver-ar next" type="button" id="ver-new" aria-label="Nowsza wersja" title="Nowsza wersja"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <div class="ver-all"><button type="button" data-go="6" aria-pressed="false" aria-label="Wersja 0.1–0.4">0.1–0.4</button><button type="button" data-go="5" aria-pressed="false" aria-label="Wersja 0.5">0.5</button><button type="button" data-go="4" aria-pressed="false" aria-label="Wersja 0.6">0.6</button><button type="button" data-go="3" aria-pressed="false" aria-label="Wersja 0.7">0.7</button><button type="button" data-go="2" aria-pressed="false" aria-label="Wersja 0.8">0.8</button><button type="button" data-go="1" aria-pressed="false" aria-label="Wersja 0.9">0.9</button><button type="button" data-go="0" aria-pressed="true" aria-label="Wersja 0.10">0.10</button></div>
+    </div>
+    <p class="vh" id="ver-say" role="status"></p>
+    <div class="vers" id="vers">
+      <div class="ver on" data-ver="0.10">
+        <p class="still top"><b>SHAFFÈ 0.10</b> · 1 stycznia 2027<br>Najważniejszy jest <a&nbsp;href="#wynos">wyjazd na kilka dni</a>, ale na co dzień też jest lepiej.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Dwa plany, jeden strój.</b> „Praca, a&nbsp;potem kolacja o&nbsp;19”. SHAFFÈ najpierw szuka stroju na oba, a&nbsp;gdy się nie da, mówi, co zmienić po drodze.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Zapomniane rzeczy wracają.</b> Im dłużej coś wisi nietknięte, tym częściej trafia do propozycji, jeśli pasuje do okazji i&nbsp;pogody.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Widzisz, czego się nauczyła.</b> Co wybierasz chętnie, co rzadko i&nbsp;po jakie kolory sięgasz, z&nbsp;powodem przy każdej rzeczy.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Gwiazdka pod ręką.</b> Każdy z&nbsp;trzech strojów dodasz do ulubionych jednym stuknięciem, prosto z&nbsp;karty.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Poza szafą, ale nie poza pamięcią.</b> U&nbsp;krawca albo pożyczone: jedna lista z&nbsp;miejscem i&nbsp;datą, a&nbsp;po trzech tygodniach spokojne przypomnienie.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Twoja pora roku.</b> Ile szafy naprawdę nosisz tej zimy i&nbsp;co się zmieniło od jesieni. Liczy to telefon.</span></li>
+        </ul></div>
+      <div class="ver" data-ver="0.9">
+        <p class="still top"><b>SHAFFÈ 0.9</b> · 31 grudnia 2026<br>Ta wersja wyszła na dwór i&nbsp;wróciła mądrzejsza.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Pogoda tam, gdzie jesteś.</b> Stuknij ikonę lokalizacji albo ustaw swoje miejsca w&nbsp;Ustawieniach. Wystarcza położenie przybliżone, a&nbsp;bez stuknięcia aplikacja o&nbsp;nic nie pyta.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Świeża prognoza na Starcie.</b> Po otwarciu aplikacja sama sprawdza pogodę. Ikona, temperatura odczuwalna i&nbsp;wiatr są widoczne od razu.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Mniej warstw w&nbsp;lekki mróz.</b> Przy −1&nbsp;°C nie dostaniesz naraz golfu, polaru i&nbsp;zimowej kurtki. Dodatkowa warstwa wraca, gdy zaznaczysz „Długo na zewnątrz” albo robi się naprawdę zimno.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Dobór na wiatr.</b> W&nbsp;silny wiatr strój ma lekkie okrycie, a&nbsp;kapelusz zostaje w&nbsp;domu.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Lepsze połączenia.</b> Kolor eleganckich butów pasuje do spodni, a&nbsp;na wieczór zegarek ma pasek zamiast bransolety.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Twój miesiąc.</b> Co nosisz najczęściej, jakie kolory przeważają i&nbsp;czego dawno nie było.</span></li>
+        </ul></div>
+      <div class="ver" data-ver="0.8">
+        <p class="still top"><b>SHAFFÈ 0.8</b> · 31 grudnia 2026<br>Pewniejsza w&nbsp;deszczu i&nbsp;w&nbsp;przymierzalni.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Ściąga do sklepu.</b> Przy każdym pomyśle na zakup: najlepszy materiał, co ma być na metce, krój, kolor i&nbsp;na co uważać przy przymierzaniu.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Stuknij ocenę szafy.</b> Zobaczysz, które zestawy się liczą, czego brakuje do „dużo” i&nbsp;co jeszcze by tu pasowało.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Pewniejszy dobór na niepogodę.</b> W&nbsp;deszcz pełne buty zamiast sandałów, w&nbsp;chłód najpierw stroje z&nbsp;okryciem, a&nbsp;w&nbsp;mróz ciepła kurtka zamiast cienkiej.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Profil, który się tłumaczy.</b> Przy sezonie, kontraście i&nbsp;podtonie jest krótka podpowiedź, jak wybrać. Możesz też zostawić „Nie wiem”.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Koszula bez tajemnic.</b> Karta pokazuje kołnierzyk, mankiety i&nbsp;zapięcie, a&nbsp;wszystko możesz poprawić.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Ulubione zostają.</b> Możesz usunąć historię, a&nbsp;stroje z&nbsp;gwiazdką nie znikną.</span></li>
+        </ul></div>
+      <div class="ver" data-ver="0.7">
+        <p class="still top"><b>SHAFFÈ 0.7</b> · 30 grudnia 2026<br>Zaczęła mówić, co warto dokupić, a&nbsp;czego już wystarczy.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Czego brakuje.</b> Jaki jeden zakup najwięcej zmieni i&nbsp;ile nowych zestawów da z&nbsp;ubraniami, które już masz.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Na co masz zestawy.</b> Co dzień, wyjście, praca i&nbsp;uroczystość, osobno na ciepło, chłód i&nbsp;zimno.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Jak używasz szafy.</b> Rzeczy noszone najczęściej, dawno nienoszone i&nbsp;te, których jest już dużo.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Dodatki i&nbsp;sprzęt.</b> Raczki na lód, powerbank, kamera: dodasz każdą rzecz pod własną nazwą, ze zdjęciem albo bez.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Wie, kiedy je zabrać.</b> Rzecz przypomni się sama, gdy pasuje okazja, temperatura albo pogoda.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Powiedz to swoimi słowami.</b> „Raczki na lód, poniżej zera” i&nbsp;warunek jest ustawiony.</span></li>
+        </ul></div>
+      <div class="ver" data-ver="0.6">
+        <p class="still top"><b>SHAFFÈ 0.6</b> · 29 grudnia 2026<br>Nauczyła się angielskiego. Trafiła do pobrania razem z&nbsp;0.7.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Dwa języki.</b> Po polsku i&nbsp;po angielsku, tak jak masz ustawiony telefon. Także uzasadnienia i&nbsp;opis okazji.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Kolory poprawisz ręcznie.</b> Gdy zdjęcie nie wystarczy, wybierz kolor oczu, włosów i&nbsp;karnacji z&nbsp;listy.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Zdjęcie da się obrócić.</b> Od razu przy kadrowaniu, bez wychodzenia do galerii.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Tylko Twoje zdjęcia.</b> W&nbsp;wysyłanym stroju nie ma już zdjęć ze sklepów. Rzecz bez Twojego zdjęcia jest narysowana.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Wieczór bez spiny.</b> Klub i&nbsp;impreza zaczynają na luzie. Jeśli wolisz elegancko, aplikacja to zapamięta.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Czapka do decyzji.</b> Gdy jest tylko chłodno, czapka ma dopisek „opcjonalnie”.</span></li>
+        </ul></div>
+      <div class="ver" data-ver="0.5">
+        <p class="still top"><b>SHAFFÈ 0.5</b> · 29 grudnia 2026<br>Pierwsza otwarta beta, czyli pierwsza filiżanka dla Was.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Trzy drogi na start.</b> Dodaj swoje rzeczy, obejrzyj przykładową szafę albo przywróć kopię.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Ubranie prosto ze zdjęcia.</b> Aparat albo do 20 zdjęć z&nbsp;galerii naraz. Kolory odczytuje telefon.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Opis głosem.</b> „Granatowa, bawełniana, do pracy, na lato” zamienia się w&nbsp;cechy na karcie.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Jak elegancko?</b> Wybierasz poziom przy każdej okazji, a&nbsp;aplikacja pamięta Twoje ustawienie.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Zawsze jest wyjście.</b> Gdy nic nie pasuje, widzisz powód i&nbsp;jeden przycisk, który to zmienia.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Wyślij strój, zachowaj szafę.</b> Strój jako obraz, kopie w&nbsp;telefonie robią się same, a&nbsp;dane usuwasz, kiedy chcesz.</span></li>
+        </ul></div>
+      <div class="ver" data-ver="0.1–0.4">
+        <p class="still top"><b>SHAFFÈ 0.1–0.4</b> · 22–28 grudnia 2026<br>Pierwsze parzenie. Te wersje piliśmy jeszcze tylko u&nbsp;siebie.</p>
+        <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Szafa w&nbsp;telefonie.</b> 0.1: ubrania na kartach, dobór na okazję i&nbsp;pogodę. Bez konta i&nbsp;bez wysyłania zdjęć.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>SHAFFÈ, jak caffè.</b> 0.2: nowa nazwa i&nbsp;strój pokazany na sylwetce, każda rzecz na swoim miejscu.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Trening to nie biuro.</b> 0.2: na siłownię i&nbsp;bieganie strój sportowy zamiast koszuli i&nbsp;chinosów.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Wyjaśnia, zamiast zgadywać.</b> 0.2: „Dlaczego ta?” w&nbsp;kilku czytelnych punktach.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Kolory z&nbsp;jednego zdjęcia.</b> 0.3: wskazujesz skórę, włosy i&nbsp;oczy, a&nbsp;aplikacja odczytuje ich odcienie.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-ck"/></svg><span><b>Uczy się z&nbsp;wyborów.</b> 0.4: „Nie dla mnie” z&nbsp;powodem. Kolejne propozycje są bliżej tego, co lubisz.</span></li>
+        </ul></div>
+    </div>
+    <p class="still"><b>Masz starszą wersję?</b> Zainstaluj nową na niej, bez odinstalowywania. Szafa zostaje na miejscu.</p></div>
 </div></section>
 
 <section class="sec" id="pytania" aria-labelledby="t-faq"><div class="wrap">
@@ -1914,6 +2027,23 @@ html:not(.js) :is(.play,.play + .fine){display:none}  /* próba bez skryptu był
   }
   theme(root.dataset.theme === 'dark');
   tb.addEventListener('click', function () { theme(root.dataset.theme !== 'dark', true); });
+
+  /* ---- historia wersji: strzałki, skróty i klawisze; w lewo starsze, w prawo nowsze ---- */
+  var vers = $$('#vers .ver'), vgo = $$('.ver-all button'), vi = 0;
+  function ver(n, say) {
+    if (n < 0 || n >= vers.length) return;
+    var box = $('#vers'); box.style.setProperty('--from', (n > vi ? -26 : 26) + 'px'); void box.offsetWidth; vi = n;
+    vers.forEach(function (x, i) { x.classList.toggle('on', i === n); });
+    vgo.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.go === n)); });
+    $('#ver-no').textContent = vers[n].dataset.ver;
+    $('#ver-old').disabled = n === vers.length - 1; $('#ver-new').disabled = n === 0;
+    if (say) $('#ver-say').textContent = 'Wersja ' + vers[n].dataset.ver;
+  }
+  ver(0);
+  $('#ver-old').addEventListener('click', function () { ver(vi + 1, true); if (this.disabled) $('#ver-new').focus({ preventScroll: true }); });
+  $('#ver-new').addEventListener('click', function () { ver(vi - 1, true); if (this.disabled) $('#ver-old').focus({ preventScroll: true }); });
+  vgo.forEach(function (b) { b.addEventListener('click', function () { ver(+b.dataset.go, true); }); });
+  $('.ver-nav').addEventListener('keydown', function (e) { var d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); ver(vi + d, true); } });
 
   /* ---- drobiazgi ---- */
   var rv = $$('.rv');
