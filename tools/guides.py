@@ -640,6 +640,7 @@ GUIDES = [
                     "It starts from the occasion, for example “Saturday at 4 pm, outdoor wedding, black tie”, and works out the dress code, the time and the weather.",
                     "It uses more than 40 rules about colours, patterns, formality and weather, and says why it chose each outfit.",
                     "It also looks at the details: a belt that matches the shoes, socks, a pocket square that is not a copy of the tie.",
+                    "It packs for a few days away: outfits for every day from as few clothes as possible, and a list to tick off.",
                     "There is no account. Outfits and colours are worked out on the phone, and only the forecast request leaves it.",
                 ]),
                 ("When SHAFFÈ will not suit you", [
@@ -691,6 +692,7 @@ GUIDES = [
                     "Zaczyna od okazji, na przykład „w sobotę o 16 ślub w plenerze, black tie”, i sama ustala dress code, godzinę i pogodę.",
                     "Stosuje ponad 40 zasad dotyczących kolorów, wzorów, formalności i pogody i mówi, skąd wziął się każdy zestaw.",
                     "Pilnuje też szczegółów: pasek pasuje do butów, a poszetka nie jest kopią krawata.",
+                    "Pakuje na wyjazd: stroje na każdy dzień z jak najmniejszej liczby rzeczy i lista do odhaczania.",
                     "Nie ma konta. Zestawy i kolory liczy telefon, a na zewnątrz wychodzi tylko pytanie o prognozę.",
                 ]),
                 ("Kiedy SHAFFÈ nie będzie dla Ciebie", [
